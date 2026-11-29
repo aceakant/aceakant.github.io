@@ -130,7 +130,7 @@ tools:
     tags: [Credit, Open banking, Alternate data]
 
   - id: rbi-circular-copilot
-    seat: AI
+    seat: Regulatory
     name: RBI Circular Copilot
     badge: RBI
     style: ai
@@ -144,7 +144,7 @@ tools:
     tags: [Compliance, GenAI, India]
 
   - id: uk-rulebook-copilot
-    seat: AI
+    seat: Regulatory
     name: UK Rulebook Copilot
     badge: UK
     style: ai
@@ -158,7 +158,7 @@ tools:
     tags: [Compliance, GenAI, UK]
 
   - id: eu-rulebook-copilot
-    seat: AI
+    seat: Regulatory
     name: EU Rulebook Copilot
     badge: EU
     style: ai

@@ -479,6 +479,27 @@ tools:
     lesson: "The risk with AI in analytics isn't that it can't find patterns. It's that it states numbers it never checked."
     short: "drop in a file, one AI drafts the findings and a second checks every number."
     hashtags: [GenAI, RiskAnalytics, DataAnalytics]
+  - id: rbi-circular-copilot
+    hook: "Ask the RBI rulebook a question. Get the exact paragraph, not a guess. 📜"
+    question: "How many days must an NBFC give a borrower to reply to a fraud show cause notice?"
+    lesson: "In compliance, the citation matters more than the answer. An AI that can't show the exact paragraph shouldn't be trusted with the question."
+    short: "ask in plain English; one AI answers from 11 RBI Master Directions, code checks every quote word for word, a second AI checks every point."
+    hashtags: [Compliance, RegTech, GenAI]
+    new: true   # launched 29 Nov 2026 without a launch post: goes into the next free regular slot
+  - id: uk-rulebook-copilot
+    hook: "What's the most a customer pays if their lost card is misused? Ask the UK rulebook. 🇬🇧"
+    question: "What can the UK Money Laundering Regs, the Payment Services Regs and the PRA Rulebook tell you in one question?"
+    lesson: "Regulatory answers are only useful with the provision attached. Anything an AI can't quote word for word should be thrown out, and shown as thrown out."
+    short: "ask a compliance question and get the exact regulation or PRA rule, with every quote checked word for word and every point checked by a second AI."
+    hashtags: [Compliance, RegTech, UKFinance]
+    new: true   # launched 29 Nov 2026 without a launch post: goes into the next free regular slot
+  - id: eu-rulebook-copilot
+    hook: "DORA, the AI Act, GDPR, PSD2, AMLR and the Consumer Credit Directive. One question box. 🇪🇺"
+    question: "How often must a financial entity review its ICT risk framework under DORA?"
+    lesson: "Six EU laws now shape how banks run technology, AI, payments, lending and data. The hard part isn't reading them; it's finding the one article that answers today's question."
+    short: "ask in plain English and get the exact article paragraph, with every quote checked word for word and every point checked by a second AI."
+    hashtags: [Compliance, RegTech, EURegulation]
+    new: true   # launched 29 Nov 2026 without a launch post: goes into the next free regular slot
 
 # No-link insight posts, one each Wednesday, in this order. Pure value on LinkedIn itself: nothing to click.
 # General lessons only: no employer, no client, no invented personal stories or figures.

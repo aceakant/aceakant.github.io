@@ -152,7 +152,7 @@ def build():
     leadership = yaml.safe_load((ROOT / "content" / "leadership.yaml").read_text())
     labs = yaml.safe_load((ROOT / "content" / "labs.yaml").read_text())
     # one order across the whole site: AI, Analytics, Data, Risk (stable, so items keep their own order within an area)
-    SEAT_ORDER = {"AI": 0, "Analytics": 1, "Data": 2, "Risk": 3}
+    SEAT_ORDER = {"AI": 0, "Analytics": 1, "Data": 2, "Risk": 3, "Regulatory": 4}
     by_seat = lambda x: SEAT_ORDER.get(x.get("seat"), 9)
     labs["labs"] = sorted(labs["labs"], key=by_seat)
     leadership["cxo_roles"] = sorted(leadership.get("cxo_roles") or [], key=by_seat)
