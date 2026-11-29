@@ -129,19 +129,19 @@ tools:
     facts: ["Thin-file approvals vs bad rate", "Who is newly approved, and who is now declined", "Runs in your browser"]
     tags: [Credit, Open banking, Alternate data]
 
-  - id: rbi-circular-copilot
+  - id: eu-rulebook-copilot
     seat: Regulatory
-    name: RBI Circular Copilot
-    badge: RBI
+    name: EU Rulebook Copilot
+    badge: EU
     style: ai
     kind: Maker-checker AI · open-source kit
     status: live
-    url: rbi-circular-copilot.html
-    cta: Ask the RBI rulebook
+    url: eu-rulebook-copilot.html
+    cta: Ask the EU rulebook
     featured: false
-    blurb: Ask a compliance question and get the answer from 11 RBI Master Directions for banks and NBFCs, with the exact paragraph and a word-for-word quote for every point. One AI drafts, code checks every quote, a second AI checks every point.
-    facts: ["1,217 RBI paragraphs, searched in your browser", "Every quote checked word for word", "Open-source kit for your own policies"]
-    tags: [Compliance, GenAI, India]
+    blurb: Ask a compliance question and get the answer from DORA, the AI Act, the AML Regulation, PSD2, the Consumer Credit Directive and GDPR, with the exact article and a word-for-word quote for every point, checked twice.
+    facts: ["2,101 EU article paragraphs", "DORA, AI Act, AMLR, PSD2, CCD2, GDPR", "Every quote checked word for word"]
+    tags: [Compliance, GenAI, EU]
 
   - id: uk-rulebook-copilot
     seat: Regulatory
@@ -157,16 +157,16 @@ tools:
     facts: ["1,259 UK provisions, searched in your browser", "MLRs, PSRs and the PRA Rulebook", "Every quote checked word for word"]
     tags: [Compliance, GenAI, UK]
 
-  - id: eu-rulebook-copilot
+  - id: rbi-circular-copilot
     seat: Regulatory
-    name: EU Rulebook Copilot
-    badge: EU
+    name: RBI Circular Copilot
+    badge: RBI
     style: ai
     kind: Maker-checker AI · open-source kit
     status: live
-    url: eu-rulebook-copilot.html
-    cta: Ask the EU rulebook
+    url: rbi-circular-copilot.html
+    cta: Ask the RBI rulebook
     featured: false
-    blurb: Ask a compliance question and get the answer from DORA, the AI Act, the AML Regulation, PSD2, the Consumer Credit Directive and GDPR, with the exact article and a word-for-word quote for every point, checked twice.
-    facts: ["2,101 EU article paragraphs", "DORA, AI Act, AMLR, PSD2, CCD2, GDPR", "Every quote checked word for word"]
-    tags: [Compliance, GenAI, EU]
+    blurb: Ask a compliance question and get the answer from 11 RBI Master Directions for banks and NBFCs, with the exact paragraph and a word-for-word quote for every point. One AI drafts, code checks every quote, a second AI checks every point.
+    facts: ["1,217 RBI paragraphs, searched in your browser", "Every quote checked word for word", "Open-source kit for your own policies"]
+    tags: [Compliance, GenAI, India]

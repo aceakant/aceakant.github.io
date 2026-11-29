@@ -22,7 +22,7 @@ copilots:
     corpus: "11 RBI Master Directions, downloaded from rbi.org.in and split into 1,217 numbered paragraphs: Fraud Risk Management, Income Recognition, Asset Classification and Provisioning, Managing Risks in Outsourcing and the Cybersecurity and Technology framework for both commercial banks and NBFCs, plus KYC and Scale Based Regulation for NBFCs and Credit and Debit Cards for banks. The commercial bank KYC Direction is published only as a PDF and is not included yet."
     search_note: "With common abbreviations folded together (NPA and non-performing asset, KYC, EWS, V-CIP, FMR, red-flagged accounts). A question that names banks or NBFCs searches only that set of Directions."
     eval: "On a hand-checked set of 20 questions, the right paragraph is among the eight sent to the AI every time."
-    others: [["uk-rulebook-copilot.html", "UK Rulebook Copilot"], ["eu-rulebook-copilot.html", "EU Rulebook Copilot"]]
+    others: [["eu-rulebook-copilot.html", "EU Rulebook Copilot"], ["uk-rulebook-copilot.html", "UK Rulebook Copilot"]]
 
   - page: uk-rulebook-copilot.html
     rulebook: uk
