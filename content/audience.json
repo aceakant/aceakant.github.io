@@ -16,6 +16,10 @@
    "read": 2,
    "visit": 2
   },
+  "a-thin-file-or-no-file-spotting-syntheti": {
+   "read": 1,
+   "visit": 1
+  },
   "ta-thin-file-or-no-file-spotting-synthet": {
    "halloffame": 1,
    "finish": 1,
@@ -157,9 +161,16 @@
    "item": "-",
    "style": "-",
    "post": "skipped-missed"
+  },
+  {
+   "n": "teaser-risk-appetite-builder",
+   "date": "2026-11-29",
+   "item": "risk-appetite-builder",
+   "style": "teaser",
+   "post": "urn:li:share:7532721192940773376"
   }
  ],
- "updated": "2026-11-28T08:57+00:00",
+ "updated": "2026-11-29T08:25+00:00",
  "last_7_days": {
   "posts": {
    "l-early-warning-studio": {
@@ -170,6 +181,10 @@
     "visit": 2,
     "finish": 1,
     "start": 1
+   },
+   "a-thin-file-or-no-file-spotting-syntheti": {
+    "read": 1,
+    "visit": 1
    },
    "ta-thin-file-or-no-file-spotting-synthet": {
     "halloffame": 1,
@@ -189,7 +204,7 @@
    "survive-recession": 2
   },
   "tool_pages": {
-   "early-warning-studio": 6,
+   "early-warning-studio": 5,
    "analyst": 1
   },
   "game_starts": {
@@ -205,8 +220,8 @@
    "survive-recession": 1
   },
   "share_clicks": 7,
-  "pages": 61,
-  "from_linkedin": 37
+  "pages": 66,
+  "from_linkedin": 41
  },
  "last_30_days": {
   "posts": {
@@ -225,6 +240,10 @@
    "ta-fraud-model-roi-look-past-the-detecti": {
     "read": 2,
     "visit": 2
+   },
+   "a-thin-file-or-no-file-spotting-syntheti": {
+    "read": 1,
+    "visit": 1
    },
    "ta-thin-file-or-no-file-spotting-synthet": {
     "halloffame": 1,
@@ -279,7 +298,7 @@
    "cut-off": 1
   },
   "share_clicks": 8,
-  "pages": 187,
-  "from_linkedin": 56
+  "pages": 194,
+  "from_linkedin": 60
  }
 }

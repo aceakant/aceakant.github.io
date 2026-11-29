@@ -1,9 +1,9 @@
 {
-  "updated": "2026-11-28T08:57:39Z",
+  "updated": "2026-11-29T08:24:58Z",
   "since": "2026-11-02",
-  "visitors": 187,
+  "visitors": 194,
   "players": 20,
-  "article_reads": 21,
+  "article_reads": 23,
   "countries": 5,
   "weekly": [
     {
@@ -42,7 +42,7 @@
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 56
+      "count": 60
     },
     {
       "name": "Direct link or bookmark",
@@ -54,7 +54,7 @@
     },
     {
       "name": "Other sites",
-      "count": 202
+      "count": 207
     }
   ],
   "games": {
@@ -154,12 +154,16 @@
       "reads": 6
     },
     {
+      "slug": "ten-seconds-to-decide-fraud-controls-for-eu-instant-payments",
+      "reads": 4
+    },
+    {
       "slug": "eu-ai-act-and-credit-scoring-a-practical-high-risk-checklist",
       "reads": 3
     },
     {
-      "slug": "ten-seconds-to-decide-fraud-controls-for-eu-instant-payments",
-      "reads": 3
+      "slug": "thin-file-or-no-file-spotting-synthetic-identities-before",
+      "reads": 1
     },
     {
       "slug": "app-scam-reimbursement-where-uk-banks-should-now-put",
