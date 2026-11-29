@@ -24,7 +24,7 @@ const TOOLS = {
   note: { prefix: "nt", stats: "stats_note", noun: "AI notes", paused: "AI notes are paused for now. Your result above still stands." },
   rule: { prefix: "rl", stats: "stats_rule", noun: "AI rules", paused: "AI rules are paused for now. The ready-made rules above still work." },
   appetite: { prefix: "ra", stats: "stats_appetite", noun: "AI statements", paused: "AI statements are paused for now. The plain draft above still works." },
-  circular: { prefix: "rc", stats: "stats_circular", noun: "AI answers", paused: "AI answers are paused for now. The matching paragraphs above still work." },
+  circular: { prefix: "rc", stats: "stats_circular", noun: "AI answers", paused: "AI answers are paused for now. The matching passages below still work." },
 };
 
 export default {
@@ -114,7 +114,7 @@ export default {
       signed = (result) => result;
     } else if (toolName === "circular") {
       const req = await parseCircular(body);
-      if (!req) return json({ error: "bad_request", message: "Ask a question of at least a few words, with paragraphs from the search." }, 400, cors);
+      if (!req) return json({ error: "bad_request", message: "Ask a question of at least a few words, with passages from the search." }, 400, cors);
       job = (opts) => runCircular(req, opts);
       signed = (result) => result;
     } else if (toolName === "appetite") {

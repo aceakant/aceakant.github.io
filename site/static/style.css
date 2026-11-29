@@ -1304,3 +1304,4 @@ a.wb-card.lite:hover{border-color:var(--amber)}
 .rcc-rm{margin-top:8px;font-size:14px}
 .rcc-rm summary{cursor:pointer}
 .rcc-none{color:var(--muted)}
+.rcc-others{margin-top:14px}.rcc-others a{color:var(--accent)}

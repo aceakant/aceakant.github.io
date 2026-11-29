@@ -132,13 +132,41 @@ tools:
   - id: rbi-circular-copilot
     seat: AI
     name: RBI Circular Copilot
-    badge: RCC
+    badge: RBI
     style: ai
     kind: Maker-checker AI · open-source kit
-    status: preview
+    status: live
     url: rbi-circular-copilot.html
-    cta: Ask the rulebook
+    cta: Ask the RBI rulebook
     featured: false
     blurb: Ask a compliance question and get the answer from 11 RBI Master Directions for banks and NBFCs, with the exact paragraph and a word-for-word quote for every point. One AI drafts, code checks every quote, a second AI checks every point.
     facts: ["1,217 RBI paragraphs, searched in your browser", "Every quote checked word for word", "Open-source kit for your own policies"]
-    tags: [Compliance, GenAI, Regulation]
+    tags: [Compliance, GenAI, India]
+
+  - id: uk-rulebook-copilot
+    seat: AI
+    name: UK Rulebook Copilot
+    badge: UK
+    style: ai
+    kind: Maker-checker AI · open-source kit
+    status: live
+    url: uk-rulebook-copilot.html
+    cta: Ask the UK rulebook
+    featured: false
+    blurb: Ask a compliance question and get the answer from the UK Money Laundering and Payment Services Regulations and five PRA Rulebook parts, with the exact provision and a word-for-word quote for every point, checked twice.
+    facts: ["1,259 UK provisions, searched in your browser", "MLRs, PSRs and the PRA Rulebook", "Every quote checked word for word"]
+    tags: [Compliance, GenAI, UK]
+
+  - id: eu-rulebook-copilot
+    seat: AI
+    name: EU Rulebook Copilot
+    badge: EU
+    style: ai
+    kind: Maker-checker AI · open-source kit
+    status: live
+    url: eu-rulebook-copilot.html
+    cta: Ask the EU rulebook
+    featured: false
+    blurb: Ask a compliance question and get the answer from DORA, the AI Act, the AML Regulation, PSD2, the Consumer Credit Directive and GDPR, with the exact article and a word-for-word quote for every point, checked twice.
+    facts: ["2,101 EU article paragraphs", "DORA, AI Act, AMLR, PSD2, CCD2, GDPR", "Every quote checked word for word"]
+    tags: [Compliance, GenAI, EU]

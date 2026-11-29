@@ -1,0 +1,15 @@
+# European Union: regulations and directives that shape banks' and payment firms' risk, data and AI work.
+# Text comes from the EU Publications Office (the Official Journal version, as adopted; later amendments are not merged).
+# id: short name used in citations · celex: the EU document number
+name: EU Rulebook Copilot
+jurisdiction: banks and financial firms in the European Union, from EU regulations and directives
+loader: eu_cellar
+source_url: http://publications.europa.eu/resource/celex/{celex}
+link_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{celex}
+documents:
+  - {id: DORA,  celex: 32022R2554, title: "Digital Operational Resilience Act (DORA), Regulation (EU) 2022/2554"}
+  - {id: AIACT, celex: 32024R1689, title: "Artificial Intelligence Act, Regulation (EU) 2024/1689"}
+  - {id: AMLR,  celex: 32024R1624, title: "Anti-Money Laundering Regulation (AMLR), Regulation (EU) 2024/1624"}
+  - {id: PSD2,  celex: 32015L2366, title: "Payment Services Directive (PSD2), Directive (EU) 2015/2366"}
+  - {id: CCD2,  celex: 32023L2225, title: "Consumer Credit Directive, Directive (EU) 2023/2225"}
+  - {id: GDPR,  celex: 32016R0679, title: "General Data Protection Regulation (GDPR), Regulation (EU) 2016/679"}

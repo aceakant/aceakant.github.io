@@ -233,7 +233,7 @@ def build():
         "fraud-alert-tuner.html": {},
         "risk-appetite-builder.html": {},
         "cash-flow-underwriting.html": {},
-        "rbi-circular-copilot.html": {},
+        **{c["page"]: dict(cp=c, template="copilot.html") for c in yaml.safe_load((ROOT / "content" / "copilots.yaml").read_text())["copilots"]},
         "result.html": {},
         **({"leadership-approach.html": {}} if leadership.get("show_page", True) else {}),
         "fraud-roi.html": dict(roi=dict(sliders=ROI_SLIDERS, article=next(

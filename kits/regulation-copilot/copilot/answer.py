@@ -6,7 +6,8 @@
   4. checker  – a second AI call checks each point says only what its quote supports
   Only points that pass 3 and 4 are shown. If nothing passes, the copilot says it could not find it.
 
-Usage:  ANTHROPIC_API_KEY=... python -m copilot.answer "How long does an NBFC give to reply to a fraud show cause notice?"
+Usage:  ANTHROPIC_API_KEY=... python -m copilot.answer rbi "How long does an NBFC give to reply to a fraud show cause notice?"
+        ANTHROPIC_API_KEY=... python -m copilot.answer eu "When must a major ICT incident be reported under DORA?"
 Set COPILOT_MODEL to choose the model (default below). Nothing but the question and the public
 RBI paragraphs is sent to the model.
 """
@@ -16,15 +17,15 @@ from .search import load
 
 MODEL = os.environ.get("COPILOT_MODEL", "claude-sonnet-5-5")
 API = "https://api.anthropic.com/v1/messages"
-TOP_K = 6
+TOP_K = 8
 
-MAKER = """You answer compliance questions for Indian banks and NBFCs using ONLY the RBI Master Direction paragraphs given.
+MAKER = """You answer compliance questions for {jurisdiction} using ONLY the numbered passages given.
 Rules:
 - Write 1 to 5 short points that answer the question. Each point must be supported by ONE paragraph.
-- For each point give the paragraph id exactly as shown (e.g. "NBFC-FRM:6") and a quote: 8 to 40 words copied
+- For each point give the passage id exactly as shown (e.g. "NBFC-FRM:6", "DORA:19(1)", "MLR:28(2)") and a quote: 8 to 40 words copied
   character for character from that paragraph that proves the point. Do not change, shorten or join words inside a quote.
-- If the paragraphs do not answer the question, set "covered" to false and give no points. Never use outside knowledge.
-- Note in "caveat" anything the reader must check (applicability by layer or bank type, a related paragraph not given).
+- If the passages do not answer the question, set "covered" to false and give no points. Never use outside knowledge.
+- Note in "caveat" anything the reader must check (who the rule applies to, a cross-referenced provision not given, national implementation of a directive).
 Reply with JSON only: {"covered": true|false, "points": [{"text": "...", "id": "...", "quote": "..."}], "caveat": "..."}"""
 
 CHECKER = """You are the checker in a maker-checker review of a compliance answer. For each numbered point you get the
@@ -77,15 +78,15 @@ def ai_check(points: list[dict]) -> dict:
     return {int(r.get("n", 0)): r for r in res}
 
 
-def ask(question: str, k: int = TOP_K, use_ai_checker: bool = True) -> dict:
-    idx = load()
+def ask(question: str, rulebook: str = "rbi", k: int = TOP_K, use_ai_checker: bool = True) -> dict:
+    idx = load(rulebook)
     hits = idx.search(question, k)
     passages = {p["id"]: p for _, p in hits}
     if not hits:
         return {"question": question, "covered": False, "points": [], "rejected": [], "sources": []}
-    context = "\n\n".join(f"[{p['id']}] {p['doc_title']}, para {p['para']} ({p['section'] or p['chapter']})\n{p['text']}"
+    context = "\n\n".join(f"[{p['id']}] {p['doc_title']}, {p['para']} ({p['section'] or p['chapter']})\n{p['text']}"
                           for _, p in hits)
-    draft = call(MAKER, f"Question: {question}\n\nParagraphs:\n{context}")
+    draft = call(MAKER.replace("{jurisdiction}", idx.meta["jurisdiction"]), f"Question: {question}\n\nPassages:\n{context}")
     points = rule_check(draft, passages)
     verdicts = ai_check(points) if use_ai_checker else {}
     kept, rejected = [], []
@@ -102,8 +103,9 @@ def ask(question: str, k: int = TOP_K, use_ai_checker: bool = True) -> dict:
 
 
 if __name__ == "__main__":
-    q = " ".join(sys.argv[1:]) or "How long does an NBFC give a borrower to reply to a fraud show cause notice?"
-    r = ask(q)
+    rb = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ("rbi", "eu", "uk") else "rbi"
+    q = " ".join(a for a in sys.argv[1:] if a != rb) or "How long does an NBFC give a borrower to reply to a fraud show cause notice?"
+    r = ask(q, rb)
     if not r["covered"]:
         print("Not found in the Directions loaded. Closest paragraphs:", ", ".join(s["id"] for s in r["sources"]))
     for p in r["points"]:

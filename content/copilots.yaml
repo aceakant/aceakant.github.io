@@ -1,0 +1,71 @@
+# Regulation Copilots: one page per rulebook, all built from site/templates/copilot.html and site/static/rcc/rcc.js.
+# The rulebook data comes from kits/regulation-copilot (python -m copilot.ingest <rb>; python -m copilot.export_web).
+copilots:
+  - page: rbi-circular-copilot.html
+    rulebook: rbi
+    tool_id: rbi-circular-copilot
+    name: RBI Circular Copilot
+    title: Ask the RBI rulebook, get the paragraph
+    description: Ask a compliance question and get an answer from RBI Master Directions for banks and NBFCs, with the exact paragraph and quote for every point. One AI drafts, code checks every quote word for word, a second AI checks each point.
+    lede: "Compliance teams spend hours finding the one paragraph that answers a question. Ask in plain English: the copilot searches 11 RBI Master Directions for banks and NBFCs, then one AI drafts short points, code checks every quote really is in the cited paragraph, and a second AI checks each point says only what its quote supports. Anything that fails is removed and shown to you."
+    share: Ask the RBI rulebook a question and get the exact paragraph, checked twice
+    unit: paragraph
+    filter_label: Rules for
+    filters: [["", "Banks and NBFCs"], ["CB", "Commercial banks"], ["NBFC", "NBFCs"]]
+    placeholder: How many days must an NBFC give to reply to a show cause notice before declaring a fraud?
+    examples:
+      - ["Fraud notice reply time", "How many days must an NBFC give to reply to a show cause notice before declaring a fraud?"]
+      - ["Upgrading an NPA", "When can a bank upgrade an NPA back to standard?"]
+      - ["Cyber incident reporting", "How quickly must a bank report a cyber incident to RBI?"]
+      - ["What NBFCs can't outsource", "Which functions can an NBFC never outsource?"]
+    source_name: rbi.org.in
+    corpus: "11 RBI Master Directions, downloaded from rbi.org.in and split into 1,217 numbered paragraphs: Fraud Risk Management, Income Recognition, Asset Classification and Provisioning, Managing Risks in Outsourcing and the Cybersecurity and Technology framework for both commercial banks and NBFCs, plus KYC and Scale Based Regulation for NBFCs and Credit and Debit Cards for banks. The commercial bank KYC Direction is published only as a PDF and is not included yet."
+    search_note: "With common abbreviations folded together (NPA and non-performing asset, KYC, EWS, V-CIP, FMR, red-flagged accounts). A question that names banks or NBFCs searches only that set of Directions."
+    eval: "On a hand-checked set of 20 questions, the right paragraph is among the eight sent to the AI every time."
+    others: [["uk-rulebook-copilot.html", "UK Rulebook Copilot"], ["eu-rulebook-copilot.html", "EU Rulebook Copilot"]]
+
+  - page: uk-rulebook-copilot.html
+    rulebook: uk
+    tool_id: uk-rulebook-copilot
+    name: UK Rulebook Copilot
+    title: Ask the UK rulebook, get the regulation
+    description: Ask a compliance question and get an answer from the UK Money Laundering and Payment Services Regulations and five PRA Rulebook parts, with the exact provision and quote for every point. One AI drafts, code checks every quote, a second AI checks each point.
+    lede: "Ask in plain English and get the provision, not a paraphrase. The copilot searches the UK Money Laundering Regulations 2017, the Payment Services Regulations 2017 and five PRA Rulebook parts, then one AI drafts short points, code checks every quote really is in the cited regulation or rule, and a second AI checks each point says only what its quote supports. Anything that fails is removed and shown to you."
+    share: Ask the UK rulebook a question and get the exact regulation, checked twice
+    unit: provision
+    filter_label: Search in
+    filters: [["", "Everything"], ["MLR", "Money Laundering Regs"], ["PSR", "Payment Services Regs"], ["PRA", "PRA Rulebook"]]
+    placeholder: What is the most a payer can be made liable for when a lost or stolen card is misused?
+    examples:
+      - ["Lost card liability", "What is the most a payer can be made liable for when a lost or stolen card is misused?"]
+      - ["PEP checks", "What must a firm do to identify whether a customer is a politically exposed person?"]
+      - ["Impact tolerances", "Must a firm set an impact tolerance for its important business services?"]
+      - ["Outsourcing limits", "What must a firm avoid when outsourcing important operational functions?"]
+    source_name: legislation.gov.uk and prarulebook.co.uk
+    corpus: "The Money Laundering, Terrorist Financing and Transfer of Funds Regulations 2017 and the Payment Services Regulations 2017, as currently in force on legislation.gov.uk, split into 1,145 numbered regulation paragraphs; and the PRA Rulebook parts Outsourcing, Operational Resilience, Risk Control, General Organisational Requirements and Credit Risk (114 rules). FCA Handbook rules (such as SYSC and CONC) are not included: the Handbook site does not allow automatic download."
+    search_note: "With common terms folded together (CDD, EDD, PEPs, important business services)."
+    eval: "On a hand-checked set of 12 questions, the right provision is among the eight sent to the AI 10 times."
+    others: [["eu-rulebook-copilot.html", "EU Rulebook Copilot"], ["rbi-circular-copilot.html", "RBI Circular Copilot"]]
+
+  - page: eu-rulebook-copilot.html
+    rulebook: eu
+    tool_id: eu-rulebook-copilot
+    name: EU Rulebook Copilot
+    title: Ask the EU rulebook, get the article
+    description: Ask a compliance question and get an answer from DORA, the AI Act, the AML Regulation, PSD2, the Consumer Credit Directive and GDPR, with the exact article paragraph and quote for every point. One AI drafts, code checks every quote, a second AI checks each point.
+    lede: "Six EU laws now shape how banks run technology, AI, payments, lending and data. Ask in plain English: the copilot searches DORA, the AI Act, the AML Regulation, PSD2, the Consumer Credit Directive and GDPR, then one AI drafts short points, code checks every quote really is in the cited article, and a second AI checks each point says only what its quote supports. Anything that fails is removed and shown to you."
+    share: Ask the EU rulebook (DORA, AI Act, GDPR and more) a question and get the exact article, checked twice
+    unit: article
+    filter_label: Search in
+    filters: [["", "All six"], ["DORA", "DORA"], ["AIACT", "AI Act"], ["AMLR", "AMLR"], ["PSD2", "PSD2"], ["CCD2", "Consumer Credit"], ["GDPR", "GDPR"]]
+    placeholder: How often must a financial entity review its ICT risk management framework under DORA?
+    examples:
+      - ["DORA review cycle", "How often must a financial entity review its ICT risk management framework under DORA?"]
+      - ["AI Act bans", "Is AI social scoring of people banned under the AI Act?"]
+      - ["Data breach deadline", "How quickly must a personal data breach be notified to the supervisory authority under GDPR?"]
+      - ["Automated credit decisions", "Can a customer be subject to a decision based solely on automated processing, such as an automated credit decision?"]
+    source_name: the EU Publications Office (EUR-Lex)
+    corpus: "Six EU laws as published in the Official Journal, split into 2,101 article paragraphs: the Digital Operational Resilience Act (Regulation 2022/2554), the AI Act (2024/1689), the Anti-Money Laundering Regulation (2024/1624), the Payment Services Directive (2015/2366), the Consumer Credit Directive (2023/2225) and GDPR (2016/679). Articles only: recitals and annexes (such as the AI Act's list of high-risk uses) are not included, nor are later amendments, technical standards or national laws that implement the directives."
+    search_note: "With common terms folded together (ICT, AI, CDD, PEPs, strong customer authentication, DPIA)."
+    eval: "On a hand-checked set of 13 questions, the right article paragraph is among the eight sent to the AI 11 times."
+    others: [["uk-rulebook-copilot.html", "UK Rulebook Copilot"], ["rbi-circular-copilot.html", "RBI Circular Copilot"]]

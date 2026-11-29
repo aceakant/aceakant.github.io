@@ -1,0 +1,12 @@
+# United Kingdom: UK legislation (legislation.gov.uk, current consolidated text) and PRA Rulebook parts.
+# id: short name used in citations · leg: legislation.gov.uk path · pra: PRA Rulebook part slug
+name: UK Rulebook Copilot
+jurisdiction: UK banks, lenders and payment firms, from UK legislation and the Prudential Regulation Authority (PRA) Rulebook
+documents:
+  - {id: MLR,  loader: uk_legislation, leg: uksi/2017/692, title: "Money Laundering, Terrorist Financing and Transfer of Funds Regulations 2017"}
+  - {id: PSR,  loader: uk_legislation, leg: uksi/2017/752, title: "Payment Services Regulations 2017"}
+  - {id: PRA-OUT, loader: pra_html, pra: outsourcing, title: "PRA Rulebook – Outsourcing"}
+  - {id: PRA-OPRES, loader: pra_html, pra: operational-resilience, title: "PRA Rulebook – Operational Resilience"}
+  - {id: PRA-RC, loader: pra_html, pra: risk-control, title: "PRA Rulebook – Risk Control"}
+  - {id: PRA-GOR, loader: pra_html, pra: general-organisational-requirements, title: "PRA Rulebook – General Organisational Requirements"}
+  - {id: PRA-CR, loader: pra_html, pra: credit-risk, title: "PRA Rulebook – Credit Risk"}

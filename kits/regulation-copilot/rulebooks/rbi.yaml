@@ -1,5 +1,8 @@
-# Documents the copilot answers from. Add a line to cover another Master Direction.
+# India: RBI Master Directions for commercial banks and NBFCs.
 # id: short name used in citations · rbi_id: the number in the RBI page address (BS_ViewMasDirections.aspx?id=N)
+name: RBI Circular Copilot
+jurisdiction: Indian banks and NBFCs, from Reserve Bank of India (RBI) Master Directions
+loader: rbi_html
 source_url: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id={rbi_id}
 documents:
   - {id: CB-FRM,  rbi_id: 13641, title: "Commercial Banks – Fraud Risk Management Directions, 2026"}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ cp.name }} · {{ site.author }}{% endblock %}
+{% block description %}{{ cp.description }}{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench.html">Workbench</a> · {{ cp.name }}</p>
+  <h1>{{ cp.title }}</h1>
+  <p class="lede">{{ cp.lede }}</p>
+  {% set share_label = "Share this tool" %}{% set share_text = cp.share %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step rcc" id="rcc" data-rulebook="{{ cp.rulebook }}" data-tool="{{ cp.tool_id }}" data-name="{{ cp.name }}" data-unit="{{ cp.unit }}">
+    <div class="cs-row">
+      <span class="mono cs-k">{{ cp.filter_label }}</span>
+      <div class="roi-cur" role="radiogroup" aria-label="{{ cp.filter_label }}" id="rcc-scope">
+        {% for f in cp.filters %}<button type="button" class="roi-c" role="radio" data-s="{{ f[0] }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ f[1] }}</button>{% endfor %}
+      </div>
+    </div>
+    <label class="rcc-q"><span class="mono cs-k">Your question</span>
+      <textarea id="rcc-q" rows="2" maxlength="300" placeholder="{{ cp.placeholder }}"></textarea></label>
+    <div class="rcc-eg" id="rcc-eg">
+      <span class="mono cs-k">Try</span>
+      {% for e in cp.examples %}<button type="button" class="btn small ghost" data-q="{{ e[1] }}">{{ e[0] }}</button>
+      {% endfor %}
+    </div>
+    <div class="rcc-go">
+      <button type="button" class="btn small ghost" id="rcc-find">Find {{ cp.unit }}s (free, no AI)</button>
+      <button type="button" class="btn small" id="rcc-ask">Answer with AI</button>
+      <span class="mono ainote-left" id="rcc-left"></span>
+    </div>
+    <p class="an-wait" id="rcc-msg" aria-live="polite"></p>
+
+    <div id="rcc-answer" class="rcc-answer" hidden aria-live="polite"></div>
+
+    <h2 class="rcc-h" id="rcc-ph" hidden>Matching {{ cp.unit }}s</h2>
+    <p class="an-sub" id="rcc-psub" hidden>Ranked by keyword match. These are what the AI is allowed to use; nothing else.</p>
+    <ol class="rcc-list" id="rcc-list"></ol>
+  </div>
+
+  <div id="rcc-talk"></div>
+
+  <p class="an-sub rcc-others">Other rulebooks: {% for o in cp.others %}<a href="{{ o[0] }}">{{ o[1] }}</a>{{ " · " if not loop.last }}{% endfor %}</p>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The rulebook.</b> {{ cp.corpus }} Text as on <span id="rcc-built"></span>; always confirm against the current version at {{ cp.source_name }}.</p>
+      <p><b>Search.</b> Keyword ranking (BM25) in your browser, with matches in article and section titles counted double. {{ cp.search_note }} {{ cp.eval }}</p>
+      <p><b>Maker-checker.</b> The eight best {{ cp.unit }}s and your question go to the maker AI, which must answer in short points, each citing one {{ cp.unit }} with a word-for-word quote, or say they don't answer it. Code then checks each quote is in the cited {{ cp.unit }}, and the service accepts only text that matches the published rulebook exactly, so nobody can feed it made-up rules. A checker AI then confirms each point says no more than its quote, and your browser checks the quotes once more. Points that fail are removed and listed with the reason. The AI is Claude, by Anthropic; only your question and the public {{ cp.unit }}s are sent.</p>
+      <p><b>For your own institution.</b> The same kit, with its test sets and governance notes, is open source in <a href="https://github.com/aceakant/aceakant.github.io/tree/main/kits/regulation-copilot">kits/regulation-copilot</a>: point it at your own policies, add internal guidance, and run the test set before every change.</p>
+      <p class="an-sub">A research aid, not legal advice. It answers only from the {{ cp.unit }}s it finds, may miss a relevant one, and does not track changes made after the date above. Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

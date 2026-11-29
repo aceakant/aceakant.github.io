@@ -1,0 +1,42 @@
+# EU test set, checked by hand against the Official Journal text. See eval/rbi.yaml for the format.
+questions:
+  - q: How often must a financial entity review its ICT risk management framework under DORA?
+    expect: [DORA:6(5)]
+    must_say: "once a year"
+  - q: Who must be responsible for managing ICT risk under DORA, and how independent must it be?
+    expect: [DORA:6(4)]
+    must_say: "control function"
+  - q: Must financial entities keep a register of their ICT third-party contracts?
+    expect: [DORA:28(3)]
+    must_say: "register of information"
+  - q: To whom must a financial entity report a major ICT-related incident?
+    expect: [DORA:19(1)]
+    must_say: "competent authority"
+  - q: Is AI social scoring of people banned under the AI Act?
+    expect: [AIACT:5(1)a, AIACT:5(1)b, AIACT:5(1)c]
+    must_say: "social behaviour"
+  - q: What is the maximum fine for using a prohibited AI practice?
+    expect: [AIACT:99(3)]
+    must_say: "35 000 000"
+  - q: How quickly must a personal data breach be notified to the supervisory authority under GDPR?
+    expect: [GDPR:33(1)]
+    must_say: "72 hours"
+  - q: Can a customer be subject to a decision based solely on automated processing, such as an automated credit decision?
+    expect: [GDPR:22(1)]
+    must_say: "solely on automated processing"
+  - q: What must a payment service provider refund for an unauthorised payment transaction under PSD2?
+    expect: [PSD2:73(1)]
+  - q: Who bears the loss if the payment service provider does not require strong customer authentication?
+    expect: [PSD2:74(2)]
+    must_say: "strong customer authentication"
+  - q: How long does a consumer have to withdraw from a credit agreement?
+    expect: [CCD2:26(1)]
+    must_say: "14 calendar days"
+  - q: What must a creditor do before concluding a credit agreement with a consumer?
+    expect: [CCD2:18(1)]
+    must_say: "creditworthiness"
+  - q: What customer due diligence measures must obliged entities apply under the AMLR?
+    expect: [AMLR:20(1)]
+    must_say: "beneficial owner"
+  - q: What is the deposit insurance coverage limit per depositor?
+    unanswerable: true

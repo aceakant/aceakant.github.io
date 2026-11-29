@@ -1,0 +1,40 @@
+# UK test set, checked by hand against legislation.gov.uk and the PRA Rulebook. See eval/rbi.yaml for the format.
+questions:
+  - q: What must a firm do to identify whether a customer is a politically exposed person?
+    expect: [MLR:35(1)]
+    must_say: "politically exposed"
+  - q: When must a relevant person apply enhanced customer due diligence?
+    expect: [MLR:33(1)]
+    must_say: "enhanced customer due diligence"
+  - q: What customer due diligence must a relevant person carry out?
+    expect: [MLR:28(2)]
+    must_say: "identify the customer"
+  - q: How long must customer due diligence records be kept?
+    expect: [MLR:40(3)]
+    must_say: "five years"
+  - q: Must a firm appoint a nominated officer for money laundering reporting?
+    expect: [MLR:21(3)]
+    must_say: "nominated officer"
+  - q: What is the most a payer can be made liable for when a lost or stolen card is misused?
+    expect: [PSR:77(1)]
+    must_say: "£35"
+  - q: How long does a customer have to notify their bank of an unauthorised payment?
+    expect: [PSR:74(1)]
+    must_say: "13 months"
+  - q: How quickly must a bank refund an unauthorised payment transaction?
+    expect: [PSR:76(2)]
+    must_say: "business day following"
+  - q: What must a firm identify under the PRA operational resilience rules?
+    expect: [PRA-OPRES:2.1]
+    must_say: "important business services"
+  - q: Must a firm set an impact tolerance for its important business services?
+    expect: [PRA-OPRES:2.2]
+    must_say: "impact tolerance"
+  - q: What must a firm avoid when outsourcing important operational functions?
+    expect: [PRA-OUT:2.1]
+    must_say: "impair materially"
+  - q: What governance arrangements must a PRA-regulated firm have?
+    expect: [PRA-GOR:2.1]
+    must_say: "robust governance arrangements"
+  - q: What is the UK bank levy rate?
+    unanswerable: true
