@@ -39,7 +39,7 @@ experience:
     star:
       situation: "A ~USD 11B retail lender had no dedicated risk and fraud analytics function."
       task: "Decide how fraud should be found and governed across every retail product, and build the function to do it."
-      action: "Set the strategy, built the RCU Analytics team from zero, co-designed ML fraud detection and an Early-Warning System with EY and BCG, and brought Generative AI into risk work under DPDP Act controls."
+      action: "Set the strategy, built the RCU Analytics team from zero, co-designed ML fraud detection with EY and BCG, designed an Early-Warning System in-house, and brought Generative AI into risk work under DPDP Act controls."
       result: "One trusted view of fraud for every retail product, the auditors and the regulator, with monthly and quarterly governance with the CRO, CIO and business heads."
   - org: "Axis Bank"
     role: "Head of Alternate Data – Data Sciences"

@@ -28,8 +28,8 @@ companies:
     projects:
       - slug: lt-fraud-ews
         title: "RCU Analytics function and Early-Warning System"
-        summary: "Set up the fraud analytics function and co-designed ML fraud detection and an Early-Warning System with EY and BCG."
-        results: ["Covers every retail product", "Early-Warning System with EY and BCG"]
+        summary: "Set up the fraud analytics function and co-designed ML fraud detection with EY and BCG, and designed the Early-Warning System in-house."
+        results: ["Covers every retail product", "In-house Early-Warning System"]
         status: planned
       - slug: lt-genai-agent
         title: "GenAI analytics agent for fraud and portfolio data"
@@ -180,7 +180,7 @@ cxo_roles:
   - seat: "AI"
     title: "Chief AI Officer agenda"
     line: "Generative AI and machine learning in live risk decisions, with controls built in."
-    proof: ["Gemini analytics agent on Google Cloud", "AI document checks: hours to minutes", "ML fraud detection and early warning with EY and BCG", "DPDP Act controls and human review on every AI use"]
+    proof: ["Gemini analytics agent on Google Cloud", "AI document checks: hours to minutes", "ML fraud detection with EY and BCG; in-house early warning", "DPDP Act controls and human review on every AI use"]
   - seat: "Analytics"
     title: "Chief Analytics Officer agenda"
     line: "Analytics that changes business numbers, not just reports."
@@ -229,7 +229,7 @@ top_table:
   - who: "Regulators & audit"
     how: "RBI audit inputs and BCBS 239-aligned reporting"
 partners: ["EY", "BCG", "Visa", "Westpac"]
-partners_note: "Co-designed fraud detection and the Early-Warning System with EY and BCG; redesigned merchant-claims strategy with Visa; delivered fraud analytics for Westpac."
+partners_note: "Co-designed ML fraud detection with EY and BCG; redesigned merchant-claims strategy with Visa; delivered fraud analytics for Westpac."
 
 credentials:
   education: ["Bachelor of Science – University of Delhi, 2009"]
