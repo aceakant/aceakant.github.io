@@ -128,3 +128,17 @@ tools:
     blurb: Decide the same 5,000 loan applicants twice, on the credit bureau file alone and with bank-account cash flow added. See how many more you can approve at the same bad rate, and who the bureau would have missed.
     facts: ["Thin-file approvals vs bad rate", "Who is newly approved, and who is now declined", "Runs in your browser"]
     tags: [Credit, Open banking, Alternate data]
+
+  - id: rbi-circular-copilot
+    seat: AI
+    name: RBI Circular Copilot
+    badge: RCC
+    style: ai
+    kind: Maker-checker AI · open-source kit
+    status: preview
+    url: rbi-circular-copilot.html
+    cta: Ask the rulebook
+    featured: false
+    blurb: Ask a compliance question and get the answer from 11 RBI Master Directions for banks and NBFCs, with the exact paragraph and a word-for-word quote for every point. One AI drafts, code checks every quote, a second AI checks every point.
+    facts: ["1,217 RBI paragraphs, searched in your browser", "Every quote checked word for word", "Open-source kit for your own policies"]
+    tags: [Compliance, GenAI, Regulation]

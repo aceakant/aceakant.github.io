@@ -233,6 +233,7 @@ def build():
         "fraud-alert-tuner.html": {},
         "risk-appetite-builder.html": {},
         "cash-flow-underwriting.html": {},
+        "rbi-circular-copilot.html": {},
         "result.html": {},
         **({"leadership-approach.html": {}} if leadership.get("show_page", True) else {}),
         "fraud-roi.html": dict(roi=dict(sliders=ROI_SLIDERS, article=next(

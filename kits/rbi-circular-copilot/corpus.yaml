@@ -1,0 +1,16 @@
+# Documents the copilot answers from. Add a line to cover another Master Direction.
+# id: short name used in citations · rbi_id: the number in the RBI page address (BS_ViewMasDirections.aspx?id=N)
+source_url: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id={rbi_id}
+documents:
+  - {id: CB-FRM,  rbi_id: 13641, title: "Commercial Banks – Fraud Risk Management Directions, 2026"}
+  - {id: NBFC-FRM, rbi_id: 13590, title: "NBFCs – Fraud Risk Management Directions, 2026"}
+  # CB-KYC (rbi_id 13141) is published as a PDF only on rbidocs.rbi.org.in; add it once PDF parsing is switched on (see README).
+  - {id: NBFC-KYC, rbi_id: 12943, title: "NBFCs – Know Your Customer Directions, 2025"}
+  - {id: CB-IRACP, rbi_id: 13146, title: "Commercial Banks – Income Recognition, Asset Classification and Provisioning Directions, 2025"}
+  - {id: NBFC-IRACP, rbi_id: 12948, title: "NBFCs – Income Recognition, Asset Classification and Provisioning Directions, 2025"}
+  - {id: CB-OUT,  rbi_id: 13139, title: "Commercial Banks – Managing Risks in Outsourcing Directions, 2025"}
+  - {id: NBFC-OUT, rbi_id: 12941, title: "NBFCs – Managing Risks in Outsourcing Directions, 2025"}
+  - {id: CB-CYBER, rbi_id: 13643, title: "Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026"}
+  - {id: NBFC-CYBER, rbi_id: 13592, title: "NBFCs – Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026"}
+  - {id: CB-CARDS, rbi_id: 13155, title: "Commercial Banks – Credit Cards and Debit Cards: Issuance and Conduct Directions, 2025"}
+  - {id: NBFC-SBR, rbi_id: 12965, title: "NBFCs – Registration, Exemptions and Framework for Scale Based Regulation Directions, 2025"}

@@ -1,0 +1,251 @@
+{
+ "search": {
+  "n": 20,
+  "hit@1": 12,
+  "hit@3": 15,
+  "hit@6": 19
+ },
+ "rows": [
+  {
+   "q": "How many days must an NBFC give to reply to a show cause notice before declaring a fraud?",
+   "expect": [
+    "NBFC-FRM:6"
+   ],
+   "rank": 1,
+   "top3": [
+    "NBFC-FRM:6",
+    "NBFC-OUT:57",
+    "NBFC-FRM:28"
+   ]
+  },
+  {
+   "q": "Who must sit on a bank's Special Committee of the Board for monitoring frauds?",
+   "expect": [
+    "CB-FRM:8"
+   ],
+   "rank": 1,
+   "top3": [
+    "CB-FRM:8",
+    "CB-CARDS:10",
+    "CB-CYBER:10"
+   ]
+  },
+  {
+   "q": "How often must a bank's board review its fraud risk management policy?",
+   "expect": [
+    "CB-FRM:7"
+   ],
+   "rank": 1,
+   "top3": [
+    "CB-FRM:7",
+    "CB-FRM:9",
+    "CB-FRM:12"
+   ]
+  },
+  {
+   "q": "Above what exposure must a bank report a red-flagged account on CRILC, and how fast?",
+   "expect": [
+    "CB-FRM:22"
+   ],
+   "rank": 2,
+   "top3": [
+    "CB-FRM:29",
+    "CB-FRM:22",
+    "CB-FRM:31"
+   ]
+  },
+  {
+   "q": "When must an NBFC report a fraud to the police?",
+   "expect": [
+    "NBFC-FRM:40"
+   ],
+   "rank": 1,
+   "top3": [
+    "NBFC-FRM:40",
+    "NBFC-FRM:46",
+    "NBFC-FRM:47"
+   ]
+  },
+  {
+   "q": "Within how many days must a bank file the FMR with RBI after classifying a fraud?",
+   "expect": [
+    "CB-FRM:49"
+   ],
+   "rank": 2,
+   "top3": [
+    "CB-FRM:41",
+    "CB-FRM:49",
+    "CB-FRM:31"
+   ]
+  },
+  {
+   "q": "How long does a bank have to finish examining a red-flagged account?",
+   "expect": [
+    "CB-FRM:31"
+   ],
+   "rank": 6,
+   "top3": [
+    "CB-FRM:29",
+    "CB-FRM:26",
+    "CB-FRM:12"
+   ]
+  },
+  {
+   "q": "When does a bank term loan become a non-performing asset?",
+   "expect": [
+    "CB-IRACP:42a"
+   ],
+   "rank": null,
+   "top3": [
+    "CB-IRACP:129",
+    "CB-IRACP:14",
+    "CB-IRACP:128"
+   ]
+  },
+  {
+   "q": "What is a substandard asset for a bank?",
+   "expect": [
+    "CB-IRACP:64"
+   ],
+   "rank": 5,
+   "top3": [
+    "CB-IRACP:85",
+    "CB-IRACP:89",
+    "CB-IRACP:86"
+   ]
+  },
+  {
+   "q": "What provision must a bank hold on substandard assets?",
+   "expect": [
+    "CB-IRACP:85"
+   ],
+   "rank": 1,
+   "top3": [
+    "CB-IRACP:85",
+    "CB-IRACP:89",
+    "CB-IRACP:86"
+   ]
+  },
+  {
+   "q": "When can a bank upgrade an NPA back to standard?",
+   "expect": [
+    "CB-IRACP:69",
+    "CB-IRACP:71"
+   ],
+   "rank": 1,
+   "top3": [
+    "CB-IRACP:71",
+    "CB-IRACP:69",
+    "CB-IRACP:62"
+   ]
+  },
+  {
+   "q": "Which NBFCs are in the Base Layer?",
+   "expect": [
+    "NBFC-SBR:10"
+   ],
+   "rank": 4,
+   "top3": [
+    "NBFC-SBR:9",
+    "NBFC-SBR:8",
+    "NBFC-SBR:17"
+   ]
+  },
+  {
+   "q": "Which NBFCs fall in the Middle Layer?",
+   "expect": [
+    "NBFC-SBR:11"
+   ],
+   "rank": 6,
+   "top3": [
+    "NBFC-SBR:8",
+    "NBFC-SBR:19",
+    "NBFC-FRM:13"
+   ]
+  },
+  {
+   "q": "Which functions can an NBFC never outsource?",
+   "expect": [
+    "NBFC-OUT:15"
+   ],
+   "rank": 1,
+   "top3": [
+    "NBFC-OUT:15",
+    "NBFC-KYC:13",
+    "NBFC-OUT:67"
+   ]
+  },
+  {
+   "q": "Does an NBFC need a central record of material outsourcing for its board?",
+   "expect": [
+    "NBFC-OUT:36"
+   ],
+   "rank": 1,
+   "top3": [
+    "NBFC-OUT:36",
+    "NBFC-OUT:12",
+    "NBFC-CYBER:17"
+   ]
+  },
+  {
+   "q": "Can a bank levy charges on a credit card transaction the customer disputes as fraud?",
+   "expect": [
+    "CB-CARDS:27"
+   ],
+   "rank": 1,
+   "top3": [
+    "CB-CARDS:27",
+    "CB-CARDS:76",
+    "CB-CARDS:22"
+   ]
+  },
+  {
+   "q": "What happens if a customer does not activate a new credit card?",
+   "expect": [
+    "CB-CARDS:11b"
+   ],
+   "rank": 2,
+   "top3": [
+    "CB-CARDS:11c",
+    "CB-CARDS:11b",
+    "CB-CARDS:11a"
+   ]
+  },
+  {
+   "q": "How many directors must be on a bank's IT Strategy Committee?",
+   "expect": [
+    "CB-CYBER:17"
+   ],
+   "rank": 1,
+   "top3": [
+    "CB-CYBER:17",
+    "CB-CYBER:22",
+    "CB-CYBER:16"
+   ]
+  },
+  {
+   "q": "How quickly must a bank report a cyber incident to RBI?",
+   "expect": [
+    "CB-CYBER:182"
+   ],
+   "rank": 1,
+   "top3": [
+    "CB-CYBER:182",
+    "CB-CYBER:175",
+    "CB-CYBER:201"
+   ]
+  },
+  {
+   "q": "What minimum standards apply when an NBFC uses video-based customer identification (V-CIP)?",
+   "expect": [
+    "NBFC-KYC:27a"
+   ],
+   "rank": 1,
+   "top3": [
+    "NBFC-KYC:27a",
+    "NBFC-KYC:5h",
+    "NBFC-KYC:21"
+   ]
+  }
+ ]
+}

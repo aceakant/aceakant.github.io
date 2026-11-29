@@ -1,0 +1,66 @@
+# Test set: each question lists the paragraph(s) that answer it, checked by hand against rbi.org.in.
+# Run:  python -m eval.run           (search only, no AI)
+#       python -m eval.run --ai      (full maker-checker answers; needs ANTHROPIC_API_KEY)
+# "must_say" is a fact the final answer must contain (case-insensitive) for --ai runs.
+# "unanswerable: true" questions are outside the loaded Directions: the copilot must say so.
+questions:
+  - q: How many days must an NBFC give to reply to a show cause notice before declaring a fraud?
+    expect: [NBFC-FRM:6]
+    must_say: "21 days"
+  - q: Who must sit on a bank's Special Committee of the Board for monitoring frauds?
+    expect: [CB-FRM:8]
+    must_say: "independent"
+  - q: How often must a bank's board review its fraud risk management policy?
+    expect: [CB-FRM:7]
+    must_say: "three years"
+  - q: Above what exposure must a bank report a red-flagged account on CRILC, and how fast?
+    expect: [CB-FRM:22]
+    must_say: "3 crore"
+  - q: When must an NBFC report a fraud to the police?
+    expect: [NBFC-FRM:40]
+    must_say: "immediately"
+  - q: Within how many days must a bank file the FMR with RBI after classifying a fraud?
+    expect: [CB-FRM:49]
+    must_say: "14 days"
+  - q: How long does a bank have to finish examining a red-flagged account?
+    expect: [CB-FRM:31]
+    must_say: "180 days"
+  - q: When does a bank term loan become a non-performing asset?
+    expect: [CB-IRACP:42a]
+    must_say: "90 days"
+  - q: What is a substandard asset for a bank?
+    expect: [CB-IRACP:64]
+  - q: What provision must a bank hold on substandard assets?
+    expect: [CB-IRACP:85]
+    must_say: "15 per cent"
+  - q: When can a bank upgrade an NPA back to standard?
+    expect: [CB-IRACP:69, CB-IRACP:71]
+    must_say: "entire arrears"
+  - q: Which NBFCs are in the Base Layer?
+    expect: [NBFC-SBR:10]
+    must_say: "1,000 crore"
+  - q: Which NBFCs fall in the Middle Layer?
+    expect: [NBFC-SBR:11]
+  - q: Which functions can an NBFC never outsource?
+    expect: [NBFC-OUT:15]
+    must_say: "core management"
+  - q: Does an NBFC need a central record of material outsourcing for its board?
+    expect: [NBFC-OUT:36]
+    must_say: "half yearly"
+  - q: Can a bank levy charges on a credit card transaction the customer disputes as fraud?
+    expect: [CB-CARDS:27]
+  - q: What happens if a customer does not activate a new credit card?
+    expect: [CB-CARDS:11b]
+    must_say: "seven working days"
+  - q: How many directors must be on a bank's IT Strategy Committee?
+    expect: [CB-CYBER:17]
+    must_say: "three"
+  - q: How quickly must a bank report a cyber incident to RBI?
+    expect: [CB-CYBER:182]
+    must_say: "six hours"
+  - q: What minimum standards apply when an NBFC uses video-based customer identification (V-CIP)?
+    expect: [NBFC-KYC:27a]
+  - q: What is the repo rate set by the Monetary Policy Committee?
+    unanswerable: true
+  - q: What is the maximum loan-to-value ratio for gold loans by NBFCs?
+    unanswerable: true

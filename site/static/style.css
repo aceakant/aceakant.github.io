@@ -1278,3 +1278,29 @@ a.wb-card.lite:hover{border-color:var(--amber)}
 .fz-freeze{background:color-mix(in srgb,#60A5FA 22%,var(--surface));border-color:#60A5FA;color:var(--ink)}
 @media (max-width:480px){.sure-pick{gap:8px}.sure-b{padding:9px 6px;font-size:13.5px}}
 .rab-top .cs-controls,.cfu-top .cs-controls{align-content:start}.rab-table td{white-space:nowrap}.rab-table td:last-child{white-space:normal}
+
+/* RBI Circular Copilot */
+.rcc .cs-row{margin-bottom:12px}
+.rcc-q{display:block;margin:6px 0 10px}
+.rcc-q textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;resize:vertical;box-sizing:border-box}
+.rcc-eg,.rcc-go{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.rcc-h{margin:22px 0 6px;font-size:22px}
+.rcc-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.rcc-p{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg);min-width:0}
+.rcc-ph{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:14px}
+.rcc-ph b{color:var(--accent)}
+.rcc-ph span{color:var(--muted)}
+.rcc-txt{margin:8px 0;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.rcc-prow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px}
+.rcc-prow a{color:var(--accent)}
+.rcc-answer{border:1px solid var(--accent);border-radius:18px;padding:16px 18px;margin-top:14px}
+.rcc-answer .rcc-h{margin-top:0}
+.rcc-pts{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.rcc-claim{margin:0 0 6px;font-weight:600;font-size:16px}
+.rcc-quote{margin:0;padding:8px 12px;border-left:3px solid var(--accent);color:var(--muted);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.rcc-quote a{color:var(--accent);white-space:nowrap}
+.rcc-cav{margin:12px 0 0;font-size:14px}
+.rcc-sum{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.rcc-rm{margin-top:8px;font-size:14px}
+.rcc-rm summary{cursor:pointer}
+.rcc-none{color:var(--muted)}
