@@ -4,6 +4,12 @@
    "visit": 5,
    "use": 3
   },
+  "t-risk-appetite-builder": {
+   "visit": 2,
+   "share": 1,
+   "finish": 1,
+   "start": 1
+  },
   "8": {
    "visit": 2,
    "finish": 1,
@@ -168,19 +174,31 @@
    "item": "risk-appetite-builder",
    "style": "teaser",
    "post": "urn:li:share:7532721192940773376"
+  },
+  {
+   "n": "teaser-portfolio-monte-carlo",
+   "date": "2026-11-30",
+   "item": "portfolio-monte-carlo",
+   "style": "teaser",
+   "post": "urn:li:share:7533078625663983617"
   }
  ],
- "updated": "2026-11-29T08:51+00:00",
+ "updated": "2026-11-30T08:05+00:00",
  "last_7_days": {
   "posts": {
-   "l-early-warning-studio": {
-    "visit": 5,
-    "use": 3
+   "t-risk-appetite-builder": {
+    "visit": 2,
+    "share": 1,
+    "finish": 1,
+    "start": 1
    },
    "8": {
     "visit": 2,
     "finish": 1,
     "start": 1
+   },
+   "l-early-warning-studio": {
+    "visit": 2
    },
    "a-thin-file-or-no-file-spotting-syntheti": {
     "read": 1,
@@ -204,30 +222,41 @@
    "survive-recession": 2
   },
   "tool_pages": {
-   "early-warning-studio": 5,
+   "rbi-circular-copilot": 2,
+   "eu-rulebook-copilot": 2,
+   "early-warning-studio": 2,
+   "uk-rulebook-copilot": 1,
    "analyst": 1
   },
   "game_starts": {
    "real-or-made-up": 2,
    "spot-dirty-data": 2,
+   "survive-recession": 2,
    "sort-it-out": 1,
-   "in-order": 1,
-   "survive-recession": 1
+   "cut-off": 1,
+   "in-order": 1
   },
   "game_finishes": {
    "real-or-made-up": 2,
    "spot-dirty-data": 2,
-   "survive-recession": 1
+   "survive-recession": 2,
+   "cut-off": 1
   },
-  "share_clicks": 7,
-  "pages": 66,
-  "from_linkedin": 41
+  "share_clicks": 8,
+  "pages": 85,
+  "from_linkedin": 35
  },
  "last_30_days": {
   "posts": {
    "l-early-warning-studio": {
     "visit": 5,
     "use": 3
+   },
+   "t-risk-appetite-builder": {
+    "visit": 2,
+    "share": 1,
+    "finish": 1,
+    "start": 1
    },
    "8": {
     "visit": 2,
@@ -273,32 +302,35 @@
   },
   "tool_pages": {
    "early-warning-studio": 6,
+   "rbi-circular-copilot": 2,
+   "eu-rulebook-copilot": 2,
    "analyst": 2,
+   "uk-rulebook-copilot": 1,
    "fraud-roi": 1
   },
   "game_starts": {
    "chart-tricks": 4,
    "in-order": 3,
+   "survive-recession": 3,
    "real-or-made-up": 2,
    "spot-dirty-data": 2,
    "scam-or-legit": 2,
    "correlation": 2,
-   "survive-recession": 2,
+   "cut-off": 2,
    "sort-it-out": 1,
-   "safe-to-ship": 1,
-   "cut-off": 1
+   "safe-to-ship": 1
   },
   "game_finishes": {
    "chart-tricks": 3,
+   "survive-recession": 3,
    "real-or-made-up": 2,
    "spot-dirty-data": 2,
    "correlation": 2,
-   "survive-recession": 2,
-   "scam-or-legit": 1,
-   "cut-off": 1
+   "cut-off": 2,
+   "scam-or-legit": 1
   },
-  "share_clicks": 8,
-  "pages": 194,
-  "from_linkedin": 60
+  "share_clicks": 9,
+  "pages": 217,
+  "from_linkedin": 67
  }
 }

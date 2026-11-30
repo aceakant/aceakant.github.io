@@ -1,15 +1,11 @@
 {
-  "updated": "2026-11-29T08:51:44Z",
+  "updated": "2026-11-30T08:05:17Z",
   "since": "2026-11-02",
-  "visitors": 194,
-  "players": 20,
+  "visitors": 217,
+  "players": 22,
   "article_reads": 23,
-  "countries": 5,
+  "countries": 6,
   "weekly": [
-    {
-      "week": "2026-10-05",
-      "players": 0
-    },
     {
       "week": "2026-10-12",
       "players": 0
@@ -36,13 +32,17 @@
     },
     {
       "week": "2026-11-23",
-      "players": 7
+      "players": 9
+    },
+    {
+      "week": "2026-11-30",
+      "players": 0
     }
   ],
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 60
+      "count": 67
     },
     {
       "name": "Direct link or bookmark",
@@ -54,7 +54,7 @@
     },
     {
       "name": "Other sites",
-      "count": 207
+      "count": 237
     }
   ],
   "games": {
@@ -73,6 +73,15 @@
       "scores": {},
       "scored": 0,
       "avg_score": null
+    },
+    "survive-recession": {
+      "players": 3,
+      "finished": 3,
+      "scores": {
+        "0": 3
+      },
+      "scored": 3,
+      "avg_score": 0
     },
     "real-or-made-up": {
       "players": 2,
@@ -111,14 +120,15 @@
       "scored": 2,
       "avg_score": 75
     },
-    "survive-recession": {
+    "cut-off": {
       "players": 2,
       "finished": 2,
       "scores": {
-        "0": 2
+        "70": 1,
+        "100": 2
       },
-      "scored": 2,
-      "avg_score": 0
+      "scored": 3,
+      "avg_score": 90
     },
     "sort-it-out": {
       "players": 1,
@@ -133,15 +143,6 @@
       "scores": {},
       "scored": 0,
       "avg_score": null
-    },
-    "cut-off": {
-      "players": 1,
-      "finished": 1,
-      "scores": {
-        "100": 1
-      },
-      "scored": 1,
-      "avg_score": 100
     }
   },
   "articles": [
