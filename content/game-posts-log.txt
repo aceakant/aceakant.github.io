@@ -16,3 +16,4 @@ launch-early-warning-studio 2026-11-22 early-warning-studio launch urn:li:share:
 teaser-article-thin-file-or-no-file-spotting-synthetic-identities-before 2026-11-27 article-thin-file-or-no-file-spotting-synthetic-identities-before teaser urn:li:share:7531994555135537152
 12 2026-11-27 - - skipped-missed
 teaser-risk-appetite-builder 2026-11-29 risk-appetite-builder teaser urn:li:share:7532721192940773376
+teaser-portfolio-monte-carlo 2026-11-30 portfolio-monte-carlo teaser urn:li:share:7533078625663983617
