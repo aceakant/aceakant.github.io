@@ -3,6 +3,8 @@
 # Posts that only appear in the weekly export (16-22 Nov) have impressions and "engagements" for that week only
 # (LinkedIn lumps reactions, comments, reposts and clicks into "engagements" there).
 # Whole account 16-22 Nov: 593 impressions, 220 members reached, 10 engagements, 22 new followers (4,783 total).
+# Whole account 24-30 Nov (export sent 30 Nov): 660 impressions, 296 members reached, 5 engagements, 17 new followers (4,801 total).
+# Posts below from 23 Nov on: impressions and engagements in the 24-30 Nov weekly export only.
 
 1: {impressions: 76, members_reached: 14, reactions: 0, comments: 0, reposts: 0, link_clicks: 0, video_views: 20, avg_watch: "8s", as_of: 2026-11-22}
 
@@ -10,12 +12,20 @@
 teaser-article-eu-ai-act-and-credit-scoring-a-practical-high-risk-checklist: {impressions: 122, members_reached: 75, reactions: 0, comments: 0, reposts: 0, link_clicks: 0, as_of: 2026-11-22, note: "posted twice by mistake; duplicate deleted 13 Nov"}
 
 3: {impressions: 55, members_reached: 16, reactions: 1, comments: 0, reposts: 0, link_clicks: 1, as_of: 2026-11-22}
-5: {impressions: 87, engagements: 0, as_of: 2026-11-22, note: "week 16-22 Nov only"}
-teaser-article-fraud-model-roi-look-past-the-detection-rate: {impressions: 164, engagements: 4, as_of: 2026-11-22, note: "week 16-22 Nov only"}
-teaser-early-warning-studio: {impressions: 81, engagements: 2, as_of: 2026-11-22, note: "week 16-22 Nov only"}
-launch-early-warning-studio: {impressions: 87, engagements: 1, as_of: 2026-11-22, note: "first few hours only"}
+5: {impressions: 92, engagements: 0, as_of: 2026-11-30, note: "sum of weekly exports 16-22 Nov (87) + 24-30 Nov (5)"}
+teaser-article-fraud-model-roi-look-past-the-detection-rate: {impressions: 203, engagements: 4, as_of: 2026-11-30, note: "sum of weekly exports 16-22 Nov (164) + 24-30 Nov (39)"}
+teaser-early-warning-studio: {impressions: 90, engagements: 2, as_of: 2026-11-30, note: "sum of weekly exports 16-22 Nov (81) + 24-30 Nov (9)"}
+launch-early-warning-studio: {impressions: 128, engagements: 1, as_of: 2026-11-30, note: "sum of weekly exports 16-22 Nov (87, first hours) + 24-30 Nov (41)"}
 
 # Saturday weekly article posts (not in the game-post log)
 article-from-spreadsheet-sprawl-to-a-governed-mis-pipeline-with: {date: 2026-11-05, impressions: 179, members_reached: 74, reactions: 0, comments: 0, reposts: 0, link_clicks: 0, as_of: 2026-11-22}
 article-eu-ai-act-and-credit-scoring-a-practical-high-risk-checklist: {date: 2026-11-14, impressions: 72, members_reached: 41, reactions: 1, comments: 0, reposts: 0, link_clicks: 0, as_of: 2026-11-22}
-article-fraud-model-roi-look-past-the-detection-rate: {date: 2026-11-21, impressions: 44, engagements: 0, as_of: 2026-11-22, note: "week 16-22 Nov only"}
+article-fraud-model-roi-look-past-the-detection-rate: {date: 2026-11-21, impressions: 52, engagements: 0, as_of: 2026-11-30, note: "sum of weekly exports 16-22 Nov (44) + 24-30 Nov (8)"}
+
+# Week 24-30 Nov (weekly export, 30 Nov)
+8: {impressions: 23, engagements: 2, as_of: 2026-11-30, note: "week 24-30 Nov only"}
+10: {impressions: 64, engagements: 2, as_of: 2026-11-30, note: "week 24-30 Nov only"}
+11: {impressions: 98, engagements: 0, as_of: 2026-11-30, note: "week 24-30 Nov only"}
+teaser-article-thin-file-or-no-file-spotting-synthetic-identities-before: {impressions: 121, engagements: 1, as_of: 2026-11-30, note: "week 24-30 Nov only"}
+teaser-risk-appetite-builder: {impressions: 171, engagements: 0, as_of: 2026-11-30, note: "first ~1 day only"}
+article-thin-file-or-no-file-spotting-synthetic-identities-before: {date: 2026-11-28, impressions: 68, engagements: 0, as_of: 2026-11-30, note: "week 24-30 Nov only; new short style with picture"}
