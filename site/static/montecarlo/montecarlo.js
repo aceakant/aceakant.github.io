@@ -290,7 +290,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("#mc-e .roi-c"), function (x) { x.addEventListener("click", function () { st.e = x.dataset.e; mark("#mc-e", "e", st.e); touch(); run(false); }); });
   Array.prototype.forEach.call(document.querySelectorAll("#mc-cur .roi-c"), function (x) { x.addEventListener("click", function () { st.cur = x.dataset.c; mark("#mc-cur", "c", st.cur); run(false); }); });
   $("#mc-regen").addEventListener("click", function () { st.seed = Math.floor(Math.random() * 9e8) + 1e8; touch(); run(true); });
-  $("#mc-go").addEventListener("click", function () { touch(); run(false, true); });
+  $("#mc-go").addEventListener("click", function () { touch(); run(false, true); if (window.matchMedia && matchMedia("(max-width:640px)").matches) $(".mc-histfig").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" }); });
   $("#mc-saveA").addEventListener("click", function () { A = snapshot(); touch(); renderCompare(); $("#mc-saveA").textContent = "Save current as A again"; if (window.akTrack) window.akTrack("tool-montecarlo-compare"); });
   $("#mc-clearA").addEventListener("click", function () { A = null; $("#mc-saveA").textContent = "Save current as strategy A"; renderCompare(); });
   [["ap5", "loss5"], ["apl", "ploss"]].forEach(function (c) { var el = $("#mc-" + c[0]); el.addEventListener("input", function () { ap[c[1]] = Number(el.value); touch(); renderCapital(); if (talkBox) talkBox.akRefresh(); }); });

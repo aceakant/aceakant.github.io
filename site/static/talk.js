@@ -93,41 +93,11 @@
     });
     function fallback(t) { var ta = el("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) { /* ignore */ } ta.remove(); }
 
-    var shut = el("button", "talk-close", "×"); shut.type = "button"; shut.setAttribute("aria-label", "Close");
-    shut.addEventListener("click", function () { sheet(false); });
-    box.insertBefore(shut, box.firstChild);
-
     draw();
     box.akRefresh = draw;  // a tool whose result changes live (the calculator) calls this to update the message
     container.appendChild(box);
     return box;
   }
-
-  // On phones the floating button at the bottom opens this panel as a sheet over the lower part of the screen,
-  // so people can keep watching their result above it while they write to Ajay (the message updates as the result changes).
-  var phone = window.matchMedia ? matchMedia("(max-width:640px)") : { matches: false };
-  function sheet(open) {
-    var box = document.querySelector(".ak-talk"), dock = document.querySelector(".dock");
-    if (!box) return;
-    box.classList.toggle("sheet", open && phone.matches);
-    document.body.classList.toggle("talk-open", open && phone.matches);
-    if (dock) dock.setAttribute("aria-expanded", String(!!open));
-    if (open) { track("tool-talk-sheet"); var f = box.querySelector(".talk-chip"); if (f) f.focus({ preventScroll: true }); }
-  }
-  function dockToTalk() {
-    var dock = document.querySelector(".dock");
-    if (!dock || dock.dataset.talk) return;
-    dock.dataset.talk = "1"; dock.classList.add("dock-talk"); dock.textContent = "💬 Talk to Ajay";
-    dock.setAttribute("role", "button"); dock.setAttribute("aria-expanded", "false");
-    dock.addEventListener("click", function (e) {
-      if (!document.querySelector(".ak-talk")) return;  // no panel on this page: keep the LinkedIn link
-      e.preventDefault(); sheet(!document.body.classList.contains("talk-open"));
-    });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") sheet(false); });
-    if (phone.addEventListener) phone.addEventListener("change", function () { if (!phone.matches) sheet(false); });
-  }
-  var mountPanel = mount;
-  mount = function (container, opts) { var b = mountPanel(container, opts); dockToTalk(); return b; };
 
   // Create a private link for a signed result (Analyst on Call, Model Risk Check)
   function share(api, tool, payload, sig) {

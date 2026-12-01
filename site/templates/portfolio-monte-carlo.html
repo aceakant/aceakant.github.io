@@ -38,6 +38,10 @@
       </div>
     </div>
     <div class="mc-run"><button type="button" class="btn" id="mc-go">Run 5,000 simulated years ▶</button><span class="mono ainote-left" id="mc-status"></span></div>
+    <figure class="cs-fig mc-histfig">
+      <figcaption><b>Profit across all simulated years</b><span>Press Run to watch the 5,000 years land one by one. Each bar counts the years in that profit range; red bars are loss-making. Lines mark the expected year and the 1-in-20 and 1-in-100 bad years.</span></figcaption>
+      <div id="mc-hist"></div>
+    </figure>
 
     <div class="roi-kpis cs-kpis" aria-live="polite">
       <div class="good"><b id="mc-exp"></b><span>expected profit a year</span></div>
@@ -47,11 +51,7 @@
     </div>
     <p class="cs-story" id="mc-story"></p>
 
-    <div class="cs-charts">
-      <figure class="cs-fig">
-        <figcaption><b>Profit across all simulated years</b><span>Press Run to watch the 5,000 years land one by one. Each bar counts the years in that profit range; red bars are loss-making. Lines mark the expected year and the 1-in-20 and 1-in-100 bad years.</span></figcaption>
-        <div id="mc-hist"></div>
-      </figure>
+    <div class="cs-charts mc-one">
       <figure class="cs-fig">
         <figcaption><b>Where the money goes in an average year, and in a bad one</b><span>Expected year vs the average of the worst 5% of years.</span></figcaption>
         <div id="mc-bars"></div>
