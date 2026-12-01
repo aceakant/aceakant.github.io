@@ -195,7 +195,10 @@ def build():
     def newest(x):
         d = x.get("launch") or x.get("added") or "2000-01-01"
         return -datetime.datetime.fromisoformat(str(d)[:10]).toordinal()
-    tools = sorted(sorted([t for t in yaml.safe_load((ROOT / "content" / "tools.yaml").read_text())["tools"] if launched(t)], key=newest), key=by_seat)
+    # Workbench "All" view: one list, newest first; a tool in the last 7 days carries a "New" badge (Sweta, 1 Dec)
+    tools = sorted([t for t in yaml.safe_load((ROOT / "content" / "tools.yaml").read_text())["tools"] if launched(t)], key=newest)
+    for t in tools:
+        t["is_new"] = -newest(t) >= datetime.date.today().toordinal() - 7
     for t in tools:  # a tool that reached its launch time is live: clickable card, counted as live
         if not t.get("status"):
             t["status"] = "live"

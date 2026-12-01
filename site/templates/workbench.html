@@ -26,7 +26,7 @@
     {% if t.status == 'live' %}<a class="wb-card {{ t.style }} reveal" href="{{ t.url }}" data-seat="{{ t.seat }}">{% else %}<div class="wb-card {{ t.style }} soon reveal" data-seat="{{ t.seat }}">{% endif %}
       <div class="wb-top">
         <span class="tool-badge" aria-hidden="true">{{ t.badge }}</span>
-        {% if t.seat %}<span class="seat-badge">{{ t.seat }}</span>{% endif %}<span class="mono wb-kind">{% if t.status == 'live' %}{{ t.kind }}{% else %}{{ t.due or "Coming soon" }}{% endif %}</span>
+        {% if t.is_new %}<em class="new-badge teal-bg">New</em>{% endif %}{% if t.seat %}<span class="seat-badge">{{ t.seat }}</span>{% endif %}<span class="mono wb-kind">{% if t.status == 'live' %}{{ t.kind }}{% else %}{{ t.due or "Coming soon" }}{% endif %}</span>
       </div>
       <h2>{{ t.name }}</h2>
       <p>{{ t.blurb }}</p>
