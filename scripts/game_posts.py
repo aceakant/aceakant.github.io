@@ -19,7 +19,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "agents"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from linkedin_agent import API, _headers, escape  # noqa: E402
+from linkedin_agent import API, _headers, escape, page_urn, person_urn, repost  # noqa: E402
 import share_items  # noqa: E402
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
@@ -267,12 +267,11 @@ def commentary(body_text, url, tags):
 
 
 class LinkedIn:
-    def __init__(self):
+    def __init__(self, as_page=False):
         self.token = os.environ["LINKEDIN_ACCESS_TOKEN"]
         self.version = yaml.safe_load((ROOT / "config.yaml").read_text())["linkedin"]["api_version"]
-        me = requests.get(f"{API}/v2/userinfo", headers={"Authorization": f"Bearer {self.token}"}, timeout=30)
-        me.raise_for_status()
-        self.author = f"urn:li:person:{me.json()['sub']}"
+        self.person = person_urn(self.token)
+        self.author = page_urn() if as_page else self.person
 
     def h(self, json_body=True):
         return _headers(self.token, self.version, json_body)
@@ -318,16 +317,35 @@ class LinkedIn:
         return None
 
 
-def post_item(item, body):
-    li = LinkedIn()
-    image = li.image(item["picture"])
-    text = commentary(body, item["url"], item.get("hashtags", []))
-    # a link card (the whole card opens the game or tool); if LinkedIn refuses that, the same picture as an image post
-    pid = li.post(text, {"article": {"source": item["url"], "title": item["title"], "description": item["description"], "thumbnail": image}}) \
-        or li.post(text, {"media": {"id": image, "altText": item["title"]}})
+def send(build):
+    """Post with build(li) -> post id. When config.yaml sets linkedin.page_id, the VertexNode page posts first and Ajay
+    re-shares it; if the page post is refused or fails, Ajay posts it himself as before, so the slot is never missed."""
+    if page_urn():
+        pid = None
+        try:
+            page = LinkedIn(as_page=True)
+            pid = build(page)
+        except Exception as e:  # noqa: BLE001
+            print(f"Page post failed ({e}); posting on Ajay's profile instead")
+        if pid:
+            print(f"Posted on the VertexNode page: {pid}")
+            repost(page.token, page.version, page.person, pid)
+            return pid
+        print("Page post refused; posting on Ajay's profile instead")
+    pid = build(LinkedIn())
     if not pid:
         raise RuntimeError("LinkedIn post failed")
     return pid
+
+
+def post_item(item, body):
+    def build(li):
+        image = li.image(item["picture"])
+        text = commentary(body, item["url"], item.get("hashtags", []))
+        # a link card (the whole card opens the game or tool); if LinkedIn refuses that, the same picture as an image post
+        return li.post(text, {"article": {"source": item["url"], "title": item["title"], "description": item["description"], "thumbnail": image}}) \
+            or li.post(text, {"media": {"id": image, "altText": item["title"]}})
+    return send(build)
 
 
 def set_changed():
@@ -356,12 +374,12 @@ def main():
             return
         item = next(x for x in games + tools if x["id"] == one["id"])
         n = max([s for s, w in slots(c) if w <= now + datetime.timedelta(hours=1)] or [1])
-        li = LinkedIn()
-        media = li.video(ROOT / one["video"]) if one.get("video") else li.image(item["picture"])
         url = item["url"] + f"?ln={n}"  # tracked like every other post
-        pid = li.post(commentary(one["text"].replace(item["url"], url), url, item.get("hashtags", [])), {"media": {"id": media, "title": item["title"]}})
-        if not pid:
-            raise RuntimeError("LinkedIn post failed")
+
+        def build(li):
+            media = li.video(ROOT / one["video"]) if one.get("video") else li.image(item["picture"])
+            return li.post(commentary(one["text"].replace(item["url"], url), url, item.get("hashtags", [])), {"media": {"id": media, "title": item["title"]}})
+        pid = send(build)
         with LOG.open("a") as f:
             f.write(f"{n} {now:%Y-%m-%d} {item['id']} {one.get('style', 'puzzle')} {pid}\n")
         p = ROOT / "content" / "post-now.yaml"
@@ -401,10 +419,8 @@ def main():
         if os.environ.get("DRY_RUN") == "1" or not os.environ.get("LINKEDIN_ACCESS_TOKEN"):
             print(f"DRY RUN, not posted ({item['id']}):\n{body}")
             return
-        li = LinkedIn()
-        pid = li.post(commentary(body, "https://none.invalid", item["hashtags"]), {"media": {"id": li.image(item["picture"]), "altText": item["title"]}})
-        if not pid:
-            raise RuntimeError("LinkedIn post failed")
+        pid = send(lambda li: li.post(commentary(body, "https://none.invalid", item["hashtags"]),
+                                      {"media": {"id": li.image(item["picture"]), "altText": item["title"]}}))
         with LOG.open("a") as f:
             f.write(f"{n} {w:%Y-%m-%d} {item['id']} insight {pid}\n")
         print(f"Posted slot #{n}: {item['id']} (insight)")

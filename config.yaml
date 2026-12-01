@@ -61,6 +61,11 @@ linkedin:
   enabled: true
   api_version: "202605"        # LinkedIn API version (YYYYMM); each lasts ~1 year, update when a newer one is out
   hashtags: ["RiskAnalytics", "FraudPrevention", "GenAI", "DataAnalytics", "BankingInnovation"]
+  # VertexNode company page: put the page's number here (from its admin URL, linkedin.com/company/<number>/admin) to post
+  # on the page first and have Ajay re-share it. Needs LinkedIn's company-page permission on the key; until then leave empty
+  # and every post goes on Ajay's profile as before. If the page post is refused, Ajay posts it himself, so nothing is missed.
+  page_id: ""
+  repost_line: "New from VertexNode 👇"   # what Ajay writes above the page's post when he re-shares it
 
 writing_rules:
   voice: "First person, as Ajay. Warm, direct, a little playful. Practitioner tone, no hype."
