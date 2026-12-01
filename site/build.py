@@ -191,7 +191,11 @@ def build():
             return True
         when = when if isinstance(when, datetime.datetime) else datetime.datetime.fromisoformat(str(when))
         return (when if when.tzinfo else when.replace(tzinfo=ist)) <= datetime.datetime.now(ist)
-    tools = sorted([t for t in yaml.safe_load((ROOT / "content" / "tools.yaml").read_text())["tools"] if launched(t)], key=by_seat)
+    # newest first within each area (AI, Analytics, Data, Risk): a tool's date is its launch, or when it was added
+    def newest(x):
+        d = x.get("launch") or x.get("added") or "2000-01-01"
+        return -datetime.datetime.fromisoformat(str(d)[:10]).toordinal()
+    tools = sorted(sorted([t for t in yaml.safe_load((ROOT / "content" / "tools.yaml").read_text())["tools"] if launched(t)], key=newest), key=by_seat)
     for t in tools:  # a tool that reached its launch time is live: clickable card, counted as live
         if not t.get("status"):
             t["status"] = "live"
