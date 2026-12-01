@@ -75,6 +75,14 @@ def is_insight_day(c, when):
 
 def pick(c, games, tools, rows, when, arts):
     """The post for a regular slot that passes the 'already posted?' check, or (None, None, None) if nothing does."""
+    # at most one Workbench tool on LinkedIn a week, Monday to Sunday (Sweta, 1 Dec): if a tool post (regular,
+    # teaser, launch or upgrade) is already in this slot's week, the slot posts a game or an article instead
+    week, tool_ids = when.isocalendar()[:2], {t["id"] for t in tools}
+    def in_week(d):
+        return d and datetime.date.fromisoformat(d).isocalendar()[:2] == week
+    if any(r[2] in tool_ids and not r[4].startswith("skipped") and r[3] != "checked" and in_week(r[1]) for r in rows) \
+            or any(x["kind"] == "tool" and x["when"].isocalendar()[:2] == week for x in specials(c)):
+        tools = []
     tried = []
     for _ in range(40):
         item, k = choose(c, games, tools, rows + tried, when, arts)
