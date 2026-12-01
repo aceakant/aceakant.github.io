@@ -1050,6 +1050,16 @@ a.wb-card.lite:hover{border-color:var(--amber)}
 .talk-prev pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;font:13px/1.5 var(--mono);background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink)}
 .talk-note{margin:8px 0 0;color:#4ADE9A;font-size:13.5px;font-weight:600}
 .talk-note:empty{display:none}
+.talk-close{display:none}
+@media (max-width:640px){
+  /* the floating button on tool pages: a small pill at the side, so it hides less of the results */
+  .dock.dock-talk{left:auto;padding:11px 18px}
+  .ak-talk.sheet{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:40;margin:0;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px;box-shadow:0 -10px 40px rgba(0,0,0,.5);background:color-mix(in srgb,#25D366 7%,var(--solid))}
+  .ak-talk.sheet h3,.ak-talk.sheet > .talk-sub{display:none}
+  .ak-talk.sheet .talk-close{display:block;position:sticky;top:0;float:right;margin:-6px -8px 0 8px;width:36px;height:36px;border:0;border-radius:50%;background:var(--sunk);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+  body.talk-open .dock{transform:translateY(150%)}
+  body.talk-open main{padding-bottom:48vh}
+}
 .rs-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13.5px;color:var(--muted)}
 .rs-meta span:first-child{color:var(--accent);font-weight:600} .rs-meta a{color:var(--accent);font-weight:600;text-decoration:none}
 .acc-talk{margin:-4px 0 12px}

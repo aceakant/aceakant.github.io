@@ -126,12 +126,12 @@
     $("#mc-p5").textContent = money(res.p5, 2); $("#mc-p1").textContent = money(res.p1, 2);
     $("#mc-ecl").textContent = money(res.ecl, 2); $("#mc-efl").textContent = money(res.efl, 2); $("#mc-roa").textContent = pct(res.exp / book.tot.amount);
     var cx = res.ecl ? res.tail.credit / res.ecl : 1, fx = res.efl ? res.tail.fraud / res.efl : 1, extraC = res.tail.credit - res.ecl, extraF = res.tail.fraud - res.efl;
-    var credShare = extraC + extraF > 0 ? extraC / (extraC + extraF) : 1;
+    var credShare = extraC + extraF > 0 ? Math.max(0, Math.min(1, extraC / (extraC + extraF))) : 1;
     var verdict = res.ploss < 0.01 ? "Profitable in almost every simulated year (" + pct(1 - res.ploss) + ")" : "Profitable in " + pct(1 - res.ploss, 0) + " of simulated years";
     verdict += ". In a 1-in-20 bad year the book " + (res.p5 >= 0 ? "still makes " + money(res.p5, 2) : "loses " + money(-res.p5, 2)) + ". ";
-    verdict += "In the worst 5% of years credit losses run " + cx.toFixed(1) + "× their average and fraud losses " + fx.toFixed(1) + "×, so " + pct(credShare, 0) + " of the extra damage comes from " + (credShare >= 0.5 ? "defaults moving together" : "fraud") + ".";
+    verdict += "In the worst 5% of years credit losses run " + cx.toFixed(1) + "× their average and fraud losses " + fx.toFixed(1) + "×, so " + (credShare >= 0.5 ? pct(credShare, 0) + " of the extra damage comes from defaults moving together" : pct(1 - credShare, 0) + " of the extra damage comes from fraud") + ".";
     var fShare = res.ecl + res.efl > 0 ? res.efl / (res.ecl + res.efl) : 0;
-    if (fShare >= 0.05) verdict += " Fraud is " + pct(fShare, 0) + " of expected losses but hardly changes in bad years: it lowers every year's profit rather than deepening the worst ones.";
+    if (fShare >= 0.05) verdict += " Fraud is " + pct(fShare, 0) + " of expected losses. This model assumes fraud doesn't rise in a downturn, so it lowers every year's profit rather than deepening the worst ones.";
     $("#mc-story").textContent = verdict;
     hist(); bars(); renderStress(); renderCapital(); renderCompare();
     if (talkBox) talkBox.akRefresh();
@@ -276,7 +276,7 @@
     timer = setTimeout(function () {
       if (rebuild || !book) book = makeBook();
       var t0 = performance.now(); res = simulate(); runStress(); var ms = Math.max(1, Math.round(performance.now() - t0));
-      var finish = function () { bookInfo(); render(); $("#mc-status").textContent = cnt(RUNS * SCEN.length) + " years simulated (5 scenarios) in " + ms + " ms"; };
+      var finish = function () { bookInfo(); render(); $("#mc-status").textContent = cnt(RUNS) + " years × " + SCEN.length + " scenarios (your settings + " + (SCEN.length - 1) + " stress tests) in " + ms + " ms"; };
       if (animate) live(finish); else finish();
     }, 30);
   }
@@ -326,9 +326,9 @@
       stress: stress ? stress.slice(1).map(function (x) { return { scenario: x.sc.name, expected_profit: r0(x.r.exp), chance_of_loss_pct: p1(x.r.ploss), profit_1_in_20: r0(x.r.p5) }; }) : [] };
   }
   labels(); book = makeBook(); res = simulate(); runStress(); bookInfo(); render();
-  $("#mc-status").textContent = cnt(RUNS * SCEN.length) + " years simulated (5 scenarios)";
+  $("#mc-status").textContent = cnt(RUNS) + " years × " + SCEN.length + " scenarios (your settings + " + (SCEN.length - 1) + " stress tests)";
   // the first time the chart scrolls into view, replay it live so visitors see the simulation happen
-  if ("IntersectionObserver" in window && !reduced) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); live(function () { hist(); $("#mc-status").textContent = cnt(RUNS * SCEN.length) + " years simulated (5 scenarios)"; }); } }, { threshold: 0.4 }); io.observe($("#mc-hist")); }
+  if ("IntersectionObserver" in window && !reduced) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); live(function () { hist(); $("#mc-status").textContent = cnt(RUNS) + " years × " + SCEN.length + " scenarios (your settings + " + (SCEN.length - 1) + " stress tests)"; }); } }, { threshold: 0.4 }); io.observe($("#mc-hist")); }
   if (window.AkNote && $("#mc-note")) window.AkNote.mount($("#mc-note"), { tool: "monte-carlo", facts: facts });
   if (window.AkTalk && $("#mc-talk")) talkBox = window.AkTalk.mount($("#mc-talk"), { tool: "montecarlo", toolName: "Portfolio Monte Carlo", lines: lines, link: link,
     linkNote: "The link in your message reopens the simulation with your exact settings and sample book. Nothing is stored." });
