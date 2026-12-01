@@ -4,6 +4,10 @@
    "visit": 5,
    "use": 3
   },
+  "l-portfolio-monte-carlo": {
+   "use": 2,
+   "visit": 2
+  },
   "t-risk-appetite-builder": {
    "visit": 2,
    "share": 1,
@@ -190,9 +194,13 @@
    "post": "urn:li:share:7533441990852681728"
   }
  ],
- "updated": "2026-12-01T08:09+00:00",
+ "updated": "2026-12-01T17:30+00:00",
  "last_7_days": {
   "posts": {
+   "l-portfolio-monte-carlo": {
+    "use": 2,
+    "visit": 2
+   },
    "t-risk-appetite-builder": {
     "visit": 2,
     "share": 1,
@@ -226,13 +234,14 @@
    "survive-recession": 2
   },
   "tool_pages": {
+   "eu-rulebook-copilot": 3,
+   "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
-   "eu-rulebook-copilot": 2,
-   "uk-rulebook-copilot": 1,
-   "analyst": 1
+   "analyst": 2,
+   "uk-rulebook-copilot": 1
   },
   "game_starts": {
-   "real-or-made-up": 2,
+   "real-or-made-up": 3,
    "survive-recession": 2,
    "sort-it-out": 1,
    "spot-dirty-data": 1,
@@ -246,14 +255,18 @@
    "cut-off": 1
   },
   "share_clicks": 8,
-  "pages": 69,
-  "from_linkedin": 28
+  "pages": 83,
+  "from_linkedin": 38
  },
  "last_30_days": {
   "posts": {
    "l-early-warning-studio": {
     "visit": 5,
     "use": 3
+   },
+   "l-portfolio-monte-carlo": {
+    "use": 2,
+    "visit": 2
    },
    "t-risk-appetite-builder": {
     "visit": 2,
@@ -305,17 +318,18 @@
   },
   "tool_pages": {
    "early-warning-studio": 6,
+   "eu-rulebook-copilot": 3,
+   "analyst": 3,
+   "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
-   "eu-rulebook-copilot": 2,
-   "analyst": 2,
    "uk-rulebook-copilot": 1,
    "fraud-roi": 1
   },
   "game_starts": {
    "chart-tricks": 4,
+   "real-or-made-up": 3,
    "in-order": 3,
    "survive-recession": 3,
-   "real-or-made-up": 2,
    "spot-dirty-data": 2,
    "scam-or-legit": 2,
    "correlation": 2,
@@ -333,7 +347,7 @@
    "scam-or-legit": 1
   },
   "share_clicks": 9,
-  "pages": 220,
-  "from_linkedin": 67
+  "pages": 234,
+  "from_linkedin": 77
  }
 }
