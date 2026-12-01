@@ -129,6 +129,16 @@ def specials(c):
     def weekday(d, launch_day):
         return "tomorrow" if (launch_day - d).days == 1 else "this " + launch_day.strftime("%A")
 
+    # one-off posts Sweta approved for a set day (extra_posts in game-posts.yaml): the day is theirs alone,
+    # so a launch post due that day moves to the next free day and the regular slot is skipped
+    for e in c.get("extra_posts") or []:
+        when = datetime.datetime.fromisoformat(str(e["when"]))
+        when = when if when.tzinfo else when.replace(tzinfo=IST)
+        taken.add(when.date())
+        url = f"{base}/{e['url']}"
+        out.append(dict(sid=e["sid"], when=when, kind=e["kind"], item=e["item"], style=e.get("style", "upgrade"), url=url, picture=ROOT / e["picture"],
+                        title=e["title"], description=e["description"], tags=e["tags"], text=e["text"].format(url=url)))
+
     # an item can carry its own teaser and launch text (teaser_post / launch_post) and hashtags in game-posts.yaml
     own = {g["id"]: g for g in (c.get("games") or []) + (c.get("tools") or [])}
     for x in sorted(share_items.launches(), key=lambda x: x["when"]):

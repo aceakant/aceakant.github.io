@@ -11,6 +11,32 @@ weekdays_from: "2026-11-16"   # from here: a post every weekday (Mon-Fri), agree
 weekdays: [0, 1, 2, 3, 4]
 repeat_gap_days: 90        # the same game, tool or article (teasers and launch posts included) is never posted again within 90 days (Sweta, 24 Nov)
 quiet_days: ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]   # holidays: no regular posts
+extra_posts:               # one-off posts approved in chat, each on a day of its own (that day's other posts move or are skipped)
+  - sid: upgrade-portfolio-monte-carlo-2026-12
+    when: "2026-12-02T12:47:00+05:30"
+    kind: tool
+    item: portfolio-monte-carlo
+    style: upgrade
+    url: portfolio-monte-carlo.html
+    picture: site/static/og/mc-upgrade.jpg
+    title: "Portfolio Monte Carlo, upgraded: stress test your loan book"
+    description: "2008-style recession, rate shock, fraud wave, pandemic. Live simulation, Value at Risk, capital and risk appetite, strategy A vs B."
+    tags: [RiskManagement, CreditRisk, StressTesting]
+    text: |-
+      [Workbench tool · upgraded]
+
+      What does your loan book do in a 2008-style recession?
+
+      I've upgraded Portfolio Monte Carlo on my Workbench:
+      → Watch 5,000 simulated years land, live
+      → Stress test the same book: 2008-style recession, rate shock, fraud wave, pandemic
+      → Value at Risk, Expected Shortfall and the capital to survive the worst 1% of years, checked against your own risk appetite
+      → Save strategy A, change one thing, compare A vs B
+
+      Free, dummy data, runs in your browser:
+      {url}
+
+      Which shock would hurt your portfolio most?
 insight_weekday: 2         # Wednesdays: a no-link insight post (text and a picture, nothing to click), from `insights` below
 days: 90                   # to 7 Feb 2027
 time: "12:47"              # India time; Saturdays move to the evening so they don't sit on top of the weekly article
