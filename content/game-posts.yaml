@@ -13,7 +13,7 @@ repeat_gap_days: 90        # the same game, tool or article (teasers and launch 
 quiet_days: ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]   # holidays: no regular posts
 extra_posts:               # one-off posts approved in chat, each on a day of its own (that day's other posts move or are skipped)
   - sid: upgrade-portfolio-monte-carlo-2026-12
-    when: "2026-12-02T12:47:00+05:30"
+    when: "2026-12-21T12:47:00+05:30"
     kind: tool
     item: portfolio-monte-carlo
     style: upgrade
