@@ -181,9 +181,16 @@
    "item": "portfolio-monte-carlo",
    "style": "teaser",
    "post": "urn:li:share:7533078625663983617"
+  },
+  {
+   "n": "launch-portfolio-monte-carlo",
+   "date": "2026-12-01",
+   "item": "portfolio-monte-carlo",
+   "style": "launch",
+   "post": "urn:li:share:7533441990852681728"
   }
  ],
- "updated": "2026-11-30T09:57+00:00",
+ "updated": "2026-12-01T08:09+00:00",
  "last_7_days": {
   "posts": {
    "t-risk-appetite-builder": {
@@ -196,9 +203,6 @@
     "visit": 2,
     "finish": 1,
     "start": 1
-   },
-   "l-early-warning-studio": {
-    "visit": 2
    },
    "a-thin-file-or-no-file-spotting-syntheti": {
     "read": 1,
@@ -224,27 +228,26 @@
   "tool_pages": {
    "rbi-circular-copilot": 2,
    "eu-rulebook-copilot": 2,
-   "early-warning-studio": 2,
    "uk-rulebook-copilot": 1,
    "analyst": 1
   },
   "game_starts": {
    "real-or-made-up": 2,
-   "spot-dirty-data": 2,
    "survive-recession": 2,
    "sort-it-out": 1,
+   "spot-dirty-data": 1,
    "cut-off": 1,
    "in-order": 1
   },
   "game_finishes": {
    "real-or-made-up": 2,
-   "spot-dirty-data": 2,
    "survive-recession": 2,
+   "spot-dirty-data": 1,
    "cut-off": 1
   },
   "share_clicks": 8,
-  "pages": 85,
-  "from_linkedin": 35
+  "pages": 69,
+  "from_linkedin": 28
  },
  "last_30_days": {
   "posts": {
@@ -330,7 +333,7 @@
    "scam-or-legit": 1
   },
   "share_clicks": 9,
-  "pages": 217,
+  "pages": 220,
   "from_linkedin": 67
  }
 }
