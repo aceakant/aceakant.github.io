@@ -56,9 +56,10 @@
   }
 
   /* ---------- one simulated year, repeated ---------- */
-  function simulate() {
-    var r = rng(st.seed * 7 + 13), rho = st.rho / 100, sr = Math.sqrt(rho), s1 = Math.sqrt(1 - rho), shift = ECON[st.e];
-    var fr = st.fr / 100, fc = st.fc / 100, bo = st.bo / 100 * BUST_DOWNTURN[st.e], fund = st.fund / 100;
+  function simulate(S) {
+    S = S || st;
+    var r = rng(S.seed * 7 + 13), rho = S.rho / 100, sr = Math.sqrt(rho), s1 = Math.sqrt(1 - rho), shift = ECON[S.e];
+    var fr = S.fr / 100, fc = S.fc / 100, bo = S.bo / 100 * BUST_DOWNTURN[S.e], fund = S.fund / 100;
     var cards = book.tot.byProd.cards || { n: 0, amount: 0 }, cardLimit = cards.n ? cards.amount / cards.n * PRODUCTS[1].limitX : 0;
     var avgLoan = book.tot.amount / book.tot.n, out = [];
     var fixed = { funding: book.tot.amount * fund, opex: 0, checks: book.tot.n / (1 - fr) * CHECK_COST };
@@ -75,10 +76,11 @@
       rev -= missed * avgLoan * 0.14;  // fraudulent loans never pay
       out.push({ profit: rev - fixed.funding - fixed.opex - fixed.checks - credit - fraud, rev: rev, credit: credit, fraud: fraud });
     }
+    var order = out.map(function (x) { return x.profit; });  // in the order the years were drawn, for the live view
     out.sort(function (a, b) { return a.profit - b.profit; });
     var mean = function (arr, f) { return arr.reduce(function (s, x) { return s + x[f]; }, 0) / arr.length; };
-    var tail = out.slice(0, Math.floor(RUNS * 0.05));
-    return { runs: out, fixed: fixed, exp: mean(out, "profit"), rev: mean(out, "rev"), ecl: mean(out, "credit"), efl: mean(out, "fraud"),
+    var tail = out.slice(0, Math.floor(RUNS * 0.05)), tail1 = out.slice(0, Math.floor(RUNS * 0.01));
+    return { runs: out, order: order, es1: mean(tail1, "profit"), fixed: fixed, exp: mean(out, "profit"), rev: mean(out, "rev"), ecl: mean(out, "credit"), efl: mean(out, "fraud"),
       ploss: out.filter(function (x) { return x.profit < 0; }).length / RUNS, p5: out[Math.floor(RUNS * 0.05)].profit, p1: out[Math.floor(RUNS * 0.01)].profit,
       tail: { rev: mean(tail, "rev"), credit: mean(tail, "credit"), fraud: mean(tail, "fraud"), profit: mean(tail, "profit") } };
   }
@@ -131,7 +133,7 @@
     var fShare = res.ecl + res.efl > 0 ? res.efl / (res.ecl + res.efl) : 0;
     if (fShare >= 0.05) verdict += " Fraud is " + pct(fShare, 0) + " of expected losses but hardly changes in bad years: it lowers every year's profit rather than deepening the worst ones.";
     $("#mc-story").textContent = verdict;
-    hist(); bars();
+    hist(); bars(); renderStress(); renderCapital(); renderCompare();
     if (talkBox) talkBox.akRefresh();
   }
   function bookInfo() {
@@ -149,6 +151,118 @@
     rows.forEach(function (r, i) { var tr2 = document.createElement("tr"); r.forEach(function (v) { var c = document.createElement(i ? "td" : "th"); c.textContent = v; tr2.appendChild(c); }); at.appendChild(tr2); });
   }
 
+  /* ---------- 1 · stress scenarios: the same book, with your settings pushed by a named shock ---------- */
+  var SCEN = [
+    { id: "base", name: "Your settings", what: "As set above", f: function (s) { return s; } },
+    { id: "gfc", name: "2008-style recession", what: "Severe downturn; defaults move together much more",
+      f: function (s) { return Object.assign({}, s, { e: "severe", rho: Math.min(25, s.rho + 7) }); } },
+    { id: "rates", name: "Interest-rate shock", what: "Funding cost +3 points; borrowers squeezed (mild downturn)",
+      f: function (s) { return Object.assign({}, s, { fund: Math.min(13, s.fund + 3), e: s.e === "severe" ? "severe" : "mild" }); } },
+    { id: "fraud", name: "Fraud wave", what: "Fraudulent applications ×2.5, controls catch 20 points less, more bust-out",
+      f: function (s) { return Object.assign({}, s, { fr: Math.min(12, s.fr * 2.5), fc: Math.max(0, s.fc - 20), bo: Math.min(6, s.bo + 1) }); } },
+    { id: "pandemic", name: "Pandemic", what: "Severe downturn, defaults move together, fraud up 1 point",
+      f: function (s) { return Object.assign({}, s, { e: "severe", rho: Math.min(25, s.rho + 4), fr: Math.min(12, s.fr + 1) }); } }];
+  var stress = null;
+  function runStress() { stress = SCEN.map(function (sc) { var S = sc.f(Object.assign({}, st)); return { sc: sc, S: S, r: sc.id === "base" ? res : simulate(S) }; }); }
+  function renderStress() {
+    var base = stress[0].r, t = "<thead><tr><th>Scenario</th><th>Expected profit</th><th>Chance of a loss</th><th>1-in-20 bad year</th><th>1-in-20 vs your settings</th><th></th></tr></thead><tbody>";
+    stress.forEach(function (x, i) {
+      var d = x.r.p5 - base.p5;
+      t += "<tr" + (i ? "" : ' class="mc-base"') + "><td><b>" + x.sc.name + '</b><span class="mc-what">' + x.sc.what + "</span></td><td>" + money(x.r.exp, 2) + "</td><td>" + pct(x.r.ploss) + '</td><td class="' + (x.r.p5 < 0 ? "mc-badv" : "") + '">' + money(x.r.p5, 2) +
+        "</td><td>" + (i ? '<span class="mc-d ' + (d < 0 ? "dn" : "up") + '">' + (d < 0 ? "▼ " : "▲ ") + money(Math.abs(d), 2) + "</span>" : "–") + "</td><td>" + (i ? '<button type="button" class="btn small ghost" data-sc="' + i + '">Load</button>' : "") + "</td></tr>";
+    });
+    $("#mc-stress").innerHTML = t + "</tbody>";
+    Array.prototype.forEach.call(document.querySelectorAll("#mc-stress button[data-sc]"), function (b) {
+      b.addEventListener("click", function () { var S = stress[+b.dataset.sc].S; ["e", "rho", "fund", "fr", "fc", "bo"].forEach(function (k) { st[k] = S[k]; }); syncInputs(); touch(); run(false, true); $("#mc-go").scrollIntoView({ behavior: "smooth", block: "center" }); });
+    });
+    // chart: expected and 1-in-20 profit per scenario, on one scale
+    var W = 560, rowH = 40, H = stress.length * rowH + 30, L = 150, vals = [];
+    stress.forEach(function (x) { vals.push(x.r.exp, x.r.p5); });
+    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(0, Math.max.apply(null, vals)), X = function (v) { return L + (v - lo) / ((hi - lo) || 1) * (W - L - 70); };
+    var s = '<svg class="cs-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Expected and 1-in-20 profit under each scenario">';
+    s += '<text x="0" y="12" class="mc-leg">■ expected year</text><text x="110" y="12" class="mc-leg2">■ 1-in-20 bad year</text>';
+    stress.forEach(function (x, i) {
+      var y = 24 + i * rowH; s += '<text x="0" y="' + (y + 16) + '" class="mc-lab">' + x.sc.name + "</text>";
+      [[x.r.exp, 0, (x.r.exp < 0 ? "mc-cl" : "mc-pr") + " a"], [x.r.p5, 15, (x.r.p5 < 0 ? "mc-cl" : "mc-pr") + " b"]].forEach(function (v) { var x0 = X(Math.min(0, v[0])), w = Math.abs(X(v[0]) - X(0)); s += '<rect x="' + x0.toFixed(1) + '" y="' + (y + v[1]) + '" width="' + Math.max(1, w).toFixed(1) + '" height="12" rx="2" class="' + v[2] + '"/>'; });
+      s += '<text x="' + (W - 2) + '" y="' + (y + 11) + '" text-anchor="end" class="mc-val">' + money(x.r.exp, 1) + '</text><text x="' + (W - 2) + '" y="' + (y + 26) + '" text-anchor="end" class="mc-val2">' + money(x.r.p5, 1) + "</text>";
+    });
+    s += '<line x1="' + X(0).toFixed(1) + '" x2="' + X(0).toFixed(1) + '" y1="18" y2="' + (H - 4) + '" class="cs-zero"/>';
+    $("#mc-stress-chart").innerHTML = s + "</svg>";
+    var worst = stress.slice(1).reduce(function (a, b) { return b.r.p5 < a.r.p5 ? b : a; });
+    $("#mc-stress-story").textContent = "The hardest scenario for this book is the " + worst.sc.name.toLowerCase() + ": a 1-in-20 year " + (worst.r.p5 < 0 ? "loses " + money(-worst.r.p5, 2) : "still makes " + money(worst.r.p5, 2)) +
+      ", and the chance of a loss-making year rises from " + pct(base.ploss) + " to " + pct(worst.r.ploss) + ".";
+  }
+
+  /* ---------- 2 · capital and risk appetite ---------- */
+  var ap = { loss5: 2, ploss: 10 };  // appetite: max loss in a 1-in-20 year (% of book), max chance of a loss-making year (%)
+  function renderCapital() {
+    var B = book.tot.amount, var95 = res.exp - res.p5, var99 = res.exp - res.p1, es99 = res.exp - res.es1, cap = Math.max(0, -res.es1);
+    $("#mc-var95").textContent = money(var95, 2); $("#mc-var99").textContent = money(var99, 2); $("#mc-es99").textContent = money(es99, 2);
+    $("#mc-cap").textContent = money(cap, 2); $("#mc-cap-em").textContent = pct(cap / B) + " of the book";
+    var lossLimit = -ap.loss5 / 100 * B, t1 = res.p5 >= lossLimit, t2 = res.ploss * 100 <= ap.ploss;
+    $("#mc-ap-a").className = "mc-chip " + (t1 ? "ok" : "no"); $("#mc-ap-a").textContent = (t1 ? "✓ Within appetite: " : "✕ Breach: ") + "1-in-20 year " + money(res.p5, 2) + " vs limit " + money(lossLimit, 2);
+    $("#mc-ap-b").className = "mc-chip " + (t2 ? "ok" : "no"); $("#mc-ap-b").textContent = (t2 ? "✓ Within appetite: " : "✕ Breach: ") + pct(res.ploss) + " chance of a loss vs limit " + ap.ploss + "%";
+    $("#mc-ap5-v").textContent = ap.loss5 + "% of the book (" + money(ap.loss5 / 100 * B, 1) + ")"; $("#mc-apl-v").textContent = ap.ploss + "%";
+    $("#mc-cap-story").textContent = (t1 && t2 ? "This book sits inside both limits. " : "This book breaks " + (!t1 && !t2 ? "both limits" : "one limit") + ". ") +
+      "To stay solvent through the average of the worst 1-in-100 years it needs about " + money(cap, 2) + " of capital (" + pct(cap / B) + " of the book).";
+  }
+
+  /* ---------- 3 · compare two strategies ---------- */
+  var A = null;
+  function snapshot() { return { st: Object.assign({}, st), res: res, B: book.tot.amount, n: book.tot.n }; }
+  function renderCompare() {
+    var box = $("#mc-cmp");
+    if (!A) { box.innerHTML = '<p class="an-sub">Save your current settings as strategy A, then change anything (credit score, fraud controls, funding) and compare the new setup, B, side by side.</p>'; $("#mc-clearA").hidden = true; return; }
+    $("#mc-clearA").hidden = false;
+    var B = snapshot(), rows = [["Expected profit a year", "exp", 1], ["Chance of a loss-making year", "ploss", -1, true], ["1-in-20 bad year", "p5", 1], ["1-in-100 bad year", "p1", 1], ["Expected credit losses", "ecl", -1], ["Expected fraud losses", "efl", -1]];
+    var desc = function (x) { return cnt(x.n) + " loans · score " + x.st.q + " · " + ({ normal: "normal", mild: "mild downturn", severe: "severe downturn" })[x.st.e] + " · fraud " + x.st.fr + "%, " + x.st.fc + "% stopped · funding " + x.st.fund + "%"; };
+    var t = '<div class="cs-table-wrap"><table class="cs-table mc-cmpt"><thead><tr><th></th><th>A · saved</th><th>B · now</th><th>B vs A</th></tr></thead><tbody>';
+    t += '<tr><td>Setup</td><td><span class="mc-what">' + desc(A) + '</span></td><td><span class="mc-what">' + desc(B) + "</span></td><td></td></tr>";
+    rows.forEach(function (r) {
+      var a = A.res[r[1]], b = B.res[r[1]], d = b - a, better = d * r[2] > 0;
+      t += "<tr><td>" + r[0] + "</td><td>" + (r[3] ? pct(a) : money(a, 2)) + "</td><td>" + (r[3] ? pct(b) : money(b, 2)) + "</td><td>" + (Math.abs(d) < 1e-9 ? "same" : '<span class="mc-d ' + (better ? "up" : "dn") + '">' + (better ? "better " : "worse ") + (r[3] ? (Math.abs(d) * 100).toFixed(1) + " pts" : money(Math.abs(d), 2)) + "</span>") + "</td></tr>";
+    });
+    box.innerHTML = t + "</tbody></table></div>" + overlay(A.res, B.res);
+  }
+  function overlay(a, b) { // two profit distributions on one axis: A as an outline, B filled
+    var W = 560, H = 196, L = 10, R = 10, T = 30, Bm = 30, bins = 36, lo = Math.min(a.runs[0].profit, b.runs[0].profit), hi = Math.max(a.runs[RUNS - 1].profit, b.runs[RUNS - 1].profit); if (hi === lo) hi = lo + 1;
+    var w = (hi - lo) / bins, ca = new Array(bins).fill(0), cb = new Array(bins).fill(0);
+    a.runs.forEach(function (x) { ca[Math.min(bins - 1, Math.floor((x.profit - lo) / w))]++; }); b.runs.forEach(function (x) { cb[Math.min(bins - 1, Math.floor((x.profit - lo) / w))]++; });
+    var max = Math.max(Math.max.apply(null, ca), Math.max.apply(null, cb)), bw = (W - L - R) / bins, Y = function (n) { return H - Bm - (H - T - Bm) * n / max; }, X = function (v) { return L + (v - lo) / (hi - lo) * (W - L - R); };
+    var s = '<svg class="cs-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Profit across simulated years: strategy A outlined, strategy B filled">';
+    cb.forEach(function (n, i) { s += '<rect x="' + (L + i * bw + 0.5).toFixed(1) + '" y="' + Y(n).toFixed(1) + '" width="' + Math.max(1, bw - 1).toFixed(1) + '" height="' + (H - Bm - Y(n)).toFixed(1) + '" class="mc-pos"/>'; });
+    s += '<path d="M' + L + " " + (H - Bm) + ca.map(function (n, i) { return " L" + (L + i * bw).toFixed(1) + " " + Y(n).toFixed(1) + " L" + (L + (i + 1) * bw).toFixed(1) + " " + Y(n).toFixed(1); }).join("") + " L" + (W - R) + " " + (H - Bm) + '" class="mc-aline"/>';
+    if (lo < 0 && hi > 0) s += '<line x1="' + X(0).toFixed(1) + '" x2="' + X(0).toFixed(1) + '" y1="' + T + '" y2="' + (H - Bm) + '" class="cs-zero"/>';
+    s += '<text x="' + L + '" y="' + (H - 10) + '">' + money(lo, 1) + '</text><text x="' + (W - R) + '" y="' + (H - 10) + '" text-anchor="end">' + money(hi, 1) + "</text>";
+    s += '<text x="' + L + '" y="14" class="mc-leg">Profit across 5,000 years:  ▭ A (saved, outline)   ■ B (now, filled)</text>';
+    return s + "</svg>";
+  }
+
+  /* ---------- 4 · live view: watch the years land in the histogram ---------- */
+  var anim = null, reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function live(done) {
+    if (anim) cancelAnimationFrame(anim);
+    if (reduced) { done(); return; }
+    var order = res.order, lo = res.runs[0].profit, hi = res.runs[RUNS - 1].profit, bins = 40, w = (hi - lo) / bins || 1, c = new Array(bins).fill(0), sum = 0, k = 0;
+    var W = 560, H = 220, L = 10, R = 10, T = 16, B = 34, bw = (W - L - R) / bins, X = function (v) { return L + (v - lo) / ((hi - lo) || 1) * (W - L - R); };
+    var finalMax = 0; (function () { var f = new Array(bins).fill(0); order.forEach(function (v) { f[Math.min(bins - 1, Math.floor((v - lo) / w))]++; }); finalMax = Math.max.apply(null, f); })();
+    var t0 = performance.now(), DUR = 2200, recent = [];
+    function frame(now) {
+      var target = Math.min(RUNS, Math.round(RUNS * Math.pow(Math.min(1, (now - t0) / DUR), 1.6)));
+      for (; k < target; k++) { var v = order[k], b = Math.min(bins - 1, Math.floor((v - lo) / w)); c[b]++; sum += v; if (target - k < 14) recent.push([b, v]); }
+      recent = recent.slice(-14);
+      var s = '<svg class="cs-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Simulated years landing in the profit chart">';
+      c.forEach(function (n, i) { var h = (H - T - B) * n / finalMax, x0 = lo + i * w; s += '<rect x="' + (L + i * bw + 0.5).toFixed(1) + '" y="' + (H - B - h).toFixed(1) + '" width="' + Math.max(1, bw - 1).toFixed(1) + '" height="' + h.toFixed(1) + '" class="' + (x0 + w / 2 < 0 ? "mc-neg" : "mc-pos") + '"/>'; });
+      recent.forEach(function (p, j) { var cx = L + (p[0] + 0.5) * bw, cy = H - B - (H - T - B) * c[p[0]] / finalMax - 6 - (recent.length - j) * 5; s += '<circle cx="' + cx.toFixed(1) + '" cy="' + Math.max(T, cy).toFixed(1) + '" r="3" class="mc-drop" opacity="' + ((j + 1) / recent.length).toFixed(2) + '"/>'; });
+      if (k) { var m = sum / k, xm = X(m); s += '<line x1="' + xm.toFixed(1) + '" x2="' + xm.toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" class="mc-mexp"/><text x="' + (xm + 4).toFixed(1) + '" y="' + (T + 10) + '" class="mc-mexpt">Average so far ' + money(m, 1) + "</text>"; }
+      s += '<text x="' + (W - R) + '" y="' + (H - 12) + '" text-anchor="end" class="mc-leg">Year ' + cnt(k) + " of " + cnt(RUNS) + "</text>";
+      $("#mc-hist").innerHTML = s + "</svg>";
+      $("#mc-status").textContent = "Simulating year " + cnt(k) + " of " + cnt(RUNS) + "…";
+      if (k < RUNS) anim = requestAnimationFrame(frame); else { anim = null; done(); }
+    }
+    anim = requestAnimationFrame(frame);
+  }
+
   /* ---------- controls ---------- */
   function labels() {
     $("#mc-q-v").textContent = st.q; $("#mc-rho-v").textContent = st.rho + "%"; $("#mc-fund-v").textContent = st.fund + "%";
@@ -156,15 +270,17 @@
   }
   function mark(box, key, val) { Array.prototype.forEach.call(document.querySelectorAll(box + " .roi-c"), function (x) { x.setAttribute("aria-checked", String(x.dataset[key] === String(val))); }); }
   var timer = null;
-  function run(rebuild) {
+  function run(rebuild, animate) {
     labels(); $("#mc-status").textContent = "Simulating…";
     clearTimeout(timer);
     timer = setTimeout(function () {
       if (rebuild || !book) book = makeBook();
-      var t0 = performance.now(); res = simulate(); bookInfo(); render();
-      $("#mc-status").textContent = cnt(RUNS) + " years simulated in " + Math.max(1, Math.round(performance.now() - t0)) + " ms";
+      var t0 = performance.now(); res = simulate(); runStress(); var ms = Math.max(1, Math.round(performance.now() - t0));
+      var finish = function () { bookInfo(); render(); $("#mc-status").textContent = cnt(RUNS * SCEN.length) + " years simulated (5 scenarios) in " + ms + " ms"; };
+      if (animate) live(finish); else finish();
     }, 30);
   }
+  function syncInputs() { ["q", "rho", "fund", "fr", "fc", "bo"].forEach(function (k) { var el = $("#mc-" + k); el.value = st[k]; }); mark("#mc-e", "e", st.e); labels(); }
   function touch() { if (!used) { used = true; if (window.akTrack) window.akTrack("tool-montecarlo-use"); } }
   SIZES.forEach(function (n) { var b = document.createElement("button"); b.type = "button"; b.className = "roi-c"; b.setAttribute("role", "radio"); b.dataset.n = n; b.textContent = cnt(n); b.addEventListener("click", function () { st.n = n; mark("#mc-n", "n", n); touch(); run(true); }); $("#mc-n").appendChild(b); });
   [["q", true], ["rho", false], ["fund", false], ["fr", false], ["fc", false], ["bo", false]].forEach(function (c) {
@@ -174,14 +290,17 @@
   Array.prototype.forEach.call(document.querySelectorAll("#mc-e .roi-c"), function (x) { x.addEventListener("click", function () { st.e = x.dataset.e; mark("#mc-e", "e", st.e); touch(); run(false); }); });
   Array.prototype.forEach.call(document.querySelectorAll("#mc-cur .roi-c"), function (x) { x.addEventListener("click", function () { st.cur = x.dataset.c; mark("#mc-cur", "c", st.cur); run(false); }); });
   $("#mc-regen").addEventListener("click", function () { st.seed = Math.floor(Math.random() * 9e8) + 1e8; touch(); run(true); });
-  $("#mc-go").addEventListener("click", function () { touch(); run(false); });
+  $("#mc-go").addEventListener("click", function () { touch(); run(false, true); });
+  $("#mc-saveA").addEventListener("click", function () { A = snapshot(); touch(); renderCompare(); $("#mc-saveA").textContent = "Save current as A again"; if (window.akTrack) window.akTrack("tool-montecarlo-compare"); });
+  $("#mc-clearA").addEventListener("click", function () { A = null; $("#mc-saveA").textContent = "Save current as strategy A"; renderCompare(); });
+  [["ap5", "loss5"], ["apl", "ploss"]].forEach(function (c) { var el = $("#mc-" + c[0]); el.addEventListener("input", function () { ap[c[1]] = Number(el.value); touch(); renderCapital(); if (talkBox) talkBox.akRefresh(); }); });
 
   // settings from a shared link
   (function () {
     var q = new URLSearchParams(location.search), num = function (k, lo, hi) { var v = Number(q.get(k)); return q.has(k) && v >= lo && v <= hi ? v : null; };
     var v;
     if ((v = num("n", 1, 1e9)) && SIZES.indexOf(v) >= 0) st.n = v;
-    [["q", 600, 700], ["rho", 1, 25], ["fund", 1, 10], ["fr", 0, 5], ["fc", 0, 95], ["bo", 0, 3], ["seed", 1, 4e9]].forEach(function (c) { var x = num(c[0], c[1], c[2]); if (x !== null) st[c[0]] = x; });
+    [["q", 600, 700], ["rho", 1, 25], ["fund", 1, 13], ["fr", 0, 12], ["fc", 0, 95], ["bo", 0, 6], ["seed", 1, 4e9]].forEach(function (c) { var x = num(c[0], c[1], c[2]); if (x !== null) st[c[0]] = x; });
     if (ECON[q.get("e")] !== undefined) st.e = q.get("e");
     Object.keys(CODES).forEach(function (k) { if (CODES[k] === q.get("k")) st.cur = k; });
     ["q", "rho", "fund", "fr", "fc", "bo"].forEach(function (k) { $("#mc-" + k).value = st[k]; });
@@ -191,7 +310,8 @@
   function link() { return location.origin + location.pathname + "?n=" + st.n + "&q=" + st.q + "&e=" + st.e + "&rho=" + st.rho + "&fund=" + st.fund + "&fr=" + st.fr + "&fc=" + st.fc + "&bo=" + st.bo + "&seed=" + st.seed + "&k=" + CODES[st.cur]; }
   function lines() {
     return ["Book: " + cnt(book.tot.n) + " dummy loans worth " + money(book.tot.amount, 1) + " · " + ({ normal: "normal economy", mild: "mild downturn", severe: "severe downturn" })[st.e] + " · fraud " + st.fr + "% of applications, " + st.fc + "% stopped",
-      "Result: expected profit " + money(res.exp, 2) + " a year · " + pct(res.ploss) + " chance of a loss · 1-in-20 bad year " + money(res.p5, 2) + " · expected credit losses " + money(res.ecl, 2) + ", fraud losses " + money(res.efl, 2)];
+      "Result: expected profit " + money(res.exp, 2) + " a year · " + pct(res.ploss) + " chance of a loss · 1-in-20 bad year " + money(res.p5, 2) + " · expected credit losses " + money(res.ecl, 2) + ", fraud losses " + money(res.efl, 2),
+      "Stress test: " + (stress ? stress.slice(1).map(function (x) { return x.sc.name + " 1-in-20 year " + money(x.r.p5, 2); }).join(" · ") : "") + " · capital for the worst 1% of years " + money(Math.max(0, -res.es1), 2)];
   }
   function facts() {
     var r0 = Math.round, p1 = function (v) { return Math.round(v * 1000) / 10; };
@@ -200,10 +320,15 @@
       fraudulent_applications_pct: st.fr, fraud_stopped_by_controls_pct: st.fc, card_bust_out_pct: st.bo, simulated_years: RUNS,
       expected_profit: r0(res.exp), chance_of_loss_making_year_pct: p1(res.ploss), profit_1_in_20_bad_year: r0(res.p5), profit_1_in_100_bad_year: r0(res.p1),
       expected_credit_losses: r0(res.ecl), expected_fraud_losses: r0(res.efl), credit_losses_worst_5pct_years: r0(res.tail.credit), fraud_losses_worst_5pct_years: r0(res.tail.fraud),
-      expected_return_on_book_pct: Math.round(res.exp / book.tot.amount * 10000) / 100 };
+      expected_return_on_book_pct: Math.round(res.exp / book.tot.amount * 10000) / 100,
+      value_at_risk_99: r0(res.exp - res.p1), expected_shortfall_99: r0(res.exp - res.es1), capital_to_survive_worst_1pct: r0(Math.max(0, -res.es1)),
+      appetite_max_loss_1_in_20_pct_of_book: ap.loss5, appetite_max_chance_of_loss_pct: ap.ploss,
+      stress: stress ? stress.slice(1).map(function (x) { return { scenario: x.sc.name, expected_profit: r0(x.r.exp), chance_of_loss_pct: p1(x.r.ploss), profit_1_in_20: r0(x.r.p5) }; }) : [] };
   }
-  labels(); book = makeBook(); res = simulate(); bookInfo(); render();
-  $("#mc-status").textContent = cnt(RUNS) + " years simulated";
+  labels(); book = makeBook(); res = simulate(); runStress(); bookInfo(); render();
+  $("#mc-status").textContent = cnt(RUNS * SCEN.length) + " years simulated (5 scenarios)";
+  // the first time the chart scrolls into view, replay it live so visitors see the simulation happen
+  if ("IntersectionObserver" in window && !reduced) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); live(function () { hist(); $("#mc-status").textContent = cnt(RUNS * SCEN.length) + " years simulated (5 scenarios)"; }); } }, { threshold: 0.4 }); io.observe($("#mc-hist")); }
   if (window.AkNote && $("#mc-note")) window.AkNote.mount($("#mc-note"), { tool: "monte-carlo", facts: facts });
   if (window.AkTalk && $("#mc-talk")) talkBox = window.AkTalk.mount($("#mc-talk"), { tool: "montecarlo", toolName: "Portfolio Monte Carlo", lines: lines, link: link,
     linkNote: "The link in your message reopens the simulation with your exact settings and sample book. Nothing is stored." });

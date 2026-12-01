@@ -26,18 +26,18 @@
           <button type="button" class="roi-c" role="radio" data-e="mild" aria-checked="false">Mild downturn</button>
           <button type="button" class="roi-c" role="radio" data-e="severe" aria-checked="false">Severe downturn</button></div></div>
         <label class="roi-sl"><span class="roi-top"><span>How much defaults move together</span><b id="mc-rho-v"></b></span><input type="range" id="mc-rho" min="1" max="25" step="1" value="8"></label>
-        <label class="roi-sl"><span class="roi-top"><span>Funding cost a year</span><b id="mc-fund-v"></b></span><input type="range" id="mc-fund" min="1" max="10" step="0.5" value="5"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Funding cost a year</span><b id="mc-fund-v"></b></span><input type="range" id="mc-fund" min="1" max="13" step="0.5" value="5"></label>
       </div>
       <div class="mc-panel">
         <span class="mono cs-k">3 · Fraud risk</span>
-        <label class="roi-sl"><span class="roi-top"><span>Applications that are fraudulent</span><b id="mc-fr-v"></b></span><input type="range" id="mc-fr" min="0" max="5" step="0.25" value="1.5"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Applications that are fraudulent</span><b id="mc-fr-v"></b></span><input type="range" id="mc-fr" min="0" max="12" step="0.25" value="1.5"></label>
         <label class="roi-sl"><span class="roi-top"><span>Fraud stopped by controls</span><b id="mc-fc-v"></b></span><input type="range" id="mc-fc" min="0" max="95" step="5" value="60"></label>
-        <label class="roi-sl"><span class="roi-top"><span>Card accounts that "bust out"</span><b id="mc-bo-v"></b></span><input type="range" id="mc-bo" min="0" max="3" step="0.25" value="1"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Card accounts that "bust out"</span><b id="mc-bo-v"></b></span><input type="range" id="mc-bo" min="0" max="6" step="0.25" value="1"></label>
         <div class="cs-row"><span class="mono cs-k">Currency</span><div class="roi-cur" role="radiogroup" aria-label="Currency" id="mc-cur">
           {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}</div></div>
       </div>
     </div>
-    <div class="mc-run"><button type="button" class="btn" id="mc-go">Run 5,000 simulated years</button><span class="mono ainote-left" id="mc-status"></span></div>
+    <div class="mc-run"><button type="button" class="btn" id="mc-go">Run 5,000 simulated years ▶</button><span class="mono ainote-left" id="mc-status"></span></div>
 
     <div class="roi-kpis cs-kpis" aria-live="polite">
       <div class="good"><b id="mc-exp"></b><span>expected profit a year</span></div>
@@ -49,7 +49,7 @@
 
     <div class="cs-charts">
       <figure class="cs-fig">
-        <figcaption><b>Profit across all simulated years</b><span>Each bar counts the simulated years landing in that profit range; red bars are loss-making. Lines mark the expected year and the 1-in-20 and 1-in-100 bad years.</span></figcaption>
+        <figcaption><b>Profit across all simulated years</b><span>Press Run to watch the 5,000 years land one by one. Each bar counts the years in that profit range; red bars are loss-making. Lines mark the expected year and the 1-in-20 and 1-in-100 bad years.</span></figcaption>
         <div id="mc-hist"></div>
       </figure>
       <figure class="cs-fig">
@@ -63,6 +63,39 @@
       <div><b id="mc-efl"></b><span>expected fraud losses a year</span></div>
       <div><b id="mc-roa"></b><span>expected return on the book</span></div>
     </div>
+  </div>
+
+  <div class="an-step mc-sec">
+    <p class="mono cs-k">4 · Stress test</p>
+    <h2>What if things go wrong?</h2>
+    <p class="an-sub">The same loan book under four named shocks, each applied on top of your settings. Every scenario runs its own 5,000 years.</p>
+    <div class="cs-table-wrap"><table class="cs-table mc-stress" id="mc-stress"></table></div>
+    <figure class="cs-fig"><div id="mc-stress-chart"></div></figure>
+    <p class="cs-story" id="mc-stress-story"></p>
+  </div>
+
+  <div class="an-step mc-sec">
+    <p class="mono cs-k">5 · Capital and risk appetite</p>
+    <h2>How much could we lose, and is that acceptable?</h2>
+    <div class="roi-kpis cs-kpis mc-capk">
+      <div><b id="mc-var95"></b><span>Value at Risk, 95%</span><em>expected year minus the 1-in-20 year</em></div>
+      <div><b id="mc-var99"></b><span>Value at Risk, 99%</span><em>expected year minus the 1-in-100 year</em></div>
+      <div><b id="mc-es99"></b><span>Expected Shortfall, 99%</span><em>expected year minus the average of the worst 1%</em></div>
+      <div class="good"><b id="mc-cap"></b><span>capital to survive the worst 1% of years</span><em id="mc-cap-em"></em></div>
+    </div>
+    <div class="mc-ap">
+      <label class="roi-sl"><span class="roi-top"><span>Risk appetite: most we'd accept to lose in a 1-in-20 year</span><b id="mc-ap5-v"></b></span><input type="range" id="mc-ap5" min="0" max="6" step="0.5" value="2"></label>
+      <label class="roi-sl"><span class="roi-top"><span>Risk appetite: highest acceptable chance of a loss-making year</span><b id="mc-apl-v"></b></span><input type="range" id="mc-apl" min="1" max="30" step="1" value="10"></label>
+      <div class="mc-chips" aria-live="polite"><span id="mc-ap-a"></span><span id="mc-ap-b"></span></div>
+    </div>
+    <p class="cs-story" id="mc-cap-story"></p>
+  </div>
+
+  <div class="an-step mc-sec">
+    <p class="mono cs-k">6 · Compare two strategies</p>
+    <h2>Strategy A vs strategy B</h2>
+    <div class="an-actions"><button type="button" class="btn small" id="mc-saveA">Save current as strategy A</button><button type="button" class="btn small ghost" id="mc-clearA" hidden>Clear A</button></div>
+    <div id="mc-cmp" aria-live="polite"></div>
   </div>
 
   <details class="an-more mc-data">
@@ -82,6 +115,8 @@
     <div class="cs-how-body">
       <p><b>The book.</b> Each loan gets a product, amount, rate, credit score and chance of default. Scores are scaled the usual way: every 20 points doubles the odds of a customer staying good.</p>
       <p><b>Each simulated year</b> first draws the state of the economy. A weak year raises every loan's chance of default together, more so when defaults "move together" more (the one-factor model behind the Basel capital rules). It then draws which loans default, which applications were fraud that slipped past the controls, and which card accounts were run up and abandoned ("bust-out"). Fraud losses are mostly the whole amount; credit losses are what's owed after recoveries.</p>
+      <p><b>Stress scenarios</b> start from your settings. 2008-style recession: severe downturn and default correlation +7 points. Interest-rate shock: funding cost +3 points and at least a mild downturn. Fraud wave: fraudulent applications ×2.5, controls catch 20 points less, bust-out +1 point. Pandemic: severe downturn, correlation +4 points, fraud +1 point. Illustrative shocks, not a regulator's scenarios.</p>
+      <p><b>Capital and risk appetite.</b> Value at Risk is how far a bad year falls below the expected year (at the 1-in-20 and 1-in-100 levels). Expected Shortfall averages the worst 1% of years, so it also counts how bad the very worst get. Capital to survive is the average loss in the worst 1% of years: what the lender must hold so those years don't wipe it out.</p>
       <p><b>Profit</b> = interest and fees on loans that keep paying − funding cost − running costs − credit losses − fraud losses − the cost of fraud checks. Repeating that 5,000 times gives the range of outcomes: the expected year, the chance of a loss and the bad years (the 5th and 1st percentiles).</p>
       <div class="cs-table-wrap"><table class="cs-table" id="mc-assume"></table></div>
       <p class="an-sub">Dummy data, generated in your browser; not any lender's real portfolio. Real portfolio models also cover prepayment, multi-year terms, recoveries timing, capital and fairness. Built by {{ site.author }}.</p>
