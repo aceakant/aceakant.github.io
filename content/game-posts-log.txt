@@ -17,3 +17,4 @@ teaser-article-thin-file-or-no-file-spotting-synthetic-identities-before 2026-11
 12 2026-11-27 - - skipped-missed
 teaser-risk-appetite-builder 2026-11-29 risk-appetite-builder teaser urn:li:share:7532721192940773376
 teaser-portfolio-monte-carlo 2026-11-30 portfolio-monte-carlo teaser urn:li:share:7533078625663983617
+launch-portfolio-monte-carlo 2026-12-01 portfolio-monte-carlo launch urn:li:share:7533441990852681728
