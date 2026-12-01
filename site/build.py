@@ -192,6 +192,9 @@ def build():
         when = when if isinstance(when, datetime.datetime) else datetime.datetime.fromisoformat(str(when))
         return (when if when.tzinfo else when.replace(tzinfo=ist)) <= datetime.datetime.now(ist)
     tools = sorted([t for t in yaml.safe_load((ROOT / "content" / "tools.yaml").read_text())["tools"] if launched(t)], key=by_seat)
+    for t in tools:  # a tool that reached its launch time is live: clickable card, counted as live
+        if not t.get("status"):
+            t["status"] = "live"
     # games follow the same rule: a game with status "preview" (or a future launch) is left off the public lab pages
     # and appears only on that lab's private preview page, preview-<lab>.html, until it is approved
     labs_all = labs
