@@ -201,7 +201,7 @@
    "post": "urn:li:share:7533808371507007488"
   }
  ],
- "updated": "2026-12-02T08:25+00:00",
+ "updated": "2026-12-02T22:49+00:00",
  "last_7_days": {
   "posts": {
    "l-portfolio-monte-carlo": {
@@ -238,7 +238,9 @@
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
    "analyst": 2,
-   "uk-rulebook-copilot": 1
+   "rbi-fraud-ews": 1,
+   "uk-rulebook-copilot": 1,
+   "early-warning-studio": 1
   },
   "game_starts": {
    "real-or-made-up": 3,
@@ -255,8 +257,8 @@
    "survive-recession": 1
   },
   "share_clicks": 6,
-  "pages": 77,
-  "from_linkedin": 35
+  "pages": 92,
+  "from_linkedin": 36
  },
  "last_30_days": {
   "posts": {
@@ -317,11 +319,12 @@
    "scam-or-legit": 1
   },
   "tool_pages": {
-   "early-warning-studio": 6,
+   "early-warning-studio": 7,
    "eu-rulebook-copilot": 3,
    "analyst": 3,
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
+   "rbi-fraud-ews": 1,
    "uk-rulebook-copilot": 1,
    "fraud-roi": 1
   },
@@ -347,7 +350,7 @@
    "cut-off": 1
   },
   "share_clicks": 9,
-  "pages": 219,
-  "from_linkedin": 77
+  "pages": 234,
+  "from_linkedin": 78
  }
 }
