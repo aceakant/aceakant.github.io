@@ -1354,6 +1354,8 @@ a.wb-card.lite:hover{border-color:var(--amber)}
 .award-feats .award-feature{grid-template-columns:112px 1fr;gap:18px}.award-feats .award-feature img{width:112px;height:150px;object-position:top}.award-feats .award-feature h3{font-size:clamp(20px,2.2vw,24px)}
 
 /* Fraud Early Warning Builder */
+.fat-top + .roi-kpis{margin-top:20px}
+#frm-types th,#frm-indt th,#fat-types th,#fat-score th{white-space:normal}
 #frm-layer-row[hidden],.frm-dates [hidden]{display:none!important}
 .frm-regrow{margin:4px 0 14px;padding:12px 14px;border:1px solid var(--accent);border-radius:16px;background:var(--accent-soft,rgba(47,211,200,.08))}
 .frm-dates select{background:var(--sunk);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit}
