@@ -259,11 +259,11 @@ awards:
     title: "Analytics Thought Leader of the Year"
     event: "7th Edition Bharat Gen AI & Analytics Summit and Awards 2026"
     by: "The Brainalytics"
-    org: "L&T Finance"
     summary: "Ajay Kant receives the Analytics Thought Leader of the Year award at the 7th Edition Bharat Gen AI & Analytics Summit and Awards 2026, presented by The Brainalytics."
     story:
       - "I am grateful to receive the Analytics Thought Leader of the Year award at the 7th edition of the Bharat Gen AI & Analytics Summit and Awards 2026, presented by The Brainalytics."
-      - "An award carries one name, but the work behind it never does. It belongs to my RCU Analytics team at L&T Finance, to the risk, policy and business colleagues who trusted the numbers enough to act on them, and to every team I have built across banking and lending."
+      - "An award carries one name, but the work behind it never does. It belongs to the teams I have had the privilege to build and lead: the analysts, data scientists and engineers who turned messy data into early signals, and the risk, credit, policy and business partners who trusted those signals enough to act on them."
+      - "It also belongs to the leaders and mentors who gave me room to try new ideas, asked the hard questions, and backed the work when it mattered."
       - "For me, thought leadership is not about the boldest slide in the room. It is about making risk visible early, explaining it simply, and helping leaders make a better decision on Monday morning."
     beliefs:
       - t: "Analytics must change a decision"
@@ -274,12 +274,12 @@ awards:
         d: "Generative AI belongs inside risk teams when it is explainable, cites its sources and has a human reviewer."
       - t: "Keep it simple enough to share"
         d: "If the CRO, the business and the regulator cannot all follow the logic, the analysis is not finished yet."
-    thanks: "Thank you to The Brainalytics and the jury, to my colleagues and leaders at L&T Finance, to my team, and to my family, whose support makes the long hours possible. This recognition is a reason to keep building, keep sharing and keep learning."
+    thanks: "Thank you to The Brainalytics and the jury, to my teams past and present, to the leaders and mentors who backed bold ideas, and to my family, whose support makes the long hours possible. This recognition is a reason to keep building, keep sharing and keep learning."
     photos:
       - src: "static/img/awards/thought-leader-2026.jpg"
-        alt: "Analytics Thought Leader of the Year trophy awarded to Ajay Kant, L&T Finance, at the 7th Edition Bharat Gen AI & Analytics Summit and Awards 2026"
+        alt: "Analytics Thought Leader of the Year trophy awarded to Ajay Kant at the 7th Edition Bharat Gen AI & Analytics Summit and Awards 2026"
       - src: "static/img/awards/thought-leader-2026-hand.jpg"
-        alt: "The trophy held up: Analytics Thought Leader of the Year, Ajay Kant, L&T Finance"
+        alt: "The trophy held up: Analytics Thought Leader of the Year, Ajay Kant"
       - src: "static/img/awards/thought-leader-2026-angle.jpg"
         alt: "Side view of the Analytics Thought Leader of the Year trophy from The Brainalytics"
 
