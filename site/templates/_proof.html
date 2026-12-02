@@ -1,13 +1,25 @@
 {# Speaking & recognition, boardroom exposure and partners — used on Home and Portfolio #}
 <section class="wrap proof">
   <h2 class="sec">Speaking & recognition</h2>
+  {% set aw = (leadership.awards or [None])[0] %}
+  {% if aw %}
+  <a class="award-feature reveal" href="{{ root }}{{ aw.page }}">
+    <img src="{{ root }}{{ aw.photos[0].src }}" alt="{{ aw.photos[0].alt }}" width="1050" height="1400" loading="lazy">
+    <div>
+      <span class="rec-kind mono">Award · {{ aw.year }}</span>
+      <h3>{{ aw.title }}</h3>
+      <p>{{ aw.event }} · presented by {{ aw.by }}</p>
+      <span class="award-more">Read the story →</span>
+    </div>
+  </a>
+  {% endif %}
   <div class="rec-grid">
     {% for r in leadership.recognition %}
-    <div class="rec reveal">
+    {% if r.link %}<a class="rec reveal rec-link" href="{{ root }}{{ r.link }}">{% else %}<div class="rec reveal">{% endif %}
       <span class="rec-kind mono">{{ r.kind }}</span>
       <h3>{{ r.title }}</h3>
       <p>{{ r.text }}</p>
-    </div>
+    {% if r.link %}</a>{% else %}</div>{% endif %}
     {% endfor %}
   </div>
 

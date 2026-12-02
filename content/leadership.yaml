@@ -251,6 +251,38 @@ pillars:
     proof: "Three risk functions built from zero, 40 people hired and led: L&T Finance (7), Axis Bank (12), Dhani Loans (21). Partners: EY, BCG, Visa."
 
 # Speaking, recognition and who Ajay works with (all from the CV)
+# Awards: each one gets its own page (award-<year>.html is the newest) and a featured card on Home and Portfolio.
+# Newest first. Only facts printed on the trophy or already on this site go here.
+awards:
+  - page: "award-2026.html"
+    year: 2026
+    title: "Analytics Thought Leader of the Year"
+    event: "7th Edition Bharat Gen AI & Analytics Summit and Awards 2026"
+    by: "The Brainalytics"
+    org: "L&T Finance"
+    summary: "Ajay Kant receives the Analytics Thought Leader of the Year award at the 7th Edition Bharat Gen AI & Analytics Summit and Awards 2026, presented by The Brainalytics."
+    story:
+      - "I am grateful to receive the Analytics Thought Leader of the Year award at the 7th edition of the Bharat Gen AI & Analytics Summit and Awards 2026, presented by The Brainalytics."
+      - "An award carries one name, but the work behind it never does. It belongs to my RCU Analytics team at L&T Finance, to the risk, policy and business colleagues who trusted the numbers enough to act on them, and to every team I have built across banking and lending."
+      - "For me, thought leadership is not about the boldest slide in the room. It is about making risk visible early, explaining it simply, and helping leaders make a better decision on Monday morning."
+    beliefs:
+      - t: "Analytics must change a decision"
+        d: "A model earns its place when a credit, fraud or collections decision improves. A dashboard nobody acts on is just decoration."
+      - t: "Catch risk early"
+        d: "The cheapest fraud or credit loss is the one stopped at the door. Early-warning signals beat after-the-fact reports."
+      - t: "Put GenAI to work, with guardrails"
+        d: "Generative AI belongs inside risk teams when it is explainable, cites its sources and has a human reviewer."
+      - t: "Keep it simple enough to share"
+        d: "If the CRO, the business and the regulator cannot all follow the logic, the analysis is not finished yet."
+    thanks: "Thank you to The Brainalytics and the jury, to my colleagues and leaders at L&T Finance, to my team, and to my family, whose support makes the long hours possible. This recognition is a reason to keep building, keep sharing and keep learning."
+    photos:
+      - src: "static/img/awards/thought-leader-2026.jpg"
+        alt: "Analytics Thought Leader of the Year trophy awarded to Ajay Kant, L&T Finance, at the 7th Edition Bharat Gen AI & Analytics Summit and Awards 2026"
+      - src: "static/img/awards/thought-leader-2026-hand.jpg"
+        alt: "The trophy held up: Analytics Thought Leader of the Year, Ajay Kant, L&T Finance"
+      - src: "static/img/awards/thought-leader-2026-angle.jpg"
+        alt: "Side view of the Analytics Thought Leader of the Year trophy from The Brainalytics"
+
 recognition:
   - kind: "Investor stage"
     title: "Axis Bank Analyst Day 2023"

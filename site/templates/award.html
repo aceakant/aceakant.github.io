@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ aw.title }} {{ aw.year }} · {{ site.author }}{% endblock %}
+{% block description %}{{ aw.summary }}{% endblock %}
+{% block content %}
+<article class="wrap award-page">
+  <div class="award-hero">
+    <div class="award-copy">
+      <p class="kicker mono award-kicker">Award · {{ aw.year }}</p>
+      <h1>{{ aw.title }}</h1>
+      <p class="role">{{ aw.event }}</p>
+      <p class="muted small">Presented by {{ aw.by }} · Awarded to {{ site.author }}, {{ aw.org }}</p>
+      {% for p in aw.story %}<p>{{ p }}</p>{% endfor %}
+    </div>
+    <figure class="award-photo reveal">
+      <img src="{{ aw.photos[0].src }}" alt="{{ aw.photos[0].alt }}" width="1050" height="1400">
+    </figure>
+  </div>
+
+  <h2 class="sec">What I believe about analytics</h2>
+  <div class="rec-grid award-beliefs">
+    {% for b in aw.beliefs %}
+    <div class="rec reveal">
+      <span class="rec-kind mono">{{ loop.index }}</span>
+      <h3>{{ b.t }}</h3>
+      <p>{{ b.d }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2 class="sec">Thank you</h2>
+  <p>{{ aw.thanks }}</p>
+
+  {% if aw.photos | length > 1 %}
+  <div class="award-gallery">
+    {% for ph in aw.photos[1:] %}<figure class="reveal"><img src="{{ ph.src }}" alt="{{ ph.alt }}" width="1050" height="1400" loading="lazy"></figure>{% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="btns award-next">
+    <a class="btn" href="workbench.html">Try the Workbench tools</a>
+    <a class="btn ghost" href="updates.html">Read {{ site.weekly_name }}</a>
+    <a class="btn ghost" href="{{ site.linkedin_url }}" target="_blank" rel="noopener">Connect on LinkedIn</a>
+  </div>
+  {% include "_share.html" ignore missing %}
+</article>
+{% endblock %}
