@@ -7,16 +7,17 @@
     <div class="award-copy">
       <p class="kicker mono award-kicker">Award · {{ aw.year }}</p>
       <h1>{{ aw.title }}</h1>
-      <p class="role">{{ aw.event }}</p>
+      <p class="role">{{ aw.event }}{% if aw.when %} · {{ aw.when }}{% endif %}</p>
+      {% if aw.category %}<p class="award-cat"><span class="mono">Category</span> {{ aw.category }}</p>{% endif %}
       <p class="muted small">Presented by {{ aw.by }} · Awarded to {{ site.author }}</p>
       {% for p in aw.story %}<p>{{ p }}</p>{% endfor %}
     </div>
     <figure class="award-photo reveal">
-      <img src="{{ aw.photos[0].src }}" alt="{{ aw.photos[0].alt }}" width="1050" height="1400">
+      <img src="{{ aw.photos[0].src }}" alt="{{ aw.photos[0].alt }}" width="1050" height="1450">
     </figure>
   </div>
 
-  <h2 class="sec">Four principles I lead by</h2>
+  <h2 class="sec">{{ aw.beliefs_title or "Four principles I lead by" }}</h2>
   <div class="rec-grid award-beliefs">
     {% for b in aw.beliefs %}
     <div class="rec reveal">
@@ -32,7 +33,7 @@
 
   {% if aw.photos | length > 1 %}
   <div class="award-gallery">
-    {% for ph in aw.photos[1:] %}<figure class="reveal"><img src="{{ ph.src }}" alt="{{ ph.alt }}" width="1050" height="1400" loading="lazy"></figure>{% endfor %}
+    {% for ph in aw.photos[1:] %}<figure class="reveal"><img src="{{ ph.src }}" alt="{{ ph.alt }}" width="1050" height="1450" loading="lazy"></figure>{% endfor %}
   </div>
   {% endif %}
 

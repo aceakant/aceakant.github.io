@@ -1347,3 +1347,8 @@ a.wb-card.lite:hover{border-color:var(--amber)}
 .award-gallery figure{margin:0}
 .award-next{margin:28px 0}
 @media (max-width:800px){.award-hero{grid-template-columns:1fr}.award-feature{grid-template-columns:96px 1fr;gap:14px}.award-feature img{width:96px;height:124px}}
+.award-feats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.award-feats .award-feature{margin:0}
+.award-cat{margin:0 0 10px;color:var(--amber);font-weight:600}.award-cat .mono{color:var(--muted);margin-right:6px;font-size:12px}
+@media (max-width:900px){.award-feats{grid-template-columns:1fr}}
+.award-feats .award-feature{grid-template-columns:112px 1fr;gap:18px}.award-feats .award-feature img{width:112px;height:150px;object-position:top}.award-feats .award-feature h3{font-size:clamp(20px,2.2vw,24px)}

@@ -254,9 +254,42 @@ pillars:
 # Awards: each one gets its own page (award-<year>.html is the newest) and a featured card on Home and Portfolio.
 # Newest first. Only facts printed on the trophy or already on this site go here.
 awards:
+  - page: "award-2026-nbfc100.html"
+    year: 2026
+    title: "Leader of Excellence: Retail Finance Risk Analytics Insight"
+    short: "Leader of Excellence"
+    event: "13th Elets NBFC100 Leader of Excellence Awards"
+    when: "19 November 2026 · Mumbai"
+    category: "Retail Finance Risk Analytics Insight"
+    by: "Elets Technomedia and The Banking and Finance Post"
+    summary: "Ajay Kant receives the Leader of Excellence award for Retail Finance Risk Analytics Insight at the 13th Elets NBFC100 Leader of Excellence Awards, Mumbai, 19 November 2026."
+    beliefs_title: "Four principles behind the insight"
+    story:
+      - "Honoured to receive the Leader of Excellence award for Retail Finance Risk Analytics Insight at the 13th Elets NBFC100 Leader of Excellence Awards in Mumbai on 19 November 2026."
+      - "Retail lending is where analytics meets real lives: a first-time borrower, a small business owner, a family financing its first vehicle. Every insight we build has to protect the institution and widen access to credit at the same time. This recognition reflects that balance."
+      - "It belongs to the teams I have had the privilege to lead, who chose rigour over shortcuts, and to the risk, credit, collections, policy and business partners who turned insight into action. It also belongs to the leaders and mentors who trusted us with decisions that matter."
+      - "To me, insight is not a report. It is the moment an organisation sees a little further ahead and acts with confidence."
+    beliefs:
+      - t: "Insight is measured in decisions"
+        d: "An insight matters only when it changes who we approve, how we price, or when we step in."
+      - t: "Growth and prudence, together"
+        d: "Good risk analytics does not slow lending down. It lets a lender say yes to more customers, with confidence."
+      - t: "Listen to the early signals"
+        d: "Repayment behaviour whispers before it shouts. Hearing it early protects both the customer and the book."
+      - t: "Responsible by design"
+        d: "Fair, explainable and privacy-safe models build the trust that lasting retail franchises depend on."
+    thanks: "My sincere thanks to Elets Technomedia, The Banking and Finance Post, awards partner UNCIA and the jury; to every team member, past and present, who made this possible; to the colleagues and leaders whose trust turned insight into impact; and to my family for their constant support. I accept this as a responsibility to keep raising the bar for responsible, insight-led lending."
+    photos:
+      - src: "static/img/awards/nbfc100-2026.jpg"
+        alt: "Certificate: 13th Elets NBFC100 Leader of Excellence Awards, 19 November 2026, Mumbai, awarded to Ajay Kant for Retail Finance Risk Analytics Insight"
+      - src: "static/img/awards/nbfc100-2026-frame.jpg"
+        alt: "The framed Leader of Excellence certificate awarded to Ajay Kant"
+      - src: "static/img/awards/nbfc100-2026-wall.jpg"
+        alt: "The framed NBFC100 Leader of Excellence certificate"
   - page: "award-2026.html"
     year: 2026
     title: "Analytics Thought Leader of the Year"
+    short: "Analytics Thought Leader of the Year"
     event: "7th Edition Bharat Gen AI & Analytics Summit and Awards 2026"
     by: "The Brainalytics"
     summary: "Ajay Kant is named Analytics Thought Leader of the Year at the 7th Edition Bharat Gen AI & Analytics Summit and Awards 2026, presented by The Brainalytics."
