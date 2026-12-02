@@ -9,7 +9,7 @@
   var used = false; function touch() { if (!used) { used = true; if (window.akTrack) window.akTrack("tool-rbi-fraud-ews-use"); } }
 
   /* ================= step 1 · readiness check ================= */
-  var Q = [
+  var QN = [
     { id: "g1", area: "Governance", para: "2.1", q: "Is there a Board-approved fraud risk policy with the natural-justice steps: a detailed show-cause notice, at least 21 days to reply, and a reasoned order?",
       fix: "Write the natural-justice steps into the policy: what the notice must contain, the 21-day reply window, how replies are examined, and the reasoned order." },
     { id: "g2", area: "Governance", para: "2.2", q: "Has the Board reviewed the policy in the last three years?", fix: "Put a Board review of the fraud risk policy on the calendar; at least every three years." },
@@ -32,8 +32,31 @@
     { id: "r3", area: "Investigation & reporting", para: "5.1–5.2", q: "Is there a nodal officer who reports frauds to the police immediately?", fix: "Name nodal officer(s) for police reporting and coordination; report immediately." },
     { id: "r4", area: "Investigation & reporting", para: "6.2.1", q: "Are fraud reports (FMR) filed with the RBI within 14 days of classification?", fix: "Track every classification date and file the FMR within 14 days; fix accountability for delays (6.2.4)." },
     { id: "r5", area: "Investigation & reporting", para: "7.2", q: "Before selling loans to other lenders or ARCs, do you finish the fraud check and report first?", fix: "Add a fraud-angle check to the loan sale process; report any fraud before the sale." }];
-  var ans = {}, layer = "upper";
-  function needed(q) { return !(q.ews && layer === "base"); }
+  var QB = [
+    { id: "b1", area: "Governance", para: "2.1.1", q: "Is there a Board-approved fraud risk policy with the natural-justice steps: a detailed show-cause notice, at least 21 days to reply, and a reasoned order?",
+      fix: "Write the natural-justice steps into the policy: what the notice must set out, the 21-day reply window, how replies are examined, and the reasoned order." },
+    { id: "b2", area: "Governance", para: "2.1.3.1", q: "Does the Special Committee of the Board for frauds have at least three members, including a whole-time director and two independent or non-executive directors, chaired by one of them?",
+      fix: "Reconstitute the SCBMF: at least three members, a whole-time director plus at least two independent or non-executive directors, chaired by an independent or non-executive director." },
+    { id: "b3", area: "Early warning", para: "3.1.2–3.1.3", q: "Does the Risk Management Committee of the Board oversee early warning and approve the indicators?", fix: "Put early-warning oversight and approval of the indicator list with the Risk Management Committee of the Board." },
+    { id: "b4", area: "Early warning", para: "3.1.3", q: "Are alerts examined within a set turnaround time, preferably 30 days or less?", fix: "Set a turnaround time of 30 days or less for every alert, and track breaches." },
+    { id: "b5", area: "Early warning", para: "3.1.5", q: "Is the early-warning framework validated?", fix: "Agree how and how often the framework is validated, by whom, and keep the evidence." },
+    { id: "b6", area: "Early warning", para: "3.2", q: "Is it built into the Core Banking Solution and other operational systems?", fix: "Feed indicators straight from the Core Banking Solution and other systems, not from manual extracts." },
+    { id: "b7", area: "Early warning", para: "3.3.1–3.3.2", q: "For loans, do you use numbers and qualitative signals, with a dedicated Data Analytics and Market Intelligence Unit?",
+      fix: "Cover quantitative and qualitative indicators for loans, run by a dedicated Data Analytics and Market Intelligence Unit." },
+    { id: "b8", area: "Early warning", para: "3.4", q: "Are digital and other non-loan transactions monitored in real time?", fix: "Monitor digital and other non-credit transactions in real time; any lag must not weaken detection." },
+    { id: "b9", area: "Red-flagged accounts", para: "3.3.3", q: "Is every early-warning alert assessed for red-flagging, with a fraud-angle investigation when flagged?", fix: "Add a red-flag decision to every alert, and start a fraud-angle investigation for each red-flagged account." },
+    { id: "b10", area: "Red-flagged accounts", para: "3.3.4", q: "Are red-flagged accounts with exposure of ₹3 crore or more reported to the RBI (CRILC) within 7 days?", fix: "Report red-flagged accounts of ₹3 crore or more to the RBI through CRILC within 7 days of flagging." },
+    { id: "b11", area: "Red-flagged accounts", para: "4.1.5", q: "Is each red flag resolved (fraud, or flag removed) within 180 days of CRILC reporting, with older cases taken to the SCBMF?",
+      fix: "Track every red flag against the 180-day limit; take overdue cases to the SCBMF with reasons." },
+    { id: "b12", area: "Red-flagged accounts", para: "4.1.6–4.1.7", q: "Are group companies with common promoters examined too, and accounts red-flagged immediately when police or agencies start their own investigation?",
+      fix: "Extend each fraud examination to group companies with common promoters or whole-time directors, and red-flag at once when an agency opens its own investigation." },
+    { id: "b13", area: "Investigation & reporting", para: "4.1.2", q: "Do loan agreements let you order an audit, and can you decide from your own records if the audit is delayed?", fix: "Add a lender-initiated audit clause to loan agreements and document how you decide when an audit is inconclusive or delayed." },
+    { id: "b14", area: "Investigation & reporting", para: "5.1", q: "Are frauds reported immediately to the right agency: police, plus SFIO (private and foreign banks, ₹1 crore+) or CBI (public-sector banks, ₹6 crore+)?",
+      fix: "Map every amount band to its agency (police, SFIO or CBI) and report immediately." },
+    { id: "b15", area: "Investigation & reporting", para: "6.3.1", q: "Are fraud reports (FMR) filed with the RBI within 14 days of classification?", fix: "Track every classification date and file the FMR within 14 days." },
+    { id: "b16", area: "Investigation & reporting", para: "6.2", q: "Do credit and fraud teams use the RBI's Central Fraud Registry in their decisions?", fix: "Build a Central Fraud Registry check into onboarding and credit decisions." }];
+  var reg = "nbfc", Q = QN, ans = {}, layer = "upper";
+  function needed(q) { return !(reg === "nbfc" && q.ews && layer === "base"); }
   function drawQs() {
     var h = "", area = "";
     Q.forEach(function (q, i) {
@@ -48,7 +71,7 @@
   var S1 = null;
   function score() {
     var qs = Q.filter(needed), done = qs.filter(function (q) { return q.id in ans; }), pts = done.reduce(function (s, q) { return s + ans[q.id]; }, 0);
-    $("#frm-ews-note").textContent = layer === "base" ? "· good practice for Base Layer, not required (3.1.1)" : "· required for Upper and Middle Layer";
+    if ($("#frm-ews-note")) $("#frm-ews-note").textContent = reg === "bank" ? "" : layer === "base" ? "· good practice for Base Layer, not required (3.1.1)" : "· required for Upper and Middle Layer";
     all("#frm-qs fieldset").forEach(function (f) { var q = Q.filter(function (x) { return x.id === f.dataset.q; })[0]; f.classList.toggle("frm-opt", !needed(q)); });
     $("#frm-left").textContent = done.length + " of " + qs.length + " answered";
     if (done.length < qs.length) { $("#frm-s1").hidden = true; S1 = null; return; }
@@ -64,7 +87,7 @@
     if (talkBox) talkBox.akRefresh();
   }
   all("#frm-layer .roi-c").forEach(function (b) { b.addEventListener("click", function () { layer = b.dataset.l; all("#frm-layer .roi-c").forEach(function (x) { x.setAttribute("aria-checked", String(x === b)); }); touch(); score(); }); });
-  $("#frm-sample").addEventListener("click", function () { Q.forEach(function (q, i) { ans[q.id] = [2, 2, 1, 2, 2, 2, 1, 1, 0, 1, 2, 0, 2, 1, 2, 2, 1][i]; }); touch(); drawQs(); $("#frm-s1").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  $("#frm-sample").addEventListener("click", function () { var v = reg === "bank" ? [2, 2, 2, 1, 1, 2, 1, 2, 2, 1, 0, 1, 2, 2, 2, 1] : [2, 2, 1, 2, 2, 2, 1, 1, 0, 1, 2, 0, 2, 1, 2, 2, 1]; Q.forEach(function (q, i) { ans[q.id] = v[i]; }); touch(); drawQs(); $("#frm-s1").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
 
   /* ================= step 2 · indicator designer on an illustrative NBFC book ================= */
   var N = 8000, MONTHS = 12, AVG = 250000;  // loans, months watched, average loan (₹)
@@ -150,7 +173,7 @@
     $("#frm-k-lead").textContent = R2.lead ? R2.lead.toFixed(1) + " months" : "–"; $("#frm-k-lead-em").textContent = "average warning before the loss";
     $("#frm-k-alerts").textContent = num(R2.alertsM) + " a month"; $("#frm-k-alerts-em").textContent = "team can investigate " + num(R2.cap); $("#frm-k-alerts-em").className = R2.alertsM > R2.cap ? "down" : "up";
     $("#frm-k-prec").textContent = R2.perAlert ? "1 in " + Math.max(1, Math.round(R2.perAlert)) : "–"; $("#frm-k-prec-em").textContent = "alerts is real fraud";
-    $("#frm-cover").innerHTML = [[R2.quant && R2.qual, "3.3 · loans: numbers and qualitative signals"], [R2.dig, "3.4 · digital and mule-account monitoring"], [R2.alertsM <= R2.cap, "3.2 · alerts acted on promptly (within team capacity)"]]
+    $("#frm-cover").innerHTML = [[R2.quant && R2.qual, "3.3 · loans: numbers and qualitative signals"], [R2.dig, "3.4 · digital and mule-account monitoring"], [R2.alertsM <= R2.cap, reg === "bank" ? "3.1.3 · alerts examined within 30 days (monthly capacity covers them)" : "3.2 · alerts acted on promptly (within team capacity)"]]
       .map(function (c) { return '<span class="mc-chip ' + (c[0] ? "ok" : "no") + '">' + (c[0] ? "✓ " : "✕ ") + c[1] + "</span>"; }).join("");
     var worst = R2.types.slice().sort(function (a, b) { return a.c / a.n - b.c / b.n; })[0];
     $("#frm-story2").textContent = "Your indicators flag " + num(R2.alertsM) + " loans a month and your team can investigate " + num(R2.cap) + ". They catch " + pct(R2.share) + " of fraud cases before the loss, with " +
@@ -175,32 +198,51 @@
   var D = function (s) { return s ? new Date(s + "T00:00:00") : null; }, add = function (d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; },
     fmt = function (d) { return d ? d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "–"; }, iso = function (d) { return d.toISOString().slice(0, 10); },
     diff = function (a, b) { return Math.round((b - a) / 864e5); };
-  (function () { var t = new Date(); $("#frm-d-detect").value = iso(add(t, -40)); $("#frm-d-notice").value = iso(add(t, -30)); $("#frm-d-order").value = iso(add(t, -5)); })();
+  (function () { var t = new Date(); $("#frm-d-detect").value = iso(add(t, -40)); $("#frm-d-notice").value = iso(add(t, -30)); $("#frm-d-order").value = iso(add(t, -5)); $("#frm-d-rfa").value = iso(add(t, -50)); })();
   function draw3() {
     var det = D($("#frm-d-detect").value), not = D($("#frm-d-notice").value), ord = D($("#frm-d-order").value), lea = D($("#frm-d-lea").value), fmr = D($("#frm-d-fmr").value), today = new Date(new Date().toDateString()), rows = [];
     var st = function (ok, txt) { return '<span class="mr-pill ' + (ok === true ? "ready" : ok === false ? "gap" : "partly") + '">' + txt + "</span>"; };
-    rows.push(["7.4.2", "Fraud comes to light (date of detection)", fmt(det), st(null, "Recorded"), "The day it surfaced in the branch, audit or department, not the day it was approved."]);
+    var B = reg === "bank", P = B ? { det: "8.4.2", scn: "2.1.1.2", ord: "2.1.1.4 · 8.4.3", lea: "5.1", fmr: "6.3.1" } : { det: "7.4.2", scn: "2.1.2", ord: "2.1.4 · 7.4.3", lea: "5.1", fmr: "6.2.1" };
+    var amt = +$("#frm-amt").value || 0, own = $("#frm-own").value, rfa = D($("#frm-d-rfa").value);
+    if (B && rfa) {
+      rows.push(["3.3.3", "Account red-flagged", fmt(rfa), st(null, "Fraud-angle investigation starts"), "Early-warning signals raised a suspicion of fraud."]);
+      if (amt >= 3) rows.push(["3.3.4", "Report the red flag to the RBI (CRILC)", "By " + fmt(add(rfa, 7)), st(today <= add(rfa, 7) ? null : (ord ? true : false), today <= add(rfa, 7) ? diff(today, add(rfa, 7)) + " days left" : "Window passed: check it was filed"), "Exposure of ₹3 crore or more: within 7 days of red-flagging."]);
+      var lim = add(rfa, 7 + 180);
+      rows.push(["4.1.5", "Decide: fraud, or remove the red flag", "By about " + fmt(lim), ord ? st(ord <= lim, ord <= lim ? "Decided in time" : "Past 180 days: to the SCBMF with reasons") : st(today <= lim ? null : false, today <= lim ? diff(today, lim) + " days left" : "Overdue: to the SCBMF"), "Normally within 180 days of CRILC reporting."]);
+    }
+    rows.push([P.det, "Fraud comes to light (date of detection)", fmt(det), st(null, "Recorded"), "The day it surfaced in the branch, audit or department, not the day it was approved."]);
     if (not) {
       var replyEnd = add(not, 21);
-      rows.push(["2.1.2", "Show-cause notice issued", fmt(not), st(det && not >= det ? true : null, det && not >= det ? diff(det, not) + " days after detection" : "Check the date"), "Detailed notice to the people and entities under examination."]);
-      rows.push(["2.1.2", "Reply window ends (at least 21 days)", fmt(replyEnd), st(today >= replyEnd ? true : null, today >= replyEnd ? "Window closed" : diff(today, replyEnd) + " days left"), "No classification before this date."]);
-      if (ord) rows.push(["2.1.4 · 7.4.3", "Reasoned order: fraud classified", fmt(ord), st(ord >= replyEnd, ord >= replyEnd ? "After the reply window" : "Too early: before the 21-day window ended"), "Date of classification = competent-authority approval and reasoned order."]);
+      rows.push([P.scn, "Show-cause notice issued", fmt(not), st(det && not >= det ? true : null, det && not >= det ? diff(det, not) + " days after detection" : "Check the date"), "Detailed notice to the people and entities under examination."]);
+      rows.push([P.scn, "Reply window ends (at least 21 days)", fmt(replyEnd), st(today >= replyEnd ? true : null, today >= replyEnd ? "Window closed" : diff(today, replyEnd) + " days left"), "No classification before this date."]);
+      if (ord) rows.push([P.ord, "Reasoned order: fraud classified", fmt(ord), st(ord >= replyEnd, ord >= replyEnd ? "After the reply window" : "Too early: before the 21-day window ended"), "Date of classification = competent-authority approval and reasoned order."]);
     }
     if (ord) {
-      rows.push(["5.1", "Report to the police", lea ? fmt(lea) : "Immediately", lea ? st(diff(ord, lea) <= 2, diff(ord, lea) <= 2 ? "Done promptly" : diff(ord, lea) + " days after classification") : st(null, "Due now"), "No amount threshold; through the nodal officer (5.2)."]);
+      rows.push(["5.1", "Report to the police", lea ? fmt(lea) : "Immediately", lea ? st(diff(ord, lea) <= 2, diff(ord, lea) <= 2 ? "Done promptly" : diff(ord, lea) + " days after classification") : st(null, "Due now"), B ? (own === "psb" ? (amt >= 6 ? "₹6 crore or more at a public-sector bank: report to the CBI." : "Below ₹6 crore at a public-sector bank: report to State/UT police.") : (amt >= 1 ? "₹1 crore or more at a private or foreign bank: report to the police and also to the SFIO." : "Below ₹1 crore at a private or foreign bank: report to State/UT police.")) : "No amount threshold; through the nodal officer (5.2)."]);
       var due = add(ord, 14);
-      rows.push(["6.2.1", "Fraud report (FMR) to the RBI", fmr ? fmt(fmr) : "Due by " + fmt(due), fmr ? st(fmr <= due, fmr <= due ? "Within 14 days" : diff(due, fmr) + " days late") : st(today <= due ? null : false, today <= due ? diff(today, due) + " days left" : diff(due, today) + " days overdue"), "Immediately, and no later than 14 days from classification; staff accountability for delays (6.2.4)."]);
-      rows.push(["4.3", "Staff accountability examined", "Time-bound", st(null, "Per internal policy"), "Very senior executives: examined by the Audit Committee."]);
+      rows.push([P.fmr, "Fraud report (FMR) to the RBI", fmr ? fmt(fmr) : "Due by " + fmt(due), fmr ? st(fmr <= due, fmr <= due ? "Within 14 days" : diff(due, fmr) + " days late") : st(today <= due ? null : false, today <= due ? diff(today, due) + " days left" : diff(due, today) + " days overdue"), B ? "Immediately, and no later than 14 days from classification. The FMR feeds the RBI's Central Fraud Registry (6.2)." : "Immediately, and no later than 14 days from classification; staff accountability for delays (6.2.4)."]);
+      if (!B) rows.push(["4.3", "Staff accountability examined", "Time-bound", st(null, "Per internal policy"), "Very senior executives: examined by the Audit Committee."]);
       rows.push(["4.4", "Fraudsters barred from new credit", "5 years", st(null, "From full repayment"), "Applies across RBI-regulated lenders, from repayment or settlement."]);
     }
     $("#frm-tl").innerHTML = rows.map(function (r) { return '<li><span class="mono frm-para">' + r[0] + '</span><div><b>' + r[1] + '</b><span class="frm-date">' + r[2] + "</span> " + r[4 - 1] + '<p class="an-sub">' + esc(r[4]) + "</p></div></li>"; }).join("");
   }
   all(".frm-d").forEach(function (i) { i.addEventListener("change", function () { touch(); draw3(); }); });
 
+  /* ================= NBFC / Bank switch ================= */
+  function setReg(v) {
+    reg = v; Q = v === "bank" ? QB : QN; ans = {}; touch();
+    all("#frm-reg .roi-c").forEach(function (x) { x.setAttribute("aria-checked", String(x.dataset.r === v)); });
+    $("#frm-layer-row").hidden = v === "bank"; all(".frm-bank").forEach(function (e) { e.hidden = v !== "bank"; }); all(".frm-nbfc").forEach(function (e) { e.hidden = v === "bank"; });
+    $("#frm-src-name").textContent = v === "bank" ? "Commercial Banks (incl. RRBs) and AIFIs" : "NBFCs (incl. Housing Finance Companies)";
+    $("#frm-src").href = "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=" + (v === "bank" ? "12702" : "12704");
+    drawQs(); draw2(); draw3();
+  }
+  all("#frm-reg .roi-c").forEach(function (b) { b.addEventListener("click", function () { setReg(b.dataset.r); }); });
+
   /* ================= AI note + Talk to Ajay ================= */
   var talkBox = null;
   function facts() {
-    var f = { regulation: "RBI Master Directions on Fraud Risk Management in NBFCs, 15 July 2024", layer: layer };
+    var f = { regulation: reg === "bank" ? "RBI Master Directions on Fraud Risk Management in Commercial Banks (incl. RRBs) and AIFIs, 15 July 2024" : "RBI Master Directions on Fraud Risk Management in NBFCs, 15 July 2024", lender: reg, layer: reg === "nbfc" ? layer : "n/a" };
     if (S1) { f.readiness_score_pct = S1.pct; f.readiness_band = S1.band; f.gaps = S1.gaps.slice(0, 6); }
     if (R2) { f.sample_book = N + " illustrative NBFC loans watched for 12 months"; f.indicators_on = IND.filter(function (x) { return on[x.id]; }).map(function (x) { return x.name + (x.bool ? "" : " " + thr[x.id]) + " (" + x.para + ")"; });
       f.fraud_caught_before_loss_pct = Math.round(R2.share * 100); f.average_warning_months = Math.round(R2.lead * 10) / 10; f.alerts_per_month = Math.round(R2.alertsM); f.team_capacity_per_month = R2.cap;
@@ -208,7 +250,7 @@
     return f;
   }
   function lines() {
-    var l = ["Fraud Early Warning Builder (RBI NBFC fraud risk directions, 15 Jul 2024) · " + ({ upper: "Upper Layer", middle: "Middle Layer", base: "Base Layer, ₹500 crore+" })[layer]];
+    var l = ["Fraud Early Warning Builder (RBI fraud risk directions, 15 Jul 2024) · " + (reg === "bank" ? "Commercial bank" : "NBFC, " + ({ upper: "Upper Layer", middle: "Middle Layer", base: "Base Layer, ₹500 crore+" })[layer])];
     if (S1) l.push("Readiness: " + S1.pct + "% (" + S1.band + ")" + (S1.gaps.length ? " · first gap: " + S1.gaps[0].split(":")[0] : ""));
     if (R2) l.push("Indicators: " + pct(R2.share) + " of fraud caught before the loss, " + (R2.lead ? R2.lead.toFixed(1) : 0) + " months' warning, " + num(R2.alertsM) + " alerts a month vs capacity " + num(R2.cap));
     return l;
