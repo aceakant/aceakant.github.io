@@ -310,7 +310,11 @@ def build():
             f'<script>location.replace("/{target}.html" + location.search + location.hash)</script>'
             f'<meta http-equiv="refresh" content="0;url=/{target}.html"></head><body><a href="/{target}.html">Continue</a></body></html>', encoding="utf-8")
 
-    # old addresses keep working
+    # old addresses keep working (award pages were renamed to award-<mon>-<year>.html on 2 Dec 2026)
+    for aw in leadership.get("awards") or []:
+        for old in aw.get("old_pages") or []:
+            (OUT / old).write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={aw['page']}">'
+                                   f'<link rel="canonical" href="{aw['page']}"><a href="{aw['page']}">Continue</a>')
     for old, new in (("profile.html", "portfolio.html"), ("leadership.html", "portfolio.html"), ("lab.html", "fraud-lab.html"),
                      *([] if leadership.get("show_page", True) else [("leadership-approach.html", "portfolio.html")])):
         (OUT / old).write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={new}">'

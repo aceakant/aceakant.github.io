@@ -254,7 +254,8 @@ pillars:
 # Awards: each one gets its own page (award-<year>.html is the newest) and a featured card on Home and Portfolio.
 # Newest first. Only facts printed on the trophy or already on this site go here.
 awards:
-  - page: "award-2026-nbfc100.html"
+  - page: "award-nov-2026.html"
+    old_pages: ["award-2026-nbfc100.html"]
     year: 2026
     title: "Leader of Excellence: Retail Finance Risk Analytics Insight"
     short: "Leader of Excellence"
@@ -286,13 +287,15 @@ awards:
         alt: "The framed Leader of Excellence certificate awarded to Ajay Kant"
       - src: "static/img/awards/nbfc100-2026-wall.jpg"
         alt: "The framed NBFC100 Leader of Excellence certificate"
-  - page: "award-2026.html"
+  - page: "award-jul-2026.html"
+    old_pages: ["award-2026.html"]
     year: 2026
+    when: "23 July 2026"
     title: "Analytics Thought Leader of the Year"
     short: "Analytics Thought Leader of the Year"
     event: "7th Edition Bharat Gen AI & Analytics Summit and Awards 2026"
     by: "The Brainalytics"
-    summary: "Ajay Kant is named Analytics Thought Leader of the Year at the 7th Edition Bharat Gen AI & Analytics Summit and Awards 2026, presented by The Brainalytics."
+    summary: "On 23 July 2026, Ajay Kant was named Analytics Thought Leader of the Year at the 7th Edition Bharat Gen AI & Analytics Summit and Awards 2026, presented by The Brainalytics."
     story:
       - "Humbled to be named Analytics Thought Leader of the Year at the 7th edition of the Bharat Gen AI & Analytics Summit and Awards 2026, presented by The Brainalytics."
       - "Recognition carries one name. The work never does. This belongs to the teams I have had the privilege to build and lead: analysts, data scientists and engineers who turned raw data into early warnings, and who held themselves to the standard that a number is only worth producing if someone can act on it."
