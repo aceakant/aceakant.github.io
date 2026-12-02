@@ -155,7 +155,7 @@ def build():
     SEAT_ORDER = {"AI": 0, "Analytics": 1, "Data": 2, "Risk": 3, "Regulatory": 4}
     by_seat = lambda x: SEAT_ORDER.get(x.get("seat"), 9)
     labs["labs"] = sorted(labs["labs"], key=by_seat)
-    leadership["cxo_roles"] = sorted(leadership.get("cxo_roles") or [], key=by_seat)
+    leadership["cxo_roles"] = leadership.get("cxo_roles") or []  # kept in file order: CEO, Risk, AI, Data & Analytics
     topics = yaml.safe_load((ROOT / "content" / "topics.yaml").read_text())["topics"]
     upcoming = next((t["title"] for t in topics if t.get("status") == "pending"), None)
 

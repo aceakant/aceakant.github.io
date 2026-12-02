@@ -63,7 +63,7 @@ h2{font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:#0B7470;m
   <section>
     <h2>Four leadership seats</h2>
     <ul class="cases">
-      {% for r in leadership.cxo_roles %}<li><b>{{ r.title }}</b><span>{{ r.proof[:2] | join(" · ") }}</span></li>{% endfor %}
+      {% for r in leadership.cxo_roles %}<li><b>{{ r.title }}</b><span>{{ r.line }}</span></li>{% endfor %}
     </ul>
   </section>
   <section>

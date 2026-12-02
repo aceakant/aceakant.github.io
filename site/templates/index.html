@@ -38,15 +38,16 @@
 </section>
 
 <section class="wrap">
-  <h2 class="sec">Four leadership seats, one track record</h2>
-  <p class="muted">The work behind each C-level agenda, with results you can check.</p>
+  <h2 class="sec">Four leadership seats: what each one owns</h2>
+  <p class="muted">The top five responsibilities of each C-level role in a bank.</p>
   <div class="cxo-grid">
     {% for r in leadership.cxo_roles %}
     <div class="cxo reveal">
       <span class="mono seat">{{ r.seat }}</span>
       <h3>{{ r.title }}</h3>
       <p class="line">{{ r.line }}</p>
-      <ul>{% for x in r.proof %}<li>{{ x }}</li>{% endfor %}</ul>
+      <ol class="duties">{% for x in r.duties %}<li><b>{{ x.t }}</b><span>{{ x.d }}</span></li>{% endfor %}</ol>
+      {% if r.watches %}<p class="watches"><span class="mono">Watches</span> {{ r.watches | join(" · ") }}</p>{% endif %}
     </div>
     {% endfor %}
   </div>

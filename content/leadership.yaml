@@ -171,24 +171,69 @@ earlier:
     period: "May 2014 – May 2016"
     note: "$10M annual fraud-loss reduction from analytics on ~8 billion transactions; +30% detection KPIs."
 
-# Four leadership seats: the work Ajay has done that each C-level role needs (evidence, not titles held)
+# Four leadership seats: the top five responsibilities of each C-level role in a bank.
+# Old version (Ajay's proof per role) is backed up in content/backups/cxo_roles_2026-12-02.yaml
 cxo_roles:
+  - seat: "CEO"
+    title: "Chief Executive Officer"
+    line: "Runs the whole bank: sets where it's going, who leads it, and how it behaves along the way."
+    duties:
+      - t: "Sets and delivers strategy"
+        d: "Agrees the plan with the board and turns it into results."
+      - t: "Manages the whole business"
+        d: "Accountable for how every part of the bank is run and conducted."
+      - t: "Allocates capital and drives performance"
+        d: "Puts money where returns are best, within the risk appetite set with the CRO and CFO."
+      - t: "Sets culture and conduct"
+        d: "Tone from the top on customers, risk and ethics."
+      - t: "Builds the team and leads stakeholders"
+        d: "Picks the executive team and faces the board, regulators, investors and customers."
+    watches: ["Return on equity", "Cost-to-income ratio", "CET1", "Customer outcomes", "Shareholder returns"]
   - seat: "Risk"
-    title: "Chief Risk Officer agenda"
-    line: "Fraud, credit and portfolio risk, run with governance the board and regulator trust."
-    proof: ["Three risk functions built from zero", "Second line of defence at JPMorgan Chase", "Weekly KRI reviews with CEO and CRO; RBI audits", "Risk exposure down 20% at Axis Bank"]
+    title: "Chief Risk Officer"
+    line: "Decides how much risk the bank can take, keeps it within that line, and tells the board when it isn't."
+    duties:
+      - t: "Sets and polices risk appetite"
+        d: "Turns the board's appetite into limits and challenges plans that break them."
+      - t: "Identifies, measures and monitors all principal risks"
+        d: "Runs enterprise risk management (ERM) and tracks key risk indicators (KRIs) across credit, market, liquidity, operational and model risk."
+      - t: "Provides independent challenge"
+        d: "Second line of defence: questions and can veto risky decisions."
+      - t: "Protects capital and liquidity"
+        d: "Owns ICAAP and the stress tests that show the bank can survive shocks."
+      - t: "Reports risk to the board and regulator"
+        d: "One honest picture of the bank's risk profile, delivered upward."
+    watches: ["CET1", "LCR / NSFR", "Cost of risk", "Stage 2/3 loans", "Operational losses"]
   - seat: "AI"
-    title: "Chief AI Officer agenda"
-    line: "Generative AI and machine learning in live risk decisions, with controls built in."
-    proof: ["Gemini analytics agent on Google Cloud", "AI document checks: hours to minutes", "ML fraud detection with EY and BCG; in-house early warning", "DPDP Act controls and human review on every AI use"]
-  - seat: "Analytics"
-    title: "Chief Analytics Officer agenda"
-    line: "Analytics that changes business numbers, not just reports."
-    proof: ["$10M a year less fraud loss (Westpac)", "Acquisition 25% more efficient (Axis Bank)", "Approvals up 12% with 27% less manual work (Dhani)", "Cross-sell revenue up 18% (Westpac)"]
-  - seat: "Data"
-    title: "Chief Data Officer agenda"
-    line: "New data sources, platforms and governance that make every decision sharper."
-    proof: ["8 alternate-data sources into production (Axis Bank)", "Data Centre of Excellence with governance", "Data-mart and BI layer built at L&T Finance", "BCBS 239-aligned reporting; CI/CD on Google Cloud"]
+    title: "Chief AI Officer"
+    line: "Turns AI from scattered pilots into safe, measurable value across the bank."
+    duties:
+      - t: "Sets AI strategy and picks what pays"
+        d: "Chooses use cases by business value, scales winners and stops the rest."
+      - t: "Governs every model and agent"
+        d: "One AI register, approval rules and regulatory readiness."
+      - t: "Deploys AI safely"
+        d: "Monitors live AI and agents, with human checkpoints and a fast off-switch."
+      - t: "Builds one shared AI platform"
+        d: "Common tools and standards so teams reuse instead of duplicating."
+      - t: "Drives adoption and accountability"
+        d: "Upskills staff and makes each business head own the AI in their area."
+    watches: ["AI ROI per use case", "Pilot-to-production rate", "AI incidents", "Staff adoption"]
+  - seat: "Data & Analytics"
+    title: "Chief Data and Analytics Officer"
+    line: "Makes the bank's data trusted, then turns it into decisions that move revenue, losses and cost."
+    duties:
+      - t: "Sets data and analytics strategy by value"
+        d: "Treats data as an enterprise asset and works on what moves the P&L."
+      - t: "Governs data ownership"
+        d: "Named owners and stewards for critical data, down to source systems."
+      - t: "Assures data quality and lineage"
+        d: "Proves risk data is accurate, complete, timely and traceable (BCBS 239)."
+      - t: "Builds and owns decision models"
+        d: "Credit, fraud, pricing and customer models through their full lifecycle, with model risk validating independently."
+      - t: "Puts trusted data and insight to work"
+        d: "One governed source for regulatory reports, AI and frontline decisions."
+    watches: ["Data-quality score", "Lineage coverage", "Model performance", "Value delivered", "Report errors"]
 
 # How Ajay leads risk: the four pillars on the Leadership page (each backed by a real result)
 pillars:
