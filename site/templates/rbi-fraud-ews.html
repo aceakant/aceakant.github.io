@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Fraud Early Warning Builder · {{ site.author }}{% endblock %}
+{% block description %}Check an NBFC's fraud early-warning set-up against the RBI's 2024 Master Directions, test warning indicators on a sample loan book, and work out a fraud case's deadlines from detection to the RBI report.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench.html">Workbench</a> · Fraud Early Warning Builder</p>
+  <h1>Would your fraud early warning pass an RBI inspection?</h1>
+  <p class="lede">The RBI's Master Directions on Fraud Risk Management for NBFCs (15 July 2024) ask every Upper and Middle Layer NBFC to run an early-warning system and to choose its own warning indicators. Check your set-up against the direction, test indicators on a sample loan book, and see every deadline from the day a fraud comes to light to the report to the RBI.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Fraud Early Warning Builder: check an NBFC's early-warning set-up against the RBI's 2024 fraud risk directions" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step">
+    <p class="mono cs-k">Step 1 · Readiness check · about 3 minutes</p>
+    <h2>How close is your set-up to the direction?</h2>
+    <div class="cs-row">
+      <span class="mono cs-k">Your NBFC</span>
+      <div class="roi-cur" role="radiogroup" aria-label="NBFC layer" id="frm-layer">
+        <button type="button" class="roi-c" role="radio" data-l="upper" aria-checked="true">Upper Layer</button>
+        <button type="button" class="roi-c" role="radio" data-l="middle" aria-checked="false">Middle Layer</button>
+        <button type="button" class="roi-c" role="radio" data-l="base" aria-checked="false">Base Layer, ₹500 crore+</button>
+      </div>
+    </div>
+    <p class="an-sub">Each question cites the paragraph of the direction it comes from. <button type="button" class="btn small ghost" id="frm-sample">Fill in a sample NBFC</button></p>
+    <div id="frm-qs"></div>
+    <p class="mono an-sub" id="frm-left"></p>
+    <div id="frm-s1" class="frm-s1" hidden aria-live="polite"></div>
+  </div>
+
+  <div class="an-step">
+    <p class="mono cs-k">Step 2 · Choose your warning indicators (paras 3.3 and 3.4)</p>
+    <h2>Which signals catch fraud before the loss?</h2>
+    <p class="an-sub">The direction leaves the choice of indicators to each NBFC. Switch indicators on, set their thresholds and see what they would have caught on an illustrative book of 8,000 retail loans watched for 12 months.</p>
+    <div class="fat-top frm-top">
+      <div class="cs-controls">
+        <span class="mono cs-k">Your investigation team</span>
+        <label class="roi-sl"><span class="roi-top"><span>Investigators</span><b id="frm-inv-v">3</b></span><input type="range" id="frm-inv" min="1" max="15" step="1" value="3"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Alerts each can investigate in a month</span><b id="frm-per-v">40</b></span><input type="range" id="frm-per" min="10" max="120" step="5" value="40"></label>
+        <span class="mono cs-k">What the direction asks for</span>
+        <div class="mc-chips" id="frm-cover"></div>
+      </div>
+      <div class="fat-rules"><span class="mono cs-k">Raise an alert when…</span><div id="frm-inds"></div></div>
+    </div>
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div><b id="frm-k-caught"></b><span>of fraud caught before the loss</span><em id="frm-k-caught-em"></em></div>
+      <div><b id="frm-k-lead"></b><span>of warning</span><em id="frm-k-lead-em"></em></div>
+      <div><b id="frm-k-alerts"></b><span>new alerts</span><em id="frm-k-alerts-em"></em></div>
+      <div><b id="frm-k-prec"></b><span>is the hit rate</span><em id="frm-k-prec-em"></em></div>
+    </div>
+    <p class="cs-story" id="frm-story2"></p>
+    <div class="cs-charts">
+      <figure class="cs-fig"><figcaption><b>New alerts each month against your team</b><span>Red months overflow the team, so some alerts wait and the warning comes too late.</span></figcaption><div id="frm-chart"></div></figure>
+      <figure class="cs-fig"><figcaption><b>Which fraud gets caught</b><span>Caught means flagged before the month the loss lands.</span></figcaption><div class="cs-table-wrap"><table class="cs-table" id="frm-types"></table></div></figure>
+    </div>
+    <div class="cs-table-wrap"><table class="cs-table" id="frm-indt"></table></div>
+  </div>
+
+  <div class="an-step">
+    <p class="mono cs-k">Step 3 · From red flag to RBI report</p>
+    <h2>Every deadline in one fraud case</h2>
+    <p class="an-sub">Enter the dates of a case (sample dates are filled in) and see what is due, what is on time and what is late under the direction.</p>
+    <div class="frm-dates">
+      <label>Fraud came to light<input type="date" class="frm-d" id="frm-d-detect"></label>
+      <label>Show-cause notice issued<input type="date" class="frm-d" id="frm-d-notice"></label>
+      <label>Reasoned order / classified as fraud<input type="date" class="frm-d" id="frm-d-order"></label>
+      <label>Reported to police (optional)<input type="date" class="frm-d" id="frm-d-lea"></label>
+      <label>FMR filed with the RBI (optional)<input type="date" class="frm-d" id="frm-d-fmr"></label>
+    </div>
+    <ol class="frm-tl" id="frm-tl" aria-live="polite"></ol>
+    <p class="an-sub">Selling a loan to another lender or an ARC? Finish the fraud-angle check first, and report any fraud to the RBI before the sale (7.2).</p>
+  </div>
+
+  <div id="frm-note"></div>
+  <div id="frm-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out, and the source</summary>
+    <div class="cs-how-body">
+      <p><b>Source.</b> <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12704" target="_blank" rel="noopener">Master Directions on Fraud Risk Management in Non-Banking Financial Companies (NBFCs) (including Housing Finance Companies)</a>, Reserve Bank of India, 15 July 2024. They apply to Upper and Middle Layer NBFCs and to Base Layer NBFCs with assets of ₹500 crore or more; the early-warning chapter (Chapter III) applies to Upper and Middle Layer NBFCs. Questions and deadlines here paraphrase the direction and cite its paragraphs; always read the direction itself.</p>
+      <p><b>Readiness score.</b> Yes = 2, Partly = 1, No = 0, over the questions that apply to your layer. 85% or more is "Inspection-ready", 60–84% "Mostly there", below 60% "Gaps to close". The gaps list puts missing items before partial ones.</p>
+      <p><b>The sample loan book</b> is made up: 8,000 retail loans averaging ₹2.5 lakh, about 2.6% fraudulent across five patterns (impersonation, forged income documents, diversion of funds, dealer or DSA collusion, disbursal to a mule account), plus genuine borrowers who hit hard times and trip some signals too. Each indicator has a value and the month it would show. A fraud counts as caught when an indicator fires before the month the loss lands. If a month's alerts exceed the team's capacity, only that share is investigated in time.</p>
+      <p><b>Deadlines.</b> At least 21 days to reply to a show-cause notice (2.1.2); a reasoned order before classification (2.1.4); report to the police immediately (5.1); FMR to the RBI immediately and within 14 days of classification (6.2.1); dates of occurrence, detection and classification as defined in 7.4.</p>
+      <p class="an-sub">Not legal or regulatory advice. Built by {{ site.author }} to show how the direction can be put into practice.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

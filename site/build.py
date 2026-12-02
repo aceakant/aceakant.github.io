@@ -241,6 +241,7 @@ def build():
         "early-warning-studio.html": {},
         "portfolio-monte-carlo.html": {},
         "fraud-alert-tuner.html": {},
+        "rbi-fraud-ews.html": {},
         "risk-appetite-builder.html": {},
         "cash-flow-underwriting.html": {},
         **{c["page"]: dict(cp=c, template="copilot.html") for c in yaml.safe_load((ROOT / "content" / "copilots.yaml").read_text())["copilots"]},

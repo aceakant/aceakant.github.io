@@ -3,6 +3,19 @@
 #   status: live = has its own page (url); next = shown as "Coming soon", no link
 #   style:  ai = maker-checker AI tool (teal); lite = free tool with no AI (amber)
 tools:
+  - id: rbi-fraud-ews
+    seat: Regulatory
+    name: Fraud Early Warning Builder
+    badge: FRM
+    style: ai
+    kind: Readiness check · indicator simulator · deadlines
+    status: preview
+    url: rbi-fraud-ews.html
+    cta: Check your set-up
+    blurb: Check an NBFC's fraud early-warning set-up against the RBI's 2024 Master Directions, test warning indicators on a sample loan book, and see every deadline from red flag to RBI report.
+    facts: ["17-point readiness check, para by para", "9 warning indicators on 8,000 sample loans", "Case timeline: 21-day notice, 14-day FMR"]
+    tags: [Compliance, Fraud, India]
+
   - id: fraud-alert-tuner
     added: "2026-11-26"   # first on the site; lists show newest first
     seat: AI
