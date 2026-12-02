@@ -192,9 +192,16 @@
    "item": "portfolio-monte-carlo",
    "style": "launch",
    "post": "urn:li:share:7533441990852681728"
+  },
+  {
+   "n": "13",
+   "date": "2026-12-02",
+   "item": "insight-false-positive-cost",
+   "style": "insight",
+   "post": "urn:li:share:7533808371507007488"
   }
  ],
- "updated": "2026-12-01T17:30+00:00",
+ "updated": "2026-12-02T08:25+00:00",
  "last_7_days": {
   "posts": {
    "l-portfolio-monte-carlo": {
@@ -204,11 +211,6 @@
    "t-risk-appetite-builder": {
     "visit": 2,
     "share": 1,
-    "finish": 1,
-    "start": 1
-   },
-   "8": {
-    "visit": 2,
     "finish": 1,
     "start": 1
    },
@@ -230,9 +232,7 @@
     "visit": 1
    }
   },
-  "share_links": {
-   "survive-recession": 2
-  },
+  "share_links": {},
   "tool_pages": {
    "eu-rulebook-copilot": 3,
    "portfolio-monte-carlo": 2,
@@ -242,21 +242,21 @@
   },
   "game_starts": {
    "real-or-made-up": 3,
-   "survive-recession": 2,
    "sort-it-out": 1,
    "spot-dirty-data": 1,
    "cut-off": 1,
-   "in-order": 1
+   "in-order": 1,
+   "survive-recession": 1
   },
   "game_finishes": {
    "real-or-made-up": 2,
-   "survive-recession": 2,
    "spot-dirty-data": 1,
-   "cut-off": 1
+   "cut-off": 1,
+   "survive-recession": 1
   },
-  "share_clicks": 8,
-  "pages": 83,
-  "from_linkedin": 38
+  "share_clicks": 6,
+  "pages": 77,
+  "from_linkedin": 35
  },
  "last_30_days": {
   "posts": {
@@ -326,28 +326,28 @@
    "fraud-roi": 1
   },
   "game_starts": {
-   "chart-tricks": 4,
    "real-or-made-up": 3,
-   "in-order": 3,
-   "survive-recession": 3,
+   "chart-tricks": 3,
    "spot-dirty-data": 2,
    "scam-or-legit": 2,
-   "correlation": 2,
-   "cut-off": 2,
+   "in-order": 2,
+   "survive-recession": 2,
    "sort-it-out": 1,
-   "safe-to-ship": 1
+   "safe-to-ship": 1,
+   "correlation": 1,
+   "cut-off": 1
   },
   "game_finishes": {
-   "chart-tricks": 3,
-   "survive-recession": 3,
    "real-or-made-up": 2,
    "spot-dirty-data": 2,
-   "correlation": 2,
-   "cut-off": 2,
-   "scam-or-legit": 1
+   "chart-tricks": 2,
+   "survive-recession": 2,
+   "scam-or-legit": 1,
+   "correlation": 1,
+   "cut-off": 1
   },
   "share_clicks": 9,
-  "pages": 234,
+  "pages": 219,
   "from_linkedin": 77
  }
 }

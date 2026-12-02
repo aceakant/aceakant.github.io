@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-01T17:30:37Z",
+  "updated": "2026-12-02T08:25:03Z",
   "since": "2026-11-02",
-  "visitors": 234,
+  "visitors": 236,
   "players": 23,
   "article_reads": 23,
   "countries": 6,
@@ -54,7 +54,7 @@
     },
     {
       "name": "Other sites",
-      "count": 253
+      "count": 257
     }
   ],
   "games": {
@@ -205,7 +205,20 @@
       "last": "2026-11-06"
     },
     "notes": {
-      "notes": 0
+      "since": "2026-12-01",
+      "notes": 1,
+      "numbers": 20,
+      "tools": {
+        "monte-carlo": 1
+      },
+      "seconds": 25,
+      "verdicts": {
+        "confirmed": 8,
+        "corrected": 2,
+        "removed": 0,
+        "added": 0
+      },
+      "last": "2026-12-01"
     }
   }
 }
