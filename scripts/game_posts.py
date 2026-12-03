@@ -158,7 +158,7 @@ def specials(c):
         if x["kind"] == "tool":
             pic = og / f"tool-{x['id']}.jpg"
             pic = pic if pic.exists() else og / "workbench.jpg"
-            live_url, tease_url, where = f"{base}/{x['url']}", f"{base}/workbench.html", "the Workbench"
+            live_url, tease_url, where = f"{base}/{x['url']}", f"{base}/workbench", "the Workbench"
         else:
             pic = og / f"game-{x['id']}.jpg"
             pic = pic if pic.exists() else og / f"lab-{x['lab']}.jpg"

@@ -10,7 +10,7 @@
         {% for c in profile.hero.credentials %}<li>{{ c }}</li>{% endfor %}
       </ul>
       <div class="btns">
-        <a class="btn" href="portfolio.html">See my portfolio</a>
+        <a class="btn" href="portfolio">See my portfolio</a>
         <a class="btn ghost" href="vertexnode">Read {{ site.weekly_name }}{% if week_count %} · {{ week_count }}{% endif %}</a>
       </div>
     </div>
@@ -57,7 +57,7 @@
   <h2 class="sec">Teams built from zero</h2>
   <div class="co-grid">
     {% for c in leadership.companies %}
-    <a class="co-card reveal" href="portfolio.html#{{ c.id }}">
+    <a class="co-card reveal" href="portfolio#{{ c.id }}">
       <div class="co-top">
         <span class="mono">{{ c.period }}</span>
         <span class="team-pill"><b>{{ c.team }}</b> people</span>

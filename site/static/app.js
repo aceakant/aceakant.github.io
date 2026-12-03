@@ -142,7 +142,7 @@
         var msg = score === n ? "Flawless. You think like a fraud analyst. Want the job? 😄" : score >= n - 1 ? "Sharp eye! Fraud teams would be glad to have you." : score > 0 ? "Not bad. Fraud is sneaky, that's why it needs patterns, not hunches." : "Fraud won this time. That's exactly why we build detection models!";
         $("#game-prompt").textContent = "Your result";
         casesEl.innerHTML = '<div class="final"><span class="mono">YOU CAUGHT</span><div class="big">' + score + " / " + n + "</div><p>" + msg + "</p></div>";
-        foot.innerHTML = dots() + '<span class="btns"><button class="btn small ghost" type="button" id="game-again">Play again</button><a class="btn small" href="portfolio.html">See how I do it for real</a></span>';
+        foot.innerHTML = dots() + '<span class="btns"><button class="btn small ghost" type="button" id="game-again">Play again</button><a class="btn small" href="portfolio">See how I do it for real</a></span>';
         if (score === n) confetti();
       }
       if (ev.target.id === "game-again") { round = 0; results = []; render(); }
@@ -386,7 +386,7 @@
         box.appendChild(el("h3", null, j.rank_game ? "You're #" + j.rank_game + " in " + (g.name || "this game") + " this month!" : "Score added. Beat the top 5 to get on the board!"));
         if (j.rank_all) box.appendChild(el("p", "hof-note", "And #" + j.rank_all + " across the whole Playground."));
         if (j.top && j.top.length) box.appendChild(list(j.top, { mine: j.rank_game }));
-        var a = el("a", "hof-link", "See the full Hall of Fame on Pulse →"); a.href = "pulse.html#hall-of-fame"; box.appendChild(a);
+        var a = el("a", "hof-link", "See the full Hall of Fame on Pulse →"); a.href = "pulse#hall-of-fame"; box.appendChild(a);
         if (window.AkShare) {
           var sb = el("div", "share-bar hof-share"), sk = el("span", "mono share-k", "Share my score");
           sb.appendChild(sk);
@@ -422,7 +422,7 @@
     strip.innerHTML = ""; strip.hidden = false;
     var head = el("div", "hof-strip-head");
     head.appendChild(el("span", "mono hof-k", "🏆 This month's top 5"));
-    var a = el("a", null, "Hall of Fame →"); a.href = "pulse.html#hall-of-fame"; head.appendChild(a);
+    var a = el("a", null, "Hall of Fame →"); a.href = "pulse#hall-of-fame"; head.appendChild(a);
     strip.appendChild(head);
     if (top.length) strip.appendChild(list(top)); else strip.appendChild(el("p", "hof-note", "No scores yet this month. Finish a game to take the top spot."));
   }

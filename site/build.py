@@ -324,7 +324,7 @@ def build():
             encoding="utf-8")
 
     # old and friendly addresses: VertexNode now lives at /vertexnode (3 Dec 2026), so updates.html forwards there
-    for alias, target in (("updates", "/vertexnode"), ("playground", "/lab.html")):
+    for alias, target in (("updates", "/vertexnode"), ("playground", "/#playground")):
         (OUT / f"{alias}.html").write_text(
             f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Redirecting…</title><link rel="canonical" href="{target}">'
             f'<script>location.replace("{target}" + location.search + location.hash)</script>'
