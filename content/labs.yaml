@@ -15,12 +15,14 @@ labs:
     launch: "2026-12-07T09:00:00+05:30"
     hook: Eight quick questions about chance and data. Say how sure you are. Being 99% sure and wrong costs a lot.
   - id: chart-tricks
+    added_on: "2026-11-01"   # first on the site (newest-first lists)
     name: Spot the chart trick
     part: chart
     added: November 2026
     new: true
     hook: A chart that makes 2% look like 300%? Find the trick before it fools your boss.
   - id: correlation
+    added_on: "2026-10-01"   # first on the site (newest-first lists)
     name: Guess the correlation
     part: corr
     added: October 2026
@@ -32,12 +34,14 @@ labs:
   color: amber
   games:
   - id: survive-recession
+    added_on: "2026-11-01"   # first on the site (newest-first lists)
     name: Survive the recession
     part: book
     added: November 2026
     new: true
     hook: Build a $100 million loan book. Earn the most, but don't lose money when the recession hits.
   - id: cut-off
+    added_on: "2026-10-01"   # first on the site (newest-first lists)
     name: Run the bank for a day
     part: riskcut
     added: October 2026
@@ -56,12 +60,14 @@ labs:
     launch: "2026-12-14T09:00:00+05:30"
     hook: Five credit cards, one month at a time. Freeze the frauds before they cash out, but don't freeze a good customer.
   - id: scam-or-legit
+    added_on: "2026-11-01"   # first on the site (newest-first lists)
     name: Scam or legit?
     part: phish
     added: November 2026
     new: true
     hook: Six messages land on your phone. Which ones are trying to rob you?
   - id: spot-the-fraud
+    added_on: "2026-10-01"   # first on the site (newest-first lists)
     name: Spot the fraud
     part: spotfraud
     added: October 2026
@@ -73,12 +79,14 @@ labs:
   color: green
   games:
   - id: in-order
+    added_on: "2026-11-01"   # first on the site (newest-first lists)
     name: Put it in order
     part: order
     added: November 2026
     new: true
     hook: Making chai, launching a model, handling an incident. What comes first?
   - id: sort-it-out
+    added_on: "2026-10-01"   # first on the site (newest-first lists)
     name: Sort it out
     part: sort
     added: October 2026
@@ -90,6 +98,7 @@ labs:
   seat: AI
   games:
   - id: real-or-made-up
+    added_on: "2026-11-17"   # first on the site (newest-first lists)
     name: Real or made up?
     part: verdict
     added: November 2026
@@ -128,6 +137,7 @@ labs:
         bad: false
         why: ["Same control, plain wording", "Grounded answers can paraphrase as long as they don't add or drop facts"]
   - id: safe-to-ship
+    added_on: "2026-11-17"   # first on the site (newest-first lists)
     name: Safe to ship?
     part: verdict
     added: November 2026
@@ -171,6 +181,7 @@ labs:
   seat: Data
   games:
   - id: spot-dirty-data
+    added_on: "2026-11-17"   # first on the site (newest-first lists)
     name: Spot the dirty data
     part: verdict
     added: November 2026
@@ -209,6 +220,7 @@ labs:
         bad: true
         why: ["Looks like the same loan loaded twice: a duplicate check fails", "Duplicates inflate the book and the losses", "Could also be a fraud signal worth a look"]
   - id: which-data-predicts
+    added_on: "2026-11-17"   # first on the site (newest-first lists)
     name: Which data predicts?
     part: verdict
     added: November 2026

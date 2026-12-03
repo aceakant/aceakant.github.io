@@ -96,6 +96,9 @@ tools:
     tags: [Credit, Strategy, Stress testing]
 
   - id: portfolio-monte-carlo
+    upgrades:                 # shown on VertexNode's "Latest" feed
+      - date: "2026-12-01"
+        note: Stress scenarios, a live run, capital and risk appetite, and strategy A vs B
     seat: Risk
     name: Portfolio Monte Carlo
     badge: MC

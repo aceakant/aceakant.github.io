@@ -17,8 +17,32 @@
   </div>
 </section>
 
+{% if feed %}
+<section class="wrap feed-sec">
+  <div class="feed-head"><h2>Latest across the site</h2>
+    <div class="filters" role="toolbar" aria-label="Filter the latest" id="feed-f">
+      <button type="button" class="chip" aria-pressed="true" data-f="all">All</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="article">Articles</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="tool">Workbench</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="game">Playground</button>
+    </div></div>
+  <ol class="feed" id="feed">{% for x in feed %}
+    <li data-f="{{ x.f }}"><a href="{{ root }}{{ x.url }}">
+      <span class="feed-k feed-{{ x.f }}">{{ x.kind }}</span>
+      <time class="mono" datetime="{{ x.date }}">{{ x.date.strftime('%-d %b %Y') }}</time>
+      <b>{{ x.title }}</b><span class="feed-n">{{ x.note }}</span></a></li>{% endfor %}
+  </ol>
+  <script>
+  (function(){var b=document.querySelectorAll("#feed-f .chip"),li=document.querySelectorAll("#feed li");
+   b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){y.setAttribute("aria-pressed",String(y===x));});
+     li.forEach(function(l){l.hidden=!(x.dataset.f==="all"||l.dataset.f===x.dataset.f);});});});})();
+  </script>
+</section>
+{% endif %}
+
 {% if articles %}
 <section class="wrap">
+  <h2 class="feed-h2">All {{ site.weekly_name }} articles</h2>
   <div class="filters" role="toolbar" aria-label="Filter by topic">
     <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
     {% for c in categories %}<button type="button" class="chip" aria-pressed="false" data-filter="{{ c }}">{{ c }}</button>{% endfor %}

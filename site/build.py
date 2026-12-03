@@ -226,12 +226,31 @@ def build():
         for p in c["projects"]:
             p["published"] = bool(p.get("detail")) and (p.get("status") == "live" or show_drafts)
 
+    # VertexNode's "Latest across the site": articles, Workbench tools (and upgrades) and Playground games, newest first
+    def _d(v):
+        return datetime.date.fromisoformat(str(v)[:10]) if v else None
+    today = datetime.date.today(); feed = []
+    for a in published:
+        feed.append(dict(kind="Article", f="article", date=_d(a.get("publish_at") or a.get("published_at") or a["date"]), title=a["title"], url=a["url"], note=a.get("category") or "VertexNode"))
+    for t in tools:
+        if t.get("status") != "live":
+            continue
+        feed.append(dict(kind="Workbench tool", f="tool", date=_d(t.get("launch") or t.get("added")), title=t["name"], url=t["url"], note=t["blurb"]))
+        for u in t.get("upgrades") or []:
+            if _d(u["date"]) == _d(t.get("launch") or t.get("added")):
+                continue  # upgraded on launch day: the launch entry is enough
+            feed.append(dict(kind="Workbench upgrade", f="tool", date=_d(u["date"]), title=t["name"] + ", upgraded", url=t["url"], note=u["note"]))
+    for l in labs["labs"]:
+        for g in l["games"]:
+            feed.append(dict(kind="Playground game", f="game", date=_d(g.get("launch") or g.get("added_on")), title=g["name"], url=f"{l['slug']}.html#{g['id']}", note=l["name"] + " · " + g["hook"]))
+    feed = sorted([x for x in feed if x["date"] and x["date"] <= today], key=lambda x: x["date"], reverse=True)
+
     pages = {
         "index.html": dict(latest=published[0] if published else None, game=game, week_count=len(published)),
         "portfolio.html": {},
         **{f"{l['slug']}.html": dict(lab=l, game=game, template="lab.html") for l in labs["labs"]},
         **{f"preview-{l['slug']}.html": dict(lab=l, game=game, template="lab.html", noindex=True) for l in preview_labs},
-        "vertexnode.html": dict(articles=published, categories=categories, week_count=len(published), template="updates.html"),
+        "vertexnode.html": dict(articles=published, categories=categories, week_count=len(published), feed=feed[:12], template="updates.html"),
         "pulse.html": dict(pulse=pulse_view(config, labs, published)),
         "analyst.html": dict(analyst=config.get("analyst") or {},
                              samples=json.loads((ROOT / "site" / "static" / "analyst" / "samples" / "samples.json").read_text())),
