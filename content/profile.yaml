@@ -60,9 +60,9 @@ experience:
   - org: "JPMorgan Chase"
     role: "Senior Analyst, Fraud Risk Strategy"
     star:
-      situation: "US Consumer & Business Banking faced growing fraud exposure across checks, credit and debit cards, wires and electronic money movement (EMM)."
+      situation: "US Consumer & Business Banking faced growing fraud exposure across checks, credit and debit cards, wires and electronic money movement (ACH, real-time payments and Zelle)."
       task: "Build portfolio monitoring that makes the fraud book resilient, with clear roles for the first and second lines of defence, and recover more losses."
-      action: "Built the risk-resilience monitoring framework and the KRI/KPI information matrices for both lines of defence, each indicator with an owner, threshold and escalation path; rebuilt fraud forecasting for the CRO's monthly forum; and redesigned merchant-claims recovery with Visa."
+      action: "Built the risk-resilience monitoring framework and the KRI/KPI information matrices for both lines of defence, each indicator with an owner, threshold and escalation path, which JPMorgan Chase adopted; rebuilt fraud forecasting for the CRO's monthly forum; and redesigned merchant-claims recovery with Visa."
       result: "Fraud early-detection up 20%; $1–1.5M a year in Visa partnership recoveries; digital fraud exposure down 15%."
   - org: "TCS (Westpac engagement)"
     role: "Fraud Analytics"
