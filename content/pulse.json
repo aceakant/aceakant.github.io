@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-02T22:49:27Z",
+  "updated": "2026-12-03T08:25:14Z",
   "since": "2026-11-02",
-  "visitors": 251,
+  "visitors": 270,
   "players": 23,
   "article_reads": 23,
   "countries": 6,
@@ -42,7 +42,7 @@
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 78
+      "count": 79
     },
     {
       "name": "Direct link or bookmark",
@@ -54,7 +54,7 @@
     },
     {
       "name": "Other sites",
-      "count": 273
+      "count": 291
     }
   ],
   "games": {
