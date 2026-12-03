@@ -324,10 +324,16 @@ def build():
             encoding="utf-8")
 
     # old and friendly addresses: VertexNode now lives at /vertexnode (3 Dec 2026), so updates.html forwards there
+    site_author, base_url = config["site"]["author"], config["site"]["base_url"].rstrip("/")
     for alias, target in (("updates", "/vertexnode"), ("playground", "/#playground")):
         (OUT / f"{alias}.html").write_text(
             f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Redirecting…</title><link rel="canonical" href="{target}">'
-            f'<script>location.replace("{target}" + location.search + location.hash)</script>'
+            # LinkedIn reads these before the redirect runs, so a shared /playground or /updates link still gets a proper card
+            + (f'<meta property="og:title" content="Playground · {site_author}"><meta property="og:description" content="Quick games on fraud, risk, data and AI: spot the trick, beat the score, join the Hall of Fame.">'
+               f'<meta property="og:image" content="{base_url}/static/og/lab-fraud-lab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+               f'<meta property="og:url" content="{base_url}/playground"><meta name="twitter:card" content="summary_large_image">' if alias == "playground" else
+               f'<meta property="og:title" content="VertexNode · {site_author}"><meta property="og:url" content="{base_url}/vertexnode">')
+            + f'<script>location.replace("{target}" + location.search + location.hash)</script>'
             f'<meta http-equiv="refresh" content="0;url={target}"></head><body><a href="{target}">Continue</a></body></html>', encoding="utf-8")
 
     # old addresses keep working (award pages were renamed to award-<mon>-<year>.html on 2 Dec 2026)
