@@ -7,9 +7,9 @@
     <div class="award-copy">
       <p class="kicker mono award-kicker">Award · {{ aw.year }}</p>
       <h1>{{ aw.title }}</h1>
-      <p class="role">{{ aw.event }}{% if aw.when %} · {{ aw.when }}{% endif %}</p>
+      <p class="role">{% if aw.event_url %}<a href="{{ aw.event_url }}" target="_blank" rel="noopener">{{ aw.event }}</a>{% else %}{{ aw.event }}{% endif %}{% if aw.when %} · {{ aw.when }}{% endif %}</p>
       {% if aw.category %}<p class="award-cat"><span class="mono">Category</span> {{ aw.category }}</p>{% endif %}
-      <p class="muted small">Presented by {{ aw.by }} · Awarded to {{ site.author }}</p>
+      <p class="muted small">Presented by {{ aw.by }} · Awarded to {{ site.author }}{% if aw.event_url %} · <a href="{{ aw.event_url }}" target="_blank" rel="noopener">About the event ↗</a>{% endif %}</p>
       {% for p in aw.story %}<p>{{ p }}</p>{% endfor %}
     </div>
     <figure class="award-photo reveal">
