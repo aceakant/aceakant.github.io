@@ -143,7 +143,7 @@ companies:
     exec:
       decision: "Build a full credit-risk organisation fast enough to keep a high-growth lender safe, then steer it through COVID."
       impact: "Approvals up 12% with 27% less manual work; a ~€20M portfolio sale; moratorium, restructuring and securitisation plans."
-      governance: "Weekly KRI reviews with the CEO and CRO; audit-ready inputs for the RBI."
+      governance: "Boardroom KRI dashboard for board and CEO/CRO decisions; credit risk and portfolio work with EY and BCG; audit-ready inputs for the RBI."
     projects:
       - slug: dhani-risk-function
         title: "Building Risk & Policy through COVID"
@@ -344,7 +344,7 @@ top_table:
   - who: "Regulators & audit"
     how: "RBI audit inputs and BCBS 239-aligned reporting"
 partners: ["EY", "BCG", "Visa", "Westpac"]
-partners_note: "Co-designed ML fraud detection with EY and BCG; redesigned merchant-claims strategy with Visa; delivered fraud analytics for Westpac."
+partners_note: "Worked with EY and BCG on credit risk and portfolio management at Dhani Loans and co-designed ML fraud detection with them at L&T Finance; redesigned merchant-claims strategy with Visa; delivered fraud analytics for Westpac."
 
 credentials:
   education: ["Bachelor of Science – University of Delhi, 2009"]
