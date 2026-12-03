@@ -11,7 +11,7 @@
 <meta property="og:title" content="{{ self.title() | trim }}">
 <meta property="og:description" content="{{ self.description() | trim }}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ site.base_url }}/{{ '' if page == 'index.html' else page }}">
+<meta property="og:url" content="{{ site.base_url }}/{{ '' if page == 'index.html' else ('vertexnode' if page == 'vertexnode.html' else page) }}">
 <meta property="og:image" content="{{ site.base_url }}/{{ (og_map or {}).get(page, 'static/img/og-card.jpg') }}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,7 +32,7 @@
     <nav aria-label="Main">
       <a href="{{ root }}portfolio.html" {% if page in ('portfolio.html','case') %}aria-current="page"{% endif %}>Portfolio</a>
       {% if leadership.show_page %}<a href="{{ root }}leadership-approach.html" {% if page == 'leadership-approach.html' %}aria-current="page"{% endif %}>Leadership</a>{% endif %}
-      <a href="{{ root }}updates.html" {% if page in ('updates.html','article') %}aria-current="page"{% endif %}>{{ site.weekly_name }}</a>
+      <a href="{{ root }}vertexnode" {% if page in ('vertexnode.html','article') %}aria-current="page"{% endif %}>{{ site.weekly_name }}</a>
       <a href="{{ root }}index.html#playground" {% if page.endswith('-lab.html') %}aria-current="page"{% endif %}>Playground</a>
       <a href="{{ root }}workbench.html" {% if page in ('workbench.html','analyst.html','model-risk.html','fraud-roi.html','cut-off-studio.html','portfolio-monte-carlo.html','early-warning-studio.html','fraud-alert-tuner.html','risk-appetite-builder.html','cash-flow-underwriting.html','rbi-circular-copilot.html','uk-rulebook-copilot.html','eu-rulebook-copilot.html','rbi-fraud-ews.html') %}aria-current="page"{% endif %}>Workbench</a>
       <a href="{{ root }}pulse.html" {% if page == 'pulse.html' %}aria-current="page"{% endif %}>Pulse</a>

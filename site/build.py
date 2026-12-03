@@ -231,7 +231,7 @@ def build():
         "portfolio.html": {},
         **{f"{l['slug']}.html": dict(lab=l, game=game, template="lab.html") for l in labs["labs"]},
         **{f"preview-{l['slug']}.html": dict(lab=l, game=game, template="lab.html", noindex=True) for l in preview_labs},
-        "updates.html": dict(articles=published, categories=categories, week_count=len(published)),
+        "vertexnode.html": dict(articles=published, categories=categories, week_count=len(published), template="updates.html"),
         "pulse.html": dict(pulse=pulse_view(config, labs, published)),
         "analyst.html": dict(analyst=config.get("analyst") or {},
                              samples=json.loads((ROOT / "site" / "static" / "analyst" / "samples" / "samples.json").read_text())),
@@ -252,7 +252,7 @@ def build():
             (dict(url=a["url"], short="fraud model ROI") for a in published if "fraud-model-roi" in a["slug"]), None))),
     }
     # link-preview pictures (made by scripts/make_og.py): which picture each page shows when shared
-    og = {"workbench.html": "workbench", "updates.html": "updates", "pulse.html": "pulse"}
+    og = {"workbench.html": "workbench", "vertexnode.html": "updates", "pulse.html": "pulse"}
     og.update({a["page"]: a["page"].replace(".html", "") for a in leadership.get("awards") or []})
     og.update({t["url"]: "tool-" + t["id"] for t in yaml.safe_load((ROOT / "content" / "tools.yaml").read_text())["tools"] if t.get("url")})
     og.update({f"{l['slug']}.html": "lab-" + l["slug"] for l in labs["labs"]})
@@ -304,12 +304,12 @@ def build():
             f'<body style="background:#09121e;color:#f0f6f9;font-family:system-ui;padding:40px"><a style="color:#3ccfc4" href="{target}">Play the game →</a></body></html>',
             encoding="utf-8")
 
-    # friendly names for the VertexNode and Playground pages (a LinkedIn teaser already links to vertexnode.html)
-    for alias, target in (("vertexnode", "updates"), ("playground", "lab")):
+    # old and friendly addresses: VertexNode now lives at /vertexnode (3 Dec 2026), so updates.html forwards there
+    for alias, target in (("updates", "/vertexnode"), ("playground", "/lab.html")):
         (OUT / f"{alias}.html").write_text(
-            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Redirecting…</title>'
-            f'<script>location.replace("/{target}.html" + location.search + location.hash)</script>'
-            f'<meta http-equiv="refresh" content="0;url=/{target}.html"></head><body><a href="/{target}.html">Continue</a></body></html>', encoding="utf-8")
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Redirecting…</title><link rel="canonical" href="{target}">'
+            f'<script>location.replace("{target}" + location.search + location.hash)</script>'
+            f'<meta http-equiv="refresh" content="0;url={target}"></head><body><a href="{target}">Continue</a></body></html>', encoding="utf-8")
 
     # old addresses keep working (award pages were renamed to award-<mon>-<year>.html on 2 Dec 2026)
     for aw in leadership.get("awards") or []:

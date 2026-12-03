@@ -186,7 +186,7 @@ def specials(c):
             continue
         taken.add(tday)
         hook, market = m.get("hook") or {}, m.get("market") or ""
-        url = f"{base}/updates.html"
+        url = f"{base}/vertexnode"
         out.append(dict(sid=f"teaser-article-{m['slug']}"[:120], when=at(c, tday), kind="article", item="article-" + m["slug"], style="teaser", url=url,
                         picture=ROOT / "content" / m["image"], title=f"Coming {R:%a %d %b} on VertexNode", description=m.get("summary", ""),
                         tags=["RiskManagement", "Banking"],
