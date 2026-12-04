@@ -26,6 +26,12 @@
    "read": 2,
    "visit": 2
   },
+  "14": {
+   "halloffame": 1,
+   "finish": 1,
+   "start": 1,
+   "visit": 1
+  },
   "a-thin-file-or-no-file-spotting-syntheti": {
    "read": 1,
    "visit": 1
@@ -208,7 +214,7 @@
    "post": "urn:li:share:7534170744352727040"
   }
  ],
- "updated": "2026-12-03T08:25+00:00",
+ "updated": "2026-12-04T02:04+00:00",
  "last_7_days": {
   "posts": {
    "l-portfolio-monte-carlo": {
@@ -221,6 +227,12 @@
     "finish": 1,
     "start": 1
    },
+   "14": {
+    "halloffame": 1,
+    "finish": 1,
+    "start": 1,
+    "visit": 1
+   },
    "a-thin-file-or-no-file-spotting-syntheti": {
     "read": 1,
     "visit": 1
@@ -230,42 +242,35 @@
     "finish": 1,
     "start": 1,
     "visit": 1
-   },
-   "11": {
-    "halloffame": 1,
-    "finish": 1,
-    "start": 1,
-    "share": 1,
-    "visit": 1
    }
   },
-  "share_links": {},
+  "share_links": {
+   "correlation": 1
+  },
   "tool_pages": {
    "eu-rulebook-copilot": 3,
-   "analyst": 3,
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
    "early-warning-studio": 2,
+   "analyst": 2,
    "rbi-fraud-ews": 1,
    "uk-rulebook-copilot": 1
   },
   "game_starts": {
-   "real-or-made-up": 3,
-   "sort-it-out": 1,
-   "spot-dirty-data": 1,
+   "real-or-made-up": 2,
+   "correlation": 1,
    "cut-off": 1,
-   "in-order": 1,
    "survive-recession": 1
   },
   "game_finishes": {
-   "real-or-made-up": 2,
-   "spot-dirty-data": 1,
+   "real-or-made-up": 1,
+   "correlation": 1,
    "cut-off": 1,
    "survive-recession": 1
   },
-  "share_clicks": 6,
-  "pages": 110,
-  "from_linkedin": 36
+  "share_clicks": 1,
+  "pages": 105,
+  "from_linkedin": 29
  },
  "last_30_days": {
   "posts": {
@@ -295,6 +300,12 @@
     "read": 2,
     "visit": 2
    },
+   "14": {
+    "halloffame": 1,
+    "finish": 1,
+    "start": 1,
+    "visit": 1
+   },
    "a-thin-file-or-no-file-spotting-syntheti": {
     "read": 1,
     "visit": 1
@@ -323,6 +334,7 @@
   },
   "share_links": {
    "survive-recession": 2,
+   "correlation": 1,
    "scam-or-legit": 1
   },
   "tool_pages": {
@@ -340,24 +352,24 @@
    "chart-tricks": 3,
    "spot-dirty-data": 2,
    "scam-or-legit": 2,
+   "correlation": 2,
    "in-order": 2,
    "survive-recession": 2,
    "sort-it-out": 1,
    "safe-to-ship": 1,
-   "correlation": 1,
    "cut-off": 1
   },
   "game_finishes": {
    "real-or-made-up": 2,
    "spot-dirty-data": 2,
+   "correlation": 2,
    "chart-tricks": 2,
    "survive-recession": 2,
    "scam-or-legit": 1,
-   "correlation": 1,
    "cut-off": 1
   },
   "share_clicks": 9,
-  "pages": 248,
-  "from_linkedin": 79
+  "pages": 253,
+  "from_linkedin": 80
  }
 }
