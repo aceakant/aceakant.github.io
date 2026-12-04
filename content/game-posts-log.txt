@@ -20,3 +20,4 @@ teaser-portfolio-monte-carlo 2026-11-30 portfolio-monte-carlo teaser urn:li:shar
 launch-portfolio-monte-carlo 2026-12-01 portfolio-monte-carlo launch urn:li:share:7533441990852681728
 13 2026-12-02 insight-false-positive-cost insight urn:li:share:7533808371507007488
 14 2026-12-03 correlation puzzle urn:li:share:7534170744352727040
+teaser-article-failure-to-prevent-fraud-turning-reasonable-procedures-into 2026-12-04 article-failure-to-prevent-fraud-turning-reasonable-procedures-into teaser urn:li:share:7534524787495264256
