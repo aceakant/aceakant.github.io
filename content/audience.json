@@ -212,9 +212,30 @@
    "item": "correlation",
    "style": "puzzle",
    "post": "urn:li:share:7534170744352727040"
+  },
+  {
+   "n": "teaser-article-failure-to-prevent-fraud-turning-reasonable-procedures-into",
+   "date": "2026-12-04",
+   "item": "article-failure-to-prevent-fraud-turning-reasonable-procedures-into",
+   "style": "teaser",
+   "post": "urn:li:share:7534524787495264256"
+  },
+  {
+   "n": "15",
+   "date": "2026-12-02",
+   "item": "-",
+   "style": "-",
+   "post": "skipped-missed"
+  },
+  {
+   "n": "16",
+   "date": "2026-12-03",
+   "item": "-",
+   "style": "-",
+   "post": "skipped-missed"
   }
  ],
- "updated": "2026-12-04T02:04+00:00",
+ "updated": "2026-12-05T01:22+00:00",
  "last_7_days": {
   "posts": {
    "l-portfolio-monte-carlo": {
@@ -249,10 +270,10 @@
   },
   "tool_pages": {
    "eu-rulebook-copilot": 3,
+   "analyst": 3,
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
    "early-warning-studio": 2,
-   "analyst": 2,
    "rbi-fraud-ews": 1,
    "uk-rulebook-copilot": 1
   },
@@ -269,8 +290,8 @@
    "survive-recession": 1
   },
   "share_clicks": 1,
-  "pages": 105,
-  "from_linkedin": 29
+  "pages": 95,
+  "from_linkedin": 27
  },
  "last_30_days": {
   "posts": {
@@ -339,7 +360,7 @@
   },
   "tool_pages": {
    "early-warning-studio": 8,
-   "analyst": 4,
+   "analyst": 5,
    "eu-rulebook-copilot": 3,
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
@@ -369,7 +390,7 @@
    "cut-off": 1
   },
   "share_clicks": 9,
-  "pages": 253,
+  "pages": 254,
   "from_linkedin": 80
  }
 }
