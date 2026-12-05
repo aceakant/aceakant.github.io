@@ -193,7 +193,7 @@ labs:
     added: December 2026
     new: true
     status: preview
-    hook: A model that's 99% right on day one? One of its inputs already knows the answer. Find it.
+    hook: A model with a near-perfect test score? One of its inputs already knows the answer. Find it.
   - id: spot-dirty-data
     added_on: "2026-11-17"   # first on the site (newest-first lists)
     name: Spot the dirty data
@@ -665,7 +665,7 @@ simpson:
     a: [[20, 800], [20, 200]]
     b: [[4, 200], [72, 800]]
     answer: b
-    why: North has fewer bad loans in home loans and in personal loans. It looks worse overall only because personal loans, which go bad more often at every lender, are 80% of its book.
+    why: North has fewer bad loans in home loans and in personal loans. It looks worse overall only because personal loans, which go bad more often at both branches, are 80% of its loans.
   - q: Two collections letters, sent to customers picked at random. Which gets more people to pay?
     metric: customers who paid
     better: high
@@ -747,10 +747,10 @@ leak:
     features:
     - [Balance as a share of the limit, 0.27]
     - [Missed payments in the last 6 months, 0.25]
-    - [Late fee on this month's statement, 0.21]
+    - [Late fee for this month's payment, 0.21]
     - [Recent drop in income, 0.15]
     - [Age of the account, 0.12]
-    leak: Late fee on this month's statement
+    leak: Late fee for this month's payment
     why: A late fee is added after a payment is missed. It looks like ordinary history, but it comes from the future, which makes it one of the most common leaks. Past missed payments are fine.
   - model: Home price model
     goal: Estimates a home's sale price for a mortgage, before the sale goes through.
@@ -764,5 +764,5 @@ leak:
     - [Number of bedrooms, 0.11]
     - [Age of the building, 0.07]
     leak: Property transfer tax paid
-    why: Transfer tax is a fixed share of the final sale price and is only paid once the sale completes. The model is simply working the price back out of the tax.
+    why: Transfer tax is worked out from the final sale price and is only paid once the sale completes. The model is simply working the price back out of the tax.
 

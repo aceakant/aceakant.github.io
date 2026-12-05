@@ -399,7 +399,7 @@ games:
     lab: data-lab
     title: "Find the leak: the model that's too good to be true"
     description: "Five models with dream test scores. Each one cheats: one input only exists after the outcome. Tap the input that leaks the answer. Free, no sign-up."
-    hook: "A model that's 99% right on day one? Something's leaking. 💧"
+    hook: "A model with a 0.99 test score? Something's leaking. 💧"
     teaser: "A fraud model scores 0.995 in testing. Its second most important input is 'chargeback filed'. Ship it?"
     more: "check all five models"
     blurb: "Each model has a test score any data team would celebrate, and one input that wouldn't exist yet at the moment of the decision. Find the leak, then see the model's real score once it's plugged."
@@ -599,7 +599,7 @@ tools:
 
       A quick one for model-risk people 👇
 
-      A credit model's population stability index (PSI) has been green every month for a year. The applicant mix hasn't moved.
+      A credit model's population stability index (PSI) has been green every month for a year. The applicant mix has barely moved.
 
       Is the model fine?
 
