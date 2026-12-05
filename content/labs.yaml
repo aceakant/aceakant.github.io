@@ -7,6 +7,13 @@ labs:
   teaches: Reading data quickly, and remembering that correlation is not causation.
   color: teal
   games:
+  - id: really-better
+    name: Which is really better?
+    part: simpson
+    added: December 2026
+    new: true
+    status: preview
+    hook: The totals say one thing. Split the data and the answer flips. Can you see it coming?
   - id: how-sure
     name: How sure are you?
     part: sure
@@ -180,6 +187,13 @@ labs:
   color: blue
   seat: Data
   games:
+  - id: find-the-leak
+    name: Find the leak
+    part: leak
+    added: December 2026
+    new: true
+    status: preview
+    hook: A model that's 99% right on day one? One of its inputs already knows the answer. Find it.
   - id: spot-dirty-data
     added_on: "2026-11-17"   # first on the site (newest-first lists)
     name: Spot the dirty data
@@ -627,3 +641,128 @@ freeze:
     - {spend: 1350, owed: 1350, limit: 8000, paid: Last bill paid in full, note: The usual mix of spending}
     outcome: A good customer moving home.
     why: ["The address change was confirmed on the usual phone, not a new device", "Spending fits a move: removals, then furniture near the new address", "Bills paid in full, as for 6 years: a move, not a takeover"]
+# Which is really better? (Analytics Lab): Simpson's paradox. Each option's results are split into two groups;
+# totals are worked out from these numbers. "answer" is the option that is better in every group.
+# better: high = a higher rate is better; low = a lower rate is better.
+simpson:
+  rounds:
+  - q: Two fraud analysts. Who makes more right calls?
+    metric: alerts called right
+    better: high
+    names: [Ana, Ben]
+    groups: [Card-testing alerts (easy), Account-takeover alerts (hard)]
+    clue: Ana is the team's account-takeover specialist, so most of her alerts are the hard kind.
+    a: [[81, 87], [192, 263]]
+    b: [[234, 270], [55, 80]]
+    answer: a
+    why: Ana is better at both kinds of alert. She only looks worse overall because three in four of her alerts are the hard kind, while most of Ben's are easy.
+  - q: Two branches. Which one picks safer borrowers?
+    metric: loans that went bad
+    better: low
+    names: [South branch, North branch]
+    groups: [Home loans, Personal loans]
+    clue: North is in a student town, so most of its lending is small personal loans.
+    a: [[20, 800], [20, 200]]
+    b: [[4, 200], [72, 800]]
+    answer: b
+    why: North has fewer bad loans in home loans and in personal loans. It looks worse overall only because personal loans, which go bad more often at every lender, are 80% of its book.
+  - q: Two collections letters, sent to customers picked at random. Which gets more people to pay?
+    metric: customers who paid
+    better: high
+    names: [Kind letter, Stern letter]
+    groups: [1 to 30 days late, 31 to 90 days late]
+    clue: Customers were split at random, so each letter went to the same mix of early and late payers.
+    a: [[330, 500], [140, 500]]
+    b: [[300, 500], [110, 500]]
+    answer: a
+    why: "No twist this time: both letters went to the same mix of customers, so the totals tell the truth. The kind letter wins in both groups and overall. Being nice works. 🙂"
+  - q: Two sign-up pages. Which one turns more visitors into customers?
+    metric: visitors who signed up
+    better: high
+    names: [Page A, Page B]
+    groups: [On a phone, On a laptop]
+    clue: Page B ran in a phone-app campaign, so most of its visitors were on phones, where fewer people finish signing up.
+    a: [[36, 200], [320, 800]]
+    b: [[160, 800], [90, 200]]
+    answer: b
+    why: Page B does better on phones and on laptops. Page A looks better overall only because most of its visitors were on laptops, where everyone signs up more.
+  - q: Two fraud models, tested on the same 1,000 frauds. Which catches more?
+    metric: frauds caught
+    better: high
+    names: [Model X, Model Y]
+    groups: [In-store payments, Online payments]
+    clue: Both models were scored on exactly the same frauds, 300 in store and 700 online.
+    a: [[270, 300], [385, 700]]
+    b: [[285, 300], [420, 700]]
+    answer: b
+    why: Same test, same mix, so the totals are a fair comparison. Model Y catches more in store, more online and more overall. The paradox only bites when the two sides have a different mix.
+# Find the leak (Data Lab): each model's inputs with their importance (shares add up to 1). "leak" is the input that
+# wouldn't exist yet at the moment the model makes its prediction. score = test score with the leak; real = without it.
+leak:
+  rounds:
+  - model: Loan default model
+    goal: At application, predicts whether a borrower will default within 12 months.
+    metric: auc
+    score: 0.99
+    real: 0.79
+    features:
+    - [Debt-to-income ratio, 0.17]
+    - [Monthly income, 0.14]
+    - [Passed to a collections agency, 0.48]
+    - [Years at current address, 0.07]
+    - [Length of credit history, 0.14]
+    leak: Passed to a collections agency
+    why: Loans are passed to collections after the borrower stops paying. On the day someone applies, nobody knows that yet, so the model is reading the answer, not predicting it.
+  - model: Card fraud model
+    goal: Scores each card payment the moment it happens, fraud or genuine.
+    metric: auc
+    score: 0.995
+    real: 0.9
+    features:
+    - [Amount against the customer's usual, 0.31]
+    - [New device, 0.19]
+    - [Chargeback filed, 0.28]
+    - [Distance from home, 0.13]
+    - [Merchant type, 0.09]
+    leak: Chargeback filed
+    why: Customers file chargebacks days or weeks after a fraud. At the moment of payment that field is always empty, so in real life the model loses its best clue.
+  - model: Customer churn model
+    goal: Predicts which customers will close their account next month.
+    metric: auc
+    score: 0.97
+    real: 0.78
+    features:
+    - [Logins last month, 0.26]
+    - [Account closure fee charged, 0.23]
+    - [Complaints this year, 0.21]
+    - [Years as a customer, 0.17]
+    - [Number of products held, 0.13]
+    leak: Account closure fee charged
+    why: The closure fee is charged when an account closes, so it only exists for people who have already left. Logins and complaints are fair to use; they happen before the decision.
+  - model: Missed payment model
+    goal: On the 1st of the month, predicts whether a customer will miss this month's payment.
+    metric: auc
+    score: 0.96
+    real: 0.83
+    features:
+    - [Balance as a share of the limit, 0.27]
+    - [Missed payments in the last 6 months, 0.25]
+    - [Late fee on this month's statement, 0.21]
+    - [Recent drop in income, 0.15]
+    - [Age of the account, 0.12]
+    leak: Late fee on this month's statement
+    why: A late fee is added after a payment is missed. It looks like ordinary history, but it comes from the future, which makes it one of the most common leaks. Past missed payments are fine.
+  - model: Home price model
+    goal: Estimates a home's sale price for a mortgage, before the sale goes through.
+    metric: pct
+    score: 0.98
+    real: 0.74
+    features:
+    - [Floor area, 0.30]
+    - [Property transfer tax paid, 0.28]
+    - [Neighbourhood, 0.24]
+    - [Number of bedrooms, 0.11]
+    - [Age of the building, 0.07]
+    leak: Property transfer tax paid
+    why: Transfer tax is a fixed share of the final sale price and is only paid once the sale completes. The model is simply working the price back out of the tax.
+

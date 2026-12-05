@@ -1,0 +1,23 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Which is really better? · 2 minutes</p>
+      <h2 class="game-title">The totals say one thing. Split the data and the answer can flip.</h2>
+      <p>Five head-to-heads: two analysts, two branches, two letters, two web pages, two fraud models. You see the overall results and one line of background. Pick the one that is really better, then watch the data split into groups. Sometimes the winner changes sides. Sometimes it doesn't.</p>
+      <ul class="play-points">
+        <li>Read the background line: it holds the clue</li>
+        <li>Every split is drawn to scale</li>
+        <li>Made-up numbers, a very real trap: Simpson's paradox</li>
+      </ul>
+    </div>
+    <div class="game" id="simpson-game" aria-live="polite">
+      <div class="game-head"><span class="mono">WHICH IS REALLY BETTER?</span><span class="mono" id="sp-round">1 of 5</span></div>
+      <p class="sp-q" id="sp-q"></p>
+      <p class="sp-clue" id="sp-clue"></p>
+      <div class="sp-board" id="sp-board"></div>
+      <div class="sp-btns" id="sp-btns"></div>
+      <div class="game-foot" id="sp-foot"></div>
+      <script type="application/json" id="simpson-data">{{ labs.simpson | tojson }}</script>
+    </div>
+  </div>
+</section>

@@ -573,4 +573,100 @@
     });
     fShow();
   }
+
+  /* ---------------- Analytics Lab: which is really better? (Simpson's paradox) ---------------- */
+  var spg = $("#simpson-game");
+  if (spg) {
+    var SPR = JSON.parse($("#simpson-data").textContent).rounds, spi = 0, sptot = 0, SPMAX = SPR.length * 100;
+    var spBoard = $("#sp-board"), spBtns = $("#sp-btns"), spFoot = $("#sp-foot");
+    function spSum(x) { return [x[0][0] + x[1][0], x[0][1] + x[1][1]]; }
+    function spPct(x) { var v = x[0] / x[1] * 100; return (v >= 10 ? v.toFixed(1) : v.toFixed(1)) + "%"; }
+    function spScale(r) { // one scale for every bar in the round, so they can be compared by eye
+      var mx = 0; ["a", "b"].forEach(function (k) { r[k].concat([spSum(r[k])]).forEach(function (x) { mx = Math.max(mx, x[0] / x[1]); }); });
+      return Math.min(1, Math.ceil(mx * 1.12 * 20) / 20);
+    }
+    function spCell(x, k, sc, win) {
+      return '<div class="sp-cell sp-' + k + (win ? " win" : "") + '"><b>' + spPct(x) + (win ? ' <span class="sp-tick" aria-label="better">✓</span>' : "") + '</b><span class="sp-bar"><i style="width:' + (x[0] / x[1] / sc * 100).toFixed(1) + '%"></i></span><small>' + x[0].toLocaleString("en-GB") + " of " + x[1].toLocaleString("en-GB") + "</small></div>";
+    }
+    function spWin(r, x, y) { var a = x[0] / x[1], b = y[0] / y[1]; return r.better === "high" ? (a > b ? "a" : "b") : (a < b ? "a" : "b"); }
+    function spDraw(r, reveal) {
+      var sc = spScale(r), A = spSum(r.a), B = spSum(r.b), h = '<div class="sp-names"><span class="sp-a">' + esc(r.names[0]) + '</span><span class="sp-b">' + esc(r.names[1]) + "</span></div>";
+      var ow = reveal ? spWin(r, A, B) : "";
+      h += '<div class="sp-grp"><span class="sp-gl">Overall: ' + esc(r.metric) + (r.better === "low" ? " (lower is better)" : "") + '</span><div class="sp-row">' + spCell(A, "a", sc, ow === "a") + spCell(B, "b", sc, ow === "b") + "</div></div>";
+      if (reveal) r.groups.forEach(function (g, i) { var w = spWin(r, r.a[i], r.b[i]);
+        h += '<div class="sp-grp sp-split" style="animation-delay:' + (i * 0.25) + 's"><span class="sp-gl">' + esc(g) + '</span><div class="sp-row">' + spCell(r.a[i], "a", sc, w === "a") + spCell(r.b[i], "b", sc, w === "b") + "</div></div>"; });
+      h += '<p class="sp-scale">Bars run from 0 to ' + Math.round(sc * 100) + "%.</p>";
+      spBoard.innerHTML = h;
+    }
+    function spShow() {
+      var r = SPR[spi];
+      $("#sp-round").textContent = (spi + 1) + " of " + SPR.length;
+      $("#sp-q").textContent = r.q; $("#sp-clue").innerHTML = '<span class="mono">Good to know</span> ' + esc(r.clue);
+      spDraw(r, false);
+      spBtns.hidden = false;
+      spBtns.innerHTML = r.names.map(function (n, i) { return '<button type="button" class="btn small sp-pick sp-' + (i ? "b" : "a") + '" data-k="' + (i ? "b" : "a") + '">' + esc(n) + " is better</button>"; }).join("");
+      spFoot.innerHTML = '<span class="hint">Pick one, then see the data split.</span><span class="score">' + sptot + " / " + SPMAX + "</span>";
+    }
+    spBtns.addEventListener("click", function (e) {
+      var b = e.target.closest(".sp-pick"); if (!b || spBtns.hidden) return;
+      var r = SPR[spi], right = b.dataset.k === r.answer, flip = spWin(r, spSum(r.a), spSum(r.b)) !== r.answer, pts = right ? 100 : 0;
+      sptot += pts; spBtns.hidden = true; spDraw(r, true);
+      var head = right ? (flip ? "Right! You saw through the totals. 🎯" : "Right: this time the totals were fair. ✅") : (flip ? "The totals fooled you. 🙃" : "Not this time: the mix was the same. 🤔");
+      spFoot.innerHTML = '<div class="verdict"><b>' + head + " +" + pts + "</b>" + (flip ? "The split flips it: " : "") + esc(r.why) + '</div><span class="score">' + sptot + " / " + SPMAX + '</span><button class="btn small" type="button" id="sp-next">' + (spi === SPR.length - 1 ? "See my score" : "Next →") + "</button>";
+      if (right && flip) party();
+    });
+    spFoot.addEventListener("click", function (e) {
+      if (e.target.id === "sp-next") {
+        if (spi < SPR.length - 1) { spi++; spShow(); spg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("really-better", sptot / SPMAX * 100);
+        $("#sp-q").textContent = "Your result"; $("#sp-clue").innerHTML = ""; spBoard.innerHTML = "";
+        var msg = sptot === SPMAX ? "Paradox-proof. You checked the mix every time, and knew when the totals were fair. 🏆" : sptot >= 300 ? "Good eye. The trick is to ask: did both sides get the same mix?" : "The totals are persuasive. That's why this trap catches boards, journalists and data teams alike.";
+        spFoot.innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + sptot + " / " + SPMAX + "</div><p>" + msg + "</p><p>Golden rule: before comparing totals, check that both sides have the same mix. If they don't, compare like with like, group by group.</p></div><span class=\"btns\"><button class=\"btn small ghost\" type=\"button\" id=\"sp-again\">Play again</button></span>";
+        if (sptot === SPMAX) party();
+      } else if (e.target.id === "sp-again") { spi = 0; sptot = 0; spShow(); }
+    });
+    spShow();
+  }
+
+  /* ---------------- Data Lab: find the leak (target leakage) ---------------- */
+  var lkg = $("#leak-game");
+  if (lkg) {
+    var LKR = JSON.parse($("#leak-data").textContent).rounds, lki = 0, lktot = 0, LKMAX = LKR.length * 100, lkLock = false;
+    var lkModel = $("#lk-model"), lkFeats = $("#lk-feats"), lkFoot = $("#lk-foot");
+    function lkFmt(r, v) { return r.metric === "pct" ? Math.round(v * 100) + "%" : v.toFixed(Math.round(v * 1000) % 10 ? 3 : 2); }
+    function lkLabel(r) { return r.metric === "pct" ? "of prices within 5% in testing" : "test score (AUC)"; }
+    function lkShow() {
+      var r = LKR[lki], fs = r.features.slice().sort(function (a, b) { return b[1] - a[1]; }), mx = fs[0][1];
+      lkLock = false;
+      $("#lk-round").textContent = (lki + 1) + " of " + LKR.length;
+      lkModel.innerHTML = '<span class="mono lk-name">' + esc(r.model) + "</span><p>" + esc(r.goal) + '</p><div class="lk-score"><b>' + lkFmt(r, r.score) + "</b><span>" + lkLabel(r) + ' 🤔 too good to be true?</span></div>' +
+        (r.metric === "auc" ? '<small class="lk-note">AUC: 1.00 is perfect, 0.50 is a coin toss. A good real model scores 0.75 to 0.90.</small>' : '<small class="lk-note">A good real valuation model gets about 7 in 10 homes within 5%.</small>');
+      lkFeats.innerHTML = '<span class="lk-head mono">Inputs, by how much the model relies on them</span>' + fs.map(function (f) {
+        return '<button type="button" class="lk-f" data-n="' + esc(f[0]) + '"><span class="lk-fn">' + esc(f[0]) + '</span><span class="lk-fb"><i style="width:' + (f[1] / mx * 100).toFixed(1) + '%"></i></span><b>' + Math.round(f[1] * 100) + "%</b></button>"; }).join("");
+      lkFoot.innerHTML = '<span class="hint">Would you know it at the moment of the decision?</span><span class="score">' + lktot + " / " + LKMAX + "</span>";
+    }
+    lkFeats.addEventListener("click", function (e) {
+      var b = e.target.closest(".lk-f"); if (!b || lkLock) return;
+      lkLock = true;
+      var r = LKR[lki], right = b.dataset.n === r.leak, pts = right ? 100 : 0; lktot += pts;
+      Array.prototype.forEach.call(lkFeats.querySelectorAll(".lk-f"), function (x) { x.disabled = true; if (x.dataset.n === r.leak) x.classList.add("leak"); });
+      if (!right) b.classList.add("miss");
+      var bar = function (v, cls, lab) { return '<div class="lk-cmp-r"><span>' + lab + '</span><span class="lk-fb"><i class="' + cls + '" style="width:' + (v * 100).toFixed(1) + '%"></i></span><b>' + lkFmt(r, v) + "</b></div>"; };
+      lkFoot.innerHTML = '<div class="verdict"><b>' + (right ? "Leak found! 🕵️ +100" : "Not that one. +0") + "</b>The leak: <b class=\"inline\">" + esc(r.leak) + "</b>. " + esc(r.why) +
+        '<div class="lk-cmp">' + bar(r.score, "lk-fake", "With the leak") + bar(r.real, "lk-real", "Leak plugged") + "</div><small class=\"lk-note\">The second score is the model's real skill" + (r.metric === "auc" ? ", on a scale from 0 to 1" : "") + ".</small></div>" +
+        '<span class="score">' + lktot + " / " + LKMAX + '</span><button class="btn small" type="button" id="lk-next">' + (lki === LKR.length - 1 ? "See my score" : "Next model →") + "</button>";
+      if (right) party();
+    });
+    lkFoot.addEventListener("click", function (e) {
+      if (e.target.id === "lk-next") {
+        if (lki < LKR.length - 1) { lki++; lkShow(); lkg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("find-the-leak", lktot / LKMAX * 100);
+        lkModel.innerHTML = '<span class="mono lk-name">Your result</span>'; lkFeats.innerHTML = "";
+        var msg = lktot === LKMAX ? "Leak detective. Nothing from the future gets past you. 🏆" : lktot >= 300 ? "Good instincts. Ask of every input: when would I actually know this?" : "Leaks hide well, which is why they reach production so often.";
+        lkFoot.innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + lktot + " / " + LKMAX + "</div><p>" + msg + "</p><p>Golden rule: a model may only use what you would know at the moment it decides. If a test score looks too good to be true, look for the leak first.</p></div><span class=\"btns\"><button class=\"btn small ghost\" type=\"button\" id=\"lk-again\">Play again</button></span>";
+        if (lktot === LKMAX) party();
+      } else if (e.target.id === "lk-again") { lki = 0; lktot = 0; lkShow(); }
+    });
+    lkShow();
+  }
 })();

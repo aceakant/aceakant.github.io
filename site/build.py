@@ -263,6 +263,8 @@ def build():
         "rbi-fraud-ews.html": {},
         "risk-appetite-builder.html": {},
         "cash-flow-underwriting.html": {},
+        "data-quality-scorecard.html": {},
+        "model-drift-monitor.html": {},
         **{c["page"]: dict(cp=c, template="copilot.html") for c in yaml.safe_load((ROOT / "content" / "copilots.yaml").read_text())["copilots"]},
         "result.html": {},
         **{a["page"]: dict(aw=a, template="award.html") for a in leadership.get("awards") or []},

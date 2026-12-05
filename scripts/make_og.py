@@ -66,7 +66,7 @@ def main():
     made = [card("workbench", "Workbench", "Tools for risk, fraud and model work",
                  "Maker-checker AI tools and free simulators for credit, fraud and model risk.")]
     for t in yaml.safe_load((ROOT / "content" / "tools.yaml").read_text())["tools"]:
-        made.append(card("tool-" + t["id"], "Workbench · " + ("AI tool" if t.get("style") == "ai" else "free tool"), t["name"], t["blurb"],
+        made.append(card("tool-" + t["id"], "Workbench · " + ("AI tool" if t.get("style") == "ai" else "free tool"), t["name"], t.get("og") or t["blurb"],
                          ACCENTS["teal"] if t.get("style") == "ai" else ACCENTS["amber"]))
     for lab in yaml.safe_load((ROOT / "content" / "labs.yaml").read_text())["labs"]:
         made.append(card("lab-" + lab["slug"], "Playground", lab["name"], lab.get("teaches", ""), ACCENTS.get(lab.get("color"), ACCENTS["violet"])))

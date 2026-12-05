@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Model Drift Monitor · {{ site.author }}{% endblock %}
+{% block description %}Watch a credit model for 12 months after launch: population stability (PSI), Gini and actual against expected bad rate, with traffic lights that say when to investigate, recalibrate or rebuild.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Model Drift Monitor</p>
+  <h1>Is the model still working?</h1>
+  <p class="lede">A credit model is built on yesterday's applicants. Then the world moves: a new partner channel brings different people, the economy turns, a new kind of debt appears that the model can't see. Watch a sample scorecard for 12 months after launch, with the three checks a model-risk team runs every month (stability, power and accuracy) and traffic lights that say whether to keep going, recalibrate or rebuild. Runs in your browser; nothing is sent.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Is your credit model still working? Watch PSI, Gini and bad rates drift for 12 months, with traffic lights" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step cs dr">
+    <div class="dr-top">
+      <div class="cs-controls">
+        <div class="cs-row">
+          <span class="mono cs-k">What changes</span>
+          <div class="roi-cur" role="radiogroup" aria-label="What changes after launch" id="dr-scen">
+            <button type="button" class="roi-c" role="radio" data-s="steady" aria-checked="false">Nothing</button>
+            <button type="button" class="roi-c" role="radio" data-s="channel" aria-checked="true">New partner channel</button>
+            <button type="button" class="roi-c" role="radio" data-s="downturn" aria-checked="false">Downturn</button>
+            <button type="button" class="roi-c" role="radio" data-s="debt" aria-checked="false">New kind of debt</button>
+            <button type="button" class="roi-c" role="radio" data-s="custom" aria-checked="false" hidden>Your own mix</button>
+          </div>
+        </div>
+        <div class="cs-row">
+          <span class="mono cs-k">Currency</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Currency" id="dr-cur">
+            {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
+          </div>
+        </div>
+        <p class="an-sub">A scorecard built on 10,000 past applicants, then 4,000 new applicants a month. Changes start creeping in from month 4 and are complete by month 9.</p>
+        <div class="cs-jumps"><button type="button" class="btn small ghost" id="dr-new">Generate a new sample</button></div>
+      </div>
+      <div class="dr-sl">
+        <label class="roi-sl"><span class="roi-top"><span>Shift in who applies (new partner channel)</span><b id="dr-shift-v"></b></span><input type="range" id="dr-shift" min="0" max="100" step="5" value="80"></label>
+        <label class="roi-sl"><span class="roi-top"><span>A new risk the model can't see</span><b id="dr-decay-v"></b></span><input type="range" id="dr-decay" min="0" max="100" step="5" value="0"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Defaults rising across the board</span><b id="dr-rise-v"></b></span><input type="range" id="dr-rise" min="0" max="100" step="5" value="0"></label>
+        <label class="roi-sl dr-month"><span class="roi-top"><span>Month to inspect</span><b id="dr-m-v"></b></span><input type="range" id="dr-m" min="1" max="12" step="1" value="12"></label>
+      </div>
+    </div>
+
+    <div class="roi-kpis cs-kpis dr-kpis" aria-live="polite">
+      <div><b id="dr-kpsi"></b><span>population stability index (PSI)</span><em id="dr-kpsi-em"></em></div>
+      <div><b id="dr-kgini"></b><span>Gini: how well it ranks risk</span><em id="dr-kgini-em"></em></div>
+      <div><b id="dr-kae"></b><span>actual vs expected bad rate</span><em id="dr-kae-em"></em></div>
+      <div><b id="dr-kloss"></b><span>losses</span><em id="dr-kloss-em"></em></div>
+    </div>
+    <div class="dr-action" id="dr-action" aria-live="polite"></div>
+    <p class="cs-story" id="dr-story"></p>
+
+    <div class="cs-charts">
+      <figure class="cs-fig">
+        <figcaption><b>Stability: has the applicant mix moved?</b><span>PSI compares each month's score mix with the development sample. Under 0.10 green, 0.10 to 0.25 amber, 0.25 and over red.</span></figcaption>
+        <div id="dr-psi"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>Power: does it still rank risk?</b><span>Gini out of 100. Within 5 points of development green, 5 to 10 points down amber, more than 10 down red.</span></figcaption>
+        <div id="dr-gini"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>Accuracy: are its predictions right?</b><span>Dashed line: the bad rate the model expected. Solid line and dots: what happened. Within 20% green, 20% to 50% amber, more red.</span></figcaption>
+        <div id="dr-ae"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>Score mix in the month you're inspecting</b><span>Share of applicants in each of 10 score bands (10% each at development). <i class="cfu-key dr-key-d"></i>development <i class="cfu-key dr-key-m"></i>month inspected</span></figcaption>
+        <div id="dr-mix"></div>
+      </figure>
+    </div>
+
+    <h3 class="cfu-h">Which inputs moved?</h3>
+    <p class="an-sub">The same stability index for each input to the score (a characteristic stability index). Marks at 0.10 and 0.25.</p>
+    <div class="dr-csi" id="dr-csi"></div>
+
+    <h3 class="cfu-h">Score bands, month inspected</h3>
+    <div class="cs-table-wrap"><table class="cs-table" id="dr-bands"></table></div>
+  </div>
+
+  <div id="dr-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The model.</b> A made-up scorecard scores each applicant from four inputs: length of credit history, card utilisation, income stability and application channel. It was built on 10,000 past applicants, split into 10 score bands of 10% each, and each band's bad rate at development is what the model "expects". It approves the top 60% of scores. Each applicant has a hidden chance of defaulting; outcomes are shown as those expected chances, straight away, so the lines are smooth. In real life you wait 6 to 12 months for outcomes to mature, so stability is the only early check you have.</p>
+      <p><b>What changes.</b> From month 4, rising to full strength by month 9. <em>Shift in who applies</em>: a partner channel grows from 15% of applicants up to 60%, bringing people with shorter credit histories who are riskier on average; the model has seen this channel before. <em>A new risk the model can't see</em>: defaults start to depend partly on something none of the inputs capture, such as debts taken on elsewhere; at full strength the old inputs explain only about half of it. <em>Defaults rising</em>: everyone's odds of default go up together, as in a downturn, by up to about 2.5 times.</p>
+      <p><b>The checks.</b> <em>PSI</em> = the sum over score bands of (this month's share − development share) × ln(this month's share ÷ development share). The same formula on each input is the characteristic stability index. <em>Gini</em> = 2 × AUC − 1, where AUC is the chance that a good applicant scores higher than a bad one. <em>Actual vs expected</em> compares the month's bad rate with the average of each applicant's band bad rate at development. Thresholds: PSI 0.10 and 0.25, the industry's usual rule of thumb; Gini down 5 and 10 points; actual within 20% and 50% of expected.</p>
+      <p><b>The action.</b> Gini red: rebuild. Gini amber: plan a rebuild. Otherwise, predictions off: recalibrate. Otherwise, mix moved: investigate. Otherwise, keep monitoring. <b>Losses</b> compare actual and expected losses on approved loans: loans of 8,000, losing 60% when they go bad.</p>
+      <p class="an-sub">An illustrative sample, not any lender's real model. Real monitoring follows the model-risk policy agreed with validators and the regulator (for example SR 11-7 in the US, SS1/23 in the UK, OSFI E-23 in Canada), with thresholds set per model. Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

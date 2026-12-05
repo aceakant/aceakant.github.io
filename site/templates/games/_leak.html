@@ -1,0 +1,22 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Find the leak · 90 seconds</p>
+      <h2 class="game-title">Too good to be true? One input already knows the answer.</h2>
+      <p>Five models, each with a test score that would make any data team cheer. But each one is cheating: one of its inputs only exists after the thing it's meant to predict has already happened. Tap the input that's leaking the answer before the model goes live and falls flat.</p>
+      <ul class="play-points">
+        <li>Ask of every input: would I know this at the moment of the decision?</li>
+        <li>The leak isn't always the biggest bar</li>
+        <li>See the model's real score once the leak is plugged</li>
+      </ul>
+    </div>
+    <div class="game" id="leak-game" aria-live="polite">
+      <div class="game-head"><span class="mono">FIND THE LEAK</span><span class="mono" id="lk-round">1 of 5</span></div>
+      <div class="lk-model" id="lk-model"></div>
+      <p class="lk-ask">Which input is leaking the answer? <span>Tap it.</span></p>
+      <div class="lk-feats" id="lk-feats"></div>
+      <div class="game-foot" id="lk-foot"></div>
+      <script type="application/json" id="leak-data">{{ labs.leak | tojson }}</script>
+    </div>
+  </div>
+</section>

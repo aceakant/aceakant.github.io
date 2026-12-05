@@ -154,6 +154,36 @@ tools:
     facts: ["Thin-file approvals vs bad rate", "Who is newly approved, and who is now declined", "Runs in your browser"]
     tags: [Credit, Open banking, Alternate data]
 
+  - id: data-quality-scorecard
+    seat: Data
+    name: Data Quality Scorecard
+    badge: DQ
+    style: lite
+    kind: Free scorecard · your CSV or a sample
+    status: preview
+    url: data-quality-scorecard.html
+    cta: Score a file
+    og: Score any CSV for completeness, validity, consistency, uniqueness and freshness. Your file never leaves your browser.   # text on the link-preview picture
+    featured: true
+    blurb: Drop in a CSV, or pick a sample loan book, card file or customer list. Get a score out of 100 for completeness, validity, consistency, uniqueness and freshness, and the fixes ranked by how much of the book they touch. Your file never leaves your browser.
+    facts: ["Five dimensions, column by column", "Fixes ranked by balance affected", "Your file stays in your browser"]
+    tags: [Data quality, Reporting, BCBS 239]
+
+  - id: model-drift-monitor
+    seat: Analytics
+    name: Model Drift Monitor
+    badge: PSI
+    style: lite
+    kind: Free simulator
+    status: preview
+    url: model-drift-monitor.html
+    cta: Watch a model drift
+    og: Watch a credit model drift for 12 months, with PSI, Gini and actual vs expected bad rates. Keep, recalibrate or rebuild?   # text on the link-preview picture
+    featured: true
+    blurb: Watch a credit scorecard for 12 months after launch as a new channel, a downturn or a hidden new risk creeps in. Track stability (PSI), power (Gini) and actual against expected bad rate, with traffic lights that say whether to investigate, recalibrate or rebuild.
+    facts: ["PSI, Gini and actual vs expected", "Which inputs moved, band by band", "Runs in your browser"]
+    tags: [Model risk, Monitoring, Validation]
+
   - id: eu-rulebook-copilot
 
     added: "2026-11-29"   # first on the site; lists show newest first

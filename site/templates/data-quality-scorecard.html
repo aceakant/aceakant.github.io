@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Data Quality Scorecard · {{ site.author }}{% endblock %}
+{% block description %}Score a loan book, transaction file or customer list for completeness, validity, consistency, uniqueness and freshness, and see the fixes that matter most for risk reporting. Your file never leaves your browser.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Data Quality Scorecard</p>
+  <h1>Is this data fit for a risk report?</h1>
+  <p class="lede">Every risk report is only as good as the file behind it. Pick a sample file or drop in your own CSV, and get a score out of 100 for completeness, validity, consistency, uniqueness and freshness, a column-by-column view, and the fixes ranked by how much of the book they touch. Your file is read in this browser tab only; nothing is uploaded or stored.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Is this data fit for a risk report? Score a file for completeness, validity, consistency, uniqueness and freshness, in your browser" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step cs dq">
+    <div class="dq-top">
+      <div class="cs-controls">
+        <div class="cs-row">
+          <span class="mono cs-k">Data</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Data to check" id="dq-data">
+            <button type="button" class="roi-c" role="radio" data-d="loans" aria-checked="true">Loan book</button>
+            <button type="button" class="roi-c" role="radio" data-d="cards" aria-checked="false">Card transactions</button>
+            <button type="button" class="roi-c" role="radio" data-d="customers" aria-checked="false">Customer records</button>
+            <button type="button" class="roi-c" role="radio" data-d="upload" aria-checked="false">Your own CSV…</button>
+          </div>
+        </div>
+        <label class="dq-drop" id="dq-drop">
+          <input type="file" id="dq-file" accept=".csv,.tsv,.txt,text/csv" hidden>
+          <b>Drop a CSV here, or tap to choose one</b>
+          <span>Header row first; commas, semicolons or tabs. Up to 100,000 rows. Stays on your device.</span>
+        </label>
+        <p class="an-sub" id="dq-msg" aria-live="polite"></p>
+        <div class="cs-row">
+          <span class="mono cs-k">Currency</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Currency" id="dq-cur">
+            {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="dq-sl">
+        <label class="dq-date"><span class="mono cs-k">Report date</span><input type="date" id="dq-rep" value="2026-11-30"></label>
+        <label class="roi-sl"><span class="roi-top"><span>A record is stale if not updated for</span><b id="dq-f-v"></b></span><input type="range" id="dq-f" min="1" max="365" step="1" value="35"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Score a file needs for risk reporting</span><b id="dq-t-v"></b></span><input type="range" id="dq-t" min="80" max="99" step="1" value="95"></label>
+      </div>
+    </div>
+
+    <div class="dq-file"><span class="mono cs-k">Checking</span> <b id="dq-name"></b> <span class="an-sub" id="dq-about"></span></div>
+
+    <div class="roi-kpis cs-kpis dq-kpis" aria-live="polite">
+      <div><b id="dq-score"></b><span>data-quality score out of 100</span><em id="dq-score-em"></em></div>
+      <div><b id="dq-recs"></b><span>records checked</span><em id="dq-recs-em"></em></div>
+      <div><b id="dq-any"></b><span>of records need a fix</span><em id="dq-any-em"></em></div>
+      <div><b id="dq-exp"></b><span>balance on those records</span><em id="dq-exp-em"></em></div>
+    </div>
+    <p class="cs-story" id="dq-story"></p>
+
+    <div class="cs-charts">
+      <figure class="cs-fig">
+        <figcaption><b>Score by dimension</b><span>Out of 100. Green meets your bar, amber is within 10 points of it, red is further off.</span></figcaption>
+        <div id="dq-dims"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>Score by column</b><span>Share of values that are filled in, valid and consistent. "Optional" columns, such as a close date, may be blank.</span></figcaption>
+        <div id="dq-heat" class="dq-heatwrap"></div>
+      </figure>
+    </div>
+
+    <h3 class="cfu-h">Fix these first</h3>
+    <p class="an-sub">Ranked by the balance on the records affected (or the number of records, if the file has no balance column), weighted by how much each dimension counts in the score.</p>
+    <div class="cs-table-wrap"><table class="cs-table dq-fix" id="dq-fix"></table></div>
+
+    <h3 class="cfu-h">Records with problems</h3>
+    <p class="an-sub">The first few records that fail a check. Problem cells are highlighted; hover or long-press one to see why. Shaded rows are duplicates.</p>
+    <div class="cs-table-wrap"><table class="cs-table dq-rows" id="dq-rows"></table></div>
+  </div>
+
+  <div id="dq-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>Reading the columns.</b> Each column is typed from its values: a date column if 80% or more look like dates, a number column if 80% or more are numbers, a category if it has few distinct values, and an ID if its name says so and almost every value is different. Column names add meaning: "balance" or "amount" must not be negative; "age" must be 18 to 110; "rate" must be 0 to 100; "days past due" must be a whole number from 0; "email" must look like an address; "country" must be a two-letter code. Close, end, maturity, note and comment columns are treated as optional.</p>
+      <p><b>The five scores.</b> <em>Completeness</em>: the share of required cells that are filled in (blank, NA, NULL, "-" and "unknown" count as blank). <em>Validity</em>: the share of filled-in values that pass their column's rules, including dates that exist (no 31 February), no placeholder dates such as 01/01/1900, and no dates after the report date. <em>Consistency</em>: the share of checks passed for one date format per column, one spelling per category (so "Current" and "CURRENT " don't split), and rules across columns: an end date after the start date, a status that agrees with days past due (30+ days late is not "Current"), and a balance no more than 10% above the limit. <em>Uniqueness</em>: the share of rows that are not a copy of an earlier row or a repeat of an earlier ID. <em>Freshness</em>: the share of records whose last-updated date is within your window before the report date; it is only measured if the file has a last-updated, as-of or extract date column.</p>
+      <p><b>The overall score</b> is a weighted average of the dimensions measured: completeness 25%, validity 25%, consistency 20%, uniqueness 15%, freshness 15%. Readiness is set by the weakest dimension, so a good average can't hide one bad area: if every dimension measured is at or above your bar, the file is "ready for risk reporting"; if the weakest is within 10 points of it, "usable after fixes"; otherwise "not ready". The balance on affected records adds up the first balance or amount column, ignoring the sign.</p>
+      <p class="an-sub">The sample files are made up, with problems planted the way they appear in real systems. The checks are a quick first screen, not a full data-quality framework: real risk-data standards such as BCBS 239 also ask for reconciliation to the general ledger, named data owners and controls at every step. Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}
