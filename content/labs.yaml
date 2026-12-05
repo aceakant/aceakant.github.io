@@ -12,7 +12,7 @@ labs:
     part: simpson
     added: December 2026
     new: true
-    status: preview
+    launch: "2026-12-28T09:00:00+05:30"   # approved by Sweta 5 Dec
     hook: The totals say one thing. Split the data and the answer flips. Can you see it coming?
   - id: how-sure
     name: How sure are you?
@@ -192,7 +192,7 @@ labs:
     part: leak
     added: December 2026
     new: true
-    status: preview
+    launch: "2027-01-04T09:00:00+05:30"   # approved by Sweta 5 Dec
     hook: A model with a near-perfect test score? One of its inputs already knows the answer. Find it.
   - id: spot-dirty-data
     added_on: "2026-11-17"   # first on the site (newest-first lists)

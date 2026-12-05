@@ -160,7 +160,7 @@ tools:
     badge: DQ
     style: lite
     kind: Free scorecard · your CSV or a sample
-    status: preview
+    launch: "2026-12-23T09:00:00+05:30"   # approved by Sweta 5 Dec
     url: data-quality-scorecard.html
     cta: Score a file
     og: Score any CSV for completeness, validity, consistency, uniqueness and freshness. Your file never leaves your browser.   # text on the link-preview picture
@@ -175,7 +175,7 @@ tools:
     badge: PSI
     style: lite
     kind: Free simulator
-    status: preview
+    launch: "2026-12-30T09:00:00+05:30"   # approved by Sweta 5 Dec
     url: model-drift-monitor.html
     cta: Watch a model drift
     og: Watch a credit model drift for 12 months, with PSI, Gini and actual vs expected bad rates. Keep, recalibrate or rebuild?   # text on the link-preview picture
