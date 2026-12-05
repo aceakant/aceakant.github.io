@@ -126,7 +126,8 @@ linkedin_post: 'A policy is not a defence. It''s a bedtime story with a version 
 
 
   If a regulator asked you tomorrow to show your monitoring of third-party introducers, how long would it take you to assemble the evidence?'
-linkedin_shared: false
+linkedin_shared: true
+linkedin_post_id: urn:li:share:7534895503839363072
 ---
 
 ## The problem
