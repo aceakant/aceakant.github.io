@@ -3,7 +3,7 @@ title: 'Failure to prevent fraud: turning ''reasonable procedures'' into evidenc
 slug: failure-to-prevent-fraud-turning-reasonable-procedures-into
 date: '2026-11-09'
 category: Fraud Risk
-status: draft
+status: published
 test_run: false
 market: UK
 scenario: a mid-sized UK consumer-finance group with around 2,000 staff and a network of broker introducers (illustrative composite, not a real firm)
