@@ -1,4 +1,4 @@
-// Dealer Risk Scorecard: 60 made-up dealers (2-3 sales staff each, 12 branches), 6 months of loans, six colluding
+// Unified Risk Scorecard: 60 made-up dealers (2-3 sales staff each, 12 branches), 6 months of loans, six colluding
 // dealers hidden in the data. Visitors weigh six warning signals and see who lands on the stop list. Browser only.
 (function () {
   "use strict";
@@ -55,7 +55,7 @@
   function num(n) { return Math.round(n).toLocaleString("en-GB"); }
   function money(v) { return v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "m" : v >= 1e4 ? "$" + Math.round(v / 1e3) + "k" : "$" + num(v); }
   function pct(v, dp) { return (v * 100).toFixed(dp == null ? 0 : dp) + "%"; }
-  function touch() { if (!used) { used = true; if (window.akTrack) window.akTrack("tool-use-dealer-scorecard"); } }
+  function touch() { if (!used) { used = true; if (window.akTrack) window.akTrack("tool-use-unified-risk-scorecard"); } }
 
   function score(view, w, adj, cut) {
     var E = DATA[view], tot = { n: 0, conc: 0 }, sig = {};
@@ -182,9 +182,9 @@
   }
   drawW(); calc();
   var noteHolder = $("#drs-note");
-  if (noteHolder && window.AkNote) window.AkNote.mount(noteHolder, { tool: "dealer-scorecard", facts: facts });
+  if (noteHolder && window.AkNote) window.AkNote.mount(noteHolder, { tool: "unified-scorecard", facts: facts });
   var holder = $("#drs-talk");
-  if (holder && window.AkTalk) talkBox = window.AkTalk.mount(holder, { tool: "dealer-scorecard", toolName: "Dealer Risk Scorecard", lines: lines, link: link,
+  if (holder && window.AkTalk) talkBox = window.AkTalk.mount(holder, { tool: "unified-scorecard", toolName: "Unified Risk Scorecard", lines: lines, link: link,
     linkNote: "The link in your message reopens the scorecard with your weights. Nothing is stored." });
   window.__drs = { score: score, st: st, DATA: DATA, SIG: SIG };
 })();

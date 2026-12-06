@@ -29,14 +29,14 @@ tools:
     facts: ["First line and second line, side by side", "12 months of sample data, red-amber-green", "What escalates, to whom, this month"]
     tags: [Governance, Fraud, KRIs]
 
-  - id: dealer-scorecard
+  - id: unified-risk-scorecard
     seat: Analytics
-    name: Dealer Risk Scorecard
-    badge: DRS
+    name: Unified Risk Scorecard
+    badge: URS
     style: lite
     kind: Scorecard · dealers, sales staff, branches
     status: preview
-    url: dealer-scorecard.html
+    url: unified-risk-scorecard.html
     cta: Score the network
     blurb: "Score 60 sample dealers, their sales staff and branches on early defaults, document problems and shared devices. Set the weights, see who lands on the watch list, and how much of the hidden collusion the scorecard finds."
     facts: ["Dealers, sales staff and branches", "Weights you set, scores you can explain", "How much collusion the top 10% finds"]

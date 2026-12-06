@@ -263,7 +263,7 @@ def build():
         "rbi-fraud-ews.html": {},
         "doc-checker.html": {},
         "kri-matrix.html": {},
-        "dealer-scorecard.html": {},
+        "unified-risk-scorecard.html": {},
         "boardroom-pack.html": {},
         "risk-appetite-builder.html": {},
         "cash-flow-underwriting.html": {},
