@@ -7,6 +7,13 @@ labs:
   teaches: Reading data quickly, and remembering that correlation is not causation.
   color: teal
   games:
+  - id: who-gets-the-offer
+    name: Who gets the offer?
+    part: xsell
+    added: January 2027
+    new: true
+    launch: "2027-01-11T09:00:00+05:30"   # approved by Sweta 7 Dec
+    hook: Ten customers, budget to call two. Read the clues and pick who will say yes.
   - id: really-better
     name: Which is really better?
     part: simpson
@@ -59,6 +66,13 @@ labs:
   teaches: The early signals fraud teams use to stop losses before they happen.
   color: red
   games:
+  - id: win-it-back
+    name: Win it back
+    part: claims
+    added: January 2027
+    new: true
+    launch: "2027-01-18T09:00:00+05:30"   # approved by Sweta 7 Dec
+    hook: The fraud's been refunded. File the right claim to get it back from the merchant, or know when not to.
   - id: freeze-or-wait
     name: Freeze or wait?
     part: freeze
@@ -766,3 +780,49 @@ leak:
     leak: Property transfer tax paid
     why: Transfer tax is worked out from the final sale price and is only paid once the sale completes. The model is simply working the price back out of the tax.
 
+
+# Analytics Lab: who gets the offer? Each product weighs the customer clues differently; the game draws 10 made-up
+# customers per round and works out each one's chance of saying yes from these weights.
+xsell:
+  products:
+  - name: a credit card
+    why: Salary paid in, active on the app, and a new job are the strongest signs. Customers who already hold a card rarely want another.
+    w: {salary: 1.2, logins: 0.9, few: 0.8, newjob: 1.3, moved: 0.2, baby: 0, up: 0.2, down: -0.3, retired: -0.6}
+  - name: home insurance
+    why: Moving home beats every other clue by a mile. Everything else barely matters.
+    w: {salary: 0.2, logins: 0.2, few: 0, newjob: 0.2, moved: 3.0, baby: 0.4, up: 0.1, down: 0, retired: 0}
+  - name: a savings account
+    why: A balance that keeps growing and salary paid in are what count. A falling balance means there's nothing to save.
+    w: {salary: 0.9, logins: 0.3, few: 0.3, newjob: 0.4, moved: -0.5, baby: -0.3, up: 2.0, down: -1.5, retired: 0.6}
+  - name: a personal loan
+    why: Big life costs (a baby, a move) and a balance under pressure. Fast-growing balances don't need to borrow.
+    w: {salary: 0.6, logins: 0.4, few: 0.2, newjob: 0.3, moved: 1.0, baby: 1.5, up: -1.0, down: 1.0, retired: -0.8}
+  - name: a premium account with a monthly fee
+    why: Customers who already hold three or more products and pay their salary in. People on one product rarely pay a fee.
+    w: {salary: 1.3, logins: 0.6, few: -1.6, newjob: 0.3, moved: 0, baby: 0, up: 1.0, down: -0.6, retired: 0.3}
+
+# Fraud Lab: win it back. Simplified card-network dispute rules (a fraud claim must be filed within 120 days; a payment
+# the customer authenticated with 3-D Secure, or a chip card used in a chip reader, leaves the liability with the bank).
+claims:
+  options:
+  - {k: fraud, t: "File: fraud claim"}
+  - {k: notrec, t: "File: goods never arrived"}
+  - {k: recur, t: "File: cancelled subscription"}
+  - {k: ours, t: "Don't file: the liability is ours"}
+  - {k: late, t: "Don't file: too late"}
+  - {k: small, t: "Don't file: not worth it"}
+  cases:
+  - {amt: 640, what: "Laptop bought online", days: 40, cust: "\"That wasn't me.\" Card still in their wallet.", sec: "No 3-D Secure check: the merchant didn't ask for one", a: fraud,
+     why: "Online, no 3-D Secure, well inside 120 days: the merchant skipped the security check, so the merchant carries the fraud loss. File and recover it."}
+  - {amt: 220, what: "Trainers bought online", days: 25, cust: "\"That wasn't me.\"", sec: "3-D Secure passed: a one-time code was sent to the customer's phone and entered", a: ours,
+     why: "The payment passed 3-D Secure, which moves the liability for fraud from the merchant to the bank. No claim. Ask how the code was entered: a scam call, or a SIM swap?"}
+  - {amt: 1150, what: "Jewellery, in a shop", days: 18, cust: "Card is still with them. Never been to that shop.", sec: "Swiped through a magnetic-stripe reader. The customer's card has a chip", a: fraud,
+     why: "A copied card used in a shop that couldn't read chips: the merchant didn't support chip, so the merchant carries the counterfeit loss. File it."}
+  - {amt: 380, what: "Concert tickets online", days: 151, cust: "\"I only just noticed it on my statement.\"", sec: "No 3-D Secure check", a: late,
+     why: "151 days is past the 120-day limit for a fraud claim. The bank refunds the customer and keeps the loss. The fix is upstream: alert customers sooner."}
+  - {amt: 9, what: "Three charges of $3 at an online store", days: 6, cust: "\"Not me. What are these?\"", sec: "Classic card testing: tiny charges to check a stolen card works", a: small,
+     why: "Each claim costs more to file than it recovers. Block and reissue the card now (bigger charges are coming), refund the $9 and move on."}
+  - {amt: 89, what: "Gym membership, monthly", days: 12, cust: "Cancelled in March, still charged in May. Has the cancellation email.", sec: "Recurring payment the customer set up themselves", a: recur,
+     why: "Not fraud: the customer did authorise it once. File a cancelled-subscription claim with the cancellation email as proof."}
+  - {amt: 500, what: "Sofa ordered online", days: 35, cust: "Paid, but the sofa never came. The shop stopped replying.", sec: "Customer made the payment themselves", a: notrec,
+     why: "The customer did pay, so it isn't fraud. File for goods never delivered; the merchant has to prove delivery or refund."}

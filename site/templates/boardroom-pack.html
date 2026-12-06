@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Boardroom Risk Pack · {{ site.author }}{% endblock %}
+{% block description %}A weekly board risk pack for a digital lender: six indicators in red-amber-green with the decisions each one calls for. Hit it with a shock, choose the response, then pick a pool of loans to sell or securitise and see the cash it releases.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Boardroom Risk Pack</p>
+  <h1>Six numbers, one page, every week.</h1>
+  <p class="lede">A board doesn't need fifty charts. It needs a handful of indicators it trusts, a clear colour for each, and the decision each one calls for. This is the weekly pack for a fast-growing digital lender over six months. Hit it with a shock, choose how management responds, and watch the pack and the decisions change. Then raise cash the way lenders do in a crisis: pick a pool of loans to sell or securitise.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Boardroom Risk Pack: a weekly board risk pack with a shock test and a securitisation pool picker" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step">
+    <p class="mono cs-k">Step 1 · The scenario</p>
+    <h2>What hits the book, and how does management respond?</h2>
+    <div class="cs-row"><span class="mono cs-k">Shock from week 10</span>
+      <div class="roi-cur" role="radiogroup" aria-label="Shock" id="brd-shock">
+        <button type="button" class="roi-c" role="radio" data-s="none" aria-checked="false">None</button>
+        <button type="button" class="roi-c" role="radio" data-s="slow" aria-checked="false">Slowdown</button>
+        <button type="button" class="roi-c" role="radio" data-s="lock" aria-checked="true">Lockdown</button>
+      </div></div>
+    <div class="brd-acts" id="brd-acts"></div>
+    <label class="roi-sl brd-week"><span class="roi-top"><span>Board meeting in week</span><b id="brd-wk-v"></b></span><input type="range" id="brd-wk" min="4" max="26" step="1" value="16"></label>
+  </div>
+
+  <div class="an-step">
+    <p class="mono cs-k">Step 2 · The pack</p>
+    <h2 id="brd-h">Board risk pack</h2>
+    <div class="brd-tiles" id="brd-tiles" aria-live="polite"></div>
+    <h3 class="kri-sub">Decisions for the board this week</h3>
+    <ol class="brd-dec" id="brd-dec"></ol>
+  </div>
+
+  <div class="an-step">
+    <p class="mono cs-k">Step 3 · Raise cash</p>
+    <h2>Pick a pool of loans to sell or securitise</h2>
+    <p class="an-sub">4,000 sample loans. Investors pay more for a clean, seasoned pool. Tighten the rules and the pool gets smaller but cleaner.</p>
+    <div class="fat-top">
+      <div class="cs-controls">
+        <div class="cs-row"><span class="mono cs-k">Currency</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Currency" id="brd-cur">{% for c in ["€", "$", "£", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}</div></div>
+        <label class="roi-sl"><span class="roi-top"><span>Loans paying for at least (months)</span><b id="brd-sea-v"></b></span><input type="range" id="brd-sea" min="0" max="18" step="1" value="6"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Largest loan allowed</span><b id="brd-tick-v"></b></span><input type="range" id="brd-tick" min="5000" max="40000" step="1000" value="32000"></label>
+        <label class="fat-on"><input type="checkbox" id="brd-dpd" checked> <b>Never 30+ days late</b></label>
+        <label class="fat-on"><input type="checkbox" id="brd-rst" checked> <b>Leave out restructured loans</b></label>
+        <label class="fat-on"><input type="checkbox" id="brd-hol"> <b>Leave out loans on a payment holiday</b></label>
+      </div>
+      <div class="fat-rules">
+        <div class="roi-kpis" aria-live="polite">
+          <div><b id="brd-p-n"></b><span>loans in the pool</span></div>
+          <div><b id="brd-p-bal"></b><span>pool balance</span></div>
+          <div><b id="brd-p-el"></b><span>expected loss</span></div>
+          <div class="good"><b id="brd-p-cash"></b><span>cash released</span></div>
+        </div>
+        <p class="mono an-sub" id="brd-p-inv"></p>
+        <figure class="cs-fig"><figcaption><b>Where the book goes</b><span>Balance in the pool, and what's left behind.</span></figcaption><div id="brd-pool"></div></figure>
+      </div>
+    </div>
+    <p class="cs-story" id="brd-p-story"></p>
+  </div>
+
+  <div id="brd-note"></div>
+  <div id="brd-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The pack</b> is 26 weeks of made-up data for a digital consumer lender. Each indicator has a target and red-amber-green limits a board would set. A shock from week 10 pushes up missed payments, late accounts and fraud and pushes down collections; "Slowdown" is gentle, "Lockdown" is a sudden stop like spring 2020. Each response softens a part of it with a delay: tighter approvals cut new-loan losses but also growth, a payment holiday stops late accounts rising but delays cash, digital collections recover collection efficiency, and a fraud squad brings fraud back down.</p>
+      <p><b>The pool.</b> 4,000 made-up loans with a balance, interest rate, months paying and history. Expected loss for each loan comes from its history; investors discount the pool by its expected loss plus a margin that is smaller for cleaner, more seasoned pools. Investors want an expected loss under 3% and at least 1,000 loans.</p>
+      <p class="an-sub">An illustration, not any lender's data. Built by {{ site.author }}, who ran weekly risk reviews with a lender's CEO and CRO through COVID and led a portfolio sale.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

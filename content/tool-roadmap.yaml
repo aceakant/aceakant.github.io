@@ -68,6 +68,46 @@ tools:
     blurb: "See a model's score mix and power drift over time, with a stability index, Gini and traffic lights for when to recalibrate or rebuild."
     facts: ["Population stability (PSI) and Gini", "Green, amber, red thresholds", "Runs in your browser"]
     tags: [Model risk, Monitoring, Validation]
+  - id: doc-checker
+    seat: AI
+    date: 2027-01-06
+    name: AI Document Checker
+    badge: DOC
+    area: File check
+    ai: false
+    blurb: "Open a sample loan file and watch eight checks compare the application, payslip, bank statement and ID. Then see what an AI checker means for a team checking tens of thousands of files a month, and the controls it needs before go-live."
+    facts: ["8 checks across 4 documents", "Staff hours saved vs fraud sent for investigation", "Go-live controls checklist"]
+    tags: [AI, Fraud, Operations]
+  - id: kri-matrix
+    seat: Risk
+    date: 2027-01-13
+    name: KRI Matrix Builder
+    badge: KRI
+    area: Indicator matrix
+    ai: false
+    blurb: "Build a fraud risk-indicator matrix for both lines of defence. Give every indicator an owner, amber and red thresholds and an escalation path, watch 12 months of sample data light up, and see exactly what goes to the CRO's risk forum."
+    facts: ["First line and second line, side by side", "12 months of sample data, red-amber-green", "What escalates, to whom, this month"]
+    tags: [Governance, Fraud, KRIs]
+  - id: unified-risk-scorecard
+    seat: Analytics
+    date: 2027-01-20
+    name: Unified Risk Scorecard
+    badge: URS
+    area: Scorecard
+    ai: false
+    blurb: "Score 60 sample dealers, their sales staff and branches on early defaults, document problems and shared devices. Set the weights, see who lands on the watch list, and how much of the hidden collusion the scorecard finds."
+    facts: ["Dealers, sales staff and branches", "Weights you set, scores you can explain", "How much collusion the top 10% finds"]
+    tags: [Fraud, Credit, Distribution]
+  - id: boardroom-pack
+    seat: Analytics
+    date: 2027-01-27
+    name: Boardroom Risk Pack
+    badge: BRD
+    area: Board KRI pack
+    ai: false
+    blurb: "A weekly board risk pack for a digital lender: six indicators, red-amber-green, with the decisions each one calls for. Hit it with a shock, then pick a pool of loans to sell or securitise and see what it releases."
+    facts: ["26 weeks, six board indicators", "Shock test with actions and owners", "Securitisation pool picker"]
+    tags: [Board, Credit, Portfolio]
   - id: fair-outcomes-monitor
     seat: Risk
     date: 2027-02-07

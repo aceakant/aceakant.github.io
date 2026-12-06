@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-{% if api_url and page in ('cut-off-studio.html','fraud-roi.html','portfolio-monte-carlo.html','early-warning-studio.html','fraud-alert-tuner.html','risk-appetite-builder.html','cash-flow-underwriting.html','data-quality-scorecard.html','model-drift-monitor.html','rbi-circular-copilot.html','uk-rulebook-copilot.html','eu-rulebook-copilot.html','rbi-fraud-ews.html') %}<meta name="ak-api" content="{{ api_url }}">{% endif %}
+{% if api_url and page in ('cut-off-studio.html','fraud-roi.html','portfolio-monte-carlo.html','early-warning-studio.html','fraud-alert-tuner.html','risk-appetite-builder.html','cash-flow-underwriting.html','data-quality-scorecard.html','model-drift-monitor.html','rbi-circular-copilot.html','uk-rulebook-copilot.html','eu-rulebook-copilot.html','rbi-fraud-ews.html','doc-checker.html','kri-matrix.html','unified-risk-scorecard.html','boardroom-pack.html') %}<meta name="ak-api" content="{{ api_url }}">{% endif %}
 {% if page == 'result.html' or noindex %}<meta name="robots" content="noindex">{% endif %}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{% block title %}{{ site.title }}{% endblock %}</title>
@@ -34,7 +34,7 @@
       {% if leadership.show_page %}<a href="{{ root }}leadership-approach" {% if page == 'leadership-approach.html' %}aria-current="page"{% endif %}>Leadership</a>{% endif %}
       <a href="{{ root }}vertexnode" {% if page in ('vertexnode.html','article') %}aria-current="page"{% endif %}>{{ site.weekly_name }}</a>
       <a href="{{ root }}playground" {% if page.endswith('-lab.html') %}aria-current="page"{% endif %}>Playground</a>
-      <a href="{{ root }}workbench" {% if page in ('workbench.html','analyst.html','model-risk.html','fraud-roi.html','cut-off-studio.html','portfolio-monte-carlo.html','early-warning-studio.html','fraud-alert-tuner.html','risk-appetite-builder.html','cash-flow-underwriting.html','data-quality-scorecard.html','model-drift-monitor.html','rbi-circular-copilot.html','uk-rulebook-copilot.html','eu-rulebook-copilot.html','rbi-fraud-ews.html') %}aria-current="page"{% endif %}>Workbench</a>
+      <a href="{{ root }}workbench" {% if page in ('workbench.html','analyst.html','model-risk.html','fraud-roi.html','cut-off-studio.html','portfolio-monte-carlo.html','early-warning-studio.html','fraud-alert-tuner.html','risk-appetite-builder.html','cash-flow-underwriting.html','data-quality-scorecard.html','model-drift-monitor.html','rbi-circular-copilot.html','uk-rulebook-copilot.html','eu-rulebook-copilot.html','rbi-fraud-ews.html','doc-checker.html','kri-matrix.html','unified-risk-scorecard.html','boardroom-pack.html') %}aria-current="page"{% endif %}>Workbench</a>
       <a href="{{ root }}pulse" {% if page == 'pulse.html' %}aria-current="page"{% endif %}>Pulse</a>
     </nav>
   </div>
@@ -64,8 +64,8 @@
 <script src="{{ root }}static/app.js?v={{ asset_v }}" defer></script>
 {% if page.endswith('-lab.html') %}<script src="{{ root }}static/labs.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if api_url and (page == 'pulse.html' or page.endswith('-lab.html')) %}<script type="application/json" id="ak-hof">{{ dict(api=api_url, games=game_map) | tojson }}</script>{% endif %}
-{% if page in ('analyst.html','model-risk.html','fraud-roi.html','cut-off-studio.html','portfolio-monte-carlo.html','early-warning-studio.html','fraud-alert-tuner.html','risk-appetite-builder.html','cash-flow-underwriting.html','data-quality-scorecard.html','model-drift-monitor.html','rbi-circular-copilot.html','uk-rulebook-copilot.html','eu-rulebook-copilot.html','rbi-fraud-ews.html') %}<script src="{{ root }}static/talk.js?v={{ asset_v }}" defer></script>{% endif %}
-{% if page in ('fraud-roi.html','cut-off-studio.html','portfolio-monte-carlo.html','early-warning-studio.html','fraud-alert-tuner.html','rbi-fraud-ews.html') %}<script src="{{ root }}static/ainote.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if page in ('analyst.html','model-risk.html','fraud-roi.html','cut-off-studio.html','portfolio-monte-carlo.html','early-warning-studio.html','fraud-alert-tuner.html','risk-appetite-builder.html','cash-flow-underwriting.html','data-quality-scorecard.html','model-drift-monitor.html','rbi-circular-copilot.html','uk-rulebook-copilot.html','eu-rulebook-copilot.html','rbi-fraud-ews.html','doc-checker.html','kri-matrix.html','unified-risk-scorecard.html','boardroom-pack.html') %}<script src="{{ root }}static/talk.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if page in ('fraud-roi.html','cut-off-studio.html','portfolio-monte-carlo.html','early-warning-studio.html','fraud-alert-tuner.html','rbi-fraud-ews.html','doc-checker.html','kri-matrix.html','unified-risk-scorecard.html','boardroom-pack.html') %}<script src="{{ root }}static/ainote.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if page == 'result.html' %}<script type="module" src="{{ root }}static/result.js?v={{ asset_v }}"></script>{% endif %}
 {% if page == 'model-risk.html' %}<script type="module" src="{{ root }}static/modelrisk/modelrisk.js?v={{ asset_v }}"></script>{% endif %}
 {% if page == 'fraud-roi.html' %}<script src="{{ root }}static/roi/roi.js?v={{ asset_v }}" defer></script>{% endif %}
@@ -78,6 +78,10 @@
 {% if page == 'model-drift-monitor.html' %}<script src="{{ root }}static/drift/drift.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if page == 'rbi-fraud-ews.html' %}<script src="{{ root }}static/frm/frm.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if page == 'fraud-alert-tuner.html' %}<script src="{{ root }}static/fat/fat.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if page == 'doc-checker.html' %}<script src="{{ root }}static/dc/dc.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if page == 'kri-matrix.html' %}<script src="{{ root }}static/kri/kri.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if page == 'unified-risk-scorecard.html' %}<script src="{{ root }}static/drs/drs.js?v={{ asset_v }}" defer></script>{% endif %}
+{% if page == 'boardroom-pack.html' %}<script src="{{ root }}static/brd/brd.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if page == 'portfolio-monte-carlo.html' %}<script src="{{ root }}static/montecarlo/montecarlo.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if page == 'analyst.html' %}<script src="{{ root }}static/analyst/profile.js?v={{ asset_v }}" defer></script><script src="{{ root }}static/analyst/analyst.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if analytics.goatcounter and not (a is defined and a.status != 'published') %}<script>window.goatcounter={path:function(p){return p.replace(/([?&])ln=[\w-]+&?/,"$1").replace(/[?&]$/,"")}}</script><script data-goatcounter="https://{{ analytics.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}

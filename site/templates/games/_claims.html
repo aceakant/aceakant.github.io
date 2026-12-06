@@ -1,0 +1,21 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Win it back · 2 minutes</p>
+      <h2 class="game-title">The fraud's been refunded. Can you get the money back from the merchant?</h2>
+      <p>When a customer is refunded for fraud, the bank can often claim the money back from the merchant through the card network, but only with the right claim, in time, and when the rules put the liability on the merchant. Seven disputed payments. File the right claim, or know when not to.</p>
+      <ul class="play-points">
+        <li>Each right call recovers the payment; a wrong claim costs a $15 fee</li>
+        <li>Watch the dates, the security checks and the amount</li>
+        <li>Made-up cases, simplified card-network rules</li>
+      </ul>
+    </div>
+    <div class="game" id="claims-game" aria-live="polite">
+      <div class="game-head"><span class="mono">WIN IT BACK</span><span class="mono" id="cl-round">Case 1 of 7</span></div>
+      <div class="cl-case" id="cl-case"></div>
+      <div class="cl-opts" id="cl-opts"></div>
+      <div class="game-foot" id="cl-foot"></div>
+      <script type="application/json" id="claims-data">{{ labs.claims | tojson }}</script>
+    </div>
+  </div>
+</section>

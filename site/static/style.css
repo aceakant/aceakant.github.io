@@ -1506,3 +1506,106 @@ a.wb-card.lite:hover{border-color:var(--amber)}
 @media (max-width:480px){.lk-f{grid-template-columns:minmax(0,1fr) 70px 36px;gap:8px;padding:9px 10px;font-size:13.5px}.sp-cell b{font-size:18px}}
 #dr-scen .roi-c[hidden]:not([aria-checked="true"]){display:none}
 @media (max-width:520px){.dq-hr{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}.dq-hr>:nth-child(2){display:none}.dq-hh span{font-size:9.5px;letter-spacing:0;padding:2px 1px;text-align:center}}
+
+/* AI Document Checker */
+.dc-files{margin:8px 0 14px}
+.dc-docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dc-doc{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.dc-dt{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.dc-f{display:grid;gap:1px;padding:5px 6px;border-radius:8px;margin:0 -6px}
+.dc-f span{font-size:11.5px;color:var(--muted)}.dc-f b{font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+.dc-flag-fail{background:color-mix(in srgb,var(--risk) 16%,transparent)}.dc-flag-fail b{color:var(--risk)}
+.dc-flag-warn{background:color-mix(in srgb,var(--amber) 16%,transparent)}
+.dc-checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.dc-c{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:2px 10px;align-items:start;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:9px 12px;animation:dcIn .25s ease}
+.dc-c b{font-size:14px}.dc-c>span:not(.dc-ic){grid-column:2;color:var(--muted);font-size:13px}.dc-c em{grid-row:1/3;grid-column:3;font-style:normal;color:var(--risk);font-weight:700}
+.dc-ic{grid-row:1/3;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px}
+.dc-pass .dc-ic{background:color-mix(in srgb,var(--safe) 20%,transparent);color:var(--safe)}
+.dc-warn .dc-ic{background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber)}.dc-warn em{color:var(--amber)!important}
+.dc-fail .dc-ic{background:color-mix(in srgb,var(--risk) 20%,transparent);color:var(--risk)}
+@keyframes dcIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dc-c{animation:none}}
+.dc-verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;background:var(--sunk);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.dc-verdict[hidden]{display:none}
+.dc-verdict p{margin:6px 0 0}
+.dc-score b{display:block;font:800 40px/1 var(--display);text-align:center}.dc-score span{font-size:12px;color:var(--muted)}
+.cs-svg .dc-fr{fill:var(--risk)}.cs-svg .dc-legf{fill:var(--risk);font-weight:700}.cs-svg .dc-legg{fill:var(--accent)}
+.dc-ctrls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dc-ctrl{display:flex;gap:10px;align-items:flex-start;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;cursor:pointer}
+.dc-ctrl input{margin-top:3px;accent-color:var(--accent)}
+@media (max-width:900px){.dc-docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.dc-docs,.dc-ctrls{grid-template-columns:1fr}.dc-verdict{grid-template-columns:1fr}}
+
+/* KRI Matrix Builder */
+.kri-set td,.kri-set th{vertical-align:middle}
+.kri-set select,.kri-n{background:var(--sunk);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 6px;font:inherit;font-size:13px;max-width:190px}
+.kri-n{width:76px}
+.kri-u{display:block;color:var(--muted);font-size:12px}
+.kri-off td{opacity:.45}.kri-off td:first-child{opacity:1}
+.kri-t{font:700 11px var(--mono);border-radius:6px;padding:2px 6px;border:1px solid var(--line)}.kri-kri{color:var(--risk);border-color:var(--risk)}.kri-kpi{color:var(--accent);border-color:var(--accent)}
+.kri-heat{border-collapse:separate;border-spacing:3px;font-size:12.5px;min-width:760px;width:100%}
+.kri-heat th{font-weight:600;text-align:left}.kri-hn{min-width:190px;font-size:13px}.kri-hl{color:var(--muted);font:600 11px var(--mono)}
+.kri-m{all:unset;cursor:pointer;font:600 11px var(--mono);color:var(--muted);padding:3px 4px;border-radius:6px}.kri-m.on{background:var(--accent);color:var(--accent-ink,#06121f)}
+.kri-m:focus-visible{outline:2px solid var(--amber)}
+.kri-c{text-align:center;border-radius:6px;padding:6px 2px;font-variant-numeric:tabular-nums;font-weight:600}
+.kri-c.green{background:color-mix(in srgb,var(--safe) 18%,transparent)}.kri-c.amber{background:color-mix(in srgb,var(--amber) 30%,transparent)}.kri-c.red{background:color-mix(in srgb,var(--risk) 42%,transparent)}
+.kri-c.sel{outline:2px solid var(--ink);outline-offset:-1px}
+.kri-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kri-lane{background:var(--sunk);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:14px;padding:12px}
+.kri-lane.amber{border-top-color:var(--amber)}.kri-lane.red{border-top-color:var(--risk)}.kri-lane.board{border-top-color:var(--ink)}
+.kri-lane>span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.kri-lane ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.kri-lane li{font-size:14px}.kri-lane small{display:block;color:var(--muted);font-size:12px}.kri-lane .kri-bad{color:var(--risk)}
+.kri-sub{margin:20px 0 8px;font-size:17px}
+.kri-checks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kri-checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 8px;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.kri-checks li>span{grid-row:1/3;font-weight:800}.kri-checks .ok>span{color:var(--safe)}.kri-checks .bad>span{color:var(--risk)}.kri-checks small{color:var(--muted);font-size:12.5px}
+@media (max-width:760px){.kri-lanes,.kri-checks{grid-template-columns:1fr}}
+
+/* Dealer Risk Scorecard */
+.drs-adj{display:block;font-size:14px;margin:12px 0}.drs-adj input{accent-color:var(--accent)}
+.cs-svg .drs-ok{fill:var(--accent);opacity:.45}.cs-svg .drs-stop{fill:var(--risk);opacity:.85}
+.cs-svg .drs-bad{stroke:var(--ink);stroke-width:2}
+.cs-svg .drs-legb{fill:var(--muted)}.cs-svg .drs-wt{fill:var(--ink);font:700 12px var(--body)}.cs-svg .drs-sl{fill:var(--ink);font:12px var(--body)}
+.cs-svg .drs-up{fill:var(--risk)}.cs-svg .drs-dn{fill:var(--safe)}
+.drs-t td,.drs-t th{white-space:nowrap}.drs-t .drs-hi{color:var(--risk);font-weight:700}.drs-badt{color:var(--risk)}
+
+/* Boardroom Risk Pack */
+.brd-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.brd-acts>.cs-k{grid-column:1/-1}.brd-acts small{color:var(--muted);font-size:12px}
+.brd-week{margin-top:6px}
+.brd-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.brd-tile{background:var(--sunk);border:1px solid var(--line);border-left:5px solid var(--safe);border-radius:14px;padding:12px 14px;min-width:0}
+.brd-tile.amber{border-left-color:var(--amber)}.brd-tile.red{border-left-color:var(--risk)}
+.brd-tile>span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.brd-tile>b{display:block;font:800 28px/1.15 var(--display);font-variant-numeric:tabular-nums}.brd-tile>b small{font-size:14px;color:var(--muted);font-weight:600}
+.brd-tile.red>b{color:var(--risk)}.brd-tile.amber>b{color:var(--amber)}
+.brd-tile em{font:600 12px var(--mono);font-style:normal;color:var(--muted)}.brd-tile em.down{color:var(--risk)}.brd-tile em.up{color:var(--safe)}
+.brd-tg{display:block;color:var(--muted);font-size:12px}
+.brd-sp{margin:6px 0 2px}
+.cs-svg .brd-ln{fill:none;stroke:var(--ink);stroke-width:2}.cs-svg .brd-ghost{fill:none;stroke:var(--muted);stroke-width:1;opacity:.35;stroke-dasharray:2 3}
+.cs-svg .brd-rl{stroke:var(--risk);stroke-width:1;stroke-dasharray:4 3;opacity:.7}.cs-svg .brd-sk{stroke:var(--amber);stroke-width:1;opacity:.5}.cs-svg .brd-dot{fill:var(--accent)}
+.brd-dec{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.brd-dec li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.brd-dec p{margin:4px 0}.brd-dec small{color:var(--muted)}
+.cs-svg .brd-left{fill:var(--line)}.cs-svg .brd-in{fill:var(--accent);opacity:.45}.cs-svg .brd-cash{fill:var(--safe)}
+@media (max-width:860px){.brd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.brd-tiles,.brd-acts{grid-template-columns:1fr}}
+
+/* Games: who gets the offer? and win it back */
+.xs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.xs-c{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12.5px;min-width:0}
+.xs-c b{font-size:14px}.xs-c span{color:var(--muted)}
+.xs-c.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 40%,transparent)}
+.xs-c.best{border-color:var(--safe)}.xs-c:focus-visible{outline:2px solid var(--amber)}
+.xs-c[disabled]{cursor:default}
+.xs-p{display:block;font-style:normal;font:700 12px var(--mono);margin-top:4px;color:var(--ink)}
+.xs-p i{display:block;height:6px;border-radius:3px;background:var(--accent);margin-bottom:3px}
+.xs-c.best .xs-p i{background:var(--safe)}
+.cl-case{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.cl-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.cl-top b{font:800 28px var(--display)}.cl-top span{color:var(--muted)}
+.cl-case dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:14px}.cl-case dt{color:var(--muted);font:600 11px var(--mono);text-transform:uppercase;padding-top:3px}.cl-case dd{margin:0}
+.cl-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.cl-opts .btn{justify-content:flex-start;text-align:left}
+.cl-opts .cl-right{border-color:var(--safe)!important;color:var(--safe)!important}.cl-opts .cl-wrong{border-color:var(--risk)!important;color:var(--risk)!important}
+@media (max-width:520px){.xs-grid,.cl-opts{grid-template-columns:1fr}}
+.cl-opts .btn[disabled]{opacity:.5}.cl-opts .btn.cl-right,.cl-opts .btn.cl-wrong{opacity:1;font-weight:800}.cl-opts .btn.cl-right{background:color-mix(in srgb,var(--safe) 14%,transparent)}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}KRI Matrix Builder · {{ site.author }}{% endblock %}
+{% block description %}Build a fraud risk-indicator matrix for the first and second lines of defence: owners, amber and red thresholds, escalation paths, 12 months of sample data in red-amber-green, and what goes to the CRO's risk forum.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · KRI Matrix Builder</p>
+  <h1>Who hears about a fraud problem, and when?</h1>
+  <p class="lede">A risk indicator is only useful if someone owns it, everyone agrees when it turns amber or red, and red goes somewhere. Build the matrix for a fraud portfolio: first-line indicators that run the business day to day, second-line indicators that oversee it. Set the thresholds, watch 12 months of sample data light up, and see what lands on the Chief Risk Officer's desk.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "KRI Matrix Builder: fraud risk indicators for both lines of defence, with owners, thresholds and escalation" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step">
+    <p class="mono cs-k">Step 1 · The indicators</p>
+    <h2>Choose the portfolio, then set each indicator</h2>
+    <div class="cs-row"><span class="mono cs-k">Portfolio</span>
+      <div class="roi-cur" role="radiogroup" aria-label="Portfolio" id="kri-pf">
+        <button type="button" class="roi-c" role="radio" data-p="pay" aria-checked="true">Cards &amp; payments</button>
+        <button type="button" class="roi-c" role="radio" data-p="lend" aria-checked="false">Retail lending</button>
+      </div></div>
+    <p class="an-sub">Untick an indicator to drop it. Thresholds are in each indicator's own unit; for "higher is better" indicators, amber and red are the floors.</p>
+    <div class="cs-table-wrap"><table class="cs-table kri-set" id="kri-set"></table></div>
+  </div>
+
+  <div class="an-step">
+    <p class="mono cs-k">Step 2 · The matrix</p>
+    <h2>Twelve months, red-amber-green</h2>
+    <p class="an-sub">Sample data. Tap a month to see what it escalates.</p>
+    <div class="cs-table-wrap"><table class="kri-heat" id="kri-heat"></table></div>
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div><b id="kri-k-red"></b><span>red this month</span><em id="kri-k-red-em"></em></div>
+      <div><b id="kri-k-amber"></b><span>amber this month</span><em id="kri-k-amber-em"></em></div>
+      <div><b id="kri-k-board"></b><span>for the board risk committee</span><em id="kri-k-board-em"></em></div>
+      <div><b id="kri-k-cov"></b><span>matrix health</span><em id="kri-k-cov-em"></em></div>
+    </div>
+  </div>
+
+  <div class="an-step">
+    <p class="mono cs-k">Step 3 · Escalation</p>
+    <h2 id="kri-esc-h">What happens this month</h2>
+    <div class="kri-lanes" id="kri-esc"></div>
+    <h3 class="kri-sub">Is the matrix itself fit for purpose?</h3>
+    <ul class="kri-checks" id="kri-checks"></ul>
+    <div class="cs-jumps"><button type="button" class="btn small ghost" id="kri-csv">Download the matrix (CSV)</button></div>
+  </div>
+
+  <div id="kri-note"></div>
+  <div id="kri-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>Lines of defence.</b> The first line runs the business and its controls, so it owns operational indicators such as losses, attacks and alert backlogs. The second line, risk management, oversees independently, so it owns indicators that test whether the first line is working: early detection, losses against forecast, overdue control findings.</p>
+      <p><b>Escalation.</b> Amber: the owner writes an action with a date within 30 days. Red: the first-line owner's head of product and the second-line fraud risk lead are told within 2 working days, and it goes on the agenda of the CRO's monthly risk forum. Red for three months running, or a second-line indicator red twice in a row: it goes to the board risk committee.</p>
+      <p><b>Matrix health</b> checks that every risk area has an indicator, both lines are covered, every indicator has an owner, there are both outcome (KRI) and performance (KPI) measures, and amber comes before red. The 12 months of data are made up, with a few problems built in so the escalation has something to do.</p>
+      <p class="an-sub">Built by {{ site.author }}, who designed first- and second-line fraud indicators for a large US consumer bank's CRO risk forum.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

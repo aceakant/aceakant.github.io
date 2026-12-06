@@ -669,4 +669,104 @@
     });
     lkShow();
   }
+  /* ---------------- Analytics Lab: who gets the offer? (targeting the top 20%) ---------------- */
+  var xsg = $("#xsell-game");
+  if (xsg) {
+    var XP = JSON.parse($("#xsell-data").textContent).products, xi = 0, xtot = 0, XMAX = XP.length * 100, xpick = [], xlock = false, xshare = [];
+    var xGrid = $("#xs-grid"), xFoot = $("#xs-foot"), xNames = ["Ana", "Ben", "Chloe", "Dev", "Emma", "Femi", "Grace", "Hugo", "Isla", "Jai", "Kofi", "Lena", "Marco", "Nadia", "Omar", "Priya", "Quinn", "Rosa", "Sam", "Tara"];
+    var EV = [["newjob", "💼 New job"], ["moved", "🏠 Just moved home"], ["baby", "👶 New baby"], ["retired", "🌿 Recently retired"]];
+    function xCust(round) {
+      var r = rng(4242 + round * 101), out = [], w = XP[round].w;
+      for (var i = 0; i < 10; i++) {
+        var c = { name: xNames[(round * 7 + i) % xNames.length], age: 22 + Math.floor(r() * 48), salary: r() < 0.55, logins: Math.floor(r() * 30), prods: 1 + Math.floor(r() * 4), ev: r() < 0.45 ? EV[Math.floor(r() * 4)] : null, trend: ["up", "flat", "down"][Math.floor(r() * 3)] };
+        var z = -2.2 + (c.salary ? w.salary : 0) + (c.logins >= 12 ? w.logins : 0) + (c.prods <= 2 ? w.few : 0) + (c.ev ? w[c.ev[0]] : 0) + (c.trend === "up" ? w.up : c.trend === "down" ? w.down : 0) + (r() - 0.5) * 0.4;
+        c.p = 1 / (1 + Math.exp(-z)); out.push(c);
+      }
+      return out;
+    }
+    var XC = XP.map(function (_, k) { return xCust(k); });
+    function xCard(c, i, reveal, rank) {
+      var picked = xpick.indexOf(i) >= 0;
+      return '<button type="button" class="xs-c' + (picked ? " on" : "") + (reveal && rank < 2 ? " best" : "") + '" data-i="' + i + '"' + (reveal ? " disabled" : "") + ' aria-pressed="' + picked + '"><b>' + esc(c.name) + ", " + c.age + "</b>" +
+        "<span>" + (c.salary ? "💰 Salary paid in" : "Salary paid elsewhere") + "</span><span>📱 " + c.logins + " app logins last month</span><span>🗂 " + c.prods + " product" + (c.prods > 1 ? "s" : "") + " with the bank</span>" +
+        "<span>" + (c.trend === "up" ? "📈 Balance growing" : c.trend === "down" ? "📉 Balance falling" : "➖ Balance steady") + "</span>" + (c.ev ? "<span>" + c.ev[1] + "</span>" : "") +
+        (reveal ? '<em class="xs-p"><i style="width:' + Math.round(c.p * 100) + '%"></i>' + Math.round(c.p * 100) + "% chance of yes</em>" : "") + "</button>";
+    }
+    function xDraw(reveal) {
+      var C = XC[xi], order = C.map(function (c, i) { return i; }).sort(function (a, b) { return C[b].p - C[a].p; });
+      xGrid.innerHTML = C.map(function (c, i) { return xCard(c, i, reveal, order.indexOf(i)); }).join("");
+    }
+    function xShow() {
+      xpick = []; xlock = false;
+      $("#xs-round").textContent = (xi + 1) + " of " + XP.length;
+      $("#xs-q").innerHTML = "The offer: <b>" + esc(XP[xi].name) + "</b>. Pick the 2 customers most likely to say yes.";
+      xDraw(false);
+      xFoot.innerHTML = '<span class="hint" id="xs-hint">Pick 2 of 10.</span><span class="score">' + xtot + " / " + XMAX + '</span><button class="btn small" type="button" id="xs-go" disabled>Make the calls</button>';
+    }
+    xGrid.addEventListener("click", function (e) {
+      var b = e.target.closest(".xs-c"); if (!b || xlock) return;
+      var i = +b.dataset.i, k = xpick.indexOf(i);
+      if (k >= 0) xpick.splice(k, 1); else { if (xpick.length === 2) xpick.shift(); xpick.push(i); }
+      xDraw(false); $("#xs-go").disabled = xpick.length !== 2; $("#xs-hint").textContent = xpick.length === 2 ? "Ready to call." : "Pick " + (2 - xpick.length) + " more.";
+    });
+    xFoot.addEventListener("click", function (e) {
+      if (e.target.id === "xs-go") {
+        xlock = true;
+        var C = XC[xi], ps = C.map(function (c) { return c.p; }).sort(function (a, b) { return b - a; }), best = ps[0] + ps[1], got = C[xpick[0]].p + C[xpick[1]].p, all = ps.reduce(function (a, b) { return a + b; }, 0);
+        var pts = Math.round(100 * got / best); xtot += pts; xshare.push(best / all);
+        xDraw(true);
+        xFoot.innerHTML = '<div class="verdict"><b>' + (pts >= 90 ? "Spot on! 🎯" : pts >= 70 ? "Good calls. 👍" : "The model would have picked differently. 🤔") + " +" + pts + "</b>Your two: " + Math.round(got * 100) / 100 + " expected yeses; the best two: " + Math.round(best * 100) / 100 + ". " + esc(XP[xi].why) + "</div>" +
+          '<span class="score">' + xtot + " / " + XMAX + '</span><button class="btn small" type="button" id="xs-next">' + (xi === XP.length - 1 ? "See my score" : "Next offer →") + "</button>";
+        if (pts >= 90) party();
+      } else if (e.target.id === "xs-next") {
+        if (xi < XP.length - 1) { xi++; xShow(); xsg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("who-gets-the-offer", xtot / XMAX * 100);
+        var sh = Math.round(xshare.reduce(function (a, b) { return a + b; }, 0) / xshare.length * 100);
+        $("#xs-q").textContent = "Your result"; xGrid.innerHTML = "";
+        xFoot.innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + xtot + " / " + XMAX + "</div><p>" + (xtot >= 450 ? "A natural at targeting. You read the clues that matter for each product. 🏆" : xtot >= 350 ? "Good instincts. The clues that matter change with the product." : "Targeting is harder than it looks, which is why banks build models for it.") +
+          "</p><p>Golden rule: across these rounds, the best 2 customers in 10 held about " + sh + "% of all the expected yeses. Calling the top 20% by likelihood, not everyone, is how a bank grows sales without growing cost.</p></div><span class=\"btns\"><button class=\"btn small ghost\" type=\"button\" id=\"xs-again\">Play again</button></span>";
+        if (xtot >= 450) party();
+      } else if (e.target.id === "xs-again") { xi = 0; xtot = 0; xshare = []; xShow(); }
+    });
+    xShow();
+  }
+
+  /* ---------------- Fraud Lab: win it back (card-network claims) ---------------- */
+  var clg = $("#claims-game");
+  if (clg) {
+    var CL = JSON.parse($("#claims-data").textContent), ci2 = 0, ctot = 0, cmoney = 0, CMAX = CL.cases.length * 100, clock = false;
+    var cCase = $("#cl-case"), cOpts = $("#cl-opts"), cFoot = $("#cl-foot");
+    function cusd(v) { return "$" + Math.round(v).toLocaleString("en-US"); }
+    function cShow() {
+      var c = CL.cases[ci2]; clock = false;
+      $("#cl-round").textContent = "Case " + (ci2 + 1) + " of " + CL.cases.length;
+      cCase.innerHTML = '<div class="cl-top"><b>' + cusd(c.amt) + "</b><span>" + esc(c.what) + '</span></div><dl><dt>Payment made</dt><dd>' + c.days + ' days ago</dd><dt>Customer says</dt><dd>' + esc(c.cust) + "</dd><dt>Security</dt><dd>" + esc(c.sec) + "</dd></dl>";
+      cOpts.innerHTML = CL.options.map(function (o) { return '<button type="button" class="btn small ghost cl-o" data-k="' + o.k + '">' + esc(o.t) + "</button>"; }).join("");
+      cFoot.innerHTML = '<span class="hint">Recovered so far: ' + cusd(cmoney) + '</span><span class="score">' + ctot + " / " + CMAX + "</span>";
+    }
+    cOpts.addEventListener("click", function (e) {
+      var b = e.target.closest(".cl-o"); if (!b || clock) return; clock = true;
+      var c = CL.cases[ci2], right = b.dataset.k === c.a, filed = /^(fraud|notrec|recur)$/.test(b.dataset.k), pts = right ? 100 : 0;
+      ctot += pts;
+      if (right && filed) cmoney += c.amt; else if (!right && filed) cmoney -= 15;
+      Array.prototype.forEach.call(cOpts.children, function (x) { x.disabled = true; if (x.dataset.k === c.a) x.classList.add("cl-right"); });
+      if (!right) b.classList.add("cl-wrong");
+      cFoot.innerHTML = '<div class="verdict"><b>' + (right ? (filed ? "Recovered " + cusd(c.amt) + "! 💰" : "Right call: no claim. ✅") : (filed ? "Claim rejected: −$15 fee. 🙃" : "Missed it. 🤔")) + " +" + pts + "</b>" + esc(c.why) + '</div><span class="score">' + ctot + " / " + CMAX +
+        '</span><button class="btn small" type="button" id="cl-next">' + (ci2 === CL.cases.length - 1 ? "See my score" : "Next case →") + "</button>";
+      if (right && filed) party();
+    });
+    cFoot.addEventListener("click", function (e) {
+      if (e.target.id === "cl-next") {
+        if (ci2 < CL.cases.length - 1) { ci2++; cShow(); clg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("win-it-back", ctot / CMAX * 100);
+        var could = CL.cases.filter(function (c) { return /^(fraud|notrec|recur)$/.test(c.a); }).reduce(function (a, c) { return a + c.amt; }, 0);
+        cCase.innerHTML = ""; cOpts.innerHTML = "";
+        cFoot.innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + ctot + " / " + CMAX + "</div><p>You recovered " + cusd(cmoney) + " of the " + cusd(could) + " that could be won back. " +
+          (ctot >= 600 ? "Claims expert. 🏆" : ctot >= 400 ? "Good. The rules on security checks and dates catch most people out." : "These rules trip up whole teams, which is why recovery is often left on the table.") +
+          "</p><p>Golden rule: a refund to the customer isn't the end. Check who carries the liability, file the right claim in time, and skip the ones that cost more than they return.</p></div><span class=\"btns\"><button class=\"btn small ghost\" type=\"button\" id=\"cl-again\">Play again</button></span>";
+        if (ctot >= 600) party();
+      } else if (e.target.id === "cl-again") { ci2 = 0; ctot = 0; cmoney = 0; cShow(); }
+    });
+    cShow();
+  }
 })();

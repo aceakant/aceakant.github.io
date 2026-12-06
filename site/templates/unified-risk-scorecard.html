@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Unified Risk Scorecard · {{ site.author }}{% endblock %}
+{% block description %}Score a lender's dealers, sales staff and branches on early defaults, document problems, cancellations and shared devices. Set the weights, see the watch list, and how much hidden collusion the scorecard finds.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Unified Risk Scorecard</p>
+  <h1>One risk score for every dealer, sales person and branch</h1>
+  <p class="lede">In point-of-sale and vehicle lending, a handful of dealers, or one sales person inside a dealer, can bring in most of the fraud. Each loan looks fine on its own; the pattern only shows when every dealer, sales person and branch is scored the same way, on one scale. Weigh six warning signals for 60 sample dealers, their sales staff and branches, and see who lands on the watch list. Six of the dealers are colluding with fraudsters. How many does your scorecard find?</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Unified Risk Scorecard: find the dealers, sales staff and branches where fraud risk is building" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step">
+    <p class="mono cs-k">Step 1 · Weigh the signals</p>
+    <h2>What matters most?</h2>
+    <div class="fat-top">
+      <div class="cs-controls" id="drs-w"></div>
+      <div class="fat-rules">
+        <div class="cs-row"><span class="mono cs-k">Score</span>
+          <div class="roi-cur" role="radiogroup" aria-label="What to score" id="drs-view">
+            <button type="button" class="roi-c" role="radio" data-v="dealer" aria-checked="true">Dealers</button>
+            <button type="button" class="roi-c" role="radio" data-v="staff" aria-checked="false">Sales staff</button>
+            <button type="button" class="roi-c" role="radio" data-v="branch" aria-checked="false">Branches</button>
+          </div></div>
+        <label class="fat-on drs-adj"><input type="checkbox" id="drs-adj" checked> <b>Allow for size</b>: a small dealer with 2 bad loans out of 20 isn't judged like a big one with 20 out of 200</label>
+        <label class="roi-sl"><span class="roi-top"><span>Stop and review the top</span><b id="drs-cut-v"></b></span><input type="range" id="drs-cut" min="3" max="25" step="1" value="10"></label>
+        <div class="cs-jumps"><button type="button" class="btn small ghost" id="drs-even">Equal weights</button><button type="button" class="btn small ghost" id="drs-best">Weights from the data</button></div>
+        <p class="an-sub" id="drs-best-msg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div><b id="drs-k-found"></b><span id="drs-k-found-l">colluding dealers found</span><em id="drs-k-found-em"></em></div>
+      <div><b id="drs-k-fp"></b><span>honest ones on the stop list</span><em id="drs-k-fp-em"></em></div>
+      <div class="good"><b id="drs-k-loss"></b><span>fraud loss a month from the stop list</span><em id="drs-k-loss-em"></em></div>
+      <div><b id="drs-k-vol"></b><span>of new lending paused</span><em id="drs-k-vol-em"></em></div>
+    </div>
+    <p class="cs-story" id="drs-story"></p>
+  </div>
+
+  <div class="an-step">
+    <p class="mono cs-k">Step 2 · The watch list</p>
+    <h2 id="drs-list-h">Dealers, riskiest first</h2>
+    <div class="cs-charts">
+      <figure class="cs-fig"><figcaption><b>Score against size</b><span>Each dot is one; red dots are on the stop list, ringed dots are the colluders (the test answer). Big and risky sits top right.</span></figcaption><div id="drs-plot"></div></figure>
+      <figure class="cs-fig"><figcaption><b>Why the top one scores high</b><span>Each signal against the average, in the weights you set.</span></figcaption><div id="drs-why"></div></figure>
+    </div>
+    <div class="cs-table-wrap"><table class="cs-table drs-t" id="drs-table"></table></div>
+    <p class="an-sub">Showing the top 15. "Colluding" is only shown here because this is a test; in real life it's what the investigation finds out.</p>
+  </div>
+
+  <div id="drs-note"></div>
+  <div id="drs-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The sample</b> is made up: 60 dealers across 12 branches, 2 to 3 sales staff each, 6 months of loans (from 20 to about 300 a dealer). Six dealers collude with fraudsters, usually through one sales person: more first payments missed, more document problems, more applicants sharing a phone or device, more loans cancelled soon after payout, more approvals pushed through on override, and more of the dealer's business coming from that one person. Honest dealers vary too, and a few have bad luck.</p>
+      <p><b>The score.</b> Each signal is a rate. With "Allow for size" on, each rate is pulled towards the average in proportion to how few loans sit behind it (30 loans' worth of the average is added), so a small dealer needs more evidence. Each rate becomes a z-score against all dealers, the z-scores are added up in your weights, and the total is turned into a score from 0 to 100 by rank. "Weights from the data" tries every weight from 0 to 5 for each signal in turn and keeps what finds the most colluders with the fewest honest dealers on the list. It uses the test answers, which a real lender only has for past confirmed cases. Fraud loss a month = loans a month × fraud rate × average loss of {{ "$" }}9,000 a fraudulent loan.</p>
+      <p class="an-sub">An illustration, not any lender's data. Built by {{ site.author }}, who added dealer, sales-staff and location scorecards to a lender's fraud controls.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}
