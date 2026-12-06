@@ -43,12 +43,13 @@
 {% if articles %}
 <section class="wrap">
   <h2 class="feed-h2">All {{ site.weekly_name }} articles</h2>
-  <div class="filters" role="toolbar" aria-label="Filter by topic">
-    <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
-    {% for c in categories %}<button type="button" class="chip" aria-pressed="false" data-filter="{{ c }}">{{ c }}</button>{% endfor %}
+  <div class="seat-filter" role="group" aria-label="Filter by leadership area" data-target="#ugrid" data-empty="#ugrid-empty">
+    <button type="button" class="chip" aria-pressed="true" data-seat="">All</button>
+    {% for s in ["AI","Analytics","Data","Risk"] %}<button type="button" class="chip" aria-pressed="false" data-seat="{{ s }}">{{ s }}</button>{% endfor %}
     <button type="button" class="chip surprise" id="surprise">🎲 Surprise me</button>
   </div>
   <div class="ugrid" id="ugrid">{% for a in articles %}{{ update_card(a, '') }}{% endfor %}</div>
+  <p class="an-sub ugrid-empty" id="ugrid-empty" hidden>No articles in this area yet. A new one is published every Monday; meanwhile, try the <a href="workbench">Workbench</a> or the <a href="playground">Playground</a>.</p>
 </section>
 {% endif %}
 

@@ -192,7 +192,7 @@
     });
     var sp = $("#surprise");
     if (sp) sp.addEventListener("click", function () {
-      var cards = $$(".ucard", grid).filter(function (c) { return !c.hidden; });
+      var cards = $$(".ucard", grid).filter(function (c) { return !c.hidden && !c.classList.contains("seat-hidden"); });
       if (!cards.length) return;
       var pick = cards[Math.floor(Math.random() * cards.length)];
       pick.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
@@ -522,6 +522,8 @@ document.querySelectorAll(".seat-filter").forEach(function (bar) {
     bar.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
     var grid = document.querySelector(bar.dataset.target), seat = b.dataset.seat;
     if (!grid) return;
-    grid.querySelectorAll("[data-seat]").forEach(function (c) { c.classList.toggle("seat-hidden", !!seat && c.dataset.seat !== seat); });
+    var shown = 0;
+    grid.querySelectorAll("[data-seat]").forEach(function (c) { var hide = !!seat && c.dataset.seat !== seat; c.classList.toggle("seat-hidden", hide); if (!hide) shown++; });
+    var empty = bar.dataset.empty && document.querySelector(bar.dataset.empty); if (empty) empty.hidden = shown > 0;
   });
 });

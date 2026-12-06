@@ -6,7 +6,7 @@
 {%- endmacro %}
 
 {% macro update_card(a, root) -%}
-<article class="ucard" data-cat="{{ a.category or 'Other' }}">
+<article class="ucard" data-cat="{{ a.category or 'Other' }}" data-seat="{{ a.seat }}">
   <div class="ucard-inner">
     <div class="ucard-face front">
       {% if a.image %}<img src="{{ root }}{{ a.image }}" alt="" loading="lazy" width="1080" height="1350">{% endif %}

@@ -166,6 +166,13 @@ def build():
     published.reverse()
     drafts = [a for a in all_articles if a["status"] != "published"]
     categories = sorted({a.get("category") for a in published if a.get("category")})
+    # VertexNode filters by the same four areas as the Workbench and Playground (Sweta, 7 Dec):
+    # an article's area is its "seat:" if set, otherwise worked out from its category
+    CAT_SEAT = {"Automation": "Data", "Data Analytics": "Analytics", "Credit Risk": "Risk", "Fraud Risk": "Risk",
+                "Generative AI": "AI", "AI": "AI", "Data": "Data", "Analytics": "Analytics", "Risk": "Risk"}
+    for a in all_articles:
+        a["seat"] = a.get("seat") or CAT_SEAT.get(a.get("category") or "", "Analytics")
+    article_seats = [s for s in ["AI", "Analytics", "Data", "Risk"] if any(a["seat"] == s for a in published)]
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -250,7 +257,7 @@ def build():
         "portfolio.html": {},
         **{f"{l['slug']}.html": dict(lab=l, game=game, template="lab.html") for l in labs["labs"]},
         **{f"preview-{l['slug']}.html": dict(lab=l, game=game, template="lab.html", noindex=True) for l in preview_labs},
-        "vertexnode.html": dict(articles=published, categories=categories, week_count=len(published), feed=feed[:12], template="updates.html"),
+        "vertexnode.html": dict(articles=published, categories=categories, article_seats=article_seats, week_count=len(published), feed=feed[:12], template="updates.html"),
         "pulse.html": dict(pulse=pulse_view(config, labs, published)),
         "analyst.html": dict(analyst=config.get("analyst") or {},
                              samples=json.loads((ROOT / "site" / "static" / "analyst" / "samples" / "samples.json").read_text())),
