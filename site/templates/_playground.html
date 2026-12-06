@@ -5,6 +5,8 @@
   <div class="seat-filter" role="group" aria-label="Filter by leadership area" data-target=".pg-grid">
     <button type="button" class="chip" aria-pressed="true" data-seat="">All</button>
     {% for s in ["AI","Analytics","Data","Risk"] %}<button type="button" class="chip" aria-pressed="false" data-seat="{{ s }}">{{ s }}</button>{% endfor %}
+    <button type="button" class="chip surprise" data-surprise="pg">🎲 Surprise me</button>
+    <script type="application/json" id="pg-games">{{ game_map.values() | list | tojson }}</script>
   </div>
   <div class="pg-grid">
     {% for l in labs.labs %}

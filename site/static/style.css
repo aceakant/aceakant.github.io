@@ -1609,3 +1609,6 @@ a.wb-card.lite:hover{border-color:var(--amber)}
 .cl-opts .cl-right{border-color:var(--safe)!important;color:var(--safe)!important}.cl-opts .cl-wrong{border-color:var(--risk)!important;color:var(--risk)!important}
 @media (max-width:520px){.xs-grid,.cl-opts{grid-template-columns:1fr}}
 .cl-opts .btn[disabled]{opacity:.5}.cl-opts .btn.cl-right,.cl-opts .btn.cl-wrong{opacity:1;font-weight:800}.cl-opts .btn.cl-right{background:color-mix(in srgb,var(--safe) 14%,transparent)}
+
+/* Surprise me on Workbench */
+.wb-card.pulse{animation:pulse 1.2s ease 2}

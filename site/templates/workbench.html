@@ -20,6 +20,7 @@
   <div class="seat-filter" role="group" aria-label="Filter by leadership area" data-target=".wb-grid">
     <button type="button" class="chip" aria-pressed="true" data-seat="">All</button>
     {% for s in ["AI","Analytics","Data","Risk","Regulatory"] %}<button type="button" class="chip" aria-pressed="false" data-seat="{{ s }}">{{ s }}</button>{% endfor %}
+    <button type="button" class="chip surprise" data-surprise="wb">🎲 Surprise me</button>
   </div>
   <div class="wb-grid">
     {% for t in tools %}

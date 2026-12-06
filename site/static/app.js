@@ -491,6 +491,31 @@
 })();
 
 /* Filter Playground labs and Workbench tools by leadership area (AI, Analytics, Data, Risk) */
+// "Surprise me" (Sweta, 7 Dec): Workbench picks a random live tool in view and highlights it;
+// Playground picks a random game from any lab and opens it, respecting the area filter.
+document.querySelectorAll("[data-surprise]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (b.dataset.surprise === "wb") {
+      var cards = Array.prototype.filter.call(document.querySelectorAll(".wb-grid a.wb-card"), function (c) { return !c.classList.contains("seat-hidden"); });
+      if (!cards.length) return;
+      var pick = cards[Math.floor(Math.random() * cards.length)];
+      pick.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      pick.classList.remove("pulse"); void pick.offsetWidth; pick.classList.add("pulse");
+      setTimeout(function () { pick.focus({ preventScroll: true }); }, 500);
+      if (window.akTrack) window.akTrack("surprise-workbench");
+    } else {
+      var all = []; try { all = JSON.parse(document.getElementById("pg-games").textContent); } catch (e) {}
+      var on = document.querySelector('.seat-filter[data-target=".pg-grid"] button[aria-pressed="true"]'), seat = on ? on.dataset.seat : "";
+      var labs = {}; document.querySelectorAll(".pg-grid [data-seat]").forEach(function (c) { labs[c.getAttribute("href").replace(/\.html$/, "")] = c.dataset.seat; });
+      var games = all.filter(function (g) { var lab = g.url.split(".html")[0]; return !seat || labs[lab] === seat; });
+      if (!games.length) return;
+      var g = games[Math.floor(Math.random() * games.length)];
+      if (window.akTrack) window.akTrack("surprise-playground");
+      location.href = g.url;
+    }
+  });
+});
 document.querySelectorAll(".seat-filter").forEach(function (bar) {
   bar.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-seat]"); if (!b) return;
