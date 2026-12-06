@@ -3,6 +3,58 @@
 #   status: live = has its own page (url); next = shown as "Coming soon", no link
 #   style:  ai = maker-checker AI tool (teal); lite = free tool with no AI (amber)
 tools:
+  - id: doc-checker
+    seat: AI
+    name: AI Document Checker
+    badge: DOC
+    style: lite
+    kind: File check · monthly capacity · controls
+    status: preview
+    url: doc-checker.html
+    cta: Check a file
+    blurb: "Open a sample loan file and watch eight checks compare the application, payslip, bank statement and ID. Then see what an AI checker means for a team checking tens of thousands of files a month, and the controls it needs before go-live."
+    facts: ["8 checks across 4 documents", "Staff hours saved vs fraud sent for investigation", "Go-live controls checklist"]
+    tags: [AI, Fraud, Operations]
+
+  - id: kri-matrix
+    seat: Risk
+    name: KRI Matrix Builder
+    badge: KRI
+    style: lite
+    kind: Indicator matrix · lines of defence · escalation
+    status: preview
+    url: kri-matrix.html
+    cta: Build the matrix
+    blurb: "Build a fraud risk-indicator matrix for both lines of defence. Give every indicator an owner, amber and red thresholds and an escalation path, watch 12 months of sample data light up, and see exactly what goes to the CRO's risk forum."
+    facts: ["First line and second line, side by side", "12 months of sample data, red-amber-green", "What escalates, to whom, this month"]
+    tags: [Governance, Fraud, KRIs]
+
+  - id: dealer-scorecard
+    seat: Analytics
+    name: Dealer Risk Scorecard
+    badge: DRS
+    style: lite
+    kind: Scorecard · dealers, sales staff, branches
+    status: preview
+    url: dealer-scorecard.html
+    cta: Score the network
+    blurb: "Score 60 sample dealers, their sales staff and branches on early defaults, document problems and shared devices. Set the weights, see who lands on the watch list, and how much of the hidden collusion the scorecard finds."
+    facts: ["Dealers, sales staff and branches", "Weights you set, scores you can explain", "How much collusion the top 10% finds"]
+    tags: [Fraud, Credit, Distribution]
+
+  - id: boardroom-pack
+    seat: Analytics
+    name: Boardroom Risk Pack
+    badge: BRD
+    style: lite
+    kind: Board KRI pack · shock test · securitisation pool
+    status: preview
+    url: boardroom-pack.html
+    cta: Open the pack
+    blurb: "A weekly board risk pack for a digital lender: six indicators, red-amber-green, with the decisions each one calls for. Hit it with a shock, then pick a pool of loans to sell or securitise and see what it releases."
+    facts: ["26 weeks, six board indicators", "Shock test with actions and owners", "Securitisation pool picker"]
+    tags: [Board, Credit, Portfolio]
+
   - id: rbi-fraud-ews
     seat: Regulatory
     name: Fraud Early Warning Builder

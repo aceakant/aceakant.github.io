@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}AI Document Checker · {{ site.author }}{% endblock %}
+{% block description %}See how an AI document checker reads a loan file: it compares the application, payslip, bank statement and ID, flags what doesn't match, and frees thousands of staff hours a month while sending the riskiest files to a person.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · AI Document Checker</p>
+  <h1>Could every loan file be checked in five minutes?</h1>
+  <p class="lede">Checking a loan file by hand takes about 15 minutes: read the application, then the payslip, the bank statement and the ID, and look for anything that doesn't add up. An AI checker reads all four at once, points the reviewer to what doesn't match, and sends only the riskiest files for a full investigation. Open a sample file, run the checks, then see what it means for a team checking thousands of files a month.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "AI Document Checker: see how AI checks a loan file and what it saves a lender each month" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step">
+    <p class="mono cs-k">Step 1 · Check one file</p>
+    <h2>Open a sample loan file</h2>
+    <p class="an-sub">Six made-up applicants. Pick one, look at the four documents, then run the checks.</p>
+    <div class="roi-cur dc-files" role="radiogroup" aria-label="Sample file" id="dc-files"></div>
+    <div class="dc-docs" id="dc-docs"></div>
+    <div class="cs-jumps"><button type="button" class="btn small" id="dc-run">Run the checks</button></div>
+    <ol class="dc-checks" id="dc-checks" aria-live="polite"></ol>
+    <div class="dc-verdict" id="dc-verdict" hidden aria-live="polite"></div>
+  </div>
+
+  <div class="an-step">
+    <p class="mono cs-k">Step 2 · Run it every month</p>
+    <h2>What it means for the whole team</h2>
+    <p class="an-sub">Every file still gets a person. The checker decides how long they spend on it: a quick confirm for files that match, a full investigation for files above the risk score you set.</p>
+    <div class="fat-top">
+      <div class="cs-controls">
+        <div class="cs-row"><span class="mono cs-k">Currency</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Currency" id="dc-cur">{% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}</div></div>
+        <label class="roi-sl"><span class="roi-top"><span>Loan applications a month</span><b id="dc-n-v"></b></span><input type="range" id="dc-n" min="5000" max="100000" step="1000" value="45000"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Minutes per file, checked by hand</span><b id="dc-man-v"></b></span><input type="range" id="dc-man" min="5" max="30" step="1" value="15"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Minutes to confirm a file the checker has cleared</span><b id="dc-fast-v"></b></span><input type="range" id="dc-fast" min="1" max="10" step="1" value="4"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Cost of a staff hour</span><b id="dc-cost-v"></b></span><input type="range" id="dc-cost" min="5" max="80" step="1" value="25"></label>
+      </div>
+      <div class="fat-rules">
+        <span class="mono cs-k">Send for full investigation when the risk score is at least</span>
+        <label class="roi-sl"><span class="roi-top"><span>Risk score</span><b id="dc-th-v"></b></span><input type="range" id="dc-th" min="5" max="90" step="1" value="45"></label>
+        <figure class="cs-fig"><figcaption><b>Risk scores on 2,000 sample files</b><span>Files to the right of the line get a full investigation.</span></figcaption><div id="dc-hist"></div></figure>
+      </div>
+    </div>
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div class="good"><b id="dc-k-hours"></b><span>staff hours saved a month</span><em id="dc-k-hours-em"></em></div>
+      <div><b id="dc-k-min"></b><span>average minutes per file</span><em id="dc-k-min-em"></em></div>
+      <div><b id="dc-k-deep"></b><span>of files fully investigated</span><em id="dc-k-deep-em"></em></div>
+      <div><b id="dc-k-caught"></b><span>of fraudulent files fully investigated</span><em id="dc-k-caught-em"></em></div>
+    </div>
+    <p class="cs-story" id="dc-story"></p>
+  </div>
+
+  <div class="an-step">
+    <p class="mono cs-k">Step 3 · Controls</p>
+    <h2>What has to be true before it goes live</h2>
+    <p class="an-sub">Tick what your set-up already has. Regulators and auditors will ask about each one.</p>
+    <div class="dc-ctrls" id="dc-ctrls"></div>
+    <p class="mono an-sub" id="dc-ctrl-score"></p>
+  </div>
+
+  <div id="dc-note"></div>
+  <div id="dc-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The sample files</b> are made up. The eight checks are the ones a document checker runs: names, dates of birth and addresses that match across documents; the employer on the payslip and on the salary credits; declared income against what actually arrives in the bank; payslip figures that don't add up; signs a document was edited after it was issued (file details and fonts); and the same document turning up in another application. Each failed check adds to a risk score from 0 to 100. In a real checker an AI model reads the documents and runs these checks; here they are worked out from the sample data so you can see the logic.</p>
+      <p><b>The monthly view</b> uses 2,000 made-up files, about 2.5% of them fraudulent, with risk scores spread the way a real checker's are: most genuine files score low, most fraudulent ones high, with some overlap. A full investigation takes as long as a check by hand. Hours saved = applications × (minutes by hand − average minutes with the checker) ÷ 60. Full-time staff = hours ÷ 160.</p>
+      <p class="an-sub">An illustration, not any lender's data. Built by {{ site.author }}, who runs AI document checking in a live lending business.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

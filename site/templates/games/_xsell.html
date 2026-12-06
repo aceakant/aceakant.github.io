@@ -1,0 +1,21 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Who gets the offer? · 2 minutes</p>
+      <h2 class="game-title">Ten customers, two calls. Who says yes?</h2>
+      <p>A bank has one new product to offer each round and only enough budget to call 2 customers in 10: the top 20%. Read the clues on each customer, pick the two most likely to say yes, then see who the model would have picked.</p>
+      <ul class="play-points">
+        <li>Five products, five sets of clues: what matters changes each time</li>
+        <li>Some clues are noise. Age rarely decides anything on its own</li>
+        <li>Made-up customers, a real targeting lesson</li>
+      </ul>
+    </div>
+    <div class="game" id="xsell-game" aria-live="polite">
+      <div class="game-head"><span class="mono">WHO GETS THE OFFER?</span><span class="mono" id="xs-round">1 of 5</span></div>
+      <p class="sp-q" id="xs-q"></p>
+      <div class="xs-grid" id="xs-grid"></div>
+      <div class="game-foot" id="xs-foot"></div>
+      <script type="application/json" id="xsell-data">{{ labs.xsell | tojson }}</script>
+    </div>
+  </div>
+</section>

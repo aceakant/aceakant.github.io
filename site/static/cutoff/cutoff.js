@@ -13,7 +13,11 @@
       note: "Average purchase 300; a 4% merchant fee is the only income; 80% of a missed purchase is lost." },
   ];
   var CODES = { "$": "USD", "£": "GBP", "€": "EUR", "C$": "CAD" };
-  var book = BOOKS[0], econ = "normal", cur = "$", used = false, talkBox = null, last = null;
+  var book = BOOKS[0], econ = "normal", cur = "$", used = false, talkBox = null, last = null, thin = "off";
+  // Upgrade (preview until approved): thin-file applicants, about 35% more applicants with little credit history.
+  // On a bureau score alone they bunch together and are hard to tell apart; alternate data (bank-account cash flow,
+  // bill and telecom payments) spreads them out by their real risk. Same people, same overall bad rate, either way.
+  var THIN = { share: 0.35, bureau: { mean: 575, sd: 22, pdo: 70 }, alt: { mean: 595, sd: 45, pdo: 30 } };
 
   function money(v, dp) {
     var a = Math.abs(v), s = v < 0 ? "−" : "";
@@ -32,15 +36,29 @@
     for (s = LO; s <= HI; s += STEP) { var z = (s - b.mean) / b.sd, d = Math.exp(-z * z / 2); out.push({ s: s, d: d }); tot += d; }
     for (i = 0; i < out.length; i++) {
       var o = out[i], odds = b.odds600 * Math.pow(2, (o.s - 600) / PDO) / (econ === "downturn" ? DOWNTURN : 1);
-      o.n = b.apps * o.d / tot; o.p = 1 / (1 + odds); o.bad = o.n * o.p; o.good = o.n - o.bad;
+      o.n = b.apps * o.d / tot; o.p = 1 / (1 + odds); o.bad = o.n * o.p; o.good = o.n - o.bad; o.tn = 0; o.tbad = 0;
     }
+    if (thin !== "off") addThin(out, b);
     return out;
   }
+  // the thin-file segment: scores spread by the data used; the scale k is solved so the segment's overall bad rate
+  // is the same whichever data scores it (it's the same people)
+  function addThin(out, b) {
+    var g = THIN[thin], n = b.apps * THIN.share, target = 1 / (1 + b.odds600 * 0.55) * (econ === "downturn" ? 1.6 : 1), ds = 0;
+    var ws = out.map(function (o) { var z = (o.s - g.mean) / g.sd, d = Math.exp(-z * z / 2); ds += d; return d; });
+    var rate = function (k) { var bad = 0; out.forEach(function (o, i) { bad += ws[i] / ds / (1 + k * Math.pow(2, (o.s - g.mean) / g.pdo)); }); return bad; };
+    var lo = 0.01, hi = 1000; for (var it = 0; it < 60; it++) { var mid = Math.sqrt(lo * hi); if (rate(mid) > target) lo = mid; else hi = mid; }
+    out.forEach(function (o, i) {
+      var tn = n * ws[i] / ds, p = 1 / (1 + lo * Math.pow(2, (o.s - g.mean) / g.pdo));
+      o.tn = tn; o.tbad = tn * p; o.n += tn; o.bad += tn * p; o.good = o.n - o.bad;
+    });
+  }
   function at(B, b, cut) {
-    var r = { appr: 0, bad: 0, turned: 0, avoided: 0, allBad: 0 };
-    B.forEach(function (o) { r.allBad += o.bad; if (o.s >= cut) { r.appr += o.n; r.bad += o.bad; } else { r.turned += o.good; r.avoided += o.bad; } });
+    var r = { appr: 0, bad: 0, turned: 0, avoided: 0, allBad: 0, tApps: 0, tAppr: 0, tBad: 0, apps: 0 };
+    B.forEach(function (o) { r.apps += o.n; r.tApps += o.tn; r.allBad += o.bad; if (o.s >= cut) { r.appr += o.n; r.bad += o.bad; r.tAppr += o.tn; r.tBad += o.tbad; } else { r.turned += o.good; r.avoided += o.bad; } });
     r.good = r.appr - r.bad; r.loss = r.bad * b.bad; r.profit = r.good * b.good - r.loss;
-    r.apprRate = r.appr / b.apps; r.badRate = r.appr ? r.bad / r.appr : 0;
+    r.apprRate = r.appr / r.apps; r.badRate = r.appr ? r.bad / r.appr : 0;
+    r.tProfit = (r.tAppr - r.tBad) * b.good - r.tBad * b.bad;
     return r;
   }
   function best(B, b) { var bc = LO, bp = -Infinity; for (var c = LO; c <= HI; c += STEP) { var p = at(B, b, c).profit; if (p > bp) { bp = p; bc = c; } } return bc; }
@@ -112,6 +130,16 @@
     if (econ === "downturn") story += " Today's policy (" + book.today + ") " + (book.today < bc ? "is too loose for a downturn." : "holds up in a downturn.");
     $("#cs-story").textContent = story;
     distChart(B, cut); curveChart(B, book, cut, bc);
+    var tl = $("#cs-thin-out");
+    if (tl) {
+      if (thin === "off") tl.textContent = "";
+      else {
+        var o = thin === "alt" ? "bureau" : "alt", keep = thin; thin = o; var B2 = bands(book), r2 = at(B2, book, cut); thin = keep;
+        var ra = thin === "alt" ? r : r2, rb = thin === "alt" ? r2 : r;
+        tl.innerHTML = "<b>Thin-file applicants: " + count(r.tApps) + " a year.</b> At a cut-off of " + cut + ", " + (thin === "alt" ? "with alternate data" : "on the bureau score alone") + " you approve " + count(r.tAppr) + " (" + pct(r.tApps ? r.tAppr / r.tApps : 0, 0) + "), bad rate " + pct(r.tAppr ? r.tBad / r.tAppr : 0) + ", profit " + money(r.tProfit, 1) + ". " +
+          "Alternate data against the bureau alone: " + signed(ra.tAppr - rb.tAppr, count) + " approved, bad rate " + pct(ra.tAppr ? ra.tBad / ra.tAppr : 0) + " vs " + pct(rb.tAppr ? rb.tBad / rb.tAppr : 0) + ", profit " + signed(ra.tProfit - rb.tProfit, function (v) { return money(v, 1); }) + " a year.";
+      }
+    }
     last = { cut: cut, r: r, bc: bc, t: t, best: bestR };
     if (talkBox) talkBox.akRefresh();
   }
@@ -139,6 +167,7 @@
   $("#cs-cut").addEventListener("input", function () { touch(); calc(); });
   $("#cs-best").addEventListener("click", function () { $("#cs-cut").value = best(bands(book), book); touch(); calc(); });
   $("#cs-today").addEventListener("click", function () { $("#cs-cut").value = book.today; calc(); });
+  Array.prototype.forEach.call(document.querySelectorAll("#cs-thin .roi-c"), function (x) { x.addEventListener("click", function () { thin = x.dataset.t; mark("#cs-thin", "t", thin); touch(); calc(); }); });
 
   // settings from a shared link (?p=personal&c=560&e=downturn&k=GBP)
   (function () {
@@ -147,12 +176,17 @@
     var c = Number(q.get("c")); if (c >= LO && c <= HI && c % STEP === 0) $("#cs-cut").value = c;
     if (q.get("e") === "downturn") { econ = "downturn"; mark("#cs-economy", "e", econ); }
     Object.keys(CODES).forEach(function (k) { if (CODES[k] === q.get("k")) { cur = k; mark("#cs-cur", "c", cur); } });
+    // the thin-file upgrade shows only on ?preview=thin until it is approved, or when a shared link uses it
+    var row = $("#cs-thin-row");
+    if (row && (q.get("preview") === "thin" || q.get("t"))) row.hidden = false;
+    if (q.get("t") === "b" || q.get("t") === "a") { thin = q.get("t") === "a" ? "alt" : "bureau"; mark("#cs-thin", "t", thin); }
   })();
 
-  function link() { return location.origin + location.pathname + "?p=" + book.id + "&c=" + $("#cs-cut").value + "&e=" + econ + "&k=" + CODES[cur]; }
+  function link() { return location.origin + location.pathname + "?p=" + book.id + "&c=" + $("#cs-cut").value + "&e=" + econ + "&k=" + CODES[cur] + (thin === "off" ? "" : "&t=" + thin.charAt(0)); }
   function lines() {
     var L = last;
     return ["Book: " + book.name + " · " + (econ === "downturn" ? "downturn" : "normal year") + " · today's cut-off " + book.today,
+      (thin === "off" ? "" : "Thin-file applicants scored " + (thin === "alt" ? "with alternate data" : "on the bureau score only") + ": " + count(L.r.tAppr) + " of " + count(L.r.tApps) + " approved · "),
       "My cut-off: " + L.cut + " · approval " + pct(L.r.apprRate, 0) + " · bad rate " + pct(L.r.badRate) + " · profit " + money(L.r.profit, 1) + " a year (most profitable: " + L.bc + ")"];
   }
   table(); calc();
@@ -167,7 +201,9 @@
       expected_losses_per_year: r2(L.r.loss), expected_losses_today: r2(L.t.loss),
       profit_per_year: r2(L.r.profit), profit_today: r2(L.t.profit), profit_at_most_profitable_cutoff: r2(L.best.profit),
       good_customers_turned_away: r2(L.r.turned), share_of_all_bad_loans_avoided_pct: p1(L.r.allBad ? L.r.avoided / L.r.allBad : 0),
-      break_even_chance_of_going_bad_pct: p1(book.good / (book.good + book.bad)) };
+      break_even_chance_of_going_bad_pct: p1(book.good / (book.good + book.bad)),
+      thin_file_applicants: thin === "off" ? "not included" : (thin === "alt" ? "scored with alternate data" : "scored on the bureau score only"),
+      thin_file_applications_per_year: r2(L.r.tApps), thin_file_approved: r2(L.r.tAppr), thin_file_bad_rate_pct: p1(L.r.tAppr ? L.r.tBad / L.r.tAppr : 0), thin_file_profit_per_year: r2(L.r.tProfit) };
   }
   var noteHolder = $("#cs-note");
   if (noteHolder && window.AkNote) window.AkNote.mount(noteHolder, { tool: "cutoff", facts: facts });

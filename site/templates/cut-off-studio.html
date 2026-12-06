@@ -29,6 +29,14 @@
           {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
         </div>
       </div>
+      <div class="cs-row" id="cs-thin-row" hidden>
+        <span class="mono cs-k">Thin-file applicants</span>
+        <div class="roi-cur" role="radiogroup" aria-label="Thin-file applicants" id="cs-thin">
+          <button type="button" class="roi-c" role="radio" data-t="off" aria-checked="true">Leave out</button>
+          <button type="button" class="roi-c" role="radio" data-t="bureau" aria-checked="false">Bureau score only</button>
+          <button type="button" class="roi-c" role="radio" data-t="alt" aria-checked="false">With alternate data</button>
+        </div>
+      </div>
       <label class="roi-sl cs-cut">
         <span class="roi-top"><span>Approve everyone scoring at least</span><b id="cs-cut-v">580</b></span>
         <input type="range" id="cs-cut" min="450" max="750" step="5" value="580">
@@ -46,6 +54,7 @@
       <div class="good"><b id="cs-profit"></b><span>profit a year after losses</span><em id="cs-profit-d"></em></div>
     </div>
     <p class="cs-story" id="cs-story"></p>
+    <p class="an-sub cs-thin-out" id="cs-thin-out" aria-live="polite"></p>
 
     <div class="cs-charts">
       <figure class="cs-fig">
