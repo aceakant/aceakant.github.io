@@ -29,7 +29,7 @@
           {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
         </div>
       </div>
-      <div class="cs-row" id="cs-thin-row" hidden>
+      <div class="cs-row" id="cs-thin-row">
         <span class="mono cs-k">Thin-file applicants</span>
         <div class="roi-cur" role="radiogroup" aria-label="Thin-file applicants" id="cs-thin">
           <button type="button" class="roi-c" role="radio" data-t="off" aria-checked="true">Leave out</button>

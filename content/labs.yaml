@@ -12,7 +12,7 @@ labs:
     part: xsell
     added: January 2027
     new: true
-    status: preview   # built 7 Dec, waiting for Sweta's approval
+    launch: "2027-01-11T09:00:00+05:30"   # approved by Sweta 7 Dec
     hook: Ten customers, budget to call two. Read the clues and pick who will say yes.
   - id: really-better
     name: Which is really better?
@@ -71,7 +71,7 @@ labs:
     part: claims
     added: January 2027
     new: true
-    status: preview   # built 7 Dec, waiting for Sweta's approval
+    launch: "2027-01-18T09:00:00+05:30"   # approved by Sweta 7 Dec
     hook: The fraud's been refunded. File the right claim to get it back from the merchant, or know when not to.
   - id: freeze-or-wait
     name: Freeze or wait?

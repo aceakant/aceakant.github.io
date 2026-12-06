@@ -176,9 +176,6 @@
     var c = Number(q.get("c")); if (c >= LO && c <= HI && c % STEP === 0) $("#cs-cut").value = c;
     if (q.get("e") === "downturn") { econ = "downturn"; mark("#cs-economy", "e", econ); }
     Object.keys(CODES).forEach(function (k) { if (CODES[k] === q.get("k")) { cur = k; mark("#cs-cur", "c", cur); } });
-    // the thin-file upgrade shows only on ?preview=thin until it is approved, or when a shared link uses it
-    var row = $("#cs-thin-row");
-    if (row && (q.get("preview") === "thin" || q.get("t"))) row.hidden = false;
     if (q.get("t") === "b" || q.get("t") === "a") { thin = q.get("t") === "a" ? "alt" : "bureau"; mark("#cs-thin", "t", thin); }
   })();
 

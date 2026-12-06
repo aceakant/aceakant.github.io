@@ -9,7 +9,7 @@ tools:
     badge: DOC
     style: lite
     kind: File check · monthly capacity · controls
-    status: preview
+    launch: "2027-01-06T09:00:00+05:30"   # approved by Sweta 7 Dec
     url: doc-checker.html
     cta: Check a file
     blurb: "Open a sample loan file and watch eight checks compare the application, payslip, bank statement and ID. Then see what an AI checker means for a team checking tens of thousands of files a month, and the controls it needs before go-live."
@@ -22,7 +22,7 @@ tools:
     badge: KRI
     style: lite
     kind: Indicator matrix · lines of defence · escalation
-    status: preview
+    launch: "2027-01-13T09:00:00+05:30"   # approved by Sweta 7 Dec
     url: kri-matrix.html
     cta: Build the matrix
     blurb: "Build a fraud risk-indicator matrix for both lines of defence. Give every indicator an owner, amber and red thresholds and an escalation path, watch 12 months of sample data light up, and see exactly what goes to the CRO's risk forum."
@@ -35,7 +35,7 @@ tools:
     badge: URS
     style: lite
     kind: Scorecard · dealers, sales staff, branches
-    status: preview
+    launch: "2027-01-20T09:00:00+05:30"   # approved by Sweta 7 Dec
     url: unified-risk-scorecard.html
     cta: Score the network
     blurb: "Score 60 sample dealers, their sales staff and branches on early defaults, document problems and shared devices. Set the weights, see who lands on the watch list, and how much of the hidden collusion the scorecard finds."
@@ -48,7 +48,7 @@ tools:
     badge: BRD
     style: lite
     kind: Board KRI pack · shock test · securitisation pool
-    status: preview
+    launch: "2027-01-27T09:00:00+05:30"   # approved by Sweta 7 Dec
     url: boardroom-pack.html
     cta: Open the pack
     blurb: "A weekly board risk pack for a digital lender: six indicators, red-amber-green, with the decisions each one calls for. Hit it with a shock, then pick a pool of loans to sell or securitise and see what it releases."
@@ -143,9 +143,11 @@ tools:
     url: cut-off-studio.html
     cta: Set a cut-off
     featured: true
-    blurb: Move a credit-score cut-off on a sample loan book and watch approval rate, bad rate, expected loss and profit change together, in a normal year and a downturn.
+    blurb: Move a credit-score cut-off on a sample loan book and watch approval rate, bad rate, expected loss and profit change together, in a normal year and a downturn. Add thin-file applicants and see what alternate data does.
     facts: ["Personal loans, cards and buy now, pay later", "Finds the most profitable cut-off", "AI note for your CRO, checked by a second AI"]
     tags: [Credit, Strategy, Stress testing]
+    upgrades:
+      - {date: "2026-12-07", note: "New: thin-file applicants scored on the bureau alone or with alternate data. See who you approve, the bad rate and the profit."}
 
   - id: portfolio-monte-carlo
     upgrades:                 # shown on VertexNode's "Latest" feed
