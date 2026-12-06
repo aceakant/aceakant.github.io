@@ -19,12 +19,12 @@ companies:
     team: 7
     team_mix: ["Data scientists", "Data engineers", "Analysts"]
     split: { analytics: 50, risk: 50 }
-    analytics_side: "Built the RCU Analytics (risk & fraud) function from zero: data-mart, BI layer, ML and GenAI capability, governance cadence with the CRO, CIO and business heads."
+    analytics_side: "Built the RCU Analytics (risk & fraud) function from zero: data-mart, BI layer, ML and GenAI capability on Google Cloud (BigQuery, Vertex AI, Gemini, LangChain), governance cadence with the CRO, CIO and business heads. 3 team members promoted; the team won an internal AI innovation award."
     risk_side: "Fraud detection across every retail product, and a single source of truth for fraud, audit and regulators."
     exec:
       decision: "Make fraud a governed, product-wide risk with its own analytics function, and bring Generative AI into risk work only behind proper controls."
-      impact: "One trusted view of fraud for every retail product, the auditors and the regulator; document checks cut from hours to minutes."
-      governance: "Monthly and quarterly reviews with the CRO, CIO and business heads; DPDP Act controls on every AI use."
+      impact: "One trusted view of fraud for every retail product; Argus saves ~7,500 staff hours a month, and Guardian delivers investigation data in under 5 minutes instead of 2–5 days."
+      governance: "Monthly and quarterly reviews with the CRO, CIO and business heads; DPDP Act controls on every AI use; 100% of regulator (RBI) and audit findings closed."
     projects:
       - slug: lt-fraud-ews
         title: "RCU Analytics function and Early-Warning System"
@@ -32,9 +32,9 @@ companies:
         results: ["Covers every retail product", "In-house Early-Warning System"]
         status: planned
       - slug: lt-genai-agent
-        title: "GenAI analytics agent for fraud and portfolio data"
-        summary: "An LLM-powered agent that answers plain-English questions with analysis, charts and a written summary, run with DPDP-compliant controls."
-        results: ["Manual ad-hoc queries replaced", "DPDP-compliant GenAI controls"]
+        title: "Guardian: AI investigation assistant"
+        summary: "An LLM-powered assistant that answers plain-English questions with the data, metrics, charts and a written summary fraud investigations need, run with DPDP-compliant controls."
+        results: ["500+ users", "Investigation data in under 5 minutes, down from 2–5 days", "DPDP-compliant GenAI controls"]
         demo: {label: "Try a public demo of this approach: Analyst on Call", url: "analyst.html"}
         status: draft
         detail:
@@ -94,9 +94,9 @@ companies:
           lesson: "Treat GenAI like any production system: a pipeline, access control, monitoring and a person in the loop. That is what earns trust from IT, Compliance and the business."
           lesson_confirm: true
       - slug: lt-doc-verification
-        title: "GenAI document verification for Operations"
-        summary: "An LLM-based solution that runs automated checks on customer documents for the operations team."
-        results: ["Processing time: hours → minutes"]
+        title: "Argus: AI document verifier"
+        summary: "An AI tool that checks every loan application's documents for forgery, anomalies and information that does not match the application."
+        results: ["~45,000 applications a month", "Review time 15 → 5 minutes per application", "~7,500 staff hours saved a month", "Used by 50+ decision-makers"]
         status: planned
 
   - id: axis
@@ -111,7 +111,7 @@ companies:
     risk_side: "Safer lending to thin-file, new-to-bank, new-to-credit and rural customers through Universal Underwriting."
     exec:
       decision: "Back alternate data as the way to lend to thin-file, first-time and rural customers, and run it as a bank-wide programme."
-      impact: "Customer acquisition 25% more efficient while risk exposure fell 20%; 100M+ existing customers in scope."
+      impact: "Customer acquisition 25% more efficient while risk exposure fell 20%; 100M+ existing customers in scope; a 10-month, ~₹2 Cr (~€0.2M) programme."
       governance: "A Data Centre of Excellence with clear governance; quarterly reporting to the executive committee."
     projects:
       - slug: axis-universal-underwriting
@@ -143,7 +143,7 @@ companies:
     exec:
       decision: "Build a full credit-risk organisation fast enough to keep a high-growth lender safe, then steer it through COVID."
       impact: "Approvals up 12% with 27% less manual work; a ~€20M portfolio sale; moratorium, restructuring and securitisation plans."
-      governance: "Boardroom KRI dashboard for board and CEO/CRO decisions; credit risk and portfolio work with EY and BCG; audit-ready inputs for the RBI."
+      governance: "Boardroom KRI dashboard for board and CEO/CRO decisions; credit risk and portfolio work with EY and BCG; 100% of RBI and audit findings closed."
     projects:
       - slug: dhani-risk-function
         title: "Building Risk & Policy through COVID"
@@ -245,7 +245,7 @@ pillars:
     proof: "$10M a year less fraud loss at Westpac; approvals up 12% with 27% less manual work at Dhani Loans; $1–1.5M a year recovered with Visa at JPMorgan Chase."
   - name: "Governance and regulators"
     line: "Make risk visible to the people accountable for it."
-    proof: "Monthly CRO risk forum at JPMorgan Chase; weekly KRI reviews with the CEO and CRO at Dhani; RBI audit inputs; DPDP Act controls on every AI use at L&T Finance."
+    proof: "Monthly CRO risk forum at JPMorgan Chase; weekly KRI reviews with the CEO and CRO at Dhani; 100% of regulator (RBI) and audit findings closed at Dhani and L&T Finance; DPDP Act controls on every AI use."
   - name: "Building organisations"
     line: "Hire the people, set the cadence, and leave a function that runs without me."
     proof: "Three risk functions built from zero, 40 people hired and led: L&T Finance (7), Axis Bank (12), Dhani Loans (21). Partners: EY, BCG, Visa."

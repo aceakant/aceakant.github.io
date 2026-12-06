@@ -29,7 +29,7 @@ impact:
   - { prefix: "$", value: 10, suffix: "M", label: "a year less fraud loss on a major bank's book", where: "TCS · Westpac" }
   - { prefix: "+", value: 20, suffix: "%", label: "more fraud caught early, across US consumer banking", where: "JPMorgan Chase" }
   - { prefix: "+", value: 25, suffix: "%", label: "more efficient customer acquisition, with 20% less risk exposure", where: "Axis Bank" }
-  - { prefix: "", value: 40, suffix: "", label: "people hired and led across 3 risk functions built from zero", where: "L&T 7 · Axis 12 · Dhani 21" }
+  - { prefix: "~", value: 7500, suffix: "", label: "staff hours saved a month by Argus, an AI document verifier", where: "L&T Finance" }
 
 # Career timeline — tap an employer to open its STAR story
 experience:
@@ -94,6 +94,7 @@ skills:
   - "Credit underwriting & policy"
   - "Portfolio monitoring, KRIs & KPIs"
   - "GenAI / LLM agents for analytics"
+  - "Google Cloud: BigQuery, Vertex AI, Gemini · LangChain"
   - "Alternate data & embedded finance"
   - "Team building from zero"
 

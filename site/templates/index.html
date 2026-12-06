@@ -28,7 +28,7 @@
     <div class="counters">
       {% for m in profile.impact %}
       <div class="counter">
-        <div class="num"><span>{{ m.prefix }}</span><span class="count" data-to="{{ m.value }}">{{ m.value }}</span><span>{{ m.suffix }}</span></div>
+        <div class="num"><span>{{ m.prefix }}</span><span class="count" data-to="{{ m.value }}">{{ "{:,}".format(m.value) }}</span><span>{{ m.suffix }}</span></div>
         <p>{{ m.label }}</p>
         <span class="mono where">{{ m.where }}</span>
       </div>

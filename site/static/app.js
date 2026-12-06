@@ -22,7 +22,7 @@
     function step(t) {
       if (!start) start = t;
       var p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(to * e);
+      el.textContent = Math.round(to * e).toLocaleString("en-GB");
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);

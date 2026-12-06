@@ -61,14 +61,9 @@ h2{font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:#0B7470;m
     </ul>
   </section>
   <section>
-    <h2>Four leadership seats</h2>
+    <h2>Awards, recognition & partners</h2>
     <ul class="cases">
-      {% for r in leadership.cxo_roles %}<li><b>{{ r.title }}</b><span>{{ r.line }}</span></li>{% endfor %}
-    </ul>
-  </section>
-  <section>
-    <h2>Speaking, recognition & partners</h2>
-    <ul class="cases">
+      {% for a in leadership.awards %}<li><b>{{ a.title }} ({{ a.year }})</b><span>{{ a.event }}</span></li>{% endfor %}
       {% for r in leadership.recognition %}<li><b>{{ r.title }}</b><span>{{ r.kind }}</span></li>{% endfor %}
       <li><b>Worked alongside {{ leadership.partners | join(", ") }}</b><span>Consulting, payments and banking partners</span></li>
       <li><b>Reports to CEO, CRO and executive committee</b><span>Weekly, monthly and quarterly forums</span></li>
