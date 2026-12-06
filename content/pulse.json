@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-05T09:12:47Z",
+  "updated": "2026-12-06T07:23:45Z",
   "since": "2026-11-02",
-  "visitors": 277,
+  "visitors": 280,
   "players": 24,
-  "article_reads": 23,
+  "article_reads": 26,
   "countries": 6,
   "weekly": [
     {
@@ -42,7 +42,7 @@
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 80
+      "count": 87
     },
     {
       "name": "Direct link or bookmark",
@@ -158,6 +158,10 @@
     {
       "slug": "ten-seconds-to-decide-fraud-controls-for-eu-instant-payments",
       "reads": 4
+    },
+    {
+      "slug": "failure-to-prevent-fraud-turning-reasonable-procedures-into",
+      "reads": 3
     },
     {
       "slug": "eu-ai-act-and-credit-scoring-a-practical-high-risk-checklist",

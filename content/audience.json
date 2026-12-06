@@ -4,6 +4,10 @@
    "visit": 5,
    "use": 3
   },
+  "a-failure-to-prevent-fraud-turning-reaso": {
+   "visit": 3,
+   "read": 1
+  },
   "l-portfolio-monte-carlo": {
    "use": 2,
    "visit": 2
@@ -240,11 +244,22 @@
    "item": "-",
    "style": "-",
    "post": "skipped-missed"
+  },
+  {
+   "n": "teaser-how-sure",
+   "date": "2026-12-06",
+   "item": "how-sure",
+   "style": "teaser",
+   "post": "urn:li:share:7535242490765897728"
   }
  ],
- "updated": "2026-12-05T09:12+00:00",
+ "updated": "2026-12-06T07:23+00:00",
  "last_7_days": {
   "posts": {
+   "a-failure-to-prevent-fraud-turning-reaso": {
+    "visit": 3,
+    "read": 1
+   },
    "l-portfolio-monte-carlo": {
     "use": 2,
     "visit": 2
@@ -256,16 +271,6 @@
     "start": 1
    },
    "14": {
-    "halloffame": 1,
-    "finish": 1,
-    "start": 1,
-    "visit": 1
-   },
-   "a-thin-file-or-no-file-spotting-syntheti": {
-    "read": 1,
-    "visit": 1
-   },
-   "ta-thin-file-or-no-file-spotting-synthet": {
     "halloffame": 1,
     "finish": 1,
     "start": 1,
@@ -285,19 +290,18 @@
    "uk-rulebook-copilot": 1
   },
   "game_starts": {
-   "real-or-made-up": 2,
-   "correlation": 1,
-   "cut-off": 1,
-   "survive-recession": 1
-  },
-  "game_finishes": {
    "real-or-made-up": 1,
    "correlation": 1,
    "cut-off": 1,
    "survive-recession": 1
   },
+  "game_finishes": {
+   "correlation": 1,
+   "cut-off": 1,
+   "survive-recession": 1
+  },
   "share_clicks": 1,
-  "pages": 95,
+  "pages": 86,
   "from_linkedin": 27
  },
  "last_30_days": {
@@ -305,6 +309,10 @@
    "l-early-warning-studio": {
     "visit": 5,
     "use": 3
+   },
+   "a-failure-to-prevent-fraud-turning-reaso": {
+    "visit": 3,
+    "read": 1
    },
    "l-portfolio-monte-carlo": {
     "use": 2,
@@ -379,12 +387,12 @@
    "real-or-made-up": 3,
    "chart-tricks": 3,
    "spot-dirty-data": 2,
-   "scam-or-legit": 2,
    "correlation": 2,
    "in-order": 2,
    "survive-recession": 2,
    "sort-it-out": 1,
    "safe-to-ship": 1,
+   "scam-or-legit": 1,
    "cut-off": 1
   },
   "game_finishes": {
@@ -393,11 +401,10 @@
    "correlation": 2,
    "chart-tricks": 2,
    "survive-recession": 2,
-   "scam-or-legit": 1,
    "cut-off": 1
   },
   "share_clicks": 9,
-  "pages": 254,
-  "from_linkedin": 80
+  "pages": 243,
+  "from_linkedin": 86
  }
 }
