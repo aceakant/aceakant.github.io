@@ -3,6 +3,7 @@ title: 'APP scam reimbursement: where UK banks should now put detection money'
 slug: app-scam-reimbursement-where-uk-banks-should-now-put
 date: '2026-10-07'
 category: Fraud Risk
+seat: Regulatory   # VertexNode area filter (Sweta, 7 Dec)
 status: published
 test_run: false
 market: UK

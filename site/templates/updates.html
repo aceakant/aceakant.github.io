@@ -45,7 +45,7 @@
   <h2 class="feed-h2">All {{ site.weekly_name }} articles</h2>
   <div class="seat-filter" role="group" aria-label="Filter by leadership area" data-target="#ugrid" data-empty="#ugrid-empty">
     <button type="button" class="chip" aria-pressed="true" data-seat="">All</button>
-    {% for s in ["AI","Analytics","Data","Risk"] %}<button type="button" class="chip" aria-pressed="false" data-seat="{{ s }}">{{ s }}</button>{% endfor %}
+    {% for s in ["AI","Analytics","Data","Risk","Governance","Regulatory"] %}<button type="button" class="chip" aria-pressed="false" data-seat="{{ s }}">{{ s }}</button>{% endfor %}
     <button type="button" class="chip surprise" id="surprise">🎲 Surprise me</button>
   </div>
   <div class="ugrid" id="ugrid">{% for a in articles %}{{ update_card(a, '') }}{% endfor %}</div>

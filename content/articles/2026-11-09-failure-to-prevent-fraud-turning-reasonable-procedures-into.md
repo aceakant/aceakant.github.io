@@ -3,6 +3,7 @@ title: 'Failure to prevent fraud: turning ''reasonable procedures'' into evidenc
 slug: failure-to-prevent-fraud-turning-reasonable-procedures-into
 date: '2026-11-09'
 category: Fraud Risk
+seat: Governance   # VertexNode area filter (Sweta, 7 Dec)
 status: published
 test_run: false
 market: UK

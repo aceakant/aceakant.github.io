@@ -3,6 +3,7 @@ title: 'EU AI Act and credit scoring: a practical high-risk checklist'
 slug: eu-ai-act-and-credit-scoring-a-practical-high-risk-checklist
 date: '2026-10-14'
 category: Credit Risk
+seat: Regulatory   # VertexNode area filter (Sweta, 7 Dec)
 status: published
 test_run: false
 market: EU

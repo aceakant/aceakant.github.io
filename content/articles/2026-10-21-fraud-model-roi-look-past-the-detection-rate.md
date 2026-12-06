@@ -3,6 +3,7 @@ title: 'Fraud model ROI: look past the detection rate'
 slug: fraud-model-roi-look-past-the-detection-rate
 date: '2026-10-21'
 category: Fraud Risk
+seat: Analytics   # VertexNode area filter (Sweta, 7 Dec)
 status: published
 test_run: false
 market: Global

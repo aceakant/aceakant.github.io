@@ -3,6 +3,7 @@ title: From spreadsheet sprawl to a governed MIS pipeline with lineage
 slug: from-spreadsheet-sprawl-to-a-governed-mis-pipeline-with
 date: '2026-11-05'
 category: Automation
+seat: Data   # VertexNode area filter (Sweta, 7 Dec)
 status: published
 test_run: false
 market: Global

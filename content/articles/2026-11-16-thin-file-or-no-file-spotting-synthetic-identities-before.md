@@ -3,6 +3,7 @@ title: Thin file or no file? Spotting synthetic identities before they bust out
 slug: thin-file-or-no-file-spotting-synthetic-identities-before
 date: '2026-11-16'
 category: Fraud Risk
+seat: Risk   # VertexNode area filter (Sweta, 7 Dec)
 status: published
 test_run: false
 market: US

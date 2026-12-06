@@ -169,7 +169,8 @@ def build():
     # VertexNode filters by the same four areas as the Workbench and Playground (Sweta, 7 Dec):
     # an article's area is its "seat:" if set, otherwise worked out from its category
     CAT_SEAT = {"Automation": "Data", "Data Analytics": "Analytics", "Credit Risk": "Risk", "Fraud Risk": "Risk",
-                "Generative AI": "AI", "AI": "AI", "Data": "Data", "Analytics": "Analytics", "Risk": "Risk"}
+                "Generative AI": "AI", "AI": "AI", "Data": "Data", "Analytics": "Analytics", "Risk": "Risk",
+                "Governance": "Governance", "Regulatory": "Regulatory", "Regulation": "Regulatory", "Compliance": "Regulatory"}
     for a in all_articles:
         a["seat"] = a.get("seat") or CAT_SEAT.get(a.get("category") or "", "Analytics")
     article_seats = [s for s in ["AI", "Analytics", "Data", "Risk"] if any(a["seat"] == s for a in published)]
