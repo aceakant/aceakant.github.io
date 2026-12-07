@@ -8,7 +8,7 @@ test_run: false
 market: Canada
 scenario: a mid-sized Canadian consumer lender (a composite, not a real organisation)
 publish_at: null
-review_issue: null
+review_issue: 12
 reminded: false
 summary: Canada has legislated a consumer-driven banking framework, which should let borrowers share verified account data with lenders on their own terms. Here is how a practitioner would turn that data into better credit decisions, and the consent, data and fraud controls needed to do it safely.
 hook:
