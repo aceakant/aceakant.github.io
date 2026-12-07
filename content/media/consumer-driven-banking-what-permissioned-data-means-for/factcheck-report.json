@@ -1,0 +1,111 @@
+{
+  "status": "needs-review",
+  "summary": "6 corrected, 9 verified · Needs review: Final Consumer-Driven Banking Regulations and the staggered coming-into-force dates were not yet published as of December 2026; re-check the Department of Finance Canada and Bank of Canada pages before publication.; Confirm whether the intended audience (mid-sized consumer lenders) is federally regulated; OSFI B-10 and E-23 apply formally only to federally regulated institutions, and the text now presents them as benchmarks for others.; The Bank of Canada was consulting on draft accreditation guidelines (announced Nov 2, 2026); check whether final guidance has been issued.; The CAFC 2025 figure ('more than C$704 million') comes from the CAFC Top 10 frauds page; the CAFC annual statistical report for 2025 may restate it slightly, as happened for 2024 (C$638 million headline vs C$643.7 million in the annual report).",
+  "checks": [
+    {
+      "claim": "Canadians reported about C$638 million in fraud losses in 2024 (hook answer, article, LinkedIn post).",
+      "status": "corrected",
+      "source_url": "https://antifraudcentre-centreantifraude.ca/features-vedette/2026/02/top-fraud-2025-fraudes-plus-courantes-eng.htm",
+      "source_title": "Canadian Anti-Fraud Centre, Top 10 frauds in 2025",
+      "note": "The 2024 figure of over C$638 million is correct (Competition Bureau and CAFC releases). A newer official figure exists: more than C$704 million in 2025, from over 112,000 reports. The hook, article, LinkedIn post and claims now use 2025, with 2024 kept as comparison. Slider step changed to 1 so the answer is selectable."
+    },
+    {
+      "claim": "Only 5% to 10% of fraud is reported to the CAFC.",
+      "status": "verified",
+      "source_url": "https://www.canada.ca/en/competition-bureau/news/2025/02/fraud-prevention-month-to-focus-on-impersonation-fraud-one-of-the-fastest-growing-forms-of-fraud.html",
+      "source_title": "Competition Bureau Canada, Fraud Prevention Month news release",
+      "note": "CAFC says only 5% to 10% of fraud is reported. The Department of Finance's 2026 anti-fraud strategy repeats the estimate."
+    },
+    {
+      "claim": "Canada's Consumer-Driven Banking Act was enacted in 2024 through federal budget implementation legislation.",
+      "status": "corrected",
+      "source_url": "https://www.priv.gc.ca/en/privacy-and-transparency-at-the-opc/proactive-disclosure/opc-parl-bp/banc_20251204/is_20251204/",
+      "source_title": "Office of the Privacy Commissioner of Canada, Issue Sheets on Bill C-15",
+      "note": "The 2024 Act (Bill C-69) was repealed and replaced by a new Consumer-Driven Banking Act in Bill C-15, which received Royal Assent on March 26, 2026. Article, summary context, LinkedIn post, Myth/Fact item 1 and claims were rewritten. The statement was flipped to a false Myth ('still rests on the original 2024 Act')."
+    },
+    {
+      "claim": "Oversight sits with a 'designated regulator' (previously the FCAC); Bank of Canada role.",
+      "status": "corrected",
+      "source_url": "https://www.bankofcanada.ca/regulatory-oversight/consumer-driven-banking/",
+      "source_title": "Bank of Canada, Consumer-driven banking",
+      "note": "Under the new Act the Bank of Canada supervises participants, accredits entities and keeps the public registry. The Department of Finance Canada leads the regulations. The text now names both."
+    },
+    {
+      "claim": "Regulations are still developing / timeline.",
+      "status": "verified",
+      "source_url": "https://www.canada.ca/en/department-finance/news/2026/11/canada-takes-next-steps-in-implementing-the-consumer-driven-banking-framework.html",
+      "source_title": "Department of Finance Canada, Next steps on Consumer-Driven Banking (Nov 2026)",
+      "note": "Proposed regulations were pre-published June 26, 2026, and will come into force in a staggered approach. The technical standards body and OBSI as complaints body have been designated. The hedge to confirm current rules is kept."
+    },
+    {
+      "claim": "The framework is consent-based and relies on accredited participants.",
+      "status": "verified",
+      "source_url": "https://www.bankofcanada.ca/regulatory-oversight/consumer-driven-banking/",
+      "source_title": "Bank of Canada, Consumer-driven banking",
+      "note": "The framework lets consumers share data with accredited service providers of their choice. All sharing is consumer-permissioned (Blakes and Fathom4sight summaries of Bill C-15)."
+    },
+    {
+      "claim": "Many Canadians share data via screen scraping, which the framework replaces.",
+      "status": "corrected",
+      "source_url": "https://www.canada.ca/en/department-finance/news/2026/11/canada-takes-next-steps-in-implementing-the-consumer-driven-banking-framework.html",
+      "source_title": "Department of Finance Canada, Next steps on Consumer-Driven Banking (Nov 2026)",
+      "note": "Made specific: approximately nine million Canadians currently share financial data through screen scraping, to be replaced by secure API-based sharing. Screen scraping is not yet banned in practice (McCarthy Tétrault)."
+    },
+    {
+      "claim": "OSFI Guideline E-23 final published 2025, covers AI/ML, effective May 1, 2027.",
+      "status": "verified",
+      "source_url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027",
+      "source_title": "OSFI, Guideline E-23 Model Risk Management (2027)",
+      "note": "OSFI page shows date September 11, 2025 and effective date May 1, 2027. It applies to federally regulated institutions, so the article now says it is a benchmark for non-federally regulated lenders."
+    },
+    {
+      "claim": "OSFI Guideline B-10 took effect on May 1, 2024.",
+      "status": "verified",
+      "source_url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/osfi-response-draft-guideline-b-10-consultation-feedback-third-party-risk-management",
+      "source_title": "OSFI, Response to draft Guideline B-10 consultation feedback",
+      "note": "The effective date of May 1, 2024 is confirmed. It applies to FRFIs, so a caveat was added for lenders that are not federally regulated."
+    },
+    {
+      "claim": "PIPEDA requires meaningful consent.",
+      "status": "verified",
+      "source_url": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_consent/",
+      "source_title": "Office of the Privacy Commissioner of Canada, PIPEDA Principle 3: Consent",
+      "note": "OPC says organizations are generally required to obtain meaningful consent for collection, use and disclosure of personal information."
+    },
+    {
+      "claim": "Quebec's Law 25 modernises private-sector privacy rules and consent.",
+      "status": "verified",
+      "source_url": "https://www.blakes.com/insights/new-quebec-privacy-law-obligations-coming-is-your/",
+      "source_title": "Blake, Cassels & Graydon, New Quebec privacy law obligations",
+      "note": "Law 25 amended Quebec's private-sector privacy Act with a strong emphasis on consent."
+    },
+    {
+      "claim": "FINTRAC-aligned identity verification applies alongside permissioned data checks.",
+      "status": "verified",
+      "source_url": "https://fintrac-canafe.canada.ca/guidance-directives/client-clientele/guide11/11-eng",
+      "source_title": "FINTRAC, Methods to verify the identity of persons and entities",
+      "note": "FINTRAC sets out five methods to verify a person's identity, so keeping its identity verification in place is consistent."
+    },
+    {
+      "claim": "BCBS 239-style discipline for data lineage and quality.",
+      "status": "corrected",
+      "source_url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027",
+      "source_title": "OSFI, Guideline E-23 Model Risk Management (2027)",
+      "note": "BCBS 239 is a global Basel standard and was not verified for this market. It was replaced with a generic reference to disciplined data governance."
+    },
+    {
+      "claim": "Personal-experience hint ('Every lender I have worked alongside').",
+      "status": "corrected",
+      "source_url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027",
+      "source_title": "Not an external claim (editorial)",
+      "note": "Softened to a general observation so it does not imply personal results or employer experience. No listed employers appeared in the draft."
+    },
+    {
+      "claim": "ROI arithmetic: C$270,000, C$300,000, 14% and 128%.",
+      "status": "verified",
+      "source_url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027",
+      "source_title": "Illustrative model (no external source)",
+      "note": "Recomputed: 1,500 x 20 / 60 x 45 x 12 = 270,000; 500m x 1.2% x 5% = 300,000; (570-500)/500 = 14%; (570-250)/250 = 128%. All are labelled as an illustrative model."
+    }
+  ]
+}
