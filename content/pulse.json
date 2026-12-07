@@ -1,15 +1,11 @@
 {
-  "updated": "2026-12-06T08:57:40Z",
+  "updated": "2026-12-07T07:58:15Z",
   "since": "2026-11-02",
-  "visitors": 280,
-  "players": 24,
+  "visitors": 292,
+  "players": 25,
   "article_reads": 26,
   "countries": 6,
   "weekly": [
-    {
-      "week": "2026-10-12",
-      "players": 0
-    },
     {
       "week": "2026-10-19",
       "players": 0
@@ -37,12 +33,16 @@
     {
       "week": "2026-11-30",
       "players": 2
+    },
+    {
+      "week": "2026-12-07",
+      "players": 1
     }
   ],
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 87
+      "count": 88
     },
     {
       "name": "Direct link or bookmark",
@@ -54,7 +54,7 @@
     },
     {
       "name": "Other sites",
-      "count": 305
+      "count": 318
     }
   ],
   "games": {
@@ -103,6 +103,13 @@
       "scored": 3,
       "avg_score": 0
     },
+    "sort-it-out": {
+      "players": 2,
+      "finished": 0,
+      "scores": {},
+      "scored": 0,
+      "avg_score": null
+    },
     "spot-dirty-data": {
       "players": 2,
       "finished": 2,
@@ -130,13 +137,6 @@
       },
       "scored": 3,
       "avg_score": 90
-    },
-    "sort-it-out": {
-      "players": 1,
-      "finished": 0,
-      "scores": {},
-      "scored": 0,
-      "avg_score": null
     },
     "safe-to-ship": {
       "players": 1,

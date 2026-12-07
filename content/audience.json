@@ -251,9 +251,16 @@
    "item": "how-sure",
    "style": "teaser",
    "post": "urn:li:share:7535242490765897728"
+  },
+  {
+   "n": "launch-how-sure",
+   "date": "2026-12-07",
+   "item": "how-sure",
+   "style": "launch",
+   "post": "urn:li:share:7535613522286632960"
   }
  ],
- "updated": "2026-12-06T08:57+00:00",
+ "updated": "2026-12-07T07:58+00:00",
  "last_7_days": {
   "posts": {
    "a-failure-to-prevent-fraud-turning-reaso": {
@@ -263,12 +270,6 @@
    "l-portfolio-monte-carlo": {
     "use": 2,
     "visit": 2
-   },
-   "t-risk-appetite-builder": {
-    "visit": 2,
-    "share": 1,
-    "finish": 1,
-    "start": 1
    },
    "14": {
     "halloffame": 1,
@@ -281,28 +282,24 @@
    "correlation": 1
   },
   "tool_pages": {
-   "eu-rulebook-copilot": 3,
-   "analyst": 3,
+   "analyst": 4,
    "portfolio-monte-carlo": 2,
-   "rbi-circular-copilot": 2,
+   "eu-rulebook-copilot": 2,
    "early-warning-studio": 2,
    "rbi-fraud-ews": 1,
-   "uk-rulebook-copilot": 1
+   "rbi-circular-copilot": 1
   },
   "game_starts": {
+   "sort-it-out": 1,
    "real-or-made-up": 1,
-   "correlation": 1,
-   "cut-off": 1,
-   "survive-recession": 1
+   "correlation": 1
   },
   "game_finishes": {
-   "correlation": 1,
-   "cut-off": 1,
-   "survive-recession": 1
+   "correlation": 1
   },
-  "share_clicks": 1,
-  "pages": 86,
-  "from_linkedin": 27
+  "share_clicks": 0,
+  "pages": 82,
+  "from_linkedin": 21
  },
  "last_30_days": {
   "posts": {
@@ -375,7 +372,7 @@
   },
   "tool_pages": {
    "early-warning-studio": 8,
-   "analyst": 5,
+   "analyst": 6,
    "eu-rulebook-copilot": 3,
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
@@ -386,11 +383,11 @@
   "game_starts": {
    "real-or-made-up": 3,
    "chart-tricks": 3,
+   "sort-it-out": 2,
    "spot-dirty-data": 2,
    "correlation": 2,
    "in-order": 2,
    "survive-recession": 2,
-   "sort-it-out": 1,
    "safe-to-ship": 1,
    "scam-or-legit": 1,
    "cut-off": 1
@@ -404,7 +401,7 @@
    "cut-off": 1
   },
   "share_clicks": 9,
-  "pages": 243,
-  "from_linkedin": 86
+  "pages": 255,
+  "from_linkedin": 87
  }
 }
