@@ -1,10 +1,36 @@
 {
-  "updated": "2026-12-08T11:55:41Z",
+  "updated": "2026-12-08T15:49:52Z",
   "since": "2026-11-02",
-  "visitors": 298,
-  "players": 26,
+  "visitors": 302,
+  "players": 27,
   "article_reads": 26,
   "countries": 6,
+  "country_list": [
+    {
+      "name": "India",
+      "count": 420
+    },
+    {
+      "name": "United Kingdom",
+      "count": 14
+    },
+    {
+      "name": "Brazil",
+      "count": 6
+    },
+    {
+      "name": "United States",
+      "count": 5
+    },
+    {
+      "name": "Argentina",
+      "count": 3
+    },
+    {
+      "name": "Netherlands",
+      "count": 2
+    }
+  ],
   "weekly": [
     {
       "week": "2026-10-19",
@@ -36,13 +62,13 @@
     },
     {
       "week": "2026-12-07",
-      "players": 2
+      "players": 3
     }
   ],
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 90
+      "count": 91
     },
     {
       "name": "Direct link or bookmark",
@@ -54,7 +80,7 @@
     },
     {
       "name": "Other sites",
-      "count": 326
+      "count": 332
     }
   ],
   "games": {
@@ -103,6 +129,13 @@
       "scored": 3,
       "avg_score": 0
     },
+    "how-sure": {
+      "players": 2,
+      "finished": 0,
+      "scores": {},
+      "scored": 0,
+      "avg_score": null
+    },
     "sort-it-out": {
       "players": 2,
       "finished": 0,
@@ -137,13 +170,6 @@
       },
       "scored": 3,
       "avg_score": 90
-    },
-    "how-sure": {
-      "players": 1,
-      "finished": 0,
-      "scores": {},
-      "scored": 0,
-      "avg_score": null
     },
     "safe-to-ship": {
       "players": 1,
