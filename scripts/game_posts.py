@@ -122,6 +122,7 @@ def specials(c):
     """Teasers the day before anything new goes live, and a launch post on the day, each on a day of its own.
     A teaser that would land on a busy day (an article going out, another teaser or launch) moves a day earlier."""
     now = datetime.datetime.now(IST)
+    teasers_on = c.get("teasers", True)  # teasers: false in game-posts.yaml stops new teasers (ones already out stay listed)
     taken = {a["when"].astimezone(IST).date() for a in share_items.article_releases()}
     out = []
     base = yaml.safe_load((ROOT / "config.yaml").read_text())["site"]["base_url"].rstrip("/")
@@ -171,7 +172,7 @@ def specials(c):
                             title=x["name"], description=x["blurb"], tags=tags,
                             text=(ex.get("launch_post") or c["launch_styles"][x["kind"]]).format(name=x["name"], blurb=x["blurb"], where=where, url=live_url)))
         tday = free_day(L.date() - datetime.timedelta(days=1), -1)
-        if tday and at(c, tday) < L:
+        if tday and at(c, tday) < L and (teasers_on or at(c, tday) <= now):
             taken.add(tday)
             out.append(dict(sid=f"teaser-{x['id']}", when=at(c, tday), kind=x["kind"], item=x["id"], style="teaser", url=tease_url, picture=pic,
                             title=f"Coming {L:%a %d %b}: {x['name']}", description=x["blurb"], tags=tags,
@@ -182,7 +183,7 @@ def specials(c):
         if R <= now or m.get("linkedin_shared"):
             continue  # already out
         tday = free_day(R.date() - datetime.timedelta(days=1), -1)
-        if not tday or at(c, tday) >= R:
+        if not tday or at(c, tday) >= R or not (teasers_on or at(c, tday) <= now):
             continue
         taken.add(tday)
         hook, market = m.get("hook") or {}, m.get("market") or ""
