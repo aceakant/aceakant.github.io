@@ -23,7 +23,7 @@ companies:
     risk_side: "Fraud detection across every retail product, and a single source of truth for fraud, audit and regulators."
     exec:
       decision: "Make fraud a governed, product-wide risk with its own analytics function, and bring Generative AI into risk work only behind proper controls."
-      impact: "One trusted view of fraud for every retail product; Argus saves ~7,500 staff hours a month, and Guardian delivers investigation data in under 5 minutes instead of 2–5 days."
+      impact: "One trusted view of fraud for every retail product; an AI document verifier saves ~7,500 staff hours a month, and an autonomous AI process delivers investigation data in under 5 minutes instead of 2–5 days."
       governance: "Monthly and quarterly reviews with the CRO, CIO and business heads; DPDP Act controls on every AI use; 100% of regulator (RBI) and audit findings closed."
     projects:
       - slug: lt-fraud-ews
@@ -32,8 +32,8 @@ companies:
         results: ["Covers every retail product", "In-house Early-Warning System"]
         status: planned
       - slug: lt-genai-agent
-        title: "Guardian: AI investigation assistant"
-        summary: "An LLM-powered assistant that answers plain-English questions with the data, metrics, charts and a written summary fraud investigations need, run with DPDP-compliant controls."
+        title: "AI investigation assistant: autonomous data delivery"
+        summary: "An autonomous, LLM-powered process that delivers the data, metrics, charts and a written summary a fraud investigation needs from a plain-English request, with no hand-offs between teams, run with DPDP-compliant controls."
         results: ["500+ users", "Investigation data in under 5 minutes, down from 2–5 days", "DPDP-compliant GenAI controls"]
         demo: {label: "Try a public demo of this approach: Analyst on Call", url: "analyst.html"}
         status: draft
@@ -94,7 +94,7 @@ companies:
           lesson: "Treat GenAI like any production system: a pipeline, access control, monitoring and a person in the loop. That is what earns trust from IT, Compliance and the business."
           lesson_confirm: true
       - slug: lt-doc-verification
-        title: "Argus: AI document verifier"
+        title: "AI document verifier"
         summary: "An AI tool that checks every loan application's documents for forgery, anomalies and information that does not match the application."
         results: ["~45,000 applications a month", "Review time 15 → 5 minutes per application", "~7,500 staff hours saved a month", "Used by 50+ decision-makers"]
         status: planned

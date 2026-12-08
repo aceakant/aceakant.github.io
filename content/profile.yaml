@@ -29,7 +29,8 @@ impact:
   - { prefix: "$", value: 10, suffix: "M", label: "a year less fraud loss on a major bank's book", where: "TCS · Westpac" }
   - { prefix: "+", value: 20, suffix: "%", label: "more fraud caught early, across US consumer banking", where: "JPMorgan Chase" }
   - { prefix: "+", value: 25, suffix: "%", label: "more efficient customer acquisition, with 20% less risk exposure", where: "Axis Bank" }
-  - { prefix: "~", value: 7500, suffix: "", label: "staff hours saved a month by Argus, an AI document verifier", where: "L&T Finance" }
+  - { prefix: "~", value: 7500, suffix: "", label: "staff hours saved a month by an AI document verifier", where: "L&T Finance" }
+  - { prefix: "<", value: 5, suffix: " min", label: "to deliver investigation data through an autonomous AI process, down from 2–5 days", where: "L&T Finance" }
 
 # Career timeline — tap an employer to open its STAR story
 experience:
