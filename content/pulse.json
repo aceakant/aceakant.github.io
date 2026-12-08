@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-07T09:55:23Z",
+  "updated": "2026-12-08T07:40:03Z",
   "since": "2026-11-02",
-  "visitors": 292,
-  "players": 25,
+  "visitors": 298,
+  "players": 26,
   "article_reads": 26,
   "countries": 6,
   "weekly": [
@@ -36,13 +36,13 @@
     },
     {
       "week": "2026-12-07",
-      "players": 1
+      "players": 2
     }
   ],
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 88
+      "count": 90
     },
     {
       "name": "Direct link or bookmark",
@@ -54,7 +54,7 @@
     },
     {
       "name": "Other sites",
-      "count": 318
+      "count": 326
     }
   ],
   "games": {
@@ -137,6 +137,13 @@
       },
       "scored": 3,
       "avg_score": 90
+    },
+    "how-sure": {
+      "players": 1,
+      "finished": 0,
+      "scores": {},
+      "scored": 0,
+      "avg_score": null
     },
     "safe-to-ship": {
       "players": 1,

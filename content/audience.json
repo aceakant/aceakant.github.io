@@ -8,6 +8,10 @@
    "visit": 3,
    "read": 1
   },
+  "l-how-sure": {
+   "visit": 2,
+   "start": 1
+  },
   "l-portfolio-monte-carlo": {
    "use": 2,
    "visit": 2
@@ -260,12 +264,16 @@
    "post": "urn:li:share:7535613522286632960"
   }
  ],
- "updated": "2026-12-07T09:55+00:00",
+ "updated": "2026-12-08T07:40+00:00",
  "last_7_days": {
   "posts": {
    "a-failure-to-prevent-fraud-turning-reaso": {
     "visit": 3,
     "read": 1
+   },
+   "l-how-sure": {
+    "visit": 2,
+    "start": 1
    },
    "l-portfolio-monte-carlo": {
     "use": 2,
@@ -279,17 +287,18 @@
    }
   },
   "share_links": {
+   "how-sure": 2,
    "correlation": 1
   },
   "tool_pages": {
    "analyst": 4,
    "portfolio-monte-carlo": 2,
-   "eu-rulebook-copilot": 2,
    "early-warning-studio": 2,
    "rbi-fraud-ews": 1,
-   "rbi-circular-copilot": 1
+   "eu-rulebook-copilot": 1
   },
   "game_starts": {
+   "how-sure": 1,
    "sort-it-out": 1,
    "real-or-made-up": 1,
    "correlation": 1
@@ -298,8 +307,8 @@
    "correlation": 1
   },
   "share_clicks": 0,
-  "pages": 82,
-  "from_linkedin": 21
+  "pages": 81,
+  "from_linkedin": 23
  },
  "last_30_days": {
   "posts": {
@@ -310,6 +319,10 @@
    "a-failure-to-prevent-fraud-turning-reaso": {
     "visit": 3,
     "read": 1
+   },
+   "l-how-sure": {
+    "visit": 2,
+    "start": 1
    },
    "l-portfolio-monte-carlo": {
     "use": 2,
@@ -366,6 +379,7 @@
    }
   },
   "share_links": {
+   "how-sure": 2,
    "survive-recession": 2,
    "correlation": 1,
    "scam-or-legit": 1
@@ -388,6 +402,7 @@
    "correlation": 2,
    "in-order": 2,
    "survive-recession": 2,
+   "how-sure": 1,
    "safe-to-ship": 1,
    "scam-or-legit": 1,
    "cut-off": 1
@@ -401,7 +416,7 @@
    "cut-off": 1
   },
   "share_clicks": 9,
-  "pages": 255,
-  "from_linkedin": 87
+  "pages": 258,
+  "from_linkedin": 89
  }
 }
