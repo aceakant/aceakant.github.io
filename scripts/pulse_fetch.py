@@ -173,6 +173,7 @@ def main():
     order = ["LinkedIn", "Direct link or bookmark", "Google and other search", "Other sites"]
     sources = [{"name": k, "count": grouped.get(k, 0)} for k in order]
 
+    known_places = [p for p in places if (p.get("name") or "").strip() and (p.get("name") or "").lower() not in ("(unknown)", "unknown")]
     this_monday = today - datetime.timedelta(days=today.weekday())
     weeks = [(this_monday - datetime.timedelta(weeks=i)).isoformat() for i in range(7, -1, -1)]
     data = {
@@ -181,7 +182,8 @@ def main():
         "visitors": visitors,
         "players": sum(g["players"] for g in games.values()),
         "article_reads": sum(articles.values()),
-        "countries": len([p for p in places if (p.get("name") or "").strip() and (p.get("name") or "").lower() not in ("(unknown)", "unknown")]),
+        "countries": len(known_places),
+        "country_list": sorted(({"name": p["name"].strip(), "count": int(p.get("count") or 0)} for p in known_places), key=lambda p: -p["count"]),
         "weekly": [{"week": w, "players": weekly.get(w, 0)} for w in weeks],
         "sources": sources,
         "games": games,

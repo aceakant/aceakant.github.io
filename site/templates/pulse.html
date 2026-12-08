@@ -121,7 +121,7 @@
     <div class="pl-tile"><b>{{ d.visitors | num }}</b><span>visits since {{ p.since }}</span></div>
     <div class="pl-tile"><b>{{ d.players | num }}</b><span>games played in the labs</span></div>
     <div class="pl-tile"><b>{{ d.article_reads | num }}</b><span>{{ site.weekly_name }} article reads</span></div>
-    <div class="pl-tile"><b>{{ d.countries | num }}</b><span>countries visitors came from</span></div>
+    <a class="pl-tile" href="#countries"{% if not p.countries %} style="pointer-events:none"{% endif %}><b>{{ d.countries | num }}</b><span>countries visitors came from</span></a>
   </div>
 
   <div class="pl-two">
@@ -143,6 +143,15 @@
       {% endfor %}
     </div>
   </div>
+
+  {% if p.countries %}
+  <div class="pl-panel" id="countries">
+    <h2>Visitors by country</h2><p class="pl-sub">Share of visits since {{ p.since }}{% if d.countries > p.countries|length %}, top {{ p.countries|length }} of {{ d.countries }}{% endif %}</p>
+    {% for c in p.countries %}
+    <div class="pl-hb"><p>{{ c.name }}</p><div class="track"><div class="fill" style="width:{{ c.pct }}%"></div></div><b>{{ c.pct }}%</b></div>
+    {% endfor %}
+  </div>
+  {% endif %}
 
   <div class="pl-panel">
     <h2>Labs at a glance</h2><p class="pl-sub">Since {{ p.since }}</p>

@@ -728,6 +728,7 @@ em.confirm{font-style:normal;font-size:11px;font-family:var(--mono);text-transfo
 .pl-tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .pl-tile b{display:block;font:800 clamp(30px,4vw,42px)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-shadow:var(--halo)}
 .pl-tile span{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+a.pl-tile{color:var(--ink);text-decoration:none} a.pl-tile:hover{border-color:var(--accent)}
 .pl-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
 .pl-panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0;margin-bottom:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .pl-two .pl-panel{margin-bottom:0}

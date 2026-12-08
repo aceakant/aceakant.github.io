@@ -140,7 +140,11 @@ def pulse_view(config, labs, published):
     reads = [r for r in data["articles"] if r["slug"] in titles][:5]
     most = max([r["reads"] for r in reads] + [1])
     articles = [dict(r, a=titles[r["slug"]], pct=round(r["reads"] / most * 100)) for r in reads]
-    v.update(ready=True, d=data, weekly=weekly, sources=sources, rows=rows, articles=articles,
+    # visits by country (country_list in pulse.json), the 10 biggest as a share of visits with a known country
+    clist = data.get("country_list") or []
+    total_c = sum(r["count"] for r in clist) or 1
+    countries = [dict(r, pct=round(r["count"] / total_c * 100)) for r in clist[:10]]
+    v.update(ready=True, d=data, weekly=weekly, sources=sources, rows=rows, articles=articles, countries=countries,
              updated=updated.strftime("%d %b %Y, %I:%M %p IST"))
     return v
 
