@@ -264,7 +264,7 @@
    "post": "urn:li:share:7535613522286632960"
   }
  ],
- "updated": "2026-12-08T15:49+00:00",
+ "updated": "2026-12-09T05:40+00:00",
  "last_7_days": {
   "posts": {
    "l-how-sure": {
@@ -274,10 +274,6 @@
    "a-failure-to-prevent-fraud-turning-reaso": {
     "visit": 3,
     "read": 1
-   },
-   "l-portfolio-monte-carlo": {
-    "use": 2,
-    "visit": 2
    },
    "14": {
     "halloffame": 1,
@@ -291,24 +287,21 @@
    "correlation": 1
   },
   "tool_pages": {
-   "analyst": 4,
-   "portfolio-monte-carlo": 2,
+   "analyst": 3,
    "early-warning-studio": 2,
-   "rbi-fraud-ews": 1,
-   "eu-rulebook-copilot": 1
+   "rbi-fraud-ews": 1
   },
   "game_starts": {
    "how-sure": 2,
    "sort-it-out": 1,
-   "real-or-made-up": 1,
    "correlation": 1
   },
   "game_finishes": {
    "correlation": 1
   },
   "share_clicks": 0,
-  "pages": 85,
-  "from_linkedin": 24
+  "pages": 66,
+  "from_linkedin": 14
  },
  "last_30_days": {
   "posts": {
@@ -416,7 +409,7 @@
    "cut-off": 1
   },
   "share_clicks": 9,
-  "pages": 262,
+  "pages": 261,
   "from_linkedin": 90
  }
 }
