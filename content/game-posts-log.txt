@@ -26,3 +26,4 @@ teaser-article-failure-to-prevent-fraud-turning-reasonable-procedures-into 2026-
 17 2026-12-04 - - skipped-missed
 teaser-how-sure 2026-12-06 how-sure teaser urn:li:share:7535242490765897728
 launch-how-sure 2026-12-07 how-sure launch urn:li:share:7535613522286632960
+launch-risk-appetite-builder 2026-12-09 risk-appetite-builder launch urn:li:share:7536345005557313538
