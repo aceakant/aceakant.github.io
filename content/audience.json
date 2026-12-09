@@ -4,6 +4,10 @@
    "visit": 5,
    "use": 3
   },
+  "l-risk-appetite-builder": {
+   "visit": 3,
+   "use": 1
+  },
   "l-how-sure": {
    "visit": 3,
    "start": 2
@@ -262,11 +266,22 @@
    "item": "how-sure",
    "style": "launch",
    "post": "urn:li:share:7535613522286632960"
+  },
+  {
+   "n": "launch-risk-appetite-builder",
+   "date": "2026-12-09",
+   "item": "risk-appetite-builder",
+   "style": "launch",
+   "post": "urn:li:share:7536345005557313538"
   }
  ],
- "updated": "2026-12-09T05:40+00:00",
+ "updated": "2026-12-09T12:55+00:00",
  "last_7_days": {
   "posts": {
+   "l-risk-appetite-builder": {
+    "visit": 3,
+    "use": 1
+   },
    "l-how-sure": {
     "visit": 3,
     "start": 2
@@ -287,6 +302,7 @@
    "correlation": 1
   },
   "tool_pages": {
+   "risk-appetite-builder": 3,
    "analyst": 3,
    "early-warning-studio": 2,
    "rbi-fraud-ews": 1
@@ -300,14 +316,18 @@
    "correlation": 1
   },
   "share_clicks": 0,
-  "pages": 66,
-  "from_linkedin": 14
+  "pages": 72,
+  "from_linkedin": 19
  },
  "last_30_days": {
   "posts": {
    "l-early-warning-studio": {
     "visit": 5,
     "use": 3
+   },
+   "l-risk-appetite-builder": {
+    "visit": 3,
+    "use": 1
    },
    "l-how-sure": {
     "visit": 3,
@@ -380,6 +400,7 @@
   "tool_pages": {
    "early-warning-studio": 8,
    "analyst": 6,
+   "risk-appetite-builder": 3,
    "eu-rulebook-copilot": 3,
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
@@ -409,7 +430,7 @@
    "cut-off": 1
   },
   "share_clicks": 9,
-  "pages": 261,
-  "from_linkedin": 90
+  "pages": 267,
+  "from_linkedin": 95
  }
 }

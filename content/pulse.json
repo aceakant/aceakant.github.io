@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-09T05:40:39Z",
+  "updated": "2026-12-09T12:55:19Z",
   "since": "2026-11-02",
-  "visitors": 302,
+  "visitors": 308,
   "players": 27,
   "article_reads": 26,
   "countries": 6,
   "country_list": [
     {
       "name": "India",
-      "count": 420
+      "count": 424
     },
     {
       "name": "United Kingdom",
-      "count": 14
+      "count": 20
     },
     {
       "name": "Brazil",
@@ -20,7 +20,7 @@
     },
     {
       "name": "United States",
-      "count": 5
+      "count": 6
     },
     {
       "name": "Argentina",
@@ -68,7 +68,7 @@
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 91
+      "count": 96
     },
     {
       "name": "Direct link or bookmark",
@@ -80,7 +80,7 @@
     },
     {
       "name": "Other sites",
-      "count": 332
+      "count": 338
     }
   ],
   "games": {
