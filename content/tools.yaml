@@ -3,6 +3,32 @@
 #   status: live = has its own page (url); next = shown as "Coming soon", no link
 #   style:  ai = maker-checker AI tool (teal); lite = free tool with no AI (amber)
 tools:
+  - id: payment-friction-planner
+    seat: Risk
+    name: Payment Friction Planner
+    badge: PFP
+    style: lite
+    kind: Friction layers · scams stopped vs customers slowed
+    status: preview   # built 10 Dec; planned launch Wed 10 Feb 2027 once Sweta approves
+    url: payment-friction-planner.html
+    cta: Plan the friction
+    blurb: "Decide where to add warnings, delays and payee checks, and see scams stopped against genuine payments slowed or abandoned."
+    facts: ["Scams stopped vs customer friction", "Warnings, delays, payee checks"]
+    tags: [Fraud, Payments, Customer experience]
+
+  - id: aml-scenario-tuner
+    seat: Risk
+    name: AML Scenario Tuner
+    badge: AML
+    style: lite
+    kind: Scenario tuning · above and below the line
+    status: preview   # built 10 Dec; planned launch Wed 24 Feb 2027 once Sweta approves
+    url: aml-scenario-tuner.html
+    cta: Tune the scenarios
+    blurb: "Tune transaction-monitoring scenarios by customer segment with above- and below-the-line testing, and see alert volumes and suspicious-activity conversion."
+    facts: ["Above and below-the-line testing", "Alert-to-report conversion"]
+    tags: [AML, Transaction monitoring, AMLA]
+
   - id: doc-checker
     seat: AI
     name: AI Document Checker

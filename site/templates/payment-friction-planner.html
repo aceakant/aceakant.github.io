@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Payment Friction Planner · {{ site.author }}{% endblock %}
+{% block description %}Decide where to add payee-name checks, scam warnings, delays and call-backs on instant payments, and see scams stopped against genuine payments slowed or abandoned.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Payment Friction Planner</p>
+  <h1>How much friction does it take to stop a scam?</h1>
+  <p class="lede">In a scam, the customer sends the money themselves, so a fraud model alone can't stop it: someone has to slow the customer down. Every warning, delay and call-back stops some scams, and annoys, slows or loses some genuine customers too. Set the four layers of friction on a month of sample instant payments and see where it pays off.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Payment Friction Planner: how much friction does it take to stop a payment scam?" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step">
+    <div class="fat-top">
+      <div class="cs-controls">
+        <div class="cs-row"><span class="mono cs-k">Currency</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Currency" id="pf-cur">{% for c in ["£", "€", "$", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}</div></div>
+        <label class="roi-sl"><span class="roi-top"><span>Instant payments a month</span><b id="pf-vol-v"></b></span><input type="range" id="pf-vol" min="100000" max="5000000" step="100000" value="1000000"></label>
+        <span class="mono cs-k">Who pays when a scam gets through?</span>
+        <div class="roi-cur" role="radiogroup" aria-label="Your share of scam losses" id="pf-share">
+          <button type="button" class="roi-c" role="radio" data-s="0" aria-checked="false">The customer</button>
+          <button type="button" class="roi-c" role="radio" data-s="0.5" aria-checked="true">Split 50/50</button>
+          <button type="button" class="roi-c" role="radio" data-s="1" aria-checked="false">We do, in full</button>
+        </div>
+        <label class="roi-sl"><span class="roi-top"><span>Call-backs your team can make a day</span><b id="pf-cap-v"></b></span><input type="range" id="pf-cap" min="5" max="500" step="5" value="40"></label>
+        <div class="cs-jumps"><button type="button" class="btn small ghost" id="pf-light">Light touch</button><button type="button" class="btn small ghost" id="pf-bal">Balanced</button><button type="button" class="btn small ghost" id="pf-hard">Lock it down</button></div>
+      </div>
+      <div class="fat-rules">
+        <span class="mono cs-k">Your four layers of friction</span>
+        <div id="pf-layers"></div>
+      </div>
+    </div>
+
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div class="good"><b id="pf-k-stop"></b><span>of scam money stopped</span><em id="pf-k-stop-em"></em></div>
+      <div><b id="pf-k-touch"></b><span>of genuine payments slowed</span><em id="pf-k-touch-em"></em></div>
+      <div><b id="pf-k-lost"></b><span>genuine payments abandoned</span><em id="pf-k-lost-em"></em></div>
+      <div class="good"><b id="pf-k-net"></b><span>net benefit to you, a month</span><em id="pf-k-net-em"></em></div>
+    </div>
+    <p class="cs-story" id="pf-story"></p>
+
+    <div class="cs-charts">
+      <figure class="cs-fig"><figcaption><b>Which scams get stopped</b><span>Scam money a month by type: the green part is stopped, the red part gets through.</span></figcaption><div id="pf-types"></div></figure>
+      <figure class="cs-fig"><figcaption><b>The trade-off for the delay</b><span>Each point is a different delay threshold, with your other layers as set. The ring is your setting.</span></figcaption><div id="pf-curve"></div></figure>
+    </div>
+    <div class="cs-table-wrap"><table class="cs-table" id="pf-table"></table></div>
+  </div>
+
+  <div id="pf-note"></div>
+  <div id="pf-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The sample</b> is a made-up month of instant payments, about 0.1% of them scams of four kinds: investment scams (big payments, often to a new payee), romance scams (the customer pays someone they trust, often again and again, so warnings work least), impersonation scams (a fraudster poses as the bank, police or a company; the payee name often doesn't match) and purchase scams (smaller payments for goods that never arrive). Each payment has a risk score from 0 to 100 from a scam model; scams score higher on average, but many genuine payments to new payees score high too.</p>
+      <p><b>The four layers</b>, in the order a customer meets them. A <b>payee-name check</b> (Confirmation of Payee in the UK, Verification of Payee in the EU) warns when the name doesn't match the account. A <b>scam warning</b> shows a message about the likely scam type. A <b>delay</b> holds a payment to a new payee for 24 hours. A <b>call-back</b> means an agent calls the customer before releasing a large, high-risk payment. Each layer stops a share of each scam type and loses a share of genuine payments, which are assumptions you can see in the table. A payment can meet several layers; the chances of stopping it combine. Call-backs above the team's daily capacity are released without a call.</p>
+      <p><b>Net benefit</b> = scam losses you no longer reimburse (your share above) − the cost of friction: {{ "£" }}2 a slowed genuine payment (handling, complaints), {{ "£" }}150 an abandoned one (a customer who gives up and may move their account), {{ "£" }}6 a call-back. All amounts change with the currency you pick; the figures are illustrative.</p>
+      <p class="an-sub">An illustration, not any bank's data. Built by {{ site.author }}, who has designed fraud strategy for real-time payments.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

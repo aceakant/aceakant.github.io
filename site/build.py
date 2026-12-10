@@ -277,6 +277,8 @@ def build():
         "kri-matrix.html": {},
         "unified-risk-scorecard.html": {},
         "boardroom-pack.html": {},
+        "payment-friction-planner.html": {},
+        "aml-scenario-tuner.html": {},
         "risk-appetite-builder.html": {},
         "cash-flow-underwriting.html": {},
         "data-quality-scorecard.html": {},

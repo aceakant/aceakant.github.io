@@ -143,7 +143,7 @@ tools:
     tags: [Fraud, AML, Graph analytics]
   - id: payment-friction-planner
     seat: Risk
-    date: 2027-03-21
+    date: 2027-02-10
     name: Payment Friction Planner
     badge: PFP
     area: Scam prevention
@@ -154,7 +154,7 @@ tools:
     tags: [Fraud, Payments, Customer experience]
   - id: aml-scenario-tuner
     seat: Risk
-    date: 2027-04-04
+    date: 2027-02-24
     name: AML Scenario Tuner
     badge: AML
     area: Anti-money laundering

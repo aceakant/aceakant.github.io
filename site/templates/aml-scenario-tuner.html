@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}AML Scenario Tuner · {{ site.author }}{% endblock %}
+{% block description %}Tune transaction-monitoring scenarios by customer segment with above- and below-the-line testing, and see alert volumes, team capacity and alert-to-report conversion.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · AML Scenario Tuner</p>
+  <h1>Are your money-laundering alerts set in the right place?</h1>
+  <p class="lede">Most transaction-monitoring alerts lead nowhere, and the laundering that matters often sits just under a threshold. Regulators expect thresholds set on evidence: test above the line to see which alerts are worth working, and below the line to see what you're missing. Tune four scenarios across three customer segments for a month of sample customers.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "AML Scenario Tuner: are your money-laundering alert thresholds set in the right place?" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step">
+    <p class="mono cs-k">Step 1 · Thresholds by scenario and segment</p>
+    <h2>Set the thresholds</h2>
+    <div class="cs-row"><span class="mono cs-k">Currency</span>
+      <div class="roi-cur" role="radiogroup" aria-label="Currency" id="aml-cur">{% for c in ["€", "£", "$", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}</div></div>
+    <p class="an-sub">Each cell: the threshold, then the alerts it raises a month and the share that end in a suspicious-activity report. Tap a cell's name to test it above and below the line.</p>
+    <div class="cs-table-wrap"><table class="cs-table aml-grid" id="aml-grid"></table></div>
+    <div class="fat-top aml-team">
+      <div class="cs-controls">
+        <span class="mono cs-k">Your investigation team</span>
+        <label class="roi-sl"><span class="roi-top"><span>Investigators</span><b id="aml-inv-v"></b></span><input type="range" id="aml-inv" min="1" max="40" step="1" value="8"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Alerts each can close in a month</span><b id="aml-per-v"></b></span><input type="range" id="aml-per" min="40" max="300" step="10" value="120"></label>
+      </div>
+      <div class="fat-rules"><div class="cs-jumps"><button type="button" class="btn small ghost" id="aml-reset">Back to the starting thresholds</button><button type="button" class="btn small" id="aml-apply" hidden>Apply the test's suggestion</button></div><p class="an-sub" id="aml-hint"></p></div>
+    </div>
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div><b id="aml-k-alerts"></b><span>alerts a month</span><em id="aml-k-alerts-em"></em></div>
+      <div><b id="aml-k-conv"></b><span>of alerts end in a report</span><em id="aml-k-conv-em"></em></div>
+      <div class="good"><b id="aml-k-cov"></b><span>of suspicious customers caught</span><em id="aml-k-cov-em"></em></div>
+      <div><b id="aml-k-sar"></b><span>reports filed a month</span><em id="aml-k-sar-em"></em></div>
+    </div>
+    <p class="cs-story" id="aml-story"></p>
+  </div>
+
+  <div class="an-step">
+    <p class="mono cs-k">Step 2 · Above- and below-the-line test</p>
+    <h2 id="aml-test-h">Test one scenario</h2>
+    <p class="an-sub">Customers are grouped by how far they sit from the threshold. Above the line, every alert is worked. Below the line, a sample of 50 customers per band is reviewed as if they had alerted.</p>
+    <div class="cs-charts">
+      <figure class="cs-fig"><figcaption><b>Suspicious customers found, per 100 reviewed</b><span>Bands from 30% below the threshold to well above it. The line is the threshold.</span></figcaption><div id="aml-ladder"></div></figure>
+      <figure class="cs-fig"><figcaption><b>What the test says</b><span>The evidence a regulator expects behind a threshold.</span></figcaption><div id="aml-verdict" class="aml-verdict" aria-live="polite"></div></figure>
+    </div>
+    <div class="cs-table-wrap"><table class="cs-table" id="aml-bands"></table></div>
+  </div>
+
+  <div id="aml-note"></div>
+  <div id="aml-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The sample</b> is a made-up month of 30,000 customers: 24,000 retail, 5,000 small businesses and 1,000 higher-risk customers (cash-heavy businesses, politically exposed people, links to higher-risk countries). About 0.4% are laundering money through one of four patterns: placing cash, structuring deposits just under the reporting limit, moving money straight through the account (often a money mule), or sending funds to higher-risk countries. Some deliberately stay just under the usual thresholds.</p>
+      <p><b>The four scenarios</b>: large cash deposits in a month; rapid movement (share of money in that leaves within 48 hours, for accounts receiving at least 5,000); structuring (cash deposits of 80–100% of a 10,000 reporting limit); and transfers to higher-risk countries. A customer alerts if any scenario hits its threshold. Investigators spot 90% of genuinely suspicious customers they review and file a report; the rest of the alerts are closed as not suspicious. Alerts over the team's monthly capacity wait to next month.</p>
+      <p><b>Above- and below-the-line testing.</b> Above the line, conversion is measured on every alert in each band. Below the line, 50 customers per band (or all, if fewer) are reviewed as if they had alerted, and the rate found is scaled up to the band. The suggestion: lower a threshold if the band just below it finds suspicious customers at least half as often as the alerts just above it; raise it if alerts just above it convert below 1% and the band below finds nothing. Regulators, including the EU's new Anti-Money Laundering Authority (AMLA), expect thresholds to be justified by this kind of evidence and reviewed regularly.</p>
+      <p class="an-sub">An illustration, not any bank's data or thresholds. Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}
