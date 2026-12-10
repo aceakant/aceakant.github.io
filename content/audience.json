@@ -1,12 +1,12 @@
 {
  "per_post_all_time": {
+  "l-risk-appetite-builder": {
+   "visit": 5,
+   "use": 2
+  },
   "l-early-warning-studio": {
    "visit": 5,
    "use": 3
-  },
-  "l-risk-appetite-builder": {
-   "visit": 3,
-   "use": 1
   },
   "l-how-sure": {
    "visit": 3,
@@ -273,14 +273,28 @@
    "item": "risk-appetite-builder",
    "style": "launch",
    "post": "urn:li:share:7536345005557313538"
+  },
+  {
+   "n": "18",
+   "date": "2026-12-07",
+   "item": "-",
+   "style": "-",
+   "post": "skipped-missed"
+  },
+  {
+   "n": "19",
+   "date": "2026-12-10",
+   "item": "spot-the-fraud",
+   "style": "puzzle",
+   "post": "urn:li:share:7536707448099803136"
   }
  ],
- "updated": "2026-12-09T12:55+00:00",
+ "updated": "2026-12-10T08:25+00:00",
  "last_7_days": {
   "posts": {
    "l-risk-appetite-builder": {
-    "visit": 3,
-    "use": 1
+    "visit": 5,
+    "use": 2
    },
    "l-how-sure": {
     "visit": 3,
@@ -302,10 +316,9 @@
    "correlation": 1
   },
   "tool_pages": {
-   "risk-appetite-builder": 3,
+   "risk-appetite-builder": 5,
    "analyst": 3,
-   "early-warning-studio": 2,
-   "rbi-fraud-ews": 1
+   "early-warning-studio": 1
   },
   "game_starts": {
    "how-sure": 2,
@@ -316,18 +329,18 @@
    "correlation": 1
   },
   "share_clicks": 0,
-  "pages": 72,
-  "from_linkedin": 19
+  "pages": 61,
+  "from_linkedin": 18
  },
  "last_30_days": {
   "posts": {
+   "l-risk-appetite-builder": {
+    "visit": 5,
+    "use": 2
+   },
    "l-early-warning-studio": {
     "visit": 5,
     "use": 3
-   },
-   "l-risk-appetite-builder": {
-    "visit": 3,
-    "use": 1
    },
    "l-how-sure": {
     "visit": 3,
@@ -400,7 +413,7 @@
   "tool_pages": {
    "early-warning-studio": 8,
    "analyst": 6,
-   "risk-appetite-builder": 3,
+   "risk-appetite-builder": 5,
    "eu-rulebook-copilot": 3,
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
@@ -430,7 +443,7 @@
    "cut-off": 1
   },
   "share_clicks": 9,
-  "pages": 267,
+  "pages": 262,
   "from_linkedin": 95
  }
 }
