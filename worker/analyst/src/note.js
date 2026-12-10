@@ -14,6 +14,7 @@ export const NOTE_TOOLS = {
   "doc-checker": "the AI Document Checker, which shows the checks an AI document checker runs on a loan file (application, payslip, bank statement, ID) and the staff hours it saves a lending team each month, on illustrative made-up files",
   "kri-matrix": "the KRI Matrix Builder, which sets out fraud risk indicators for the first and second lines of defence with owners, thresholds and escalation, on 12 made-up months of data",
   "unified-scorecard": "the Unified Risk Scorecard, which scores a lender's dealers, sales staff and branches on fraud warning signals to build a stop-and-review list, on made-up data with hidden collusion",
+  "ai-governance": "the AI Governance Grid, which takes an AI project through eight governance gates (problem and value, data and rights, design, evaluation, risk and compliance, launch, operate and monitor, change and retire) with a risk tier and the mandatory controls at each gate; the statuses are the visitor's own self-assessment",
   "boardroom-pack": "the Boardroom Risk Pack, a weekly board risk pack for a digital lender with a shock test, management responses and a securitisation pool picker, on made-up data",
   "early-warning": "Early-Warning Studio, which watches monthly batches of loans and tests early-warning triggers on an illustrative sample book",
 };

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}AI Governance Grid · {{ site.author }}{% endblock %}
+{% block description %}Govern any AI project through eight gates, from problem and value to change and retirement: a risk tier, the controls each stage needs, who owns them, the evidence a gate needs, and what is blocking go-live.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · AI Governance Grid</p>
+  <h1>Is this AI project ready for the next gate?</h1>
+  <p class="lede">Most AI projects that go wrong don't fail on the model. They fail on a gate nobody owned: data no one had the right to use, a test set the team had already tuned on, an agent with an admin password, a provider update with no way back. Describe the project, get its risk tier, then walk it through eight gates. Every stage shows the controls it needs, what good looks like, the evidence a reviewer will ask for, and who signs it off.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "AI Governance Grid: eight gates, a risk tier and the controls any AI project needs before go-live" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step">
+    <p class="mono cs-k">Step 1 · The project</p>
+    <h2>What is the AI, and how much can it hurt?</h2>
+    <p class="an-sub">Start from a sample project, or answer the six questions for your own. The answers set the risk tier, and the tier decides which controls are mandatory.</p>
+    <div class="cs-row"><span class="mono cs-k">Sample</span>
+      <div class="roi-cur agg-samples" role="radiogroup" aria-label="Sample project" id="agg-samples"></div></div>
+    <div class="agg-qs" id="agg-qs"></div>
+    <div class="agg-tier" id="agg-tier" aria-live="polite"></div>
+  </div>
+
+  <div class="an-step">
+    <p class="mono cs-k">Step 2 · The eight gates</p>
+    <h2>Every stage, every control, every owner</h2>
+    <p class="an-sub">Open a stage to see why it matters, the controls it needs and the evidence for each. Set each control's status; a gate turns green only when every mandatory control is done. <b>Mandatory</b> controls depend on the risk tier above; <b>recommended</b> ones are good practice.</p>
+    <div class="agg-track" id="agg-track" role="list" aria-label="Gate status"></div>
+    <div class="agg-stages" id="agg-stages"></div>
+  </div>
+
+  <div class="an-step">
+    <p class="mono cs-k">Step 3 · Readiness</p>
+    <h2 id="agg-sum-h">Where the project stands</h2>
+    <div class="roi-kpis cs-kpis agg-kpis" aria-live="polite">
+      <div><b id="agg-k-tier"></b><span>risk tier</span><em id="agg-k-tier-em"></em></div>
+      <div><b id="agg-k-gates"></b><span>gates passed</span><em id="agg-k-gates-em"></em></div>
+      <div><b id="agg-k-man"></b><span>mandatory controls done</span><em id="agg-k-man-em"></em></div>
+      <div><b id="agg-k-block"></b><span>blocking the next gate</span><em id="agg-k-block-em"></em></div>
+    </div>
+    <h3 class="kri-sub">What must close before the next gate</h3>
+    <ol class="agg-blockers" id="agg-blockers"></ol>
+    <h3 class="kri-sub">Who signs off at this tier</h3>
+    <div id="agg-approve"></div>
+    <h3 class="kri-sub">Who does what (RACI)</h3>
+    <p class="an-sub">A = accountable (signs the gate) · R = responsible (does the work) · C = consulted · I = informed.</p>
+    <div class="cs-table-wrap"><table class="cs-table agg-raci" id="agg-raci"></table></div>
+    <div class="cs-jumps"><button type="button" class="btn small ghost" id="agg-csv">Download the grid (CSV)</button> <button type="button" class="btn small ghost" id="agg-print">Print or save as PDF</button></div>
+  </div>
+
+  <div id="agg-note"></div>
+  <div id="agg-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>Risk tier.</b> Six answers each add points: what the AI does (drafts, recommends or decides), who it affects, how sensitive the data is, the kind of model (scores, generative AI on approved documents, or an agent that acts in other systems), the scale and whether a third-party model is involved. Up to 5 points is Tier 1 (low), 6 to 9 is Tier 2 (medium), 10 or more is Tier 3 (high). Two answers lift a project straight to Tier 3: an AI that decides about customers without a person approving, and any AI that assesses a person's creditworthiness, which the EU AI Act treats as high-risk.</p>
+      <p><b>Gates.</b> Each control is mandatory from a given tier upwards, and some apply only to certain projects: untrusted-input defences for generative AI and agents, safe-action controls for agents, vendor checks for third-party models, rubrics for generated text, calibration for scores. A gate is green when every mandatory control is done, amber when some are still in progress, red when any has not started. A project may move only as far as its first gate that isn't green.</p>
+      <p><b>Frameworks it draws on.</b> The NIST AI Risk Management Framework (Govern, Map, Measure, Manage), ISO/IEC 42001 for AI management systems, the RBI's FREE-AI Committee report (August 2025: seven Sutras, 26 recommendations, a suggested board AI policy and an AI incident reporting form), the EU AI Act (high-risk obligations for stand-alone systems such as credit scoring now apply from 2 December 2027), the PRA's model risk principles SS1/23 and the FCA's Consumer Duty in the UK, India's DPDP Act 2023 and the GDPR. It is a working checklist, not legal advice; map it to your own policies and regulators.</p>
+      <p class="an-sub">Built by {{ site.author }}, who has taken an AI document checker and an AI assistant for fraud investigators from idea to daily use by hundreds of staff in a regulated lender.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

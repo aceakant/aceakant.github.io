@@ -3,6 +3,20 @@
 #   status: live = has its own page (url); next = shown as "Coming soon", no link
 #   style:  ai = maker-checker AI tool (teal); lite = free tool with no AI (amber)
 tools:
+  - id: ai-governance-grid
+    added: "2026-12-10"
+    seat: AI
+    name: AI Governance Grid
+    badge: GOV
+    style: lite
+    kind: Risk tier · eight gates · controls, evidence, owners
+    status: preview
+    url: ai-governance-grid.html
+    cta: Check a project
+    blurb: "Take any AI project through eight gates, from problem and value to change and retirement. Six answers set its risk tier; each gate shows the controls it needs, what good looks like, the evidence a reviewer will ask for and who signs it off, then what is blocking go-live."
+    facts: ["Risk tier from six questions", "8 gates, 46 controls, evidence and owners", "Blockers, sign-offs and RACI for this tier"]
+    tags: [Governance, AI, Risk]
+
   - id: doc-checker
     seat: AI
     name: AI Document Checker
