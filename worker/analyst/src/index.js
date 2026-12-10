@@ -10,7 +10,9 @@ import { NOTE_VERSION, parseNote, runNote } from "./note.js";
 import { RULE_VERSION, parseRule, runRule } from "./rule.js";
 import { APPETITE_VERSION, parseAppetite, runAppetite } from "./appetite.js";
 import { CIRCULAR_VERSION, parseCircular, runCircular } from "./circular.js";
+import { AGENT_VERSION, parseAgent, runAgent, parseDesk, runDesk } from "./agent.js";
 
+const req0 = (b) => String((b && b.case) || "").slice(0, 20);
 const json = (body, status, headers) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...headers } });
 
 async function sha256(text) {
@@ -25,6 +27,8 @@ const TOOLS = {
   rule: { prefix: "rl", stats: "stats_rule", noun: "AI rules", paused: "AI rules are paused for now. The ready-made rules above still work." },
   appetite: { prefix: "ra", stats: "stats_appetite", noun: "AI statements", paused: "AI statements are paused for now. The plain draft above still works." },
   circular: { prefix: "rc", stats: "stats_circular", noun: "AI answers", paused: "AI answers are paused for now. The matching passages below still work." },
+  agent: { prefix: "ag", stats: "stats_agent", noun: "live agent runs", paused: "Live agents are paused for now. A sample run of the same agent still works." },
+  desk: { prefix: "dk", stats: "stats_desk", noun: "live desk runs", paused: "Live agents are paused for now. A sample run of the same desk still works." },
 };
 
 export default {
@@ -39,7 +43,7 @@ export default {
     };
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const url = new URL(request.url);
-    if (request.method === "GET" && url.pathname === "/") return json({ ok: true, service: "analyst-on-call", version: VERSION, model_risk: MR_VERSION, note: NOTE_VERSION, rule: RULE_VERSION, appetite: APPETITE_VERSION, circular: CIRCULAR_VERSION }, 200, cors);
+    if (request.method === "GET" && url.pathname === "/") return json({ ok: true, service: "analyst-on-call", version: VERSION, model_risk: MR_VERSION, note: NOTE_VERSION, rule: RULE_VERSION, appetite: APPETITE_VERSION, circular: CIRCULAR_VERSION, agent: AGENT_VERSION }, 200, cors);
     // Public accountability tally for the Pulse page: totals only, nothing about any file, model or visitor.
     if (request.method === "GET" && url.pathname === "/stats") {
       const st = env.LIMITS ? JSON.parse((await env.LIMITS.get("stats")) || "null") : null;
@@ -71,7 +75,9 @@ export default {
       : asked === "note" || url.searchParams.get("tool") === "note" ? "note"
       : asked === "rule" || url.searchParams.get("tool") === "rule" ? "rule"
       : asked === "appetite" || url.searchParams.get("tool") === "appetite" ? "appetite"
-      : asked === "circular" || url.searchParams.get("tool") === "circular" ? "circular" : "review";
+      : asked === "circular" || url.searchParams.get("tool") === "circular" ? "circular"
+      : asked === "agent" || url.searchParams.get("tool") === "agent" ? "agent"
+      : asked === "desk" || url.searchParams.get("tool") === "desk" ? "desk" : "review";
     const tool = TOOLS[toolName];
     const perVisitor = Number(env.FREE_PER_VISITOR || 5);
     const windowDays = Number(env.VISITOR_WINDOW_DAYS || 30);
@@ -85,13 +91,16 @@ export default {
 
     if (request.method === "GET" && url.pathname === "/status")
       return json({ free: perVisitor, used, remaining: Math.max(0, perVisitor - used), open_today: today < dailyCap }, 200, cors);
-    if (request.method !== "POST" || !["/review", "/model-risk", "/note", "/rule", "/appetite", "/circular"].includes(url.pathname)) return json({ error: "not_found" }, 404, cors);
+    if (request.method !== "POST" || !["/review", "/model-risk", "/note", "/rule", "/appetite", "/circular", "/agent", "/desk"].includes(url.pathname)) return json({ error: "not_found" }, 404, cors);
 
-    if (used >= perVisitor) return json({ error: "visitor_limit", remaining: 0, message: `You've used your ${perVisitor} free ${tool.noun}.` }, 429, cors);
-    if (today >= dailyCap) return json({ error: "daily_cap", remaining: perVisitor - used, message: `Today's free ${tool.noun} have all been used. Please try again tomorrow.` }, 429, cors);
+    // approving or declining a paused agent step continues the same run: it isn't a new use
+    const peek = toolName === "agent" ? await request.clone().text() : "";
+    const resuming = toolName === "agent" && /"resume"\s*:\s*\{/.test(peek);
+    if (used >= perVisitor && !resuming) return json({ error: "visitor_limit", remaining: 0, message: `You've used your ${perVisitor} free ${tool.noun}.` }, 429, cors);
+    if (today >= dailyCap && !resuming) return json({ error: "daily_cap", remaining: perVisitor - used, message: `Today's free ${tool.noun} have all been used. Please try again tomorrow.` }, 429, cors);
 
     const raw = await request.text();
-    if (raw.length > (toolName === "circular" ? 40000 : 24000)) return json({ error: "too_big", message: "The request is too large." }, 413, cors);
+    if (raw.length > (toolName === "circular" ? 40000 : toolName === "agent" ? 80000 : 24000)) return json({ error: "too_big", message: "The request is too large." }, 413, cors);
     let body;
     try { body = JSON.parse(raw); } catch { body = null; }
 
@@ -117,6 +126,17 @@ export default {
       if (!req) return json({ error: "bad_request", message: "Ask a question of at least a few words, with passages from the search." }, 400, cors);
       job = (opts) => runCircular(req, opts);
       signed = (result) => result;
+    } else if (toolName === "agent") {
+      const req = parseAgent(body);
+      if (!req) return json({ error: "bad_request", message: "Pick a case to investigate." }, 400, cors);
+      const secretA = await sha256("agent:" + env.ANTHROPIC_API_KEY);
+      job = (opts) => runAgent(req, opts, (state) => sign(secretA, "agent-state", state));
+      signed = (result) => ({ case: req.case, report: result.report, status: result.status });
+    } else if (toolName === "desk") {
+      const req = parseDesk(body);
+      if (!req) return json({ error: "bad_request", message: "Pick an application." }, 400, cors);
+      job = (opts) => runDesk(req, opts);
+      signed = (result) => ({ app: result.app, decision: result.decision });
     } else if (toolName === "appetite") {
       const req = parseAppetite(body);
       if (!req) return json({ error: "bad_request", message: "Pick at least two measures, each with its trigger on the safe side of its limit." }, 400, cors);
@@ -132,21 +152,26 @@ export default {
     let result;
     const started = Date.now();
     try {
-      result = await job({ apiKey: env.ANTHROPIC_API_KEY, backupKey: env.ANTHROPIC_API_KEY_BACKUP, workspace: env.ANTHROPIC_WORKSPACE_ID, model: env.MODEL || "claude-sonnet-5-5" });
+      result = await job({ apiKey: env.ANTHROPIC_API_KEY, backupKey: env.ANTHROPIC_API_KEY_BACKUP, workspace: env.ANTHROPIC_WORKSPACE_ID, model: env.MODEL || "claude-sonnet-5-5", agentModel: env.AGENT_MODEL || "claude-haiku-5-5" });
     } catch (e) {
+      if (e && e.code === "bad_state") return json({ error: "bad_state", message: "That run can't be continued. Start it again." }, 400, cors);
       if (/usage limits|enforced_spend_limit/i.test(String(e && e.message))) return json({ error: "paused", message: tool.paused }, 503, cors);
       // reason = the error type only (e.g. "Claude API 529"), never keys or data; helps the deploy check explain failures
       return json({ error: "upstream", message: "That didn't finish. Please try again in a minute.", reason: String(e && e.message || e).slice(0, 160) }, 502, cors);
     }
-    await env.LIMITS.put(vKey, String(used + 1), { expirationTtl: windowDays * 86400 });
-    await env.LIMITS.put(dKey, String(today + 1), { expirationTtl: 2 * 86400 });
+    if (!resuming) {
+      await env.LIMITS.put(vKey, String(used + 1), { expirationTtl: windowDays * 86400 });
+      await env.LIMITS.put(dKey, String(today + 1), { expirationTtl: 2 * 86400 });
+    }
     if (request.headers.get("X-Analyst-Test") !== "1") {  // the deploy job's own test isn't counted
-      const blank = toolName === "review" ? { reviews: 0, findings: 0 } : toolName === "note" ? { notes: 0, numbers: 0, tools: {} } : toolName === "rule" ? { rules: 0, scenarios: {} } : toolName === "appetite" ? { statements: 0, stances: {} } : toolName === "circular" ? { answers: 0, points: 0, removed: 0, declined: 0 } : { checks: 0, gaps: 0, markets: {} };
+      const blank = toolName === "review" ? { reviews: 0, findings: 0 } : toolName === "note" ? { notes: 0, numbers: 0, tools: {} } : toolName === "rule" ? { rules: 0, scenarios: {} } : toolName === "appetite" ? { statements: 0, stances: {} } : toolName === "circular" ? { answers: 0, points: 0, removed: 0, declined: 0 } : toolName === "agent" ? { runs: 0, steps: 0, cases: {} } : toolName === "desk" ? { runs: 0, decisions: {} } : { checks: 0, gaps: 0, markets: {} };
       const st = JSON.parse((await env.LIMITS.get(tool.stats)) || "null") || { since: day, ...blank, seconds: 0, verdicts: { confirmed: 0, corrected: 0, removed: 0, added: 0 } };
       if (toolName === "review") { st.reviews += 1; st.findings += result.findings.length; }
       else if (toolName === "rule") { st.rules += 1; st.scenarios[result.scenario] = (st.scenarios[result.scenario] || 0) + 1; }
       else if (toolName === "appetite") { st.statements += 1; st.stances[result.stance] = (st.stances[result.stance] || 0) + 1; }
       else if (toolName === "circular") { st.answers += 1; st.points += result.points.length; st.removed += result.removed.length; st.declined += result.covered ? 0 : 1; }
+      else if (toolName === "agent") { st.steps += result.steps || 0; if (result.status === "done") { st.runs += 1; st.cases[req0(body)] = (st.cases[req0(body)] || 0) + 1; } }
+      else if (toolName === "desk") { st.runs += 1; st.decisions[result.decision] = (st.decisions[result.decision] || 0) + 1; }
       else if (toolName === "note") { st.notes += 1; st.numbers += result.numbers_checked || 0; st.tools[result.tool] = (st.tools[result.tool] || 0) + 1; }
       else { st.checks += 1; st.gaps += result.gaps.length; st.markets[result.market] = (st.markets[result.market] || 0) + 1; }
       st.seconds += Math.round((Date.now() - started) / 1000);
@@ -156,6 +181,6 @@ export default {
     }
     // signed, so the visitor can later choose to share this exact result with Ajay (see share.js)
     const sig = await sign(await sha256("share:" + env.ANTHROPIC_API_KEY), toolName, signed(result));
-    return json({ ...result, sig, remaining: Math.max(0, perVisitor - used - 1), free: perVisitor }, 200, cors);
+    return json({ ...result, sig, remaining: Math.max(0, perVisitor - used - (resuming ? 0 : 1)), free: perVisitor }, 200, cors);
   },
 };

@@ -51,6 +51,20 @@ companies:
               confirm: true
             - name: "Scale & govern"
               text: "Rolled LLM use-cases into fraud and risk analytics under GenAI governance, with human review before any output is used in a decision."
+          architecture:
+            title: "How the agent works"
+            confirm: true   # simplified from the case facts; Ajay to confirm the step names and controls
+            note: "A simplified view of an autonomous request-to-answer process: the agent plans and runs each step itself, inside fixed controls, and a person reviews before anything feeds a decision."
+            steps:
+              - { name: "Request", text: "An investigator asks in plain English, e.g. the full picture on a flagged customer or dealer." }
+              - { name: "Plan", text: "The LLM agent breaks the request into steps: which data, which metrics, which charts.", guard: "Only approved tasks" }
+              - { name: "Governed data", text: "It pulls data from the fraud data-mart and BI layer the team already trusted.", guard: "Role-based access, masked personal data" }
+              - { name: "Analyse", text: "It computes the metrics and draws the charts the investigation needs." }
+              - { name: "Validate", text: "Automated checks test every number and statement against the data before release.", guard: "Output validation" }
+              - { name: "Deliver", text: "Data, metrics, charts and a written summary arrive in minutes, with no hand-offs between teams." }
+              - { name: "Human review", text: "An investigator reviews the output before it is used in any decision.", guard: "Person in the loop" }
+            controls: ["Consent-based data use (DPDP Act 2023)", "Release pipeline (CI/CD) and separate environments", "Logged for audit", "DevOps ownership of monitoring and access"]
+            try: { text: "See the same ideas at work on made-up data:", links: [{label: "Fraud Investigation Agent", url: "fraud-agent"}, {label: "Agent Guardrail Designer", url: "agent-guardrails"}, {label: "Analyst on Call", url: "analyst"}] }
           analytics_built:
             - "A production GenAI capability inside a 7-person analytics team"
             - "Reusable data-mart and BI layer as the agent's trusted source"
@@ -88,9 +102,9 @@ companies:
             - problem: "Leaders need to trust AI-generated answers."
               solved: "Automated output validation plus human review before any answer is used in a decision."
           outcomes:
-            - { value: "Replaced", label: "manual ad-hoc queries for routine questions" }
+            - { value: "<5 min", label: "for investigation data, down from 2–5 days" }
+            - { value: "500+", label: "people using it" }
             - { value: "DPDP", label: "compliant controls on every GenAI use-case" }
-            - { value: "7", label: "person team running ML and GenAI together" }
           lesson: "Treat GenAI like any production system: a pipeline, access control, monitoring and a person in the loop. That is what earns trust from IT, Compliance and the business."
           lesson_confirm: true
       - slug: lt-doc-verification

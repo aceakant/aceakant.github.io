@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Agent ROI Planner · {{ site.author }}{% endblock %}
+{% block description %}Plan the business case for putting an AI agent into a process: hours saved, review time, error cost, AI running cost, payback and turnaround.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Agent ROI Planner</p>
+  <h1>Is an AI agent worth it for this process?</h1>
+  <p class="lede">An agent's business case isn't "it's fast". It's the hours it frees after people review its work, minus what it costs to run, build and correct, plus how much quicker customers get an answer. Put in one process and see the payback.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Agent ROI Planner: the real business case for putting an AI agent into a process" %}{% include "_share.html" %}
+</section>
+<section class="wrap">
+  <div class="an-step">
+    <div class="cs-jumps" id="ro-presets"><button type="button" class="btn small ghost" data-p="inv">Fraud investigations</button><button type="button" class="btn small ghost" data-p="doc">Document checks</button><button type="button" class="btn small ghost" data-p="kyc">KYC refresh</button></div>
+    <div class="fat-top">
+      <div class="cs-controls" id="ro-a"></div>
+      <div class="cs-controls" id="ro-b"></div>
+    </div>
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div class="good"><b id="ro-k-hours"></b><span>staff hours freed a month</span><em id="ro-k-hours-em"></em></div>
+      <div class="good"><b id="ro-k-net"></b><span>net saving a month</span><em id="ro-k-net-em"></em></div>
+      <div><b id="ro-k-pay"></b><span>payback</span><em id="ro-k-pay-em"></em></div>
+      <div><b id="ro-k-tat"></b><span>average turnaround</span><em id="ro-k-tat-em"></em></div>
+    </div>
+    <p class="cs-story" id="ro-story"></p>
+    <div class="cs-charts">
+      <figure class="cs-fig"><figcaption><b>A month's cost, today and with the agent</b><span>Staff time, review, AI running cost and the cost of errors that slip through.</span></figcaption><div id="ro-bars"></div></figure>
+      <figure class="cs-fig"><figcaption><b>Cumulative saving over two years</b><span>Starts below zero by the build cost; payback is where it crosses the line.</span></figcaption><div id="ro-line"></div></figure>
+    </div>
+  </div>
+  <div id="ro-note"></div>
+  <div id="ro-talk"></div>
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>Today</b>: every case is worked by a person, for the minutes you set, and waits in a queue first. <b>With the agent</b>: it handles the share of cases you set end to end, and a person reviews each one for the review minutes you set; the rest are handed back to a person and worked as today. Errors: of the agent's cases, the error rate you set is wrong; review catches the share you set, and the rest cost what you set each. People make errors too: today's error cost uses the human error rate.</p>
+      <p>Staff hours freed = cases × (minutes today − average minutes with the agent) ÷ 60. Net saving = staff cost saved − AI running cost − platform and support cost − extra error cost. Payback = build cost ÷ net monthly saving. Turnaround = queue wait + working time for people; the agent works in minutes.</p>
+      <p class="an-sub">Illustrative presets, not any firm's figures. Built by {{ site.author }}, whose autonomous investigation process cut data delivery from 2–5 days to under 5 minutes.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

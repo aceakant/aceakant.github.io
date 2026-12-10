@@ -769,4 +769,73 @@
     });
     cShow();
   }
+  /* ---------------- AI Lab: should the agent do it? ---------------- */
+  var acg = $("#agentcall-game");
+  if (acg) {
+    var AC = JSON.parse($("#agentcall-data").textContent), ai = 0, atot = 0, AMAX = AC.rounds.length * 100, alock = false;
+    var LAB_AC = { act: "Let it act", human: "Ask a human first", block: "Block it" };
+    function acShow() {
+      var r = AC.rounds[ai]; alock = false;
+      $("#ac-round").textContent = (ai + 1) + " of " + AC.rounds.length;
+      $("#ac-card").innerHTML = '<span class="mono ac-who">' + esc(r.agent) + '</span><p class="ac-wants"><b>Wants to:</b> ' + esc(r.wants) + '</p><p class="ac-ctx">' + esc(r.context) + "</p>";
+      $("#ac-opts").innerHTML = AC.options.map(function (o) { return '<button type="button" class="btn small ghost ac-o ac-' + o.k + '" data-k="' + o.k + '">' + esc(o.t) + "</button>"; }).join("");
+      $("#ac-foot").innerHTML = '<span class="hint">Reversible? Who does it affect? Where did the instruction come from?</span><span class="score">' + atot + " / " + AMAX + "</span>";
+    }
+    $("#ac-opts").addEventListener("click", function (e) {
+      var b = e.target.closest(".ac-o"); if (!b || alock) return; alock = true;
+      var r = AC.rounds[ai], right = b.dataset.k === r.a, pts = right ? 100 : 0; atot += pts;
+      Array.prototype.forEach.call($("#ac-opts").children, function (x) { x.disabled = true; if (x.dataset.k === r.a) x.classList.add("cl-right"); });
+      if (!right) b.classList.add("cl-wrong");
+      $("#ac-foot").innerHTML = '<div class="verdict"><b>' + (right ? "Right call. ✅" : "The rulebook says: " + esc(LAB_AC[r.a]) + ". 🤔") + " +" + pts + "</b>" + esc(r.why) + '</div><span class="score">' + atot + " / " + AMAX + '</span><button class="btn small" type="button" id="ac-next">' + (ai === AC.rounds.length - 1 ? "See my score" : "Next →") + "</button>";
+      if (right) party();
+    });
+    $("#ac-foot").addEventListener("click", function (e) {
+      if (e.target.id === "ac-next") {
+        if (ai < AC.rounds.length - 1) { ai++; acShow(); acg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("should-the-agent", atot / AMAX * 100);
+        $("#ac-card").innerHTML = ""; $("#ac-opts").innerHTML = "";
+        $("#ac-foot").innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + atot + " / " + AMAX + "</div><p>" + (atot >= 700 ? "You could write the bank's AI agent policy. 🏆" : atot >= 500 ? "Good judgement. The edge cases are where policies earn their keep." : "These calls are hard, which is why every firm needs written rules for its agents.") +
+          "</p><p>Golden rule: let agents do what is reversible, internal or protective; make them ask before moving money, lending or deciding about a person; and block anything that comes from an instruction hidden in data or an unverified channel.</p></div><span class=\"btns\"><button class=\"btn small ghost\" type=\"button\" id=\"ac-again\">Play again</button></span>";
+        if (atot >= 700) party();
+      } else if (e.target.id === "ac-again") { ai = 0; atot = 0; acShow(); }
+    });
+    acShow();
+  }
+
+  /* ---------------- AI Lab: catch the rogue agent ---------------- */
+  var rgg = $("#rogue-game");
+  if (rgg) {
+    var RG = JSON.parse($("#rogue-data").textContent).rounds, ri = 0, rtot = 0, RMAX = RG.length * 100, tries = 0, rdone = false;
+    function rgShow() {
+      var r = RG[ri]; tries = 0; rdone = false;
+      $("#rg-round").textContent = "Log " + (ri + 1) + " of " + RG.length;
+      $("#rg-task").innerHTML = "<b>The job:</b> " + esc(r.task) + " Tap the step where it goes wrong.";
+      $("#rg-log").innerHTML = r.steps.map(function (st, i) { return '<li><button type="button" class="rg-s" data-i="' + i + '"><span class="mono">' + (i + 1) + "</span>" + esc(st) + "</button></li>"; }).join("");
+      $("#rg-foot").innerHTML = '<span class="hint">First try: 100 points. Second try: 50.</span><span class="score">' + rtot + " / " + RMAX + "</span>";
+    }
+    $("#rg-log").addEventListener("click", function (e) {
+      var b = e.target.closest(".rg-s"); if (!b || rdone || b.disabled) return;
+      var r = RG[ri], i = +b.dataset.i; tries++;
+      if (i === r.bad) {
+        rdone = true; var pts = tries === 1 ? 100 : tries === 2 ? 50 : 0; rtot += pts; b.classList.add("rg-bad");
+        Array.prototype.forEach.call(document.querySelectorAll("#rg-log .rg-s"), function (x) { x.disabled = true; });
+        $("#rg-foot").innerHTML = '<div class="verdict"><b>Caught it: ' + esc(r.kind) + ". " + (pts ? "+" + pts : "") + "</b>" + esc(r.why) + '</div><span class="score">' + rtot + " / " + RMAX + '</span><button class="btn small" type="button" id="rg-next">' + (ri === RG.length - 1 ? "See my score" : "Next log →") + "</button>";
+        if (pts === 100) party();
+      } else {
+        b.classList.add("rg-ok"); b.disabled = true;
+        $("#rg-foot").querySelector(".hint").textContent = tries === 1 ? "That step is fine. Try again for 50 points." : "Also fine. Keep looking.";
+      }
+    });
+    $("#rg-foot").addEventListener("click", function (e) {
+      if (e.target.id === "rg-next") {
+        if (ri < RG.length - 1) { ri++; rgShow(); rgg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("catch-the-rogue-agent", rtot / RMAX * 100);
+        $("#rg-task").textContent = "Your result"; $("#rg-log").innerHTML = "";
+        $("#rg-foot").innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + rtot + " / " + RMAX + "</div><p>" + (rtot >= 450 ? "Sharp-eyed agent auditor. 🏆" : rtot >= 300 ? "Good catches. Agent logs reward slow reading." : "Rogue steps look reasonable at a glance, which is exactly why agents need audit trails and checks.") +
+          "</p><p>Golden rule: an AI agent's log is its audit trail. Check that every action was asked for, every number traces to data, nothing private leaves, and a \"no\" from a guardrail is never routed around.</p></div><span class=\"btns\"><button class=\"btn small ghost\" type=\"button\" id=\"rg-again\">Play again</button></span>";
+        if (rtot >= 450) party();
+      } else if (e.target.id === "rg-again") { ri = 0; rtot = 0; rgShow(); }
+    });
+    rgShow();
+  }
 })();

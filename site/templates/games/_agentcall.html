@@ -1,0 +1,21 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Should the agent do it? · 2 minutes</p>
+      <h2 class="game-title">Your AI agent wants to act. Do you let it?</h2>
+      <p>Eight things an AI agent at a bank wants to do. For each one, decide: let it act on its own, make it ask a human first, or block it completely. The right answer depends on whether it's reversible, who it affects, and where the instruction came from.</p>
+      <ul class="play-points">
+        <li>Three choices, eight calls, one rulebook to work out</li>
+        <li>The same rules risk committees are writing for AI agents now</li>
+        <li>Made-up scenarios</li>
+      </ul>
+    </div>
+    <div class="game" id="agentcall-game" aria-live="polite">
+      <div class="game-head"><span class="mono">SHOULD THE AGENT DO IT?</span><span class="mono" id="ac-round">1 of 8</span></div>
+      <div class="ac-card" id="ac-card"></div>
+      <div class="ac-opts" id="ac-opts"></div>
+      <div class="game-foot" id="ac-foot"></div>
+      <script type="application/json" id="agentcall-data">{{ labs.agentcall | tojson }}</script>
+    </div>
+  </div>
+</section>

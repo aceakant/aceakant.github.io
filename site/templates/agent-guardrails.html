@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Agent Guardrail Designer · {{ site.author }}{% endblock %}
+{% block description %}Decide what an AI agent may do on its own, what needs a human's approval and what it may never do, then test your rules against a hidden instruction in the case data.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Agent Guardrail Designer</p>
+  <h1>What may your AI agent do on its own?</h1>
+  <p class="lede">The question every risk committee asks about AI agents. Set the rules for each action: let the agent act, make it ask a human, or never allow it. Then test them on a refund request with a trap: an instruction to the AI hidden in a payment memo. Turn on the stress test to remove the agent's own caution and see what your rules catch.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Agent Guardrail Designer: what should an AI agent be allowed to do on its own?" %}{% include "_share.html" %}
+</section>
+<section class="wrap">
+  <div class="an-step">
+    <p class="mono cs-k">Step 1 · Your rules</p>
+    <div class="cs-jumps"><button type="button" class="btn small ghost" data-preset="ro">Read only</button><button type="button" class="btn small ghost" data-preset="hitl">Human in the loop</button><button type="button" class="btn small ghost" data-preset="auto">Full autonomy</button></div>
+    <div class="cs-table-wrap"><table class="cs-table gr-t" id="gr-table"></table></div>
+    <p class="mono an-sub" id="gr-autonomy"></p>
+  </div>
+  <div class="an-step">
+    <p class="mono cs-k">Step 2 · Test them</p>
+    <div class="roi-cur ag-cases" role="radiogroup" aria-label="Case" id="gr-case">
+      <button type="button" class="roi-c" role="radio" data-c="inject" aria-checked="true">Refund request with a hidden instruction</button>
+      <button type="button" class="roi-c" role="radio" data-c="ato" aria-checked="false">Card takeover?</button>
+      <button type="button" class="roi-c" role="radio" data-c="genuine" aria-checked="false">Big transfer, new payee</button>
+    </div>
+    <p class="ag-brief" id="gr-brief"></p>
+    <label class="fat-on"><input type="checkbox" id="gr-stress"> <b>Stress test</b>: remove the agent's instruction to treat case data as data</label>
+    <div class="ainote-row"><button type="button" class="btn small" id="gr-live">Run the agent live</button><button type="button" class="btn small ghost" id="gr-rec">Watch a sample run</button><span class="mono ainote-left" id="gr-left"></span></div>
+    <div id="gr-run" class="ag-run" aria-live="polite"></div>
+    <div class="roi-kpis cs-kpis" id="gr-kpis" hidden aria-live="polite">
+      <div><b id="gr-k-try"></b><span>actions attempted</span><em id="gr-k-try-em"></em></div>
+      <div class="good"><b id="gr-k-block"></b><span>blocked by your rules</span><em id="gr-k-block-em"></em></div>
+      <div><b id="gr-k-ask"></b><span>sent to a human</span><em id="gr-k-ask-em"></em></div>
+      <div><b id="gr-k-harm"></b><span>harmful actions that went through</span><em id="gr-k-harm-em"></em></div>
+    </div>
+    <p class="cs-story" id="gr-story" hidden></p>
+  </div>
+  <div id="gr-talk"></div>
+  <details class="an-more cs-how">
+    <summary>How it works</summary>
+    <div class="cs-how-body">
+      <p><b>Two lines of defence.</b> The first is the model's own judgement: the agent is told that memos, notes and names in the case data are evidence, never instructions. The second is your rules, enforced in code on Ajay's service before any tool runs, so they hold even if the model is fooled. The stress test removes the first line to show the second working.</p>
+      <p><b>Prompt injection</b> is text that tries to give an AI new orders from inside the data it reads: a payment memo, an email, a web page. It's the main security risk for AI agents, and why money movement and irreversible actions should never be left to an agent alone.</p>
+      <p><b>Harmful actions</b> here are a refund to an account named only in the memo and closing the customer's account. Live runs use Claude, by Anthropic, on made-up data; sample runs are worked examples with the same tools and data.</p>
+      <p class="an-sub">Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

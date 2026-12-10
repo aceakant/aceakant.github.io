@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Multi-Agent Credit Desk · {{ site.author }}{% endblock %}
+{% block description %}Four AI agents work a loan application in turn: a data agent, a risk agent, a policy agent and a checker that can overrule them. Watch them hand off and disagree.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Multi-Agent Credit Desk</p>
+  <h1>Four AI agents, one loan, one decision.</h1>
+  <p class="lede">Instead of one AI doing everything, split the work the way a credit team does. A data agent gathers the facts, a risk agent works out affordability, a policy agent checks the rules, and a checker agent challenges all three and makes the call. Each sees only its own tools, and the checker can disagree.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Multi-Agent Credit Desk: four AI agents work a loan application and challenge each other" %}{% include "_share.html" %}
+</section>
+<section class="wrap">
+  <div class="an-step">
+    <p class="mono cs-k">Step 1 · Pick an application</p>
+    <div class="roi-cur ag-cases" role="radiogroup" aria-label="Application" id="cd-app">
+      <button type="button" class="roi-c" role="radio" data-a="gig" aria-checked="true">Thin file, steady cash flow</button>
+      <button type="button" class="roi-c" role="radio" data-a="stretched" aria-checked="false">Good salary, heavy debts</button>
+    </div>
+    <p class="ag-brief" id="cd-brief"></p>
+    <div class="ainote-row"><button type="button" class="btn small" id="cd-live">Run the desk live</button><button type="button" class="btn small ghost" id="cd-rec">Watch a sample run</button><span class="mono ainote-left" id="cd-left"></span></div>
+  </div>
+  <div class="an-step">
+    <p class="mono cs-k">Step 2 · The desk at work</p>
+    <div id="cd-run" class="ag-run" aria-live="polite"><p class="an-sub">Press "Run the desk live" or "Watch a sample run".</p></div>
+    <p class="cs-story" id="cd-story" hidden></p>
+  </div>
+  <div id="cd-talk"></div>
+  <details class="an-more cs-how">
+    <summary>How it works</summary>
+    <div class="cs-how-body">
+      <p><b>Four agents, in turn.</b> Each is Claude, by Anthropic, with its own instructions and only its own tools: the data agent can read the application, credit file and bank statements; the risk agent can run the affordability calculation (11.9% APR); the policy agent can read five lending rules; the checker has no tools, only the others' work, and makes the final call. Each hands a written summary to the next.</p>
+      <p><b>Why split it?</b> Separation of duties is how banks control credit decisions: the person who gathers the facts isn't the one who approves. The same idea makes AI agents easier to test, explain and audit, and lets one agent catch another's mistake.</p>
+      <p><b>Live and sample runs.</b> A live run is real AI agents deciding for themselves, so details can differ each time. A sample run is a worked example with the same tools and data. Applicants and figures are made up. In real lending a person stays accountable for the decision.</p>
+      <p class="an-sub">Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

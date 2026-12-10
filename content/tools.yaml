@@ -3,6 +3,58 @@
 #   status: live = has its own page (url); next = shown as "Coming soon", no link
 #   style:  ai = maker-checker AI tool (teal); lite = free tool with no AI (amber)
 tools:
+  - id: fraud-agent
+    seat: AI
+    name: Fraud Investigation Agent
+    badge: AGT
+    style: lite
+    kind: Live AI agent · tools · human approval
+    status: preview   # built 10 Dec, waiting for Sweta's approval
+    url: fraud-agent.html
+    cta: Hand it an alert
+    blurb: "A real AI agent investigates a fraud alert: it reads the customer, payments, devices and links with tools, asks you before it freezes a card or messages the customer, can never move money, and files a case report with a full audit trail."
+    facts: ["Real AI agent using tools", "You approve every action", "Audit trail of every step"]
+    tags: [AI agents, Fraud, Governance]
+
+  - id: agent-guardrails
+    seat: AI
+    name: Agent Guardrail Designer
+    badge: GRD
+    style: lite
+    kind: Agent permissions · prompt-injection test
+    status: preview   # built 10 Dec, waiting for Sweta's approval
+    url: agent-guardrails.html
+    cta: Set the rules
+    blurb: "Decide what an AI agent may do on its own, what needs a human and what it may never do. Then test your rules on a refund request with an instruction to the AI hidden in a payment memo, with a stress test that removes the agent's own caution."
+    facts: ["Let it act, ask a human, or never", "Prompt-injection test case", "Guardrails enforced in code"]
+    tags: [AI agents, Security, Governance]
+
+  - id: credit-desk
+    seat: AI
+    name: Multi-Agent Credit Desk
+    badge: MAD
+    style: lite
+    kind: Four AI agents · handoffs · checker
+    status: preview   # built 10 Dec, waiting for Sweta's approval
+    url: credit-desk.html
+    cta: Run the desk
+    blurb: "Four AI agents work a loan application in turn: a data agent gathers the facts, a risk agent works out affordability, a policy agent checks the rules, and a checker challenges them all and makes the call."
+    facts: ["Data, risk, policy and checker agents", "Each agent has only its own tools", "Watch them disagree"]
+    tags: [AI agents, Credit, Separation of duties]
+
+  - id: agent-roi
+    seat: AI
+    name: Agent ROI Planner
+    badge: ROI
+    style: lite
+    kind: Business case · payback · turnaround
+    status: preview   # built 10 Dec, waiting for Sweta's approval
+    url: agent-roi.html
+    cta: Plan the case
+    blurb: "The business case for putting an AI agent into a process: hours freed after people review its work, AI and platform cost, the cost of errors that slip through, payback and how much faster customers get an answer."
+    facts: ["Hours freed after review", "Error cost, not just speed", "Payback and turnaround"]
+    tags: [AI agents, Operations, ROI]
+
   - id: doc-checker
     seat: AI
     name: AI Document Checker

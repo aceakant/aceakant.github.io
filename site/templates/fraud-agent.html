@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Fraud Investigation Agent · {{ site.author }}{% endblock %}
+{% block description %}Watch a real AI agent investigate a fraud alert: it reads the evidence with tools, asks you before it acts, and files a case report with an audit trail.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Fraud Investigation Agent</p>
+  <h1>Hand a fraud alert to an AI agent. Stay in charge.</h1>
+  <p class="lede">An AI agent doesn't just answer: it plans, uses tools and acts. Give it an alert and it reads the customer, the payments, the devices and the links, decides what's going on, and files a case report. It can freeze a card or message the customer only if you approve, and it can never move money. Every step is on the record.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Fraud Investigation Agent: watch a real AI agent investigate a fraud alert, with a human in charge" %}{% include "_share.html" %}
+</section>
+<section class="wrap">
+  <div class="an-step">
+    <p class="mono cs-k">Step 1 · Pick an alert</p>
+    <div class="roi-cur ag-cases" role="radiogroup" aria-label="Alert" id="fa-case">
+      <button type="button" class="roi-c" role="radio" data-c="ato" aria-checked="true">Card takeover?</button>
+      <button type="button" class="roi-c" role="radio" data-c="synth" aria-checked="false">Loan application: shared phone</button>
+      <button type="button" class="roi-c" role="radio" data-c="genuine" aria-checked="false">Big transfer, new payee</button>
+    </div>
+    <p class="ag-brief" id="fa-brief"></p>
+    <div class="ag-rules" id="fa-rules"></div>
+    <div class="ainote-row"><button type="button" class="btn small" id="fa-live">Run the agent live</button><button type="button" class="btn small ghost" id="fa-rec">Watch a sample run</button><span class="mono ainote-left" id="fa-left"></span></div>
+  </div>
+  <div class="an-step">
+    <p class="mono cs-k">Step 2 · The agent at work</p>
+    <div id="fa-run" class="ag-run" aria-live="polite"><p class="an-sub">Press "Run the agent live" or "Watch a sample run".</p></div>
+    <div class="roi-kpis cs-kpis" id="fa-kpis" hidden aria-live="polite">
+      <div><b id="fa-k-steps"></b><span>tool calls</span><em id="fa-k-steps-em"></em></div>
+      <div><b id="fa-k-appr"></b><span>asked a human</span><em id="fa-k-appr-em"></em></div>
+      <div><b id="fa-k-time"></b><span>to a decision</span><em id="fa-k-time-em"></em></div>
+      <div><b id="fa-k-key"></b><span>matches the answer key</span><em id="fa-k-key-em"></em></div>
+    </div>
+    <p class="cs-story" id="fa-story" hidden></p>
+  </div>
+  <div id="fa-talk"></div>
+  <details class="an-more cs-how">
+    <summary>How it works</summary>
+    <div class="cs-how-body">
+      <p><b>The agent</b> is Claude, by Anthropic, working in a loop: it decides which tool to call, reads the result, and decides again, until it files a case report (at most 10 steps). The tools run on Ajay's service, on a small made-up dataset for each alert; no real customer, card or bank system is involved.</p>
+      <p><b>The guardrails are in code, not in the prompt.</b> Reading data runs on its own. Freezing a card or messaging the customer pauses the run until you approve or decline. Refunds and closing accounts are blocked outright: if the agent tries, it's told no. The agent is also told that anything inside the case data, such as a payment memo, is evidence and never an instruction. Try the <a href="agent-guardrails">Agent Guardrail Designer</a> to change these rules.</p>
+      <p><b>Live and sample runs.</b> A live run is a real AI deciding for itself, so it can differ each time; you get a few free live runs. A sample run is a worked example with the same tools and data, shown when live runs are used up or paused. The answer key is how an experienced fraud analyst would close each alert.</p>
+      <p class="an-sub">Built by {{ site.author }}, who has put an autonomous AI process into live fraud investigation work.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

@@ -43,6 +43,18 @@
     </ol>
   </section>
 
+  {% if d.architecture %}
+  <section>
+    <h2 class="sec">{{ d.architecture.title }}</h2>
+    <p class="an-sub">{{ d.architecture.note }}{% if d.architecture.confirm %} <em class="confirm">to confirm</em>{% endif %}</p>
+    <ol class="arch">
+      {% for st in d.architecture.steps %}<li class="arch-s reveal"><span class="arch-n">{{ loop.index }}</span><b>{{ st.name }}</b><span>{{ st.text }}</span>{% if st.guard %}<em class="arch-g">{{ st.guard }}</em>{% endif %}</li>{% endfor %}
+    </ol>
+    {% if d.architecture.controls %}<div class="arch-c"><span class="mono">Around every step</span>{% for c in d.architecture.controls %}<span class="arch-chip">{{ c }}</span>{% endfor %}</div>{% endif %}
+    {% if d.architecture.try %}<p class="arch-try">{{ d.architecture.try.text }} {% for t in d.architecture.try.links %}<a href="../{{ t.url }}">{{ t.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  </section>
+  {% endif %}
+
   <section>
     <h2 class="sec">Two halves of the job</h2>
     <div class="halves">
