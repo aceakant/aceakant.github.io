@@ -396,6 +396,70 @@ games:
       2 minutes, free, no sign-up 👉 {url}
 
       Post your score out of 500 👇
+  - id: who-gets-the-offer
+    lab: analytics-lab
+    title: "Who gets the offer? Ten customers, two calls"
+    description: "A bank has one new product and budget to call 2 customers in 10. Read the clues and pick who will say yes. Five products, five rounds. Free, no sign-up."
+    hook: "Ten customers, budget to call two. Can you pick who says yes? 🎯"
+    teaser: "Ten customers, one credit-card offer, budget to call two. Who do you call?"
+    more: "make all five calls"
+    blurb: "Five products, ten made-up customers each, and the budget to call only the top 20%. Read salary, app use, products held, balance trend and life events, then see who the model would have called."
+    lesson: "The clues that matter change with the product, and the best 20% of customers hold far more of the yeses than the rest."
+    time: "2-minute"
+    hashtags: [Analytics, Marketing, DataScience]
+    teaser_post: |-
+      🔜 New game {when_word} in the Playground: Who gets the offer?
+
+      Your bank has a new credit card and the budget to call 2 customers out of 10.
+
+      One just started a new job. One is on the app every day. One already holds four products. One is 58 and retired.
+
+      Who do you call first? 👇
+
+      The game goes live {launch_day}. The other games are here meanwhile 👉 {url}
+    launch_post: |-
+      🚀 New in the Playground: Who gets the offer?
+
+      Ten customers, one product, budget for two calls. Five rounds: a credit card, home insurance, a savings account, a personal loan and a premium account.
+
+      The trick: the clue that matters changes every time. A new job sells credit cards. A house move sells insurance, and nothing else comes close. A growing balance sells savings.
+
+      Calling the top 20% by likelihood, not everyone, is how banks grow sales without growing cost.
+
+      2 minutes, free, no sign-up 👉 {url}
+
+      Post your score out of 500 👇
+  - id: win-it-back
+    lab: fraud-lab
+    title: "Win it back: can the bank recover the fraud?"
+    description: "Seven disputed card payments. File the right claim to recover the money from the merchant, or know when the rules leave the loss with the bank. Free, no sign-up."
+    hook: "The fraud's been refunded. Can you get the money back from the merchant? 💰"
+    teaser: "A copied card was swiped in a shop, though the real card has a chip. Who pays: the bank or the shop?"
+    more: "work all seven cases"
+    blurb: "Seven made-up disputed payments with simplified card-network rules: security checks, chip cards, time limits, subscriptions and goods that never arrived. Each right call recovers the payment; a wrong claim costs a fee."
+    lesson: "A refund to the customer isn't the end: check who carries the liability, file the right claim in time, and skip claims that cost more than they return."
+    time: "2-minute"
+    hashtags: [Fraud, Payments, Banking]
+    teaser_post: |-
+      🔜 New game {when_word} in the Fraud Lab: Win it back
+
+      A fraudster copies a customer's card and buys 1,150 of jewellery in a shop. The shop swipes the magnetic stripe. The customer's real card has a chip.
+
+      The bank refunds the customer. Can it get the money back from the shop? Yes or no? 👇
+
+      The game goes live {launch_day}. The other games are here meanwhile 👉 {url}
+    launch_post: |-
+      🚀 New in the Fraud Lab: Win it back
+
+      The jewellery shop, the answer: yes. 🎯 A shop that can't read chips carries the loss on a copied chip card.
+
+      Now flip it. Same fraud, but online, and the payment passed 3-D Secure with a one-time code. Then the liability moves to the bank, and there's nothing to claim.
+
+      Seven cases: security checks, the 120-day limit, subscriptions, goods that never came, and claims too small to be worth filing.
+
+      2 minutes, free, no sign-up 👉 {url}
+
+      Post your score out of 700 👇
   - id: find-the-leak
     lab: data-lab
     title: "Find the leak: the model that's too good to be true"
