@@ -1,4 +1,4 @@
-// Global Lending Command Centre: a small runtime for the page. It loads the sample data files, works out the
+// Global Lending Command Centre: a small runtime for the page. It loads the synthetic data files, works out the
 // derived tables ("calcs") for the current filters, and redraws every chart that is on screen.
 (function () {
   "use strict";
