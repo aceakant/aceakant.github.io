@@ -8,13 +8,13 @@
    "visit": 5,
    "use": 3
   },
+  "a-failure-to-prevent-fraud-turning-reaso": {
+   "visit": 4,
+   "read": 1
+  },
   "l-how-sure": {
    "visit": 3,
    "start": 2
-  },
-  "a-failure-to-prevent-fraud-turning-reaso": {
-   "visit": 3,
-   "read": 1
   },
   "l-portfolio-monte-carlo": {
    "use": 2,
@@ -310,20 +310,20 @@
    "post": "skipped-missed"
   }
  ],
- "updated": "2026-12-12T08:26+00:00",
+ "updated": "2026-12-12T15:40+00:00",
  "last_7_days": {
   "posts": {
    "l-risk-appetite-builder": {
     "visit": 5,
     "use": 2
    },
+   "a-failure-to-prevent-fraud-turning-reaso": {
+    "visit": 4,
+    "read": 1
+   },
    "l-how-sure": {
     "visit": 3,
     "start": 2
-   },
-   "a-failure-to-prevent-fraud-turning-reaso": {
-    "visit": 3,
-    "read": 1
    }
   },
   "share_links": {
@@ -331,6 +331,7 @@
   },
   "tool_pages": {
    "risk-appetite-builder": 5,
+   "lending-command-centre": 3,
    "ai-governance-grid": 1,
    "analyst": 1
   },
@@ -340,7 +341,7 @@
   },
   "game_finishes": {},
   "share_clicks": 0,
-  "pages": 38,
+  "pages": 42,
   "from_linkedin": 17
  },
  "last_30_days": {
@@ -353,13 +354,13 @@
     "visit": 5,
     "use": 3
    },
+   "a-failure-to-prevent-fraud-turning-reaso": {
+    "visit": 4,
+    "read": 1
+   },
    "l-how-sure": {
     "visit": 3,
     "start": 2
-   },
-   "a-failure-to-prevent-fraud-turning-reaso": {
-    "visit": 3,
-    "read": 1
    },
    "l-portfolio-monte-carlo": {
     "use": 2,
@@ -425,6 +426,7 @@
    "early-warning-studio": 8,
    "risk-appetite-builder": 5,
    "analyst": 5,
+   "lending-command-centre": 3,
    "eu-rulebook-copilot": 3,
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
@@ -453,7 +455,7 @@
    "cut-off": 1
   },
   "share_clicks": 8,
-  "pages": 238,
+  "pages": 242,
   "from_linkedin": 95
  }
 }

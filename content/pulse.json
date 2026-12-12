@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-12T08:26:34Z",
+  "updated": "2026-12-12T15:40:25Z",
   "since": "2026-11-02",
-  "visitors": 315,
+  "visitors": 319,
   "players": 27,
-  "article_reads": 26,
+  "article_reads": 27,
   "countries": 6,
   "country_list": [
     {
       "name": "India",
-      "count": 433
+      "count": 438
     },
     {
       "name": "United Kingdom",
@@ -80,7 +80,7 @@
     },
     {
       "name": "Other sites",
-      "count": 348
+      "count": 353
     }
   ],
   "games": {
@@ -189,12 +189,12 @@
       "reads": 6
     },
     {
-      "slug": "ten-seconds-to-decide-fraud-controls-for-eu-instant-payments",
+      "slug": "failure-to-prevent-fraud-turning-reasonable-procedures-into",
       "reads": 4
     },
     {
-      "slug": "failure-to-prevent-fraud-turning-reasonable-procedures-into",
-      "reads": 3
+      "slug": "ten-seconds-to-decide-fraud-controls-for-eu-instant-payments",
+      "reads": 4
     },
     {
       "slug": "eu-ai-act-and-credit-scoring-a-practical-high-risk-checklist",
