@@ -287,9 +287,30 @@
    "item": "spot-the-fraud",
    "style": "puzzle",
    "post": "urn:li:share:7536707448099803136"
+  },
+  {
+   "n": "20",
+   "date": "2026-12-09",
+   "item": "-",
+   "style": "-",
+   "post": "skipped-missed"
+  },
+  {
+   "n": "21",
+   "date": "2026-12-10",
+   "item": "-",
+   "style": "-",
+   "post": "skipped-missed"
+  },
+  {
+   "n": "22",
+   "date": "2026-12-11",
+   "item": "-",
+   "style": "-",
+   "post": "skipped-missed"
   }
  ],
- "updated": "2026-12-11T16:32+00:00",
+ "updated": "2026-12-12T08:26+00:00",
  "last_7_days": {
   "posts": {
    "l-risk-appetite-builder": {
@@ -310,8 +331,8 @@
   },
   "tool_pages": {
    "risk-appetite-builder": 5,
-   "analyst": 2,
-   "ai-governance-grid": 1
+   "ai-governance-grid": 1,
+   "analyst": 1
   },
   "game_starts": {
    "how-sure": 2,
@@ -319,7 +340,7 @@
   },
   "game_finishes": {},
   "share_clicks": 0,
-  "pages": 39,
+  "pages": 38,
   "from_linkedin": 17
  },
  "last_30_days": {
@@ -417,24 +438,22 @@
    "how-sure": 2,
    "sort-it-out": 2,
    "spot-dirty-data": 2,
-   "correlation": 2,
-   "chart-tricks": 2,
    "in-order": 2,
    "survive-recession": 2,
    "safe-to-ship": 1,
-   "scam-or-legit": 1,
-   "cut-off": 1
+   "correlation": 1,
+   "cut-off": 1,
+   "chart-tricks": 1
   },
   "game_finishes": {
    "real-or-made-up": 2,
    "spot-dirty-data": 2,
-   "correlation": 2,
    "survive-recession": 2,
-   "cut-off": 1,
-   "chart-tricks": 1
+   "correlation": 1,
+   "cut-off": 1
   },
   "share_clicks": 8,
-  "pages": 253,
+  "pages": 238,
   "from_linkedin": 95
  }
 }
