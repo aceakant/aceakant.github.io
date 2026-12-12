@@ -29,3 +29,6 @@ launch-how-sure 2026-12-07 how-sure launch urn:li:share:7535613522286632960
 launch-risk-appetite-builder 2026-12-09 risk-appetite-builder launch urn:li:share:7536345005557313538
 18 2026-12-07 - - skipped-missed
 19 2026-12-10 spot-the-fraud puzzle urn:li:share:7536707448099803136
+20 2026-12-09 - - skipped-missed
+21 2026-12-10 - - skipped-missed
+22 2026-12-11 - - skipped-missed
