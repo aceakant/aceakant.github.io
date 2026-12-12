@@ -52,7 +52,7 @@ labs:
     part: price
     added: December 2026
     new: true
-    status: preview
+    launch: "2026-12-21T09:00:00+05:30"   # approved by Sweta 12 Dec
     hook: Five borrowers, one interest rate each. Too low and you lose money; too high and they walk to a rival.
   - id: survive-recession
     added_on: "2026-11-01"   # first on the site (newest-first lists)
@@ -211,9 +211,9 @@ labs:
   - id: same-person
     name: Same person?
     part: match
-    added: December 2026
+    added: January 2027
     new: true
-    status: preview
+    launch: "2027-01-25T09:00:00+05:30"   # approved by Sweta 12 Dec
     hook: Two records from two systems. One customer or two? Twins, nicknames and date formats are waiting.
   - id: find-the-leak
     name: Find the leak

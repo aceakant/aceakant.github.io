@@ -110,7 +110,7 @@ tools:
     tags: [Board, Credit, Portfolio]
   - id: fair-outcomes-monitor
     seat: Risk
-    date: 2027-02-07
+    date: 2027-02-03
     name: Fair Outcomes Monitor
     badge: FOM
     area: Conduct and fairness
@@ -121,7 +121,7 @@ tools:
     tags: [Conduct, Fairness, Consumer Duty]
   - id: llm-answer-checker
     seat: AI
-    date: 2027-02-21
+    date: 2027-02-17
     name: LLM Answer Checker
     badge: LLM
     area: AI governance

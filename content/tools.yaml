@@ -10,7 +10,7 @@ tools:
     badge: LLM
     style: ai
     kind: Checker · maker-checker AI with quoted evidence
-    status: preview
+    launch: "2027-02-17T09:00:00+05:30"   # approved by Sweta 12 Dec
     url: llm-answer-checker.html
     cta: Check an answer
     blurb: "Give a question, an AI answer and the source it should come from. See which claims the source supports, which numbers it never mentions and which caveats the answer drops. Then a maker AI and a checker AI judge every claim with a quote, and your browser confirms each quote is really there."
@@ -24,7 +24,7 @@ tools:
     badge: FOM
     style: ai
     kind: Monitor · maker-checker AI outcomes summary
-    status: preview
+    launch: "2027-02-03T09:00:00+05:30"   # approved by Sweta 12 Dec
     url: fair-outcomes-monitor.html
     cta: Check the outcomes
     blurb: "Compare approvals, price, arrears and complaints across age, vulnerability and channel at a sample lender. Take out the part credit risk explains and see which gaps are left, and what a pricing gap could cost in redress. Then one AI drafts the outcomes summary and a second checks every gap."
