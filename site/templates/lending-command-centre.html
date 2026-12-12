@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block title %}Global Lending Command Centre · {{ site.author }}{% endblock %}
+{% block description %}A CXO lending command centre on 1,000,000 simulated loan applications across 30 markets: organisation health against risk appetite, peer benchmarks, a world map, motion charts, a decision river and a fraud radar, in the currency you choose.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Global Lending Command Centre</p>
+  <h1>One book, thirty markets: is the lender healthy, and who acts next?</h1>
+  <p class="lede">A command centre for a CEO, MD and CRO, built on 1,000,000 simulated loan applications across 30 markets and five products. See the organisation's health against risk appetite and peers, watch 24 months play out on a world map and motion charts, follow every application from KYC to disbursal, and see which fraud slips through, then who should fix it and with which tool.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Global Lending Command Centre: a CXO lending dashboard across 30 markets, with peer benchmarks, a decision river and a fraud radar" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+<div class="gl" id="glc" data-base="{{ root }}static/glc/data/" data-v="{{ asset_v }}">
+  <div class="headline" id="takeaway-box"><p id="takeaway">In <b data-draw="t-month">—</b>, the selection disbursed <b data-draw="t-disb">—</b> on a live book of <b data-draw="t-aum">—</b>. <span data-draw="t-story">—</span></p></div>
+
+  <div class="bar" id="controls">
+    <div class="filters" id="filters">
+      <label class="cur">Currency<select class="dash-select" id="f-currency" aria-label="Currency">
+        <option value="USD">USD $ · US dollar</option><option value="EUR">EUR € · Euro</option><option value="GBP">GBP £ · British pound</option><option value="INR">INR ₹ · Indian rupee (crore)</option><option value="AED">AED · UAE dirham</option><option value="SGD">SGD S$ · Singapore dollar</option><option value="AUD">AUD A$ · Australian dollar</option><option value="JPY">JPY ¥ · Japanese yen (billion)</option></select></label>
+      <label>Region<select class="dash-select" id="f-region" aria-label="Region">
+        <option value="">All regions</option><option>South Asia</option><option>Southeast Asia</option><option>East Asia &amp; Pacific</option><option>Middle East &amp; Africa</option><option>Europe</option><option>Americas</option></select></label>
+      <label>Product<select class="dash-select" id="f-product" aria-label="Product">
+        <option value="">All products</option><option>Personal Loan</option><option>Auto Loan</option><option>Credit Card</option><option>SME Loan</option><option>Mortgage</option></select></label>
+      <label>Segment<select class="dash-select" id="f-segment" aria-label="Customer segment">
+        <option value="">All segments</option><option>Mass retail</option><option>Affluent</option><option>Small business</option></select></label>
+      <span class="chip" data-draw="country-chip"></span>
+      <button class="btn" type="button" id="f-reset">Reset</button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Dashboard pages">
+      <button type="button" role="tab" data-tab="command" class="on">1 · Command</button>
+      <button type="button" role="tab" data-tab="apps">2 · Applications &amp; decisions</button>
+      <button type="button" role="tab" data-tab="portfolio">3 · Portfolio<span class="st">early view</span></button>
+      <button type="button" role="tab" data-tab="collections">4 · Collections<span class="st">stage 2</span></button>
+      <button type="button" role="tab" data-tab="teams">5 · Teams &amp; process<span class="st">stage 3</span></button>
+      <button type="button" role="tab" data-tab="solutions">6 · Solutions &amp; tools<span class="st">stage 3</span></button>
+    </nav>
+    <div class="seqwrap">
+      <div data-draw="seq" aria-label="Show sequence">—</div>
+      <div class="controls rm" id="rm-controls"><label class="sub" style="margin:0">Month <input type="range" id="rm-month" min="0" max="23" step="1" value="23" aria-label="Month"></label></div>
+    </div>
+  </div>
+
+  <section class="tab" id="tab-command">
+    <section class="two" id="pulse-sec">
+      <div class="card" id="pulse-card" data-embeddable>
+        <h2>Pulse ring — how the organisation is doing against risk appetite</h2>
+        <p class="sub">Eight measures, each scored 0–100 against its limit: the longer the spoke, the healthier. Red spokes beat faster. The centre is the overall score; hover a spoke for its limit. Limits are in the sample risk-appetite file.</p>
+        <div class="chart" data-draw="pulse" data-source="health healthscore appetite" style="min-height:300px">—</div>
+      </div>
+      <div class="card" id="kpi-card">
+        <p class="eyebrow">Latest month vs previous month · the dot follows the show's month</p>
+        <div class="kpis">
+          <div class="kpi" id="kpi-apps"><div class="lbl">Applications</div><div class="v" data-draw="kpi-v" data-k="applications" data-source="kpis" data-field="value" data-where="metric=applications">—</div><div class="d" data-draw="kpi-d" data-k="applications" data-source="kpis" data-field="change" data-where="metric=applications">—</div><div class="spark" data-draw="kpi-spark" data-k="applications" data-source="kseries"></div></div>
+          <div class="kpi" id="kpi-conv"><div class="lbl">Application → disbursal</div><div class="v" data-draw="kpi-v" data-k="conversion_pct" data-source="kpis" data-field="value" data-where="metric=conversion_pct">—</div><div class="d" data-draw="kpi-d" data-k="conversion_pct" data-source="kpis" data-field="change" data-where="metric=conversion_pct">—</div><div data-draw="bench-chip" data-k="conversion_pct"></div><div class="spark" data-draw="kpi-spark" data-k="conversion_pct" data-source="kseries"></div></div>
+          <div class="kpi" id="kpi-disb"><div class="lbl">Disbursed</div><div class="v" data-draw="kpi-v" data-k="disbursed_m">—</div><div class="d" data-draw="kpi-d" data-k="disbursed_m" data-source="kpis" data-field="change" data-where="metric=disbursed_m">—</div><div class="spark" data-draw="kpi-spark" data-k="disbursed_m" data-source="kseries"></div></div>
+          <div class="kpi" id="kpi-aum"><div class="lbl">Live book (AUM)</div><div class="v" data-draw="kpi-v" data-k="aum_m">—</div><div class="d" data-draw="kpi-d" data-k="aum_m" data-source="kpis" data-field="change" data-where="metric=aum_m">—</div><div class="spark" data-draw="kpi-spark" data-k="aum_m" data-source="kseries"></div></div>
+          <div class="kpi" id="kpi-d30"><div class="lbl">30+ DPD (% of book)</div><div class="v" data-draw="kpi-v" data-k="dpd30_pct" data-source="kpis" data-field="value" data-where="metric=dpd30_pct">—</div><div class="d" data-draw="kpi-d" data-k="dpd30_pct" data-source="kpis" data-field="change" data-where="metric=dpd30_pct">—</div><div data-draw="bench-chip" data-k="dpd30_pct"></div><div class="spark" data-draw="kpi-spark" data-k="dpd30_pct" data-source="kseries"></div></div>
+          <div class="kpi" id="kpi-npa"><div class="lbl">NPA, 90+ DPD (% of book)</div><div class="v" data-draw="kpi-v" data-k="npa_pct" data-source="kpis" data-field="value" data-where="metric=npa_pct">—</div><div class="d" data-draw="kpi-d" data-k="npa_pct" data-source="kpis" data-field="change" data-where="metric=npa_pct">—</div><div class="spark" data-draw="kpi-spark" data-k="npa_pct" data-source="kseries"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="bench-card" data-embeddable>
+      <h2>Peer pinball — where we stand against other lenders</h2>
+      <p class="sub">Each measure sits on its own track from weaker to stronger than peers. The teal band runs from the peer 25th to 75th percentile, the tick is the peer median, and our dot drops in where we stand. Peer ranges are illustrative sample figures in the "bench" file; swap in your own peer set.</p>
+      <div data-draw="pinball" data-source="peerbench">—</div>
+    </section>
+
+    <section id="regions-sec">
+      <h2>Six regions at a glance — green to grow, amber to watch, red to act</h2>
+      <p class="sub">Last 12 months; tap a tile to filter the page to that region. Red: 30+ DPD at 1.0% or more, or up 0.1 points or more in six months. Amber: 0.8% or more, or up 0.03 points or more. Green: otherwise.</p>
+      <div class="tiles" data-draw="regions" data-source="regions">—</div>
+    </section>
+
+    <section class="card" id="map-card" data-embeddable>
+      <h2>World map — the show cycles growth, book, efficiency and risk</h2>
+      <p class="sub">Shade shows the measure named in the bar above; bubbles are that month's disbursals and pulse on the six biggest markets. Tap a country to focus every tab on it. Pinch (or Ctrl + scroll) to zoom.</p>
+      <p class="now" data-draw="map-now">—</p>
+      <div data-draw="map" data-source="geo world fx">—</div>
+    </section>
+
+    <section class="two">
+      <div class="card" id="motion-card" data-embeddable>
+        <h2>Motion chart — which markets to grow, fix or watch</h2>
+        <p class="sub">Each bubble is a market moving month by month: right is more applications becoming loans, up is more of the book 30+ days overdue, size is the live book. Dashed lines are the 24-month medians.</p>
+        <div class="legend"><span><i class="sw" data-ri="0"></i>South Asia</span><span><i class="sw" data-ri="1"></i>Southeast Asia</span><span><i class="sw" data-ri="2"></i>East Asia &amp; Pacific</span><span><i class="sw" data-ri="3"></i>Middle East &amp; Africa</span><span><i class="sw" data-ri="4"></i>Europe</span><span><i class="sw" data-ri="5"></i>Americas</span></div>
+        <p class="now" data-draw="now-month">—</p>
+        <div data-draw="motion" data-source="geo">—</div>
+      </div>
+      <div class="card" id="race-card" data-embeddable>
+        <h2>Bar chart race: top 10 markets by cumulative disbursals</h2>
+        <p class="sub">Running total since Dec 2024, in the currency picked above. Colours are regions.</p>
+        <div data-draw="race" data-source="geo fx">—</div>
+      </div>
+    </section>
+
+    <section class="card" id="watch-card" data-embeddable>
+      <h2>Market watchlist — who acts next</h2>
+      <p class="sub">Red: 30+ DPD at 2% or more, or up 0.4 points or more in six months → CRO review. Scale: disbursals up 25%+ year on year with 30+ DPD under 1.2% → CEO decision on more capital. Watch: up 0.15 points or more in six months. Tap a row to focus every tab on that market.</p>
+      <p class="sub" data-draw="cur-note">—</p>
+      <div class="tablewrap">
+        <table class="wt" data-source="watch" data-row-key="country" aria-label="Market watchlist">
+          <thead><tr><th data-field="country">Market</th><th data-field="region">Region</th><th data-field="disb_12m">Disbursed, last 12m</th><th data-field="growth_pct">YoY growth %</th><th data-field="dpd30_pct">30+ DPD %</th><th data-field="dpd30_chg_pp">6m change, pp</th><th data-field="signal">Signal</th></tr></thead>
+          <tbody data-draw="watch"></tbody>
+        </table>
+      </div>
+      <button class="btn small" type="button" id="watch-all" aria-expanded="false" style="margin-top:12px">Show all 30 markets</button>
+    </section>
+    <div id="glc-note"></div>
+  </section>
+
+  <section class="tab" id="tab-apps" hidden>
+    <p class="eyebrow">Latest month vs previous month · follows every filter</p>
+    <div class="kpis" id="akpis">
+      <div class="card kpi" id="ak-approval"><div class="lbl">Approval rate (of assessed)</div><div class="v" data-draw="akpi-v" data-k="approval_pct" data-source="appkpi" data-field="value" data-where="metric=approval_pct">—</div><div class="d" data-draw="akpi-d" data-k="approval_pct" data-source="appkpi" data-field="change" data-where="metric=approval_pct">—</div><div data-draw="bench-chip" data-k="approval_pct"></div></div>
+      <div class="card kpi" id="ak-auto"><div class="lbl">Decided automatically</div><div class="v" data-draw="akpi-v" data-k="auto_pct" data-source="appkpi" data-field="value" data-where="metric=auto_pct">—</div><div class="d" data-draw="akpi-d" data-k="auto_pct" data-source="appkpi" data-field="change" data-where="metric=auto_pct">—</div><div data-draw="bench-chip" data-k="auto_pct"></div></div>
+      <div class="card kpi" id="ak-dev"><div class="lbl">Policy exceptions (of disbursed)</div><div class="v" data-draw="akpi-v" data-k="deviation_pct" data-source="appkpi" data-field="value" data-where="metric=deviation_pct">—</div><div class="d" data-draw="akpi-d" data-k="deviation_pct" data-source="appkpi" data-field="change" data-where="metric=deviation_pct">—</div></div>
+      <div class="card kpi" id="ak-tat"><div class="lbl">Application → disbursal time</div><div class="v" data-draw="akpi-v" data-k="tat_h" data-source="appkpi" data-field="value" data-where="metric=tat_h">—</div><div class="d" data-draw="akpi-d" data-k="tat_h" data-source="appkpi" data-field="change" data-where="metric=tat_h">—</div><div data-draw="bench-chip" data-k="tat_h"></div></div>
+      <div class="card kpi" id="ak-sla"><div class="lbl">Disbursed within target time</div><div class="v" data-draw="akpi-v" data-k="sla_pct" data-source="appkpi" data-field="value" data-where="metric=sla_pct">—</div><div class="d" data-draw="akpi-d" data-k="sla_pct" data-source="appkpi" data-field="change" data-where="metric=sla_pct">—</div><div data-draw="bench-chip" data-k="sla_pct"></div></div>
+      <div class="card kpi" id="ak-ftr"><div class="lbl">First time right (no rework)</div><div class="v" data-draw="akpi-v" data-k="ftr_pct" data-source="appkpi" data-field="value" data-where="metric=ftr_pct">—</div><div class="d" data-draw="akpi-d" data-k="ftr_pct" data-source="appkpi" data-field="change" data-where="metric=ftr_pct">—</div><div data-draw="bench-chip" data-k="ftr_pct"></div></div>
+      <div class="card kpi" id="ak-fraud"><div class="lbl">Fraud caught before disbursal</div><div class="v" data-draw="akpi-v" data-k="fraud_catch_pct" data-source="appkpi" data-field="value" data-where="metric=fraud_catch_pct">—</div><div class="d" data-draw="akpi-d" data-k="fraud_catch_pct" data-source="appkpi" data-field="change" data-where="metric=fraud_catch_pct">—</div><div data-draw="bench-chip" data-k="fraud_catch_pct"></div></div>
+      <div class="card kpi" id="ak-fp"><div class="lbl">Fraud referrals that were genuine</div><div class="v" data-draw="akpi-v" data-k="fp_pct" data-source="appkpi" data-field="value" data-where="metric=fp_pct">—</div><div class="d" data-draw="akpi-d" data-k="fp_pct" data-source="appkpi" data-field="change" data-where="metric=fp_pct">—</div><div data-draw="bench-chip" data-k="fp_pct"></div></div>
+    </div>
+
+    <section class="card" id="river-card" data-embeddable style="margin-top:var(--cds-gap-md)">
+      <h2>Decision river — where each month's applications go</h2>
+      <p class="sub">The river is that month's applications, narrowing at each stage; each stream peeling away is the share lost there and why. It replays the 24 months with the show clock. Hover the river or a stream for counts.</p>
+      <p class="now" data-draw="now-month">—</p>
+      <div data-draw="river" data-source="orig">—</div>
+    </section>
+
+    <section class="two">
+      <div class="card" id="radar-card" data-embeddable>
+        <h2>Fraud radar — what slips through, by market and type</h2>
+        <p class="sub">Last 12 months. Each blip is one market and one fraud type; further from the centre means a bigger share of that fraud got past every check. Blip size is the number of attempts, colour is the region. Tap a blip to focus on the market.</p>
+        <div class="chart" data-draw="radar" data-source="fraudmap" style="min-height:400px">—</div>
+      </div>
+      <div class="card" id="control-card" data-embeddable>
+        <h2>Which check caught the fraud</h2>
+        <p class="sub">Last 12 months: share of all fraud attempts stopped by the first check that flagged them, and the share that got through to disbursal.</p>
+        <div data-draw="control" data-source="control">—</div>
+        <h2 style="margin-top:var(--cds-gap-lg)">AI document check — before and after</h2>
+        <p class="sub">Seven markets switched on the AI document check in July 2026. Compare them with the other markets over the same months.</p>
+        <div data-draw="aiimpact" data-source="aiimpact">—</div>
+      </div>
+    </section>
+
+    <section class="two">
+      <div class="card" id="tat-card" data-embeddable>
+        <h2>Turnaround ladder — hours in each step against target</h2>
+        <p class="sub">Last 3 months. Each bar is a product's time from application to disbursal as a share of its target; past the red line is late. Hover a segment for its hours.</p>
+        <div class="legend"><span><i class="sw" style="background:var(--cds-chart-muted)"></i>KYC</span><span><i class="sw" data-ci="0"></i>Credit decision</span><span><i class="sw" data-ci="1"></i>Operations &amp; disbursal</span></div>
+        <div data-draw="tat" data-source="tatprod">—</div>
+      </div>
+      <div class="card" id="dmode-card" data-embeddable>
+        <h2>How credit decisions are made</h2>
+        <p class="sub">Share of assessed applications auto-approved, auto-declined or reviewed by hand each month. More automation means faster, cheaper decisions.</p>
+        <div class="legend"><span><i class="sw" style="background:var(--color-ok)"></i>Auto-approved</span><span><i class="sw" style="background:var(--color-warn)"></i>Auto-declined</span><span><i class="sw" data-ci="0"></i>Manual review</span></div>
+        <div data-draw="dmode" data-source="orig">—</div>
+      </div>
+    </section>
+
+    <section class="two">
+      <div class="card" id="chan-card" data-embeddable>
+        <h2>Sales channels — volume, conversion and fraud</h2>
+        <p class="sub">Each bubble is a channel moving month by month; up means more fraud attempts, right means better conversion. This chart follows the region and market filters only.</p>
+        <p class="now" data-draw="now-month">—</p>
+        <div data-draw="chanq" data-source="chan">—</div>
+      </div>
+      <div class="card" id="flow-card" data-embeddable>
+        <h2>Flow of applications: region → product → outcome</h2>
+        <p class="sub">Last 12 months. Band width is the number of applications; the moving dots show the flow. Hover a band for the count.</p>
+        <div class="chart" data-draw="sankey" data-source="sankey">—</div>
+      </div>
+    </section>
+
+    <section id="appactions-sec">
+      <h2>What to do — suggested actions and tools</h2>
+      <p class="sub">Rule-based from the numbers above. Each card names who decides, who brings the fix and which tool helps; the full proposal list arrives in the Solutions &amp; tools tab.</p>
+      <div class="actions" data-draw="appactions" data-source="appactions">—</div>
+    </section>
+  </section>
+
+  <section class="tab" id="tab-portfolio" hidden>
+    <div class="card soon" id="portfolio-soon"><h2>Portfolio performance — early view</h2><p class="sub">These four charts moved here from the top layer. Stage 2 adds the new charts:</p>
+      <ul><li>Roll-rate flow: dots moving each month between Current, 1–30, 31–60, 61–90 and NPA</li><li>Vintage ridgeline: one wave per disbursal cohort</li><li>Segment impact bridge: was the change in risk from lending more to risky segments, or from each segment getting worse?</li><li>Cost of risk and fraud write-offs by product</li></ul></div>
+    <section class="two" style="margin-top:var(--cds-gap-md)">
+      <div class="card" id="sunburst-card" data-embeddable>
+        <h2>Sunburst: where the live book sits</h2>
+        <p class="sub">Latest month. Inner ring regions, then markets, then products. It tours each region by itself; tap a slice to explore, tap the centre to go back.</p>
+        <div class="chart" data-draw="sunburst" data-source="sunburst fx">—</div>
+      </div>
+      <div class="card" id="heat-card" data-embeddable>
+        <h2>Risk heatmap: 30+ DPD % by market and month</h2>
+        <p class="sub">Darker means more of the book is 30+ days overdue. Riskiest markets at the top; the outline follows the show's month.</p>
+        <div class="chart" data-draw="heat" data-source="geo">—</div>
+      </div>
+    </section>
+    <section class="two">
+      <div class="card" id="stream-card" data-embeddable>
+        <h2>Streamgraph: monthly disbursals by region</h2>
+        <p class="sub">The thickness of each stream is that region's disbursals. The cursor follows the show's month.</p>
+        <div class="chart" data-draw="stream" data-source="stream fx">—</div>
+      </div>
+      <div class="card" id="mix-card" data-embeddable>
+        <h2>Product mix of disbursals</h2>
+        <p class="sub">Share of the show month's disbursals by product. The centre shows the month's total.</p>
+        <div class="legend"><span><i class="sw" data-pi="0"></i>Personal Loan</span><span><i class="sw" data-pi="1"></i>Auto Loan</span><span><i class="sw" data-pi="2"></i>Credit Card</span><span><i class="sw" data-pi="3"></i>SME Loan</span><span><i class="sw" data-pi="4"></i>Mortgage</span></div>
+        <div class="chart" data-draw="mix" data-source="mix fx">—</div>
+      </div>
+    </section>
+  </section>
+
+  <section class="tab" id="tab-collections" hidden>
+    <div class="card soon" id="collections-soon"><h2>Collections — coming in stage 2</h2><p class="sub">The data is already in the simulation. This tab will show:</p>
+      <ul><li>Collection efficiency (collected vs due), cure rate by bucket, contact rate, promises to pay made vs kept, recoveries, write-offs and cost to collect</li><li>Results by channel: digital nudges, call centre, field visits, agency and legal</li><li>New charts: a cure clock (a spiral of days past due) and a promise-to-pay funnel</li></ul></div>
+  </section>
+  <section class="tab" id="tab-teams" hidden>
+    <div class="card soon" id="teams-soon"><h2>Teams &amp; process — coming in stage 3</h2>
+      <ul><li>Scorecards for sales, credit, operations, fraud control and collections: output per person, work done within target time, backlog, first time right, capacity used</li><li>New chart: a team orbit, where each team circles its target and the distance is the gap</li></ul></div>
+  </section>
+  <section class="tab" id="tab-solutions" hidden>
+    <div class="card soon" id="solutions-soon"><h2>Solutions &amp; tools — coming in stage 3</h2>
+      <ul><li>Proposal cards across every vertical: signal → tool → owner → expected impact → review date</li><li>Existing tools: AI document verifier, AI investigator data assistant, and the Workbench tools (Early-Warning Studio, Fraud Alert Tuner, Cut-off Studio, Risk Appetite Builder, Cash-Flow Underwriting Lab, Model Drift Monitor, Mule Network Explorer, Fraud ROI Calculator, Portfolio Monte Carlo)</li><li>New working tools: Collections Prioritiser, Turnaround Bottleneck Finder and Segment Impact Explainer</li></ul></div>
+  </section>
+
+  <details id="defs">
+    <summary>Definitions, currency and data</summary>
+    <ul>
+      <li>All figures come from a simulation of 1,000,000 loan applications for an illustrative lender in 30 markets (Dec 2023 – Nov 2026; the page shows the last 24 months). No real company or customer data.</li>
+      <li>Currency: amounts are simulated in US dollars and converted at one indicative mid-December 2026 rate per currency, for every month; Indian rupee is shown in crore and yen in billions.</li>
+      <li>The show runs as one 3-minute loop: four 45-second chapters (growth, book, efficiency, risk), each replaying the 24 months. With a mouse, pointing at a chart holds the loop. With reduced motion turned on, the loop stays still and a month slider appears.</li>
+      <li>Approval rate: applications sanctioned ÷ applications assessed by credit. Turnaround: hours from application to disbursal; each product has its own target (24 h for cards up to 336 h for mortgages). First time right: disbursed with no document rework. Fraud caught: fraud attempts stopped before disbursal ÷ all fraud attempts.</li>
+      <li>Health limits and turnaround targets are sample risk-appetite settings, and peer ranges are illustrative sample figures, not survey data. Both live in plain files on this site (appetite.json and bench.json) and can be replaced with your own.</li>
+      <li>Map shapes: Natural Earth (public domain), via world-atlas.</li>
+    </ul>
+  </details>
+</div>
+</section>
+{% endblock %}

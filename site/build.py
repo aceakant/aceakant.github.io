@@ -280,6 +280,7 @@ def build():
         "ai-governance-grid.html": {},
         "fair-outcomes-monitor.html": {},
         "llm-answer-checker.html": {},
+        "lending-command-centre.html": {},
         "risk-appetite-builder.html": {},
         "cash-flow-underwriting.html": {},
         "data-quality-scorecard.html": {},

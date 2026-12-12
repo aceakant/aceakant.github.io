@@ -17,6 +17,7 @@ export const NOTE_TOOLS = {
   "ai-governance": "the AI Governance Grid, which takes an AI project through eight governance gates (problem and value, data and rights, design, evaluation, risk and compliance, launch, operate and monitor, change and retire) with a risk tier and the mandatory controls at each gate; the statuses are the visitor's own self-assessment",
   "boardroom-pack": "the Boardroom Risk Pack, a weekly board risk pack for a digital lender with a shock test, management responses and a securitisation pool picker, on made-up data",
   "early-warning": "Early-Warning Studio, which watches monthly batches of loans and tests early-warning triggers on an illustrative sample book",
+  "lending-command-centre": "the Global Lending Command Centre, a CXO dashboard of a made-up lender across 30 markets (1,000,000 simulated applications): health measures against sample risk-appetite limits, illustrative peer quartiles, applications, decisions, turnaround and fraud screening; amounts are in the currency the visitor picked",
 };
 
 const NOTE_FIELDS = {

@@ -3,6 +3,21 @@
 #   status: live = has its own page (url); next = shown as "Coming soon", no link
 #   style:  ai = maker-checker AI tool (teal); lite = free tool with no AI (amber)
 tools:
+  - id: lending-command-centre
+    added: "2026-12-12"
+    seat: Analytics
+    name: Global Lending Command Centre
+    badge: GLC
+    style: ai
+    kind: CXO dashboard · 30 markets · 1M simulated applications
+    status: preview
+    url: lending-command-centre.html
+    cta: Open the command centre
+    blurb: "A CXO view of a lender across 30 markets and five products, on 1,000,000 simulated applications. Organisation health against risk appetite and peers, a world map and motion charts that play 24 months, a decision river from KYC to disbursal and a fraud radar, in the currency you choose. Then a maker AI drafts a note for the CRO and a checker AI checks every number."
+    og: "Health against risk appetite and peers, a world map, a decision river and a fraud radar across 30 markets."
+    facts: ["Pulse ring and peer benchmarks", "Decision river and fraud radar", "8 currencies, 6 tabs, 1M simulated applications"]
+    tags: [Lending, Fraud, Dashboard]
+
   - id: llm-answer-checker
     added: "2026-12-12"
     seat: AI
