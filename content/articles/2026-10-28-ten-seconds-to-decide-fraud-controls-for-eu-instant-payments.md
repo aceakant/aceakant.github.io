@@ -3,7 +3,7 @@ title: 'Ten seconds to decide: fraud controls for EU instant payments'
 slug: ten-seconds-to-decide-fraud-controls-for-eu-instant-payments
 date: '2026-10-28'
 category: Fraud Risk
-seat: Risk   # VertexNode area filter (Sweta, 7 Dec)
+seat: Risk
 status: published
 test_run: false
 market: EU
@@ -128,7 +128,7 @@ linkedin_post: 'Ten seconds. That is how long a euro-area bank now has to make a
 
   How does your team measure the cost of a challenge today: in euros, or in gut feel?'
 linkedin_shared: false
-linkedin_hold: true
+linkedin_hold: false
 linkedin_release: '2026-12-12T13:30:00+05:30'
 ---
 
