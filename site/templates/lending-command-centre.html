@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Global Lending Command Centre · {{ site.author }}{% endblock %}
-{% block description %}A CXO lending command centre on 1,000,000 simulated loan applications across 30 markets: organisation health against risk appetite, peer benchmarks, a world map, motion charts, a decision river and a fraud radar, in the currency you choose.{% endblock %}
+{% block description %}A CXO lending command centre on 1,000,000 synthetic loan applications across 30 markets: organisation health against risk appetite, peer benchmarks, a world map, motion charts, a decision river and a fraud radar, in the currency you choose.{% endblock %}
 {% block content %}
 <section class="wrap an-head">
   <p class="kicker mono"><a href="workbench">Workbench</a> · Global Lending Command Centre</p>
   <h1>One book, thirty markets: is the lender healthy, and who acts next?</h1>
-  <p class="lede">A command centre for a CEO, MD and CRO, built on 1,000,000 simulated loan applications across 30 markets and five products. See the organisation's health against risk appetite and peers, watch 24 months play out on a world map and motion charts, follow every application from KYC to disbursal, and see which fraud slips through, then who should fix it and with which tool.</p>
+  <p class="lede">A command centre for a CEO, MD and CRO, built on a synthetic dataset of 1,000,000 loan applications across 30 markets and five products. See the organisation's health against risk appetite and peers, watch 24 months play out on a world map and motion charts, follow every application from KYC to disbursal, and see which fraud slips through, then who should fix it and with which tool.</p>
   {% set share_label = "Share this tool" %}{% set share_text = "Global Lending Command Centre: a CXO lending dashboard across 30 markets, with peer benchmarks, a decision river and a fraud radar" %}{% include "_share.html" %}
 </section>
 
@@ -212,7 +212,7 @@
   </section>
 
   <section class="tab" id="tab-collections" hidden>
-    <div class="card soon" id="collections-soon"><h2>Collections — coming in stage 2</h2><p class="sub">The data is already in the simulation. This tab will show:</p>
+    <div class="card soon" id="collections-soon"><h2>Collections — coming in stage 2</h2><p class="sub">The data is already in the synthetic dataset. This tab will show:</p>
       <ul><li>Collection efficiency (collected vs due), cure rate by bucket, contact rate, promises to pay made vs kept, recoveries, write-offs and cost to collect</li><li>Results by channel: digital nudges, call centre, field visits, agency and legal</li><li>New charts: a cure clock (a spiral of days past due) and a promise-to-pay funnel</li></ul></div>
   </section>
   <section class="tab" id="tab-teams" hidden>
@@ -227,8 +227,8 @@
   <details id="defs">
     <summary>Definitions, currency and data</summary>
     <ul>
-      <li>All figures come from a simulation of 1,000,000 loan applications for an illustrative lender in 30 markets (Dec 2023 – Nov 2026; the page shows the last 24 months). No real company or customer data.</li>
-      <li>Currency: amounts are simulated in US dollars and converted at one indicative mid-December 2026 rate per currency, for every month; Indian rupee is shown in crore and yen in billions.</li>
+      <li>All figures come from a synthetic dataset of 1,000,000 loan applications, created for an illustrative lender in 30 markets (Dec 2023 – Nov 2026; the page shows the last 24 months). No real company or customer data.</li>
+      <li>Currency: amounts are created in US dollars and converted at one indicative mid-December 2026 rate per currency, for every month; Indian rupee is shown in crore and yen in billions.</li>
       <li>The show runs as one 3-minute loop: four 45-second chapters (growth, book, efficiency, risk), each replaying the 24 months. With a mouse, pointing at a chart holds the loop. With reduced motion turned on, the loop stays still and a month slider appears.</li>
       <li>Approval rate: applications sanctioned ÷ applications assessed by credit. Turnaround: hours from application to disbursal; each product has its own target (24 h for cards up to 336 h for mortgages). First time right: disbursed with no document rework. Fraud caught: fraud attempts stopped before disbursal ÷ all fraud attempts.</li>
       <li>Health limits and turnaround targets are sample risk-appetite settings, and peer ranges are illustrative sample figures, not survey data. Both live in plain files on this site (appetite.json and bench.json) and can be replaced with your own.</li>

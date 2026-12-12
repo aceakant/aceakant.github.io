@@ -58,5 +58,5 @@ dash.draw("bench-chip",(el)=>{ const B=dash.data("peerbench"); el.replaceChildre
     if(A.status==="ok") A.data.forEach(a=>{ o[a.metric]=a.value; });
     if(B.status==="ok") B.data.forEach(b=>{ o["peer_"+b.key]=b.standing; });
     if(W.status==="ok") W.data.slice(0,5).forEach((w,i)=>{ o["risk_market_"+(i+1)]=w.country+" "+w.dpd30_pct+"% 30+ DPD, "+w.signal; });
-    o.data="simulated sample lender, 1,000,000 applications, 30 markets"; return o; }}); }
+    o.data="synthetic dataset created for an illustrative lender: 1,000,000 applications, 30 markets"; return o; }}); }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>setTimeout(go,50)); else setTimeout(go,50); })();
