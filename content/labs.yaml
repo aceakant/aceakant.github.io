@@ -47,6 +47,13 @@ labs:
   teaches: The trade-off every lender makes between growth, losses and profit.
   color: amber
   games:
+  - id: price-the-loan
+    name: Price the loan
+    part: price
+    added: December 2026
+    new: true
+    status: preview
+    hook: Five borrowers, one interest rate each. Too low and you lose money; too high and they walk to a rival.
   - id: survive-recession
     added_on: "2026-11-01"   # first on the site (newest-first lists)
     name: Survive the recession
@@ -201,6 +208,13 @@ labs:
   color: blue
   seat: Data
   games:
+  - id: same-person
+    name: Same person?
+    part: match
+    added: December 2026
+    new: true
+    status: preview
+    hook: Two records from two systems. One customer or two? Twins, nicknames and date formats are waiting.
   - id: find-the-leak
     name: Find the leak
     part: leak
@@ -826,3 +840,109 @@ claims:
      why: "Not fraud: the customer did authorise it once. File a cancelled-subscription claim with the cancellation email as proof."}
   - {amt: 500, what: "Sofa ordered online", days: 35, cust: "Paid, but the sofa never came. The shop stopped replying.", sec: "Customer made the payment themselves", a: notrec,
      why: "The customer did pay, so it isn't fraud. File for goods never delivered; the merchant has to prove delivery or refund."}
+# Risk Lab: price the loan. Rate must cover funding + running costs + expected loss (pd x lgd); the borrower takes
+# your offer only if it is no higher than their best offer elsewhere. Rates and percentages in %.
+price:
+  funding: 5
+  costs: 1
+  max_rate: 30
+  rounds:
+    - name: Maya
+      story: "Nurse, nine years in the same job, borrowing for a car."
+      amount: 15000
+      pd: 1
+      lgd: 50
+      offer: 8.0
+      why: "Low risk: expected loss is just 1% × 50% = 0.5%, so anything above 6.5% makes money. Her best offer elsewhere is 8%, so match it: price higher and she walks."
+    - name: Tomas
+      story: "Runs a small café. Income goes up and down; wants to refit the kitchen."
+      amount: 8000
+      pd: 6
+      lgd: 70
+      offer: 13.5
+      why: "Riskier, but the market prices that in: expected loss is 6% × 70% = 4.2%, so you break even at 10.2% and can charge up to his 13.5% offer elsewhere."
+    - name: Aiko
+      story: "Two years at a start-up, wants to combine three credit cards into one loan."
+      amount: 12000
+      pd: 5
+      lgd: 80
+      offer: 8.9
+      why: "A rival offers 8.9%, but she needs at least 10% just to break even: 5% + 1% + 5% × 80% = 10%. Beating the rival means losing money on every loan like this. Let them have her."
+    - name: Leila
+      story: "Owns her home and borrows against it for an extension."
+      amount: 40000
+      pd: 3
+      lgd: 10
+      offer: 6.9
+      why: "The house cuts the loss if she defaults to 10%, so expected loss is only 3% × 10% = 0.3%. Break-even is 6.3%: a thin margin, but on 40,000 it still pays at her 6.9% offer."
+    - name: Sam
+      story: "Turned down by two lenders this month and needs the money fast. Will take any rate up to 30%."
+      amount: 5000
+      pd: 32
+      lgd: 85
+      offer: 30
+      why: "He'll accept anything, which is the warning sign. Expected loss is 32% × 85% = 27.2%, so break-even is 33.2%: above the 30% maximum. No rate you can offer makes money. Decline."
+# Data Lab: same person? Each field: [label, record A, record B, kind] with kind same | near (same, written differently) | diff
+match:
+  rounds:
+    - a: Card system
+      b: Loan system
+      same: true
+      fields:
+        - [Name, "Katherine O'Neill", "Kate ONeill", near]
+        - [Date of birth, "14/03/1988", "1988-03-14", near]
+        - [Mobile, "+44 7700 900123", "07700 900123", near]
+        - [Email, "kate.oneill@mail.example", "kate.oneill@mail.example", same]
+        - [Address, "12 Harbour Road, Bristol", "12 Harbour Rd, Bristol", near]
+      why: "One customer. Kate is short for Katherine and the apostrophe was lost; the birthday, phone and address are the same, just written differently; and the email matches exactly. An exact-match rule would count her twice."
+    - a: Savings system
+      b: Loan system
+      same: false
+      fields:
+        - [Name, "Daniel Okafor", "David Okafor", diff]
+        - [Date of birth, "02/07/1995", "02/07/1995", same]
+        - [Address, "Flat 4, 9 Mill Lane, Leeds", "Flat 4, 9 Mill Lane, Leeds", same]
+        - [Home phone, "0113 496 0555", "0113 496 0555", same]
+        - [Mobile, "07700 900456", "07700 900789", diff]
+        - [Email, "d.okafor95@mail.example", "dokafor.music@mail.example", diff]
+      why: "Two people: twins. They share a surname, a birthday, a flat and a landline, but have different first names, mobiles and emails. A loose rule on surname, birthday and address would merge them, mixing up two credit histories."
+    - a: Card system
+      b: Insurance system
+      same: false
+      fields:
+        - [Name, "Emma Brown", "Emma Brown", same]
+        - [Date of birth, "11/06/1984", "19/01/1991", diff]
+        - [Address, "5 Park Avenue, Cardiff", "88 Queen Street, Glasgow", diff]
+        - [Mobile, "07700 900214", "07700 900672", diff]
+        - [Email, "emma.b84@mail.example", "ebrown.design@mail.example", diff]
+      why: "Two people who share a common name. Nothing else matches: different birthdays, cities, phones and emails. Matching on name alone would merge thousands of strangers."
+    - a: Loan system (2019)
+      b: Loan system (2026)
+      same: true
+      fields:
+        - [Name, "Sofia Rossi", "Sofia Bianchi", diff]
+        - [Date of birth, "21/09/1990", "21/09/1990", same]
+        - [Mobile, "07700 900311", "07700 900311", same]
+        - [Email, "sofia.r@mail.example", "sofia.r@mail.example", same]
+        - [Address, "3 Elm Street, York", "27 Castle View, Durham", diff]
+      why: "One customer who married, took a new surname and moved. Birthday, mobile and email haven't changed. Name and address are the fields people change most; a match needs the fields that last."
+    - a: Card system
+      b: Loan system
+      same: false
+      fields:
+        - [Name, "Robert Chen Sr.", "Robert Chen", near]
+        - [Date of birth, "12/04/1958", "03/10/1986", diff]
+        - [Address, "41 Oak Drive, Hamilton", "41 Oak Drive, Hamilton", same]
+        - [Home phone, "(555) 010-0199", "(555) 010-0199", same]
+        - [Email, "rchen.sr@mail.example", "robchen86@mail.example", diff]
+      why: "Father and son. Same name, house and landline, but born 28 years apart: the \"Sr.\" was the clue. Merging them would give the son his father's debts on paper."
+    - a: Card system (dates month/day/year)
+      b: Loan system (dates day/month/year)
+      same: true
+      fields:
+        - [Name, "Zoë Müller", "Zoe Mueller", near]
+        - [Date of birth, "05/11/1982", "11/05/1982", near]
+        - [Mobile, "+1 202 555 0142", "202-555-0142", near]
+        - [Email, "zoe.mueller@mail.example", "zoe.mueller@mail.example", same]
+      why: "One customer. Both dates are 11 May 1982: one system writes the month first, the other the day. Ü is often written as ue and accents get dropped. Same phone and email. Check each system's formats before you compare."
+

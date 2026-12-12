@@ -769,4 +769,114 @@
     });
     cShow();
   }
+  /* ---------------- Risk Lab: price the loan (risk-based pricing) ---------------- */
+  var prg = $("#price-game");
+  if (prg) {
+    var PD = JSON.parse($("#price-data").textContent), PR = PD.rounds, pri = 0, prtot = 0, PRMAX = PR.length * 100, prLock = false;
+    var prCard = $("#pr-card"), prSet = $("#pr-set"), prSlide = $("#pr-slide"), prVal = $("#pr-val"), prStack = $("#pr-stack"), prFoot = $("#pr-foot");
+    function usd2(v) { return (v < 0 ? "−$" : "$") + Math.round(Math.abs(v)).toLocaleString("en-US"); }
+    function p1(v) { return (Math.round(v * 10) / 10).toFixed(1) + "%"; }
+    function prBE(r) { return PD.funding + PD.costs + r.pd * r.lgd / 100; }
+    function prBest(r) { return (r.offer - prBE(r)) * r.amount / 100; } // best possible profit in year one (<= 0: don't lend)
+    function prRate() { return Math.round(Number(prSlide.value) * 10) / 10; }
+    function prShowVal() { prVal.textContent = p1(prRate()); }
+    function prShow() {
+      var r = PR[pri]; prLock = false;
+      $("#pr-round").textContent = (pri + 1) + " of " + PR.length;
+      prCard.innerHTML = '<div class="pr-who"><b>' + esc(r.name) + '</b><span class="pr-amt">' + usd2(r.amount) + "</span></div><p>" + esc(r.story) + '</p><dl class="pr-facts">' +
+        "<div><dt>Chance they default this year</dt><dd>" + r.pd + "%</dd></div><div><dt>If they default, you lose</dt><dd>" + r.lgd + "% of the loan</dd></div>" +
+        "<div><dt>Their best offer elsewhere</dt><dd>" + (r.offer >= PD.max_rate ? "none: any rate up to " + PD.max_rate + "%" : p1(r.offer)) + "</dd></div></dl>";
+      prSet.hidden = false; prStack.hidden = true; prSlide.value = 10; prShowVal();
+      prFoot.innerHTML = '<span class="hint">Your money costs ' + PD.funding + "%, running the loan " + PD.costs + "%.</span><span class=\"score\">" + prtot + " / " + PRMAX + "</span>";
+    }
+    function prStackSvg(r, rate) {
+      var W = 340, H = 104, L = 6, R = 6, mx = 35, BY = 40, X = function (v) { return L + Math.min(v, mx) / mx * (W - L - R); }, be = prBE(r), el = r.pd * r.lgd / 100;
+      var parts = [[PD.funding, "pr-fund", "funding"], [PD.costs, "pr-cost", "costs"], [el, "pr-el", "expected loss"]], x = 0, svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="pr-svg" role="img" aria-label="Break-even rate ' + p1(be) + ", your rate " + (rate == null ? "none" : p1(rate)) + ", best offer elsewhere " + p1(r.offer) + '">';
+      parts.forEach(function (pt) { svg += '<rect x="' + X(x).toFixed(1) + '" y="' + BY + '" width="' + Math.max(0.5, X(x + pt[0]) - X(x)).toFixed(1) + '" height="22" class="' + pt[1] + '"><title>' + pt[2] + " " + p1(pt[0]) + "</title></rect>"; x += pt[0]; });
+      [0, 10, 20, 30].forEach(function (v) { svg += '<text x="' + X(v).toFixed(1) + '" y="100" text-anchor="' + (v ? "middle" : "start") + '" class="pr-tick">' + v + "%</text>"; });
+      function mk(v, cls, lab, y) { var below = y > BY; svg += '<line x1="' + X(v).toFixed(1) + '" x2="' + X(v).toFixed(1) + '" y1="' + (below ? BY - 4 : y + 3) + '" y2="' + (below ? y - 9 : BY + 26) + '" class="' + cls + '"/><text x="' + X(v).toFixed(1) + '" y="' + y + '" text-anchor="' + (X(v) > W - 80 ? "end" : X(v) < 80 ? "start" : "middle") + '" class="pr-lab ' + cls + 't">' + lab + "</text>"; }
+      mk(be, "pr-be", "break-even " + p1(be), 84);
+      var same = rate != null && r.offer < PD.max_rate && Math.abs(rate - r.offer) < 0.05;
+      if (r.offer < PD.max_rate && !same) mk(r.offer, "pr-off", "rival " + p1(r.offer), rate != null ? 26 : 12);
+      if (rate != null) mk(rate, "pr-you", (same ? "you = rival " : "you ") + p1(rate), 12);
+      return svg + "</svg>";
+    }
+    function prEnd(rate) {
+      if (prLock) return; prLock = true;
+      var r = PR[pri], be = prBE(r), best = prBest(r), took = rate != null && rate <= r.offer + 1e-9, profit = took ? (rate - be) * r.amount / 100 : 0, pts, head;
+      if (best > 0) { pts = Math.max(0, Math.min(100, Math.round(profit / best * 100))); }
+      else pts = took ? 0 : 100;
+      prtot += pts;
+      if (rate == null) head = best > 0 ? "You turned away a profitable customer. +0" : "Right to decline. 🛑 +100";
+      else if (!took) head = best > 0 ? "Too high: they took the rival's offer. +0" : "Priced out, which is as good as declining here. +100";
+      else if (profit < 0) head = "They said yes, and you lose money on it. 📉 +0";
+      else head = (pts >= 95 ? "Spot on! 🎯" : pts >= 60 ? "Profitable, with room to spare." : "Profitable, but you left money on the table.") + " +" + pts;
+      prSet.hidden = true; prStack.hidden = false;
+      prStack.innerHTML = '<span class="mono pr-sk">What your rate had to cover</span>' + prStackSvg(r, rate) + '<div class="pr-key"><span><i class="pr-fund"></i>funding</span><span><i class="pr-cost"></i>running costs</span><span><i class="pr-el"></i>expected loss ' + p1(r.pd * r.lgd / 100) + "</span></div>";
+      var res = rate == null ? "You declined." : took ? "You lent at " + p1(rate) + ": expected profit in year one " + usd2(profit) + "." : "You offered " + p1(rate) + "; they went elsewhere.";
+      prFoot.innerHTML = '<div class="verdict"><b>' + head + "</b>" + esc(res) + " " + esc(r.why) + (best > 0 ? " Best possible: " + usd2(best) + " at " + p1(r.offer) + "." : "") + '</div><span class="score">' + prtot + " / " + PRMAX + '</span><button class="btn small" type="button" id="pr-next">' + (pri === PR.length - 1 ? "See my score" : "Next borrower →") + "</button>";
+      if (pts >= 95) party();
+    }
+    prSlide.addEventListener("input", prShowVal);
+    prSet.addEventListener("click", function (e) {
+      var st = e.target.closest(".pr-step");
+      if (st) { prSlide.value = Math.max(Number(prSlide.min), Math.min(Number(prSlide.max), prRate() + Number(st.dataset.d))).toFixed(1); prShowVal(); }
+      else if (e.target.id === "pr-offer") prEnd(prRate());
+      else if (e.target.id === "pr-decline") prEnd(null);
+    });
+    prFoot.addEventListener("click", function (e) {
+      if (e.target.id === "pr-next") {
+        if (pri < PR.length - 1) { pri++; prShow(); prg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("price-the-loan", prtot / PRMAX * 100);
+        prCard.innerHTML = '<div class="pr-who"><b>Your result</b></div>'; prStack.hidden = true; prSet.hidden = true;
+        var msg = prtot >= 450 ? "Pricing desk material. You covered the risk, matched the market and knew when to walk away. 🏆" : prtot >= 300 ? "Good instincts. Work out break-even first: funding + costs + chance of default × loss." : "Pricing is harder than it looks. Price too low and the riskiest borrowers queue up for you.";
+        prFoot.innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + prtot + " / " + PRMAX + "</div><p>" + msg + "</p><p>Golden rule: a rate must cover funding, running costs and expected loss. If a rival will lend below that, let them: winning that customer means losing money.</p></div><span class=\"btns\"><button class=\"btn small ghost\" type=\"button\" id=\"pr-again\">Play again</button></span>";
+        if (prtot >= 450) party();
+      } else if (e.target.id === "pr-again") { pri = 0; prtot = 0; prShow(); }
+    });
+    prShow();
+  }
+
+  /* ---------------- Data Lab: same person? (entity resolution) ---------------- */
+  var mtg = $("#match-game");
+  if (mtg) {
+    var MR = JSON.parse($("#match-data").textContent).rounds, mti = 0, mttot = 0, MTMAX = MR.length * 100, mtLock = false;
+    var mtPair = $("#mt-pair"), mtBtns = $("#mt-btns"), mtFoot = $("#mt-foot");
+    var KIND = { same: ["identical", "mt-same"], near: ["same, written differently", "mt-near"], diff: ["different", "mt-diff"] };
+    function mtDraw(r, reveal) {
+      var h = '<div class="mt-heads"><span></span><b>' + esc(r.a) + "</b><b>" + esc(r.b) + "</b></div>";
+      r.fields.forEach(function (f) {
+        h += '<div class="mt-row' + (reveal ? " " + KIND[f[3]][1] : "") + '"><span class="mt-l">' + esc(f[0]) + (reveal ? '<em>' + KIND[f[3]][0] + "</em>" : "") + "</span><span>" + esc(f[1]) + "</span><span>" + esc(f[2]) + "</span></div>";
+      });
+      mtPair.innerHTML = h;
+    }
+    function mtShow() {
+      var r = MR[mti]; mtLock = false;
+      $("#mt-round").textContent = (mti + 1) + " of " + MR.length;
+      mtDraw(r, false); mtBtns.hidden = false;
+      mtFoot.innerHTML = '<span class="hint">Which fields would you trust most?</span><span class="score">' + mttot + " / " + MTMAX + "</span>";
+    }
+    mtBtns.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-same]"); if (!b || mtLock) return;
+      mtLock = true;
+      var r = MR[mti], right = (b.dataset.same === "1") === r.same, pts = right ? 100 : 0; mttot += pts;
+      mtDraw(r, true); mtBtns.hidden = true;
+      var n = r.fields.length, ident = r.fields.filter(function (f) { return f[3] === "same"; }).length, tidy = r.fields.filter(function (f) { return f[3] !== "diff"; }).length;
+      mtFoot.innerHTML = '<div class="verdict"><b>' + (right ? "Right! " + (r.same ? "One customer. 🧍" : "Two people. 🧍🧍") : "Not quite: " + (r.same ? "it's one customer." : "they're two people.")) + " +" + pts + "</b>" + esc(r.why) +
+        '<small class="mt-cnt">Identical as stored: ' + ident + " of " + n + " fields · the same once formats are tidied: " + tidy + " of " + n + "</small></div>" +
+        '<span class="score">' + mttot + " / " + MTMAX + '</span><button class="btn small" type="button" id="mt-next">' + (mti === MR.length - 1 ? "See my score" : "Next pair →") + "</button>";
+      if (right) party();
+    });
+    mtFoot.addEventListener("click", function (e) {
+      if (e.target.id === "mt-next") {
+        if (mti < MR.length - 1) { mti++; mtShow(); mtg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("same-person", mttot / MTMAX * 100);
+        mtPair.innerHTML = ""; mtBtns.hidden = true;
+        var msg = mttot === MTMAX ? "Single-customer-view champion. Nothing fools your matching. 🏆" : mttot >= 400 ? "Good eye. Trust the fields that rarely change, and tidy formats before comparing." : "Matching is hard, which is why banks count some customers twice and merge others by mistake.";
+        mtFoot.innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + mttot + " / " + MTMAX + "</div><p>" + msg + "</p><p>Golden rule: tidy formats first, then lean on the fields that last (date of birth, email, phone) and treat names and addresses as supporting clues. Shared homes and family names are where false matches hide.</p></div><span class=\"btns\"><button class=\"btn small ghost\" type=\"button\" id=\"mt-again\">Play again</button></span>";
+        if (mttot === MTMAX) party();
+      } else if (e.target.id === "mt-again") { mti = 0; mttot = 0; mtShow(); }
+    });
+    mtShow();
+  }
 })();

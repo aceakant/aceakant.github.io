@@ -497,6 +497,80 @@ games:
 
       How many did you catch? 👇
 
+  - id: price-the-loan
+    lab: risk-lab
+    title: "Price the loan: charge enough, but not too much"
+    description: "Five borrowers, one interest rate each. Cover your funding, costs and expected losses without losing them to a rival. Sometimes the right price is no loan. Free, no sign-up."
+    hook: "A rival lender offers 8.9%. Do you beat it? 💸"
+    teaser: "She'd be a 5% default risk, and you'd lose 80% of the loan if she defaults. Your money costs 5%, running the loan 1%. A rival offers her 8.9%. Do you go lower?"
+    more: "price all five borrowers"
+    blurb: "Five borrowers, each with a default risk, a loss if they default and a rival's offer. Set a rate that covers your funding, costs and expected losses, without pricing them into a rival's arms. One of them will take any rate at all."
+    lesson: "A loan's rate has to cover funding, running costs and expected loss. If a rival lends below that, winning the customer means losing money."
+    time: "2-minute"
+    hashtags: [CreditRisk, Lending, RiskManagement]
+    teaser_post: |-
+      🔜 New game {when_word} in the Playground: Price the loan
+
+      A borrower wants 12,000 to combine three credit cards.
+
+      → 5% chance she defaults this year
+      → If she does, you lose 80% of the loan
+      → Your money costs you 5%, running the loan 1%
+      → A rival offers her 8.9%
+
+      Do you beat 8.9%? Yes or no? 👇
+
+      Find out {launch_day}, with 4 more borrowers to price. The other games are here meanwhile 👉 {url}
+    launch_post: |-
+      🚀 New in the Playground: Price the loan
+
+      The borrower with a rival offer of 8.9%? Don't beat it. 🛑
+
+      5% funding + 1% costs + (5% chance of default × 80% loss) = 10% just to break even. The rival is pricing below its own costs. Win her and you lose money on every loan like hers.
+
+      And the borrower who'll "take any rate up to 30%"? That's the warning sign, not the opportunity.
+
+      Five borrowers, one rate each. 2 minutes, free, no sign-up 👉 {url}
+
+      What's your score out of 500? 👇
+
+  - id: same-person
+    lab: data-lab
+    title: "Same person? One customer or two"
+    description: "Two records from two systems. Nicknames, married names, twins and date formats. Decide whether each pair is one customer or two. Free, no sign-up."
+    hook: "Two records, two systems. Same person? 🧍🧍"
+    teaser: "Same surname, same birthday, same flat, same landline. Different first name and mobile. One customer or two?"
+    more: "match all six pairs"
+    blurb: "Six pairs of customer records from different systems. Some are one person written two ways; some are two people who look alike on paper. Merge wrongly and you mix up credit histories; miss a match and you count one customer twice."
+    lesson: "Names and addresses change; birthdays, emails and phones last longer. And people who share a home share a lot of data."
+    time: "90-second"
+    hashtags: [DataQuality, DataGovernance, Analytics]
+    teaser_post: |-
+      🔜 New game {when_word} in the Playground: Same person?
+
+      Two customer records from two systems:
+
+      Daniel Okafor · born 02/07/1995 · Flat 4, 9 Mill Lane · same landline
+      David Okafor · born 02/07/1995 · Flat 4, 9 Mill Lane · same landline
+
+      Different mobiles. Different emails.
+
+      One customer or two? 👇
+
+      The answer goes live {launch_day}, with 5 more pairs. The other games are here meanwhile 👉 {url}
+    launch_post: |-
+      🚀 New in the Playground: Same person?
+
+      Daniel and David Okafor? Two people: twins. 🧍🧍
+
+      They share a surname, a birthday, a flat and a landline. A matching rule built on surname, birthday and address would merge them into one customer, with one credit history.
+
+      The opposite trap is just as common: Katherine O'Neill and Kate ONeill, same phone and email, counted as two customers because nothing matches exactly.
+
+      Six pairs, one decision each. 90 seconds, free, no sign-up 👉 {url}
+
+      How many did you get right? 👇
+
 # Workbench tools. A live tool that isn't listed here is still posted, using its name and blurb from tools.yaml.
 article_styles:
   - name: quiz

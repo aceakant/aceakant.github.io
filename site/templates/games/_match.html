@@ -1,0 +1,21 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Same person? · 90 seconds</p>
+      <h2 class="game-title">Two records, two systems. One customer or two?</h2>
+      <p>Every bank has the same customer stored in more than one system, written slightly differently each time. Join them wrongly and you count one person twice, or worse, merge two people into one. Look at each pair and decide.</p>
+      <ul class="play-points">
+        <li>Names change, nicknames happen, formats differ</li>
+        <li>Some fields last much longer than others</li>
+        <li>Made-up people, real matching traps</li>
+      </ul>
+    </div>
+    <div class="game" id="match-game" aria-live="polite">
+      <div class="game-head"><span class="mono">SAME PERSON?</span><span class="mono" id="mt-round">1 of 6</span></div>
+      <div class="mt-pair" id="mt-pair"></div>
+      <div class="btns mt-btns" id="mt-btns"><button class="btn small" type="button" data-same="1">🧍 Same person</button><button class="btn small ghost" type="button" data-same="0">🧍🧍 Two people</button></div>
+      <div class="game-foot" id="mt-foot"></div>
+      <script type="application/json" id="match-data">{{ labs.match | tojson }}</script>
+    </div>
+  </div>
+</section>

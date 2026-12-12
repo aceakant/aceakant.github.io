@@ -278,6 +278,8 @@ def build():
         "unified-risk-scorecard.html": {},
         "boardroom-pack.html": {},
         "ai-governance-grid.html": {},
+        "fair-outcomes-monitor.html": {},
+        "llm-answer-checker.html": {},
         "risk-appetite-builder.html": {},
         "cash-flow-underwriting.html": {},
         "data-quality-scorecard.html": {},

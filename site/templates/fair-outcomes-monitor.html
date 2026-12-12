@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Fair Outcomes Monitor · {{ site.author }}{% endblock %}
+{% block description %}Compare approvals, pricing, arrears and complaints across customer groups at a sample lender, take out the part credit risk explains, and see which gaps are left. Then one AI drafts the outcomes summary and a second checks every gap.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Fair Outcomes Monitor</p>
+  <h1>Do all your customers get a fair deal?</h1>
+  <p class="lede">A sample lender's 40,000 applicants, split by age, signs of vulnerability and the channel they came through. Compare what each group gets: approvals, the price, arrears, complaints and how often complaints are upheld. Then take out the part that credit risk explains, and see which gaps are left for the conduct team to explain. Runs in your browser; the AI summary is optional.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Do all your customers get a fair deal? Compare outcomes by group and see which gaps credit risk can't explain" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step cs fom">
+    <div class="fom-top">
+      <div class="cs-controls">
+        <div class="cs-row">
+          <span class="mono cs-k">Compare by</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Compare customer groups by" id="fom-dim">
+            <button type="button" class="roi-c" role="radio" data-d="age" aria-checked="true">Age</button>
+            <button type="button" class="roi-c" role="radio" data-d="vuln" aria-checked="false">Vulnerability</button>
+            <button type="button" class="roi-c" role="radio" data-d="chan" aria-checked="false">Channel</button>
+          </div>
+        </div>
+        <div class="cs-row">
+          <span class="mono cs-k">Currency</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Currency" id="fom-cur">
+            {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
+          </div>
+        </div>
+        <label class="roi-sl cs-cut"><span class="roi-top"><span>Tolerance: flag a group when its outcome is worse by more than</span><b id="fom-tol-v">10%</b></span><input type="range" id="fom-tol" min="5" max="25" step="1" value="10"></label>
+        <p class="an-sub">Amber past the tolerance, red past twice it. Each group is compared with the largest group of its kind: aged 30–49, no signs of vulnerability, online.</p>
+      </div>
+      <div>
+        <span class="mono cs-k">Outcome</span>
+        <div class="roi-cur fom-outs" role="radiogroup" aria-label="Outcome" id="fom-out">
+          <button type="button" class="roi-c" role="radio" data-o="approve" aria-checked="true">Approvals</button>
+          <button type="button" class="roi-c" role="radio" data-o="apr" aria-checked="false">Price (APR)</button>
+          <button type="button" class="roi-c" role="radio" data-o="arrears" aria-checked="false">Arrears</button>
+          <button type="button" class="roi-c" role="radio" data-o="complaints" aria-checked="false">Complaints</button>
+          <button type="button" class="roi-c" role="radio" data-o="upheld" aria-checked="false">Complaints upheld</button>
+        </div>
+        <p class="an-sub">"Raw" is the gap you would see in a plain report. "After risk" compares like with like: each group re-weighted to the same mix of credit grades, so a riskier or safer mix of customers no longer moves the number.</p>
+      </div>
+    </div>
+
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div class="bad"><b id="fom-red"></b><span>gaps after taking out credit risk</span></div>
+      <div><b id="fom-top"></b><span>biggest gap credit risk doesn't explain</span><em id="fom-top-em"></em></div>
+      <div><b id="fom-expl"></b><span>raw gaps that credit risk explains</span><em id="fom-expl-em"></em></div>
+      <div><b id="fom-redress"></b><span>possible redress a year, on pricing gaps</span><em id="fom-redress-em"></em></div>
+    </div>
+    <p class="cs-story" id="fom-story"></p>
+
+    <div class="cs-charts">
+      <figure class="cs-fig">
+        <figcaption><b>Gap against the comparison group</b><span id="fom-gap-cap"></span></figcaption>
+        <div id="fom-gap"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>Inside each credit grade</b><span id="fom-grade-cap"></span></figcaption>
+        <label class="rab-focus"><span class="mono cs-k">Group</span><select id="fom-focus" aria-label="Group to show"></select></label>
+        <div id="fom-grade"></div>
+      </figure>
+    </div>
+
+    <div class="cs-table-wrap"><table class="cs-table fom-table" id="fom-table"></table></div>
+  </div>
+
+  <div class="an-step rab-st">
+    <h2>Your outcomes summary</h2>
+    <p class="an-sub">A plain draft from your result is below. For a board- and regulator-ready version, a maker AI drafts the summary and a checker AI checks every gap it reports against your result and fixes it if needed; then your browser checks each finding again. Only the group names, outcome numbers and your tolerance are sent.</p>
+    <div class="ainote-memo" id="fom-plain"></div>
+    <div class="ainote-row rab-airow"><button type="button" class="btn small" id="fom-ai-go">Draft the summary with AI</button><span class="mono ainote-left" id="fom-ai-left"></span></div>
+    <p class="an-wait" id="fom-ai-msg" aria-live="polite"></p>
+    <div id="fom-ai-out" class="ainote-out" hidden></div>
+  </div>
+
+  <div id="fom-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The sample lender.</b> 40,000 personal-loan applicants in a year, average loan 9,000. Each applicant has an age band, whether they showed signs of vulnerability (for example a health condition, a bereavement or low financial resilience), the channel they came through, and a credit grade from A (safest) to D. Younger applicants and customers in vulnerable circumstances sit in riskier grades more often; older applicants more often use a branch.</p>
+      <p><b>Outcomes.</b> Approval rate is approved applicants over all applicants. Price is the average APR on approved loans. Arrears is the share of loans 30 or more days late within 12 months. Complaints are per 1,000 customers with a loan, and "upheld" is the share of complaints the lender found in the customer's favour.</p>
+      <p><b>The gap.</b> Each group is compared with the largest group of its kind. The gap is how much worse the outcome is for the customer, as a share of the comparison group's figure: an approval rate of 66% against 78% is 15% worse; an APR of 13.6% against 11.5% is 18% worse. "After risk" re-weights both groups to the whole book's mix of credit grades (direct standardisation) before comparing, so what is left is the part credit risk does not explain.</p>
+      <p><b>What is hidden in this sample.</b> A blanket rule that turns down more applicants aged 65 and over in every grade; brokers' commission built into the price; and weaker support and complaint handling for customers in vulnerable circumstances. The groups overlap, so a gap can show in more than one view: older customers more often use branches and more often show signs of vulnerability. This tool adjusts for credit grade only.</p>
+      <p><b>Possible redress.</b> For a pricing gap flagged amber or red, the interest paid above the comparison group's risk-adjusted rate, for a year, on the average loan: a first sizing, not a calculation of what is owed.</p>
+      <p><b>The AI summary.</b> Written by Claude, by Anthropic, as a maker and a checker; it receives only the group names, outcome figures, gaps, their status and your tolerance. Your browser then checks each finding carries a flagged gap's exact number.</p>
+      <p class="an-sub">An illustrative sample, not any lender's real data or any regulator's method. A gap is a question to answer, not proof of unfair treatment: real outcome testing also looks at product design, communications and customer understanding, checks small groups for noise, and adjusts for more than credit grade. Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

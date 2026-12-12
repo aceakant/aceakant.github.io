@@ -10,6 +10,8 @@ import { NOTE_VERSION, parseNote, runNote } from "./note.js";
 import { RULE_VERSION, parseRule, runRule } from "./rule.js";
 import { APPETITE_VERSION, parseAppetite, runAppetite } from "./appetite.js";
 import { CIRCULAR_VERSION, parseCircular, runCircular } from "./circular.js";
+import { OUTCOMES_VERSION, parseOutcomes, runOutcomes } from "./outcomes.js";
+import { ANSWERCHECK_VERSION, parseAnswerCheck, runAnswerCheck } from "./answercheck.js";
 
 const json = (body, status, headers) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...headers } });
 
@@ -25,6 +27,8 @@ const TOOLS = {
   rule: { prefix: "rl", stats: "stats_rule", noun: "AI rules", paused: "AI rules are paused for now. The ready-made rules above still work." },
   appetite: { prefix: "ra", stats: "stats_appetite", noun: "AI statements", paused: "AI statements are paused for now. The plain draft above still works." },
   circular: { prefix: "rc", stats: "stats_circular", noun: "AI answers", paused: "AI answers are paused for now. The matching passages below still work." },
+  outcomes: { prefix: "fo", stats: "stats_outcomes", noun: "AI summaries", paused: "AI summaries are paused for now. The plain draft above still works." },
+  "answer-check": { prefix: "ac", stats: "stats_answercheck", noun: "AI checks", paused: "AI checks are paused for now. The browser check above still works." },
 };
 
 export default {
@@ -39,7 +43,7 @@ export default {
     };
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const url = new URL(request.url);
-    if (request.method === "GET" && url.pathname === "/") return json({ ok: true, service: "analyst-on-call", version: VERSION, model_risk: MR_VERSION, note: NOTE_VERSION, rule: RULE_VERSION, appetite: APPETITE_VERSION, circular: CIRCULAR_VERSION }, 200, cors);
+    if (request.method === "GET" && url.pathname === "/") return json({ ok: true, service: "analyst-on-call", version: VERSION, model_risk: MR_VERSION, note: NOTE_VERSION, rule: RULE_VERSION, appetite: APPETITE_VERSION, circular: CIRCULAR_VERSION, outcomes: OUTCOMES_VERSION, answer_check: ANSWERCHECK_VERSION }, 200, cors);
     // Public accountability tally for the Pulse page: totals only, nothing about any file, model or visitor.
     if (request.method === "GET" && url.pathname === "/stats") {
       const st = env.LIMITS ? JSON.parse((await env.LIMITS.get("stats")) || "null") : null;
@@ -71,7 +75,9 @@ export default {
       : asked === "note" || url.searchParams.get("tool") === "note" ? "note"
       : asked === "rule" || url.searchParams.get("tool") === "rule" ? "rule"
       : asked === "appetite" || url.searchParams.get("tool") === "appetite" ? "appetite"
-      : asked === "circular" || url.searchParams.get("tool") === "circular" ? "circular" : "review";
+      : asked === "circular" || url.searchParams.get("tool") === "circular" ? "circular"
+      : asked === "outcomes" || url.searchParams.get("tool") === "outcomes" ? "outcomes"
+      : asked === "answer-check" || url.searchParams.get("tool") === "answer-check" ? "answer-check" : "review";
     const tool = TOOLS[toolName];
     const perVisitor = Number(env.FREE_PER_VISITOR || 5);
     const windowDays = Number(env.VISITOR_WINDOW_DAYS || 30);
@@ -85,7 +91,7 @@ export default {
 
     if (request.method === "GET" && url.pathname === "/status")
       return json({ free: perVisitor, used, remaining: Math.max(0, perVisitor - used), open_today: today < dailyCap }, 200, cors);
-    if (request.method !== "POST" || !["/review", "/model-risk", "/note", "/rule", "/appetite", "/circular"].includes(url.pathname)) return json({ error: "not_found" }, 404, cors);
+    if (request.method !== "POST" || !["/review", "/model-risk", "/note", "/rule", "/appetite", "/circular", "/outcomes", "/answer-check"].includes(url.pathname)) return json({ error: "not_found" }, 404, cors);
 
     if (used >= perVisitor) return json({ error: "visitor_limit", remaining: 0, message: `You've used your ${perVisitor} free ${tool.noun}.` }, 429, cors);
     if (today >= dailyCap) return json({ error: "daily_cap", remaining: perVisitor - used, message: `Today's free ${tool.noun} have all been used. Please try again tomorrow.` }, 429, cors);
@@ -117,6 +123,16 @@ export default {
       if (!req) return json({ error: "bad_request", message: "Ask a question of at least a few words, with passages from the search." }, 400, cors);
       job = (opts) => runCircular(req, opts);
       signed = (result) => result;
+    } else if (toolName === "outcomes") {
+      const req = parseOutcomes(body);
+      if (!req) return json({ error: "bad_request", message: "That result couldn't be read." }, 400, cors);
+      job = (opts) => runOutcomes(req, opts);
+      signed = (result) => result;
+    } else if (toolName === "answer-check") {
+      const req = parseAnswerCheck(body);
+      if (!req) return json({ error: "bad_request", message: "Add an answer of at least a sentence and a source text to check it against." }, 400, cors);
+      job = (opts) => runAnswerCheck(req, opts);
+      signed = (result) => result;
     } else if (toolName === "appetite") {
       const req = parseAppetite(body);
       if (!req) return json({ error: "bad_request", message: "Pick at least two measures, each with its trigger on the safe side of its limit." }, 400, cors);
@@ -141,12 +157,14 @@ export default {
     await env.LIMITS.put(vKey, String(used + 1), { expirationTtl: windowDays * 86400 });
     await env.LIMITS.put(dKey, String(today + 1), { expirationTtl: 2 * 86400 });
     if (request.headers.get("X-Analyst-Test") !== "1") {  // the deploy job's own test isn't counted
-      const blank = toolName === "review" ? { reviews: 0, findings: 0 } : toolName === "note" ? { notes: 0, numbers: 0, tools: {} } : toolName === "rule" ? { rules: 0, scenarios: {} } : toolName === "appetite" ? { statements: 0, stances: {} } : toolName === "circular" ? { answers: 0, points: 0, removed: 0, declined: 0 } : { checks: 0, gaps: 0, markets: {} };
+      const blank = toolName === "review" ? { reviews: 0, findings: 0 } : toolName === "note" ? { notes: 0, numbers: 0, tools: {} } : toolName === "rule" ? { rules: 0, scenarios: {} } : toolName === "appetite" ? { statements: 0, stances: {} } : toolName === "circular" ? { answers: 0, points: 0, removed: 0, declined: 0 } : toolName === "outcomes" ? { summaries: 0, flagged: 0 } : toolName === "answer-check" ? { checks: 0, claims: 0, grounded: {} } : { checks: 0, gaps: 0, markets: {} };
       const st = JSON.parse((await env.LIMITS.get(tool.stats)) || "null") || { since: day, ...blank, seconds: 0, verdicts: { confirmed: 0, corrected: 0, removed: 0, added: 0 } };
       if (toolName === "review") { st.reviews += 1; st.findings += result.findings.length; }
       else if (toolName === "rule") { st.rules += 1; st.scenarios[result.scenario] = (st.scenarios[result.scenario] || 0) + 1; }
       else if (toolName === "appetite") { st.statements += 1; st.stances[result.stance] = (st.stances[result.stance] || 0) + 1; }
       else if (toolName === "circular") { st.answers += 1; st.points += result.points.length; st.removed += result.removed.length; st.declined += result.covered ? 0 : 1; }
+      else if (toolName === "outcomes") { st.summaries += 1; st.flagged += result.flagged || 0; }
+      else if (toolName === "answer-check") { st.checks += 1; st.claims += result.claims.length; st.grounded[result.grounded] = (st.grounded[result.grounded] || 0) + 1; }
       else if (toolName === "note") { st.notes += 1; st.numbers += result.numbers_checked || 0; st.tools[result.tool] = (st.tools[result.tool] || 0) + 1; }
       else { st.checks += 1; st.gaps += result.gaps.length; st.markets[result.market] = (st.markets[result.market] || 0) + 1; }
       st.seconds += Math.round((Date.now() - started) / 1000);

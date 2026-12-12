@@ -3,6 +3,34 @@
 #   status: live = has its own page (url); next = shown as "Coming soon", no link
 #   style:  ai = maker-checker AI tool (teal); lite = free tool with no AI (amber)
 tools:
+  - id: llm-answer-checker
+    added: "2026-12-12"
+    seat: AI
+    name: LLM Answer Checker
+    badge: LLM
+    style: ai
+    kind: Checker · maker-checker AI with quoted evidence
+    status: preview
+    url: llm-answer-checker.html
+    cta: Check an answer
+    blurb: "Give a question, an AI answer and the source it should come from. See which claims the source supports, which numbers it never mentions and which caveats the answer drops. Then a maker AI and a checker AI judge every claim with a quote, and your browser confirms each quote is really there."
+    facts: ["Claim by claim, with the closest source sentence", "Invented numbers, contradictions, missed caveats", "Maker-checker AI, quotes verified"]
+    tags: [GenAI, Validation, AI governance]
+
+  - id: fair-outcomes-monitor
+    added: "2026-12-12"
+    seat: Risk
+    name: Fair Outcomes Monitor
+    badge: FOM
+    style: ai
+    kind: Monitor · maker-checker AI outcomes summary
+    status: preview
+    url: fair-outcomes-monitor.html
+    cta: Check the outcomes
+    blurb: "Compare approvals, price, arrears and complaints across age, vulnerability and channel at a sample lender. Take out the part credit risk explains and see which gaps are left, and what a pricing gap could cost in redress. Then one AI drafts the outcomes summary and a second checks every gap."
+    facts: ["Raw gaps vs gaps after credit risk", "Vulnerable-customer view and possible redress", "AI-drafted outcomes summary, checked twice"]
+    tags: [Conduct, Fairness, Consumer Duty]
+
   - id: ai-governance-grid
     added: "2026-12-10"
     seat: AI

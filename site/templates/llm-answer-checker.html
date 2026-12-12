@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}LLM Answer Checker · {{ site.author }}{% endblock %}
+{% block description %}Give a question, an AI answer and the source it should come from. See which claims the source supports, which numbers it never mentions, and which caveats the answer leaves out. Then a maker AI and a checker AI judge every claim with quoted evidence.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · LLM Answer Checker</p>
+  <h1>Did the AI stick to the source?</h1>
+  <p class="lede">An AI assistant answers a question from a policy. Most of it sounds right. Before it reaches a customer or a colleague, check it: split the answer into claims, find each one in the source, catch the numbers the source never mentions and the conditions the answer quietly drops. Try a sample or paste your own. The first check runs in your browser; the AI review is optional.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Did the AI stick to the source? Check an AI answer claim by claim for invented facts and missing caveats" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step cs llm">
+    <div class="cs-controls">
+      <div class="cs-row">
+        <span class="mono cs-k">Sample</span>
+        <div class="roi-cur" role="radiogroup" aria-label="Sample" id="llm-samples"></div>
+      </div>
+      <div class="cs-row">
+        <span class="mono cs-k">Currency</span>
+        <div class="roi-cur" role="radiogroup" aria-label="Currency" id="llm-cur">
+          {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="llm-in">
+      <label class="llm-f"><span class="mono cs-k">Question</span><textarea id="llm-q" rows="2" maxlength="400"></textarea></label>
+      <label class="llm-f"><span class="mono cs-k">The AI's answer</span><textarea id="llm-a" rows="6" maxlength="2500"></textarea></label>
+      <label class="llm-f llm-wide"><span class="mono cs-k">Source text the answer should come from</span><textarea id="llm-s" rows="6" maxlength="8000"></textarea></label>
+    </div>
+    <p class="an-sub">Samples are made-up policies, not any firm's or regulator's rules. If you paste your own, leave out personal or confidential details.</p>
+
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div><b id="llm-score"></b><span>grounding score</span></div>
+      <div><b id="llm-sup"></b><span>claims supported by the source</span></div>
+      <div><b id="llm-nums"></b><span>numbers that aren't in the source</span></div>
+      <div><b id="llm-cav"></b><span>caveats the answer leaves out</span></div>
+    </div>
+    <p class="cs-story" id="llm-story"></p>
+
+    <div class="cs-charts">
+      <figure class="cs-fig">
+        <figcaption><b>How much of each claim is in the source</b><span>Share of each claim's key words found in its closest source sentence. Red means a number the source never mentions, a contradiction or nothing close; amber is partly there.</span></figcaption>
+        <div id="llm-bars"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>The answer, marked up</b><span>Tap a claim to see its verdict. Below, the source: the sentences each claim matched, and the caveats nobody mentioned.</span></figcaption>
+        <div class="llm-txt" id="llm-ans"></div>
+        <div class="llm-txt llm-srcbox" id="llm-src"></div>
+      </figure>
+    </div>
+
+    <div class="cs-table-wrap"><table class="cs-table llm-table" id="llm-table"></table></div>
+    <div class="llm-cavs" id="llm-cavs"></div>
+  </div>
+
+  <div class="an-step rab-st">
+    <h2>A second opinion from AI</h2>
+    <p class="an-sub">Word matching is quick but blunt: it can't tell "within 13 months" from "after 13 months". For a closer read, a maker AI judges every claim and quotes the source sentence that supports or contradicts it; a checker AI checks each verdict and quote; then your browser confirms every quote really is in the source, word for word. Your question, answer and source text are sent for this check and not stored.</p>
+    <div class="ainote-row rab-airow"><button type="button" class="btn small" id="llm-ai-go">Check it with AI</button><span class="mono ainote-left" id="llm-ai-left"></span></div>
+    <p class="an-wait" id="llm-ai-msg" aria-live="polite"></p>
+    <div id="llm-ai-out" class="ainote-out" hidden></div>
+  </div>
+
+  <div id="llm-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>Claims.</b> The answer is split into sentences; each sentence is one claim. Its key words are the words left after dropping common ones (the, is, of, and so on) and simple endings (payments → payment).</p>
+      <p><b>Closest source sentence.</b> For each claim, the source sentence holding the largest share of the claim's key words. 60% or more is <em>supported</em>, 35% to 60% <em>partly supported</em>, under 35% <em>not found</em>.</p>
+      <p><b>Numbers and contradictions.</b> Any number in a claim (6, 0.1, 50, "three") that appears nowhere in the source marks the claim <em>number not in the source</em>, however well the words match. If the claim and its closest sentence disagree on a "not", "no", "never" or "cannot", the claim is marked <em>contradicts the source</em>.</p>
+      <p><b>Caveats.</b> Source sentences with a condition word (only, unless, except, cannot, must, no more than, at least, subject to, liable) that share at least 30% of their key words with the question and answer, but that no claim matched.</p>
+      <p><b>Grounding score.</b> A supported claim counts 1, a partly supported claim half, anything else 0; the score is the average across claims. Caveats are shown separately.</p>
+      <p><b>The AI review.</b> Written by Claude, by Anthropic, as a maker and a checker; it receives only the question, the answer and the source text. Your browser then checks each quoted piece of evidence appears in the source.</p>
+      <p class="an-sub">A teaching tool, not a validated evaluation. Real LLM testing also uses test sets with known answers, checks retrieval separately from generation, and has people review a sample of answers. Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

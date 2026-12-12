@@ -1,0 +1,26 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Price the loan · 2 minutes</p>
+      <h2 class="game-title">Charge enough to cover the risk. Not so much they walk away.</h2>
+      <p>Five borrowers want a loan from you. Set one interest rate for each. It has to pay for your money, your running costs and the losses you expect from people who don't pay back. But each borrower has a better offer from a rival, and they will take it if yours is higher.</p>
+      <ul class="play-points">
+        <li>Your rate must cover: funding {{ labs.price.funding }}% + running costs {{ labs.price.costs }}% + expected loss</li>
+        <li>Expected loss = chance they default × how much you lose if they do</li>
+        <li>Sometimes the best price is no loan at all</li>
+      </ul>
+    </div>
+    <div class="game" id="price-game" aria-live="polite">
+      <div class="game-head"><span class="mono">PRICE THE LOAN</span><span class="mono" id="pr-round">1 of 5</span></div>
+      <div class="pr-card" id="pr-card"></div>
+      <div class="pr-set" id="pr-set">
+        <div class="pr-rate"><button type="button" class="pr-step" data-d="-0.1" aria-label="Lower the rate by 0.1">−</button><output id="pr-val">10.0%</output><button type="button" class="pr-step" data-d="0.1" aria-label="Raise the rate by 0.1">+</button></div>
+        <input type="range" id="pr-slide" min="4" max="{{ labs.price.max_rate }}" step="0.1" value="10" aria-label="Interest rate a year">
+        <div class="btns"><button class="btn small" type="button" id="pr-offer">Offer this rate</button><button class="btn small ghost" type="button" id="pr-decline">Decline the loan</button></div>
+      </div>
+      <div class="pr-stack" id="pr-stack" hidden></div>
+      <div class="game-foot" id="pr-foot"></div>
+      <script type="application/json" id="price-data">{{ labs.price | tojson }}</script>
+    </div>
+  </div>
+</section>
