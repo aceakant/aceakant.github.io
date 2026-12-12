@@ -1,5 +1,5 @@
-/* Benchmarks: where the lender sits against illustrative peer quartiles, plus the "note for your CRO" button. */
-dash.calc("peerbench", {inputs:["health","appkpi","bench"], title:"Peer benchmark", description:"Each measure against the illustrative peer 25th, 50th and 75th percentiles, with the quartile it falls in.",
+/* Benchmarks: where the lender sits against peer benchmark quartiles, plus the "note for your CRO" button. */
+dash.calc("peerbench", {inputs:["health","appkpi","bench"], title:"Peer benchmark", description:"Each measure against the peer 25th, 50th and 75th percentiles, with the quartile it falls in.",
 fn:(health, appkpi, bench)=>{
   const v={}; health.forEach(h=>{ v[h.key]=h.value; }); appkpi.forEach(a=>{ if(v[a.metric]==null) v[a.metric]=a.value; });
   return bench.filter(b=>v[b.key]!=null).map(b=>{ const x=v[b.key], hi=b.better==="higher";
@@ -45,7 +45,7 @@ dash.draw("pinball",{
 
 /* quartile chip on each KPI tile that has a peer benchmark */
 dash.draw("bench-chip",(el)=>{ const B=dash.data("peerbench"); el.replaceChildren(); if(B.status!=="ok"||!B.data) return; const r=B.data.find(b=>b.key===el.dataset.k); if(!r) return;
-  const s=document.createElement("span"); s.className="glc-q q"+r.quartile; s.textContent=r.standing; s.title=r.standing+" against illustrative peers"; el.appendChild(s); });
+  const s=document.createElement("span"); s.className="glc-q q"+r.quartile; s.textContent=r.standing; s.title=r.standing+" against peers"; el.appendChild(s); });
 
 /* "Draft a note for your CRO": the site's maker-checker AI note, fed with this page's numbers only */
 (function(){ function go(){ const holder=document.getElementById("glc-note"); if(!holder||!window.AkNote) return;
@@ -58,5 +58,5 @@ dash.draw("bench-chip",(el)=>{ const B=dash.data("peerbench"); el.replaceChildre
     if(A.status==="ok") A.data.forEach(a=>{ o[a.metric]=a.value; });
     if(B.status==="ok") B.data.forEach(b=>{ o["peer_"+b.key]=b.standing; });
     if(W.status==="ok") W.data.slice(0,5).forEach((w,i)=>{ o["risk_market_"+(i+1)]=w.country+" "+w.dpd30_pct+"% 30+ DPD, "+w.signal; });
-    o.data="synthetic dataset created for an illustrative lender: 1,000,000 applications, 30 markets"; return o; }}); }
+    o.data="synthetic dataset of 1,000,000 applications across 30 markets"; return o; }}); }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>setTimeout(go,50)); else setTimeout(go,50); })();
