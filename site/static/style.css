@@ -1882,3 +1882,31 @@ a.wb-card.lite:hover{border-color:var(--amber)}
 .gl .glc-plist b{font-weight:500;color:var(--muted)}.gl .glc-plist em{font-style:normal;font-weight:600;margin-left:auto;font-variant-numeric:tabular-nums}
 .gl #akpis{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 @media (max-width:560px){.gl #akpis{grid-template-columns:1fr 1fr}}
+
+.gl .seg .btn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.gl .chart.globe{min-height:300px;display:flex;justify-content:center}
+.gl .sc-wrap{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:22px;margin-top:8px}
+@media (max-width:760px){.gl .sc-wrap{grid-template-columns:1fr}}
+.gl .sc-levers{display:flex;flex-direction:column;gap:14px}
+.gl .sc-levers label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:13.5px;color:var(--ink)}
+.gl .sc-levers output{font:600 13px var(--mono);color:var(--accent)}
+.gl .sc-levers input[type=range]{width:100%;accent-color:var(--accent)}
+.gl .sc-top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:12px}
+.gl .sc-big{display:flex;flex-direction:column;min-width:150px}
+.gl .sc-num{font:800 54px/1 var(--display);text-shadow:var(--halo);color:var(--ink)}
+.gl .sc-big small{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.gl .sc-big em{font-style:normal;font-weight:600;font-size:13px;margin-top:4px}
+.gl .sc-sum{flex:1;min-width:200px;margin:0;font-size:14px;color:var(--ink)}
+.gl .sc-grid{display:grid;gap:8px}
+.gl .sc-row{display:grid;grid-template-columns:minmax(150px,1.2fr) 2fr minmax(110px,auto);gap:10px;align-items:center;font-size:13px}
+@media (max-width:560px){.gl .sc-row{grid-template-columns:1fr 92px}.gl .sc-tr{grid-column:1/-1;order:3}}
+.gl .sc-tr{position:relative;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.gl .sc-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.gl .sc-was{background:rgba(151,170,188,.35)}
+.gl .sc-now{height:6px;top:3px!important;bottom:auto!important;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.gl .sc-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.gl .sc-val s{color:var(--muted);font-weight:400;margin-right:4px}
+.gl .sc-how{margin-top:14px}.gl .sc-how li{font-size:13px}
+.gl .glc-fans{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.gl .glc-fan-h{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.gl .glc-fan-h b{font:700 15px var(--display)}.gl .glc-fan-h span{font-size:12.5px;color:var(--muted)}

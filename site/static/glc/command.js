@@ -168,11 +168,11 @@ dash.draw("motion",{
         .on("pointermove",(ev,d)=>{ const [px,py]=d3.pointer(ev,box); tip.show([d.country+" · "+GL.mlab(mo),"Conversion: "+d.conversion_pct.toFixed(1)+"%","30+ DPD: "+d.dpd30_pct.toFixed(2)+"%","Live book: "+GL.money(d.aum_m)],px,py); })
         .on("pointerleave",()=>tip.hide()).on("click",(ev,d)=>GL.pick(d.country_id))
         .transition().duration(dur).ease(d3.easeLinear).attr("cx",d=>x(d.conversion_pct)).attr("cy",d=>y(d.dpd30_pct)).attr("r",d=>r(d.aum_m));
-      const boxes=q.map(d=>{ const w=d[3].length*6.4+6; return d[2]==="start"?{x0:d[0],x1:d[0]+w,y0:d[1]-12,y1:d[1]+4}:{x0:d[0]-w,x1:d[0],y0:d[1]-12,y1:d[1]+4}; }).concat([{x0:0,x1:mg.l,y0:0,y1:H},{x0:W*0.45,x1:W,y0:H-mg.b,y1:H}]); const lab=[]; (sel?pts.filter(d=>d.country_id===sel):pts).forEach(d=>{ if(lab.length>=(sel?1:5)) return; const w=d.country.length*7.4+10, cx=x(d.conversion_pct), cy=y(d.dpd30_pct)-r(d.aum_m)-8;
+      const boxes=q.map(d=>{ const w=d[3].length*6.4+6; return d[2]==="start"?{x0:d[0],x1:d[0]+w,y0:d[1]-12,y1:d[1]+4}:{x0:d[0]-w,x1:d[0],y0:d[1]-12,y1:d[1]+4}; }).concat([{x0:0,x1:mg.l,y0:0,y1:H},{x0:W*0.45,x1:W,y0:H-mg.b,y1:H}]); const lab=[]; (sel?pts.filter(d=>d.country_id===sel):pts).forEach(d=>{ if(lab.length>=(sel?1:4)) return; const w=d.country.length*7.4+10, cx=x(d.conversion_pct)+r(d.aum_m)+4+w/2, cy=y(d.dpd30_pct)+3;
         const b={x0:cx-w/2,x1:cx+w/2,y0:cy-12,y1:cy+6}; if(b.x0<mg.l||b.x1>W-mg.r||b.y0<mg.t) return;
         if(boxes.some(o=>!(b.x1<o.x0||b.x0>o.x1||b.y1<o.y0||b.y0>o.y1))) return; boxes.push(b); lab.push(d); });
-      gL.selectAll("text").data(lab,d=>d.country).join(en=>en.append("text").attr("x",d=>x(d.conversion_pct)).attr("y",d=>y(d.dpd30_pct)-r(d.aum_m)-4)).attr("class","strong").attr("text-anchor","middle").style("pointer-events","none").text(d=>d.country)
-        .transition().duration(dur).ease(d3.easeLinear).attr("x",d=>x(d.conversion_pct)).attr("y",d=>y(d.dpd30_pct)-r(d.aum_m)-4);
+      gL.selectAll("text").data(lab,d=>d.country).join(en=>en.append("text").attr("x",d=>x(d.conversion_pct)+r(d.aum_m)+4).attr("y",d=>y(d.dpd30_pct)+4)).attr("class","strong").attr("text-anchor","start").style("pointer-events","none").style("paint-order","stroke").style("stroke","var(--bg)").style("stroke-width","3px").text(d=>d.country)
+        .transition().duration(dur).ease(d3.easeLinear).attr("x",d=>x(d.conversion_pct)+r(d.aum_m)+4).attr("y",d=>y(d.dpd30_pct)+4);
       if(sel){ const rs=rows.filter(z=>z.country_id===sel&&z.month<=mo); trail.style("stroke",rs[0]?GL.rcol(rs[0].region):null).attr("d",d3.line().x(d=>x(d.conversion_pct)).y(d=>y(d.dpd30_pct))(rs)); } else trail.attr("d",null);
     };
     st.render(true);

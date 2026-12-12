@@ -5,7 +5,7 @@
 <section class="wrap an-head">
   <p class="kicker mono"><a href="workbench">Workbench</a> · Global Lending Command Centre</p>
   <h1>One book, thirty markets: is the lender healthy, and who acts next?</h1>
-  <p class="lede">A command centre for a CEO, MD and CRO, built on a synthetic dataset of 1,000,000 loan applications across 30 markets and five products. See the organisation's health against risk appetite and peers, watch 24 months play out on a world map and motion charts, follow every application from KYC to disbursal, and see which fraud slips through, then who should fix it and with which tool.</p>
+  <p class="lede">A command centre for a CEO, MD and CRO, built on a synthetic dataset of 1,000,000 loan applications across 30 markets and five products. See the organisation's health against risk appetite and peers, test what-if scenarios, read a six-month outlook, watch 24 months play out on a live 3D globe and motion charts, follow every application from KYC to disbursal, and see which fraud slips through, then who should fix it and with which tool.</p>
   {% set share_label = "Share this tool" %}{% set share_text = "Global Lending Command Centre: a CXO lending dashboard across 30 markets, with peer benchmarks, a decision river and a fraud radar" %}{% include "_share.html" %}
 </section>
 
@@ -60,6 +60,32 @@
       </div>
     </section>
 
+    <section class="card" id="scenario-card" data-embeddable>
+      <h2>Scenario planner — what if we change course?</h2>
+      <p class="sub">Move a lever, or pick a scenario, and the eight health measures are scored again against risk appetite. The rules are deliberately simple and listed under "How the scenario is worked out" below.</p>
+      <div class="seg" id="sc-presets" role="group" aria-label="Ready-made scenarios">
+        <button class="btn" type="button" data-p='{"fraud":15,"approval":-2,"shock":1,"ce":0}'>Fraud crackdown</button>
+        <button class="btn" type="button" data-p='{"fraud":0,"approval":8,"shock":1,"ce":0}'>Growth push</button>
+        <button class="btn" type="button" data-p='{"fraud":0,"approval":0,"shock":1.5,"ce":-1}'>Downturn</button>
+        <button class="btn" type="button" data-p='{"fraud":5,"approval":0,"shock":1,"ce":1}'>Collections and fraud drive</button>
+        <button class="btn" type="button" id="sc-reset">Today</button>
+      </div>
+      <div class="sc-wrap">
+        <div class="sc-levers">
+          <label>Fraud caught before disbursal <output id="sc-fraud-v">+0 pp</output><input type="range" id="sc-fraud" min="0" max="25" step="1" value="0"></label>
+          <label>Approval rate <output id="sc-approval-v">+0 pp</output><input type="range" id="sc-approval" min="-10" max="10" step="1" value="0"></label>
+          <label>Credit loss shock <output id="sc-shock-v">×1.00</output><input type="range" id="sc-shock" min="0.7" max="1.8" step="0.05" value="1"></label>
+          <label>Collection efficiency <output id="sc-ce-v">+0.0 pp</output><input type="range" id="sc-ce" min="-2" max="1" step="0.1" value="0"></label>
+        </div>
+        <div class="sc-out" data-draw="scenario" data-source="health appetite appkpi">—</div>
+      </div>
+      <details class="sc-how"><summary>How the scenario is worked out</summary><ul>
+        <li>Fraud caught rises by the lever; fraud losses fall in proportion to the fraud that still gets through, and fewer fraud referrals frees a little turnaround time.</li>
+        <li>Approval rate moves conversion and disbursal growth in proportion. Approving more lends to riskier applicants: each extra point adds 3.5% to 30+ DPD and cost of risk; each point tighter takes 2% off.</li>
+        <li>Credit loss shock multiplies 30+ DPD and cost of risk, and each +0.1 of shock costs 0.12 points of collection efficiency.</li>
+        <li>Collection efficiency moves by the lever. Every measure is then scored against the same risk-appetite limits as the pulse ring.</li></ul></details>
+    </section>
+
     <section class="card" id="bench-card" data-embeddable>
       <h2>Peer pinball — where we stand against other lenders</h2>
       <p class="sub">Each measure sits on its own track from weaker to stronger than peers. The teal band runs from the peer 25th to 75th percentile, the tick is the peer median, and our dot drops in where we stand. Peer ranges are illustrative sample figures in the "bench" file; swap in your own peer set.</p>
@@ -73,10 +99,17 @@
     </section>
 
     <section class="card" id="map-card" data-embeddable>
-      <h2>World map — the show cycles growth, book, efficiency and risk</h2>
-      <p class="sub">Shade shows the measure named in the bar above; bubbles are that month's disbursals and pulse on the six biggest markets. Tap a country to focus every tab on it. Pinch (or Ctrl + scroll) to zoom.</p>
-      <p class="now" data-draw="map-now">—</p>
-      <div data-draw="map" data-source="geo world fx">—</div>
+      <h2>Live globe — the show cycles growth, book, efficiency and risk</h2>
+      <p class="sub">The globe turns on its own; drag it to spin it yourself. Shade is the measure of the current chapter (named in the bar above), bubbles are that month's disbursals and pulse on the six biggest markets. Tap a country to focus every tab on it, or switch to the flat map.</p>
+      <div class="seg" id="geo-mode" role="group" aria-label="Map style"><button class="btn on" type="button" data-m="globe">3D globe</button><button class="btn" type="button" data-m="flat">Flat map</button></div>
+      <div id="globe-wrap"><div data-draw="globe" data-source="geo world fx">—</div></div>
+      <div id="flat-wrap" hidden><p class="now" data-draw="map-now">—</p><div data-draw="map" data-source="geo world fx">—</div></div>
+    </section>
+
+    <section class="card" id="outlook-card" data-embeddable>
+      <h2>Six-month outlook — where the book is heading</h2>
+      <p class="sub">The solid line is the last 24 months; past the dashed divider is a statistical projection from the trend and the usual month-of-year pattern, with the band we expect it to stay inside half the time (darker) and 9 times in 10 (lighter). It follows every filter.</p>
+      <div class="glc-fans" data-draw="outlook" data-source="outlook">—</div>
     </section>
 
     <section class="two">
