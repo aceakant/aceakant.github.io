@@ -32,3 +32,4 @@ launch-risk-appetite-builder 2026-12-09 risk-appetite-builder launch urn:li:shar
 20 2026-12-09 - - skipped-missed
 21 2026-12-10 - - skipped-missed
 22 2026-12-11 - - skipped-missed
+teaser-freeze-or-wait 2026-12-13 freeze-or-wait teaser urn:li:share:7537794718521425920
