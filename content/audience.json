@@ -310,20 +310,20 @@
    "post": "skipped-missed"
   }
  ],
- "updated": "2026-12-12T15:40+00:00",
+ "updated": "2026-12-13T02:49+00:00",
  "last_7_days": {
   "posts": {
    "l-risk-appetite-builder": {
     "visit": 5,
     "use": 2
    },
-   "a-failure-to-prevent-fraud-turning-reaso": {
-    "visit": 4,
-    "read": 1
-   },
    "l-how-sure": {
     "visit": 3,
     "start": 2
+   },
+   "a-failure-to-prevent-fraud-turning-reaso": {
+    "visit": 2,
+    "read": 1
    }
   },
   "share_links": {
@@ -331,7 +331,7 @@
   },
   "tool_pages": {
    "risk-appetite-builder": 5,
-   "lending-command-centre": 3,
+   "lending-command-centre": 4,
    "ai-governance-grid": 1,
    "analyst": 1
   },
@@ -342,7 +342,7 @@
   "game_finishes": {},
   "share_clicks": 0,
   "pages": 42,
-  "from_linkedin": 17
+  "from_linkedin": 13
  },
  "last_30_days": {
   "posts": {
@@ -426,7 +426,7 @@
    "early-warning-studio": 8,
    "risk-appetite-builder": 5,
    "analyst": 5,
-   "lending-command-centre": 3,
+   "lending-command-centre": 4,
    "eu-rulebook-copilot": 3,
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
