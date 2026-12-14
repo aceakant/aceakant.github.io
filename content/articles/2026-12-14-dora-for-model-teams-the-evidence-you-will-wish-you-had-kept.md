@@ -8,7 +8,7 @@ test_run: false
 market: EU
 scenario: a mid-sized Dutch retail bank (illustrative composite, not a real institution)
 publish_at: '2026-12-16T09:09:00Z'
-review_issue: null
+review_issue: 13
 reminded: false
 summary: DORA treats the data and model stack as a chain of ICT dependencies, and supervisors will ask analytics teams to prove they can survive a failure in it. This piece shows how a practitioner would map that stack, test it and keep the evidence, with an illustrative € business case.
 hook:
