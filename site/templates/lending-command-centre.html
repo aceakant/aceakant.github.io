@@ -29,8 +29,8 @@
     <nav class="tabs" role="tablist" aria-label="Dashboard pages">
       <button type="button" role="tab" data-tab="command" class="on">1 · Command</button>
       <button type="button" role="tab" data-tab="apps">2 · Applications &amp; decisions</button>
-      <button type="button" role="tab" data-tab="portfolio">3 · Portfolio<span class="st">early view</span></button>
-      <button type="button" role="tab" data-tab="collections">4 · Collections<span class="st">stage 2</span></button>
+      <button type="button" role="tab" data-tab="portfolio">3 · Portfolio</button>
+      <button type="button" role="tab" data-tab="collections">4 · Collections</button>
       <button type="button" role="tab" data-tab="teams">5 · Teams &amp; process<span class="st">stage 3</span></button>
       <button type="button" role="tab" data-tab="solutions">6 · Solutions &amp; tools<span class="st">stage 3</span></button>
     </nav>
@@ -215,9 +215,55 @@
   </section>
 
   <section class="tab" id="tab-portfolio" hidden>
-    <div class="card soon" id="portfolio-soon"><h2>Portfolio performance — early view</h2><p class="sub">These four charts moved here from the top layer. Stage 2 adds the new charts:</p>
-      <ul><li>Roll-rate flow: dots moving each month between Current, 1–30, 31–60, 61–90 and NPA</li><li>Vintage ridgeline: one wave per disbursal cohort</li><li>Segment impact bridge: was the change in risk from lending more to risky segments, or from each segment getting worse?</li><li>Cost of risk and fraud write-offs by product</li></ul></div>
-    <section class="two" style="margin-top:var(--cds-gap-md)">
+    <p class="eyebrow">Latest month vs previous month · follows every filter</p>
+    <div class="kpis" id="pkpis">
+      <div class="card kpi" id="pkpi-aum_m"><div class="lbl">Live book (AUM)</div><div class="v" data-draw="pkpi-v" data-k="aum_m">—</div><div class="d" data-draw="pkpi-d" data-k="aum_m" data-source="pkpi" data-field="change" data-where="metric=aum_m">—</div></div>
+      <div class="card kpi" id="pkpi-dpd30_pct"><div class="lbl">30+ DPD (% of book)</div><div class="v" data-draw="pkpi-v" data-k="dpd30_pct" data-source="pkpi" data-field="value" data-where="metric=dpd30_pct">—</div><div class="d" data-draw="pkpi-d" data-k="dpd30_pct" data-source="pkpi" data-field="change" data-where="metric=dpd30_pct">—</div><div data-draw="bench-chip" data-k="dpd30_pct"></div></div>
+      <div class="card kpi" id="pkpi-npa_pct"><div class="lbl">NPA, 90+ DPD (% of book)</div><div class="v" data-draw="pkpi-v" data-k="npa_pct" data-source="pkpi" data-field="value" data-where="metric=npa_pct">—</div><div class="d" data-draw="pkpi-d" data-k="npa_pct" data-source="pkpi" data-field="change" data-where="metric=npa_pct">—</div></div>
+      <div class="card kpi" id="pkpi-roll_fwd_pct"><div class="lbl">1–30 DPD rolling to 31–60</div><div class="v" data-draw="pkpi-v" data-k="roll_fwd_pct" data-source="pkpi" data-field="value" data-where="metric=roll_fwd_pct">—</div><div class="d" data-draw="pkpi-d" data-k="roll_fwd_pct" data-source="pkpi" data-field="change" data-where="metric=roll_fwd_pct">—</div></div>
+      <div class="card kpi" id="pkpi-npa_roll_pct"><div class="lbl">61–90 DPD rolling to NPA</div><div class="v" data-draw="pkpi-v" data-k="npa_roll_pct" data-source="pkpi" data-field="value" data-where="metric=npa_roll_pct">—</div><div class="d" data-draw="pkpi-d" data-k="npa_roll_pct" data-source="pkpi" data-field="change" data-where="metric=npa_roll_pct">—</div></div>
+      <div class="card kpi" id="pkpi-cor_pct"><div class="lbl">Cost of risk, last 12 months</div><div class="v" data-draw="pkpi-v" data-k="cor_pct" data-source="pkpi" data-field="value" data-where="metric=cor_pct">—</div><div class="d" data-draw="pkpi-d" data-k="cor_pct" data-source="pkpi" data-field="change" data-where="metric=cor_pct">—</div><div data-draw="bench-chip" data-k="cor_pct"></div></div>
+      <div class="card kpi" id="pkpi-fraud_wo_pct"><div class="lbl">Fraud share of write-offs</div><div class="v" data-draw="pkpi-v" data-k="fraud_wo_pct" data-source="pkpi" data-field="value" data-where="metric=fraud_wo_pct">—</div><div class="d" data-draw="pkpi-d" data-k="fraud_wo_pct" data-source="pkpi" data-field="change" data-where="metric=fraud_wo_pct">—</div></div>
+    </div>
+
+    <section class="card" id="cascade-card" data-embeddable style="margin-top:var(--cds-gap-md)">
+      <h2>Roll-rate cascade — where overdue accounts go each month</h2>
+      <p class="sub">Each step down the staircase is a DPD bucket. Red streams are accounts rolling further into arrears; green arcs are accounts that paid up and went back to current. Stream width and the moving dots follow the number of accounts, and the labels show the count and the share of the bucket that moved. It replays the 24 months with the show clock.</p>
+      <p class="now" data-draw="now-month">—</p>
+      <div data-draw="cascade" data-source="book">—</div>
+    </section>
+
+    <section class="two">
+      <div class="card" id="ridge-card" data-embeddable>
+        <h2>Vintage ridgeline — is newer lending going bad faster?</h2>
+        <p class="sub">One wave per half-year of disbursals: the share of loans ever 30+ days past due by months on book. The red wave is the newest cohort; if it sits above the older waves at the same month, the new book is weaker. Follows the region filter; pick a product here or with the product filter.</p>
+        <div class="seg" id="ridge-seg" role="group" aria-label="Product"><button class="btn on" type="button" data-p="Personal Loan">Personal Loan</button><button class="btn" type="button" data-p="Auto Loan">Auto Loan</button><button class="btn" type="button" data-p="Credit Card">Credit Card</button><button class="btn" type="button" data-p="SME Loan">SME Loan</button><button class="btn" type="button" data-p="Mortgage">Mortgage</button></div>
+        <div data-draw="ridge" data-source="vint">—</div>
+      </div>
+      <div class="card" id="bridge-card" data-embeddable>
+        <h2>Segment impact bridge — what moved 30+ DPD</h2>
+        <p class="sub">The book's 30+ DPD six months ago, each group's contribution to the change, and where it is now. Amber is mix (the group's share of the book moved); red or green is rate (the group's own 30+ DPD got worse or better). The parts add up exactly.</p>
+        <div class="seg" id="bridge-seg" role="group" aria-label="Split by"><button class="btn on" type="button" data-d="product">By product</button><button class="btn" type="button" data-d="segment">By segment</button><button class="btn" type="button" data-d="region">By region</button></div>
+        <div data-draw="bridge" data-source="bridgedata book">—</div>
+      </div>
+    </section>
+
+    <section class="two">
+      <div class="card" id="losses-card" data-embeddable>
+        <h2>Write-offs by product against appetite</h2>
+        <p class="sub">Last 12 months of credit and fraud write-offs as a share of each product's average book, against the cost-of-risk limits.</p>
+        <div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Credit write-offs</span><span><i class="sw" style="background:var(--risk)"></i>Fraud write-offs</span></div>
+        <div data-draw="losses" data-source="losses">—</div>
+      </div>
+      <div class="card" id="mix-card" data-embeddable>
+        <h2>Product mix of disbursals</h2>
+        <p class="sub">Share of the show month's disbursals by product. The centre shows the month's total.</p>
+        <div class="legend"><span><i class="sw" data-pi="0"></i>Personal Loan</span><span><i class="sw" data-pi="1"></i>Auto Loan</span><span><i class="sw" data-pi="2"></i>Credit Card</span><span><i class="sw" data-pi="3"></i>SME Loan</span><span><i class="sw" data-pi="4"></i>Mortgage</span></div>
+        <div class="chart" data-draw="mix" data-source="mix fx">—</div>
+      </div>
+    </section>
+
+    <section class="two">
       <div class="card" id="sunburst-card" data-embeddable>
         <h2>Sunburst: where the live book sits</h2>
         <p class="sub">Latest month. Inner ring regions, then markets, then products. It tours each region by itself; tap a slice to explore, tap the centre to go back.</p>
@@ -229,24 +275,73 @@
         <div class="chart" data-draw="heat" data-source="geo">—</div>
       </div>
     </section>
-    <section class="two">
-      <div class="card" id="stream-card" data-embeddable>
-        <h2>Streamgraph: monthly disbursals by region</h2>
-        <p class="sub">The thickness of each stream is that region's disbursals. The cursor follows the show's month.</p>
-        <div class="chart" data-draw="stream" data-source="stream fx">—</div>
-      </div>
-      <div class="card" id="mix-card" data-embeddable>
-        <h2>Product mix of disbursals</h2>
-        <p class="sub">Share of the show month's disbursals by product. The centre shows the month's total.</p>
-        <div class="legend"><span><i class="sw" data-pi="0"></i>Personal Loan</span><span><i class="sw" data-pi="1"></i>Auto Loan</span><span><i class="sw" data-pi="2"></i>Credit Card</span><span><i class="sw" data-pi="3"></i>SME Loan</span><span><i class="sw" data-pi="4"></i>Mortgage</span></div>
-        <div class="chart" data-draw="mix" data-source="mix fx">—</div>
-      </div>
+
+    <section class="card" id="stream-card" data-embeddable>
+      <h2>Streamgraph: monthly disbursals by region</h2>
+      <p class="sub">The thickness of each stream is that region's disbursals. The cursor follows the show's month.</p>
+      <div class="chart" data-draw="stream" data-source="stream fx">—</div>
+    </section>
+
+    <section id="portactions-sec">
+      <h2>What to do — portfolio</h2>
+      <p class="sub">Rule-based from the numbers above. Each card names who decides, who brings the fix and which Workbench tool helps; tools not yet on the Workbench are marked coming soon.</p>
+      <div class="actions" data-draw="portactions" data-source="portactions">—</div>
     </section>
   </section>
 
   <section class="tab" id="tab-collections" hidden>
-    <div class="card soon" id="collections-soon"><h2>Collections — coming in stage 2</h2><p class="sub">The data is already in the synthetic dataset. This tab will show:</p>
-      <ul><li>Collection efficiency (collected vs due), cure rate by bucket, contact rate, promises to pay made vs kept, recoveries, write-offs and cost to collect</li><li>Results by channel: digital nudges, call centre, field visits, agency and legal</li><li>New charts: a cure clock (a spiral of days past due) and a promise-to-pay funnel</li></ul></div>
+    <p class="eyebrow">Latest month vs previous month · collection efficiency follows every filter; collections activity follows region and market</p>
+    <div class="kpis" id="ckpis">
+      <div class="card kpi" id="ckpi-ce_pct"><div class="lbl">Collection efficiency</div><div class="v" data-draw="ckpi-v" data-k="ce_pct" data-source="ckpi" data-field="value" data-where="metric=ce_pct">—</div><div class="d" data-draw="ckpi-d" data-k="ce_pct" data-source="ckpi" data-field="change" data-where="metric=ce_pct">—</div><div data-draw="bench-chip" data-k="ce_pct"></div></div>
+      <div class="card kpi" id="ckpi-cure_pct"><div class="lbl">Overdue accounts cured</div><div class="v" data-draw="ckpi-v" data-k="cure_pct" data-source="ckpi" data-field="value" data-where="metric=cure_pct">—</div><div class="d" data-draw="ckpi-d" data-k="cure_pct" data-source="ckpi" data-field="change" data-where="metric=cure_pct">—</div></div>
+      <div class="card kpi" id="ckpi-contact_pct"><div class="lbl">Contact rate</div><div class="v" data-draw="ckpi-v" data-k="contact_pct" data-source="ckpi" data-field="value" data-where="metric=contact_pct">—</div><div class="d" data-draw="ckpi-d" data-k="contact_pct" data-source="ckpi" data-field="change" data-where="metric=contact_pct">—</div></div>
+      <div class="card kpi" id="ckpi-promise_pct"><div class="lbl">Promise to pay (of contacted)</div><div class="v" data-draw="ckpi-v" data-k="promise_pct" data-source="ckpi" data-field="value" data-where="metric=promise_pct">—</div><div class="d" data-draw="ckpi-d" data-k="promise_pct" data-source="ckpi" data-field="change" data-where="metric=promise_pct">—</div></div>
+      <div class="card kpi" id="ckpi-kept_pct"><div class="lbl">Promises kept</div><div class="v" data-draw="ckpi-v" data-k="kept_pct" data-source="ckpi" data-field="value" data-where="metric=kept_pct">—</div><div class="d" data-draw="ckpi-d" data-k="kept_pct" data-source="ckpi" data-field="change" data-where="metric=kept_pct">—</div></div>
+      <div class="card kpi" id="ckpi-cost_per1000"><div class="lbl">Cost per $1,000 collected</div><div class="v" data-draw="ckpi-v" data-k="cost_per1000" data-source="ckpi" data-field="value" data-where="metric=cost_per1000">—</div><div class="d" data-draw="ckpi-d" data-k="cost_per1000" data-source="ckpi" data-field="change" data-where="metric=cost_per1000">—</div></div>
+    </div>
+
+    <section class="two" style="margin-top:var(--cds-gap-md)">
+      <div class="card" id="clock-card" data-embeddable>
+        <h2>Cure clock — where accounts recover</h2>
+        <p class="sub">A dial of the last 24 months. Each ring is a DPD bucket, 1–30 innermost; the brighter the cell, the more of that bucket's accounts were cured that month. The hand follows the show clock and the centre shows that month's overall cure rate.</p>
+        <div class="chart" data-draw="cureclock" data-source="coll" style="min-height:340px">—</div>
+      </div>
+      <div class="card" id="ptp-card" data-embeddable>
+        <h2>Promise-to-pay funnels</h2>
+        <p class="sub">Last 3 months: of the accounts worked in each bucket, how many were reached, promised to pay, kept the promise and were cured. The narrowing shows where collections lose people.</p>
+        <div data-draw="ptp" data-source="coll">—</div>
+      </div>
+    </section>
+
+    <section class="two">
+      <div class="card" id="ce-card" data-embeddable>
+        <h2>Collection efficiency against target</h2>
+        <p class="sub">Amount collected as a share of amount due each month. The green band is at or above the good limit, the red band below the warn limit; the ring follows the show's month.</p>
+        <div data-draw="cetrend" data-source="book appetite">—</div>
+      </div>
+      <div class="card" id="econ-card" data-embeddable>
+        <h2>Collections economics by channel</h2>
+        <p class="sub">Last 3 months. Right is a better cure rate, up is a higher cost per account worked, bubble size is accounts. Cheap, early contact cures most; field and legal work cost far more per cure.</p>
+        <div data-draw="collecon" data-source="coll">—</div>
+      </div>
+    </section>
+
+    <section class="card" id="cmarkets-card" data-embeddable>
+      <h2>Collections league — the 10 markets collecting least</h2>
+      <p class="sub">Last 3 months, lowest collection efficiency first. Below 97% is under the warn limit. Tap a row to focus every tab on that market.</p>
+      <div class="tablewrap">
+        <table class="wt" data-source="cmarkets" data-row-key="country" aria-label="Collections by market">
+          <thead><tr><th data-field="country">Market</th><th data-field="region">Region</th><th data-field="ce_pct">Collection efficiency %</th><th data-field="cure_pct">Cured %</th><th data-field="cost_per1000">Cost per $1,000 collected</th><th data-field="signal">Signal</th></tr></thead>
+          <tbody data-draw="cmarkets"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="collactions-sec">
+      <h2>What to do — collections</h2>
+      <p class="sub">Rule-based from the numbers above, with who decides, who brings the fix and which tool helps.</p>
+      <div class="actions" data-draw="collactions" data-source="collactions">—</div>
+    </section>
   </section>
   <section class="tab" id="tab-teams" hidden>
     <div class="card soon" id="teams-soon"><h2>Teams &amp; process — coming in stage 3</h2>
