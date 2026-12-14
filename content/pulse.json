@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-13T14:31:57Z",
+  "updated": "2026-12-14T07:47:00Z",
   "since": "2026-11-02",
-  "visitors": 322,
+  "visitors": 323,
   "players": 27,
   "article_reads": 27,
   "countries": 6,
   "country_list": [
     {
       "name": "India",
-      "count": 441
+      "count": 442
     },
     {
       "name": "United Kingdom",
@@ -32,10 +32,6 @@
     }
   ],
   "weekly": [
-    {
-      "week": "2026-10-19",
-      "players": 0
-    },
     {
       "week": "2026-10-26",
       "players": 0
@@ -63,6 +59,10 @@
     {
       "week": "2026-12-07",
       "players": 3
+    },
+    {
+      "week": "2026-12-14",
+      "players": 0
     }
   ],
   "sources": [
@@ -80,7 +80,7 @@
     },
     {
       "name": "Other sites",
-      "count": 356
+      "count": 357
     }
   ],
   "games": {
