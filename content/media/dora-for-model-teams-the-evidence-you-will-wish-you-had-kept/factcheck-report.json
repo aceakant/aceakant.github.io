@@ -1,0 +1,76 @@
+{
+  "status": "verified",
+  "summary": "9 verified, 1 corrected",
+  "checks": [
+    {
+      "claim": "Hook: initial notification within 4 hours of classifying an incident as major (and no later than 24 hours from awareness); intermediate report within 72 hours of the initial notification",
+      "status": "verified",
+      "source_url": "https://eur-lex.europa.eu/eli/reg_del/2025/301/oj/eng",
+      "source_title": "EUR-Lex, Delegated Regulation (EU) 2025/301, Art. 5",
+      "note": "Article 5(1)(a) and (b) match the hook answer of 4 hours. Under Art. 5(2), if the incident is classified as major later than 24 hours after awareness, the 4 hours run from classification. No change needed."
+    },
+    {
+      "claim": "DORA (Regulation (EU) 2022/2554) applies from 17 January 2025; entered into force January 2023",
+      "status": "verified",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "source_title": "EUR-Lex, Regulation (EU) 2022/2554 (DORA)",
+      "note": "Application date confirmed by multiple sources. The January 2023 entry into force is consistent with publication on 27 December 2022."
+    },
+    {
+      "claim": "Art. 28(3): register of information covers all contractual arrangements on ICT services, distinguishing critical or important functions",
+      "status": "verified",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "source_title": "EUR-Lex, Regulation (EU) 2022/2554, Article 28",
+      "note": "The text requires a register of all contractual arrangements, documented to distinguish those covering critical or important functions from those that do not."
+    },
+    {
+      "claim": "Art. 28(8): exit strategies for ICT services supporting critical or important functions",
+      "status": "verified",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "source_title": "EUR-Lex, Regulation (EU) 2022/2554, Article 28",
+      "note": "Text confirmed. Exit plans must also be comprehensive, documented and sufficiently tested."
+    },
+    {
+      "claim": "Art. 24(6): at least yearly tests on all ICT systems and applications supporting critical or important functions (not microenterprises)",
+      "status": "verified",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "source_title": "EUR-Lex, Regulation (EU) 2022/2554, Article 24",
+      "note": "Wording confirmed, including the microenterprise carve-out."
+    },
+    {
+      "claim": "Art. 30 sets key contractual provisions for ICT third-party arrangements",
+      "status": "verified",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "source_title": "EUR-Lex, Regulation (EU) 2022/2554, Article 30",
+      "note": "Article 30 covers key contractual provisions, including exit arrangements. Consistent with the myth/fact explanation."
+    },
+    {
+      "claim": "In November 2025 the ESAs designated 19 critical ICT third-party providers",
+      "status": "verified",
+      "source_url": "https://www.esma.europa.eu/sites/default/files/2025-11/List_of_designated_CTPPs.pdf",
+      "source_title": "ESAs, List of designated critical ICT third-party providers",
+      "note": "The official list was published on 18 November 2025 under Art. 31(9) and names 19 providers. The list is updated annually, and no newer list was found as of today."
+    },
+    {
+      "claim": "Art. 35: periodic penalty payments on CTPPs of up to 1% of average daily worldwide turnover",
+      "status": "verified",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "source_title": "EUR-Lex, Regulation (EU) 2022/2554, Article 35",
+      "note": "Art. 35(8) sets up to 1% of average daily worldwide turnover in the preceding business year. It is charged daily for at most six months and applies to the provider, not the financial entity."
+    },
+    {
+      "claim": "Author voice: 'Most DORA conversations I hear...'",
+      "status": "corrected",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "source_title": "EUR-Lex, Regulation (EU) 2022/2554 (DORA)",
+      "note": "Removed the implied personal experience ('I hear') so that no personal-result or employer hint remains. No employer names appear in the draft."
+    },
+    {
+      "claim": "ROI and calculator arithmetic (810 hours, €64,800, €45,000, €109,800, €329,400, €150,000, €179,400, ≈120%, ≈12 months)",
+      "status": "verified",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "source_title": "Illustrative model (author assumptions), no external source",
+      "note": "Arithmetic rechecked: 45×30×0.6=810; ×€80=€64,800; 0.3×€150k=€45k; total €109,800; 3-year benefit €329,400 vs cost €150,000; net €179,400 = 119.6% ROI. Year-one benefit of €109,800 is roughly equal to year-one cost of €110,000. All labelled 'Illustrative model' with € currency."
+    }
+  ]
+}
