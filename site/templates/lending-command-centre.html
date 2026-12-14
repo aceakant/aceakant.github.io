@@ -31,8 +31,8 @@
       <button type="button" role="tab" data-tab="apps">2 · Applications &amp; decisions</button>
       <button type="button" role="tab" data-tab="portfolio">3 · Portfolio</button>
       <button type="button" role="tab" data-tab="collections">4 · Collections</button>
-      <button type="button" role="tab" data-tab="teams">5 · Teams &amp; process<span class="st">stage 3</span></button>
-      <button type="button" role="tab" data-tab="solutions">6 · Solutions &amp; tools<span class="st">stage 3</span></button>
+      <button type="button" role="tab" data-tab="teams">5 · Teams &amp; process</button>
+      <button type="button" role="tab" data-tab="solutions">6 · Solutions &amp; tools</button>
     </nav>
     <div class="seqwrap">
       <div data-draw="seq" aria-label="Show sequence">—</div>
@@ -344,12 +344,110 @@
     </section>
   </section>
   <section class="tab" id="tab-teams" hidden>
-    <div class="card soon" id="teams-soon"><h2>Teams &amp; process — coming in stage 3</h2>
-      <ul><li>Scorecards for sales, credit, operations, fraud control and collections: output per person, work done within target time, backlog, first time right, capacity used</li><li>New chart: a team orbit, where each team circles its target and the distance is the gap</li></ul></div>
+    <p class="eyebrow">Latest month · staffing follows the region filter (a picked market uses its region); speed and quality follow every filter</p>
+    <section class="two glc-top">
+      <div class="card" id="orbit-card" data-embeddable>
+        <h2>Team orbit — who is on target and who is drifting</h2>
+        <p class="sub">The centre is "on target". Each team circles it at a distance set by its score: capacity used, speed and quality against its own standards. The green ring is a score of 80, amber 55. Planet size is headcount; the outline is the team's status. Hover a planet for the detail.</p>
+        <div class="chart" data-draw="orbit" data-source="teamscore" style="min-height:360px">—</div>
+      </div>
+      <div class="card" id="cap-card" data-embeddable>
+        <h2>Capacity used by team and month</h2>
+        <p class="sub">Work at standard pace as a share of the hours each team has. Red is over 105% (overtime and growing queues), amber 95–105%, teal is healthy. The festive peak in October–November stretches every team; the outline follows the show's month.</p>
+        <div data-draw="capheat" data-source="teamm">—</div>
+      </div>
+    </section>
+
+    <section class="card" id="teamtable-card" data-embeddable>
+      <h2>Team scorecard</h2>
+      <p class="sub">Latest month. "Short" is how many more people the team would need to do this month's work at its standard pace; "spare" is how many it could release. Speed and quality show actual against standard.</p>
+      <div class="tablewrap">
+        <table class="wt" data-source="teamscore" data-row-key="team" aria-label="Team scorecard">
+          <thead><tr><th data-field="team">Team</th><th data-field="fte">People</th><th data-field="per_fte">Cases per person</th><th data-field="util_pct">Capacity used</th><th data-field="gap_fte">People short / spare</th><th data-field="speed">Speed vs standard</th><th data-field="quality">Quality vs standard</th><th data-field="score">Score</th><th data-field="status">Status</th></tr></thead>
+          <tbody data-draw="teamtable"></tbody>
+        </table>
+      </div>
+      <details class="sc-how"><summary>What each team is measured on</summary><ul>
+        <li>Sales: KYC hours per application (standard 4 h) and fraud attempts as a share of applications sourced (4.5%).</li>
+        <li>Credit: credit decision hours per application (12 h) and policy exceptions as a share of loans (3%).</li>
+        <li>Operations: operations hours per loan (24 h) and first time right (92%).</li>
+        <li>Fraud control: genuine customers among referrals (25%) and fraud caught before disbursal (70%).</li>
+        <li>Collections: contact rate (70%) and overdue accounts cured (22%).</li>
+        <li>Capacity used scores full marks up to 5 points over the standard (85%; 80% for fraud control) and falls away above 100%. Workload is cases times standard hours per case; one person gives 140 productive hours a month.</li></ul></details>
+    </section>
+
+    <section id="teamactions-sec">
+      <h2>What to do — teams and process</h2>
+      <p class="sub">One card for every team below its standards, with the fix and the tool that helps.</p>
+      <div class="actions" data-draw="teamactions" data-source="teamactions">—</div>
+    </section>
   </section>
+
   <section class="tab" id="tab-solutions" hidden>
-    <div class="card soon" id="solutions-soon"><h2>Solutions &amp; tools — coming in stage 3</h2>
-      <ul><li>Proposal cards across every vertical: signal → tool → owner → expected impact → review date</li><li>Existing tools: AI document verifier, AI investigator data assistant, and the Workbench tools (Early-Warning Studio, Fraud Alert Tuner, Cut-off Studio, Risk Appetite Builder, Cash-Flow Underwriting Lab, Model Drift Monitor, Mule Network Explorer, Fraud ROI Calculator, Portfolio Monte Carlo)</li><li>New working tools: Collections Prioritiser, Turnaround Bottleneck Finder and Segment Impact Explainer</li></ul></div>
+    <div class="headline"><p data-draw="propsum">—</p></div>
+
+    <section class="card" id="matrix-card" data-embeddable>
+        <h2>Impact and effort — what to do first</h2>
+        <p class="sub">Every proposal from the other tabs, placed by rough yearly value (up) and effort (right). Top left are quick wins. Colour is the vertical; a red outline marks high priority. Values follow the filters and currency, and use the simple rules listed under the backlog.</p>
+        <div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Applications</span><span><i class="sw" style="background:var(--amber)"></i>Portfolio</span><span><i class="sw" style="background:#8E7CF8"></i>Collections</span><span><i class="sw" style="background:#5AA9FF"></i>Teams</span></div>
+        <div data-draw="matrix" data-source="proposals">—</div>
+    </section>
+    <section class="card" id="gallery-card" data-embeddable>
+        <h2>The toolkit</h2>
+        <p class="sub">The tools the proposals call on: two in use in the business, the Workbench tools (linked when live), and three new tools that work right here on this tab.</p>
+        <div class="glc-gallery" data-draw="gallery" data-source="proposals">—</div>
+    </section>
+
+    <section class="card" id="backlog-card" data-embeddable>
+      <h2>Decision backlog — owner, tool, value and review date</h2>
+      <p class="sub">All proposals in priority order. Hover a row for the signal behind it. Each is reviewed at the next monthly review, on the first Monday of the month.</p>
+      <div class="tablewrap">
+        <table class="wt glc-backlog" data-source="proposals" data-row-key="area" aria-label="Decision backlog">
+          <thead><tr><th data-field="priority">Priority</th><th data-field="vertical">Vertical</th><th data-field="area">Proposal</th><th data-field="decides">Decides</th><th data-field="owner">Brings the fix</th><th data-field="tools">Tools</th><th data-field="value_m">Value a year</th><th data-field="effort">Effort</th><th data-field="review">Review</th></tr></thead>
+          <tbody data-draw="backlog"></tbody>
+        </table>
+      </div>
+      <details class="sc-how"><summary>How the yearly values are estimated</summary><ul>
+        <li>Fraud fixes: 25% of the last 12 months' fraud write-offs for fraud control, 20% for product fraud losses, 15% for sales-channel fraud.</li>
+        <li>Credit fixes: 10% of write-offs for a product's risk, 5% for early arrears and for risk-appetite changes.</li>
+        <li>Collections: 10% of the amount left uncollected for promises to pay, 20% for markets below target, 15% of collections cost for cost to collect.</li>
+        <li>Time savings at 25 dollars per staff hour: document rework (1.5 hours on 9% of loans in markets without the AI check), 20% fewer manual credit reviews (1.5 hours each), and overtime at time-and-a-half for teams short of people.</li>
+        <li>These are rough sizing rules for prioritising, not forecasts.</li></ul></details>
+    </section>
+
+    <section class="card" id="tool-prioritiser" data-embeddable>
+      <p class="eyebrow">New tool · Collections</p>
+      <h2>Collections Prioritiser</h2>
+      <p class="sub">Every market and DPD bucket is a queue. The prioritiser works out what one call to that queue is likely to bring back (the chance the call ends in a kept promise × the average overdue balance), takes off its cost, and spends the calls you have on the best queues first. Compare it with today's even spread of calls. Follows the region, market and currency filters.</p>
+      <div class="sc-levers pr-levers">
+        <label>Calls available <output id="pr-cap-v">100% of today's calls</output><input type="range" id="pr-cap" min="50" max="150" step="5" value="100"></label>
+        <label class="pr-chk"><input type="checkbox" id="pr-skip" checked> Skip queues where a call costs more than it is likely to bring back</label>
+      </div>
+      <div data-draw="prioritiser" data-source="queues">—</div>
+    </section>
+
+    <section class="card" id="tool-bottleneck" data-embeddable>
+      <p class="eyebrow">New tool · Operations and credit</p>
+      <h2>Turnaround Bottleneck Finder</h2>
+      <p class="sub">Pick a product to see its slowest step, then test fixes before you make them: decide more applications automatically, add underwriters (queues shrink sharply as a team drops below full capacity), or switch on the AI document check everywhere. The on-time share is re-estimated from the spread of today's turnaround times.</p>
+      <div class="seg" id="bn-seg" role="group" aria-label="Product"><button class="btn" type="button" data-p="Personal Loan">Personal Loan</button><button class="btn" type="button" data-p="Auto Loan">Auto Loan</button><button class="btn" type="button" data-p="Credit Card">Credit Card</button><button class="btn on" type="button" data-p="SME Loan">SME Loan</button><button class="btn" type="button" data-p="Mortgage">Mortgage</button></div>
+      <div class="sc-levers bn-levers">
+        <label>Decided automatically <output id="bn-auto-v">+0 pp</output><input type="range" id="bn-auto" min="0" max="30" step="1" value="0"></label>
+        <label>Underwriters <output id="bn-staff-v">+0%</output><input type="range" id="bn-staff" min="0" max="40" step="5" value="0"></label>
+        <label class="pr-chk"><input type="checkbox" id="bn-ai"> AI document check in every market</label>
+      </div>
+      <div class="legend"><span><i class="sw" style="background:var(--cds-chart-muted)"></i>KYC</span><span><i class="sw" style="background:var(--amber)"></i>Credit decision</span><span><i class="sw" style="background:#8E7CF8"></i>Operations &amp; disbursal</span></div>
+      <div data-draw="bottleneck" data-source="tatprod teamscore aiimpact">—</div>
+    </section>
+
+    <section class="card" id="tool-explainer" data-embeddable>
+      <p class="eyebrow">New tool · Risk</p>
+      <h2>Segment Impact Explainer</h2>
+      <p class="sub">Explains in plain words which groups moved the book's 30+ DPD over six months, and why: because they grew (mix) or because they performed worse (rate). Then the AI drafts a note for the CRO from these numbers only, and a second AI checks every figure.</p>
+      <div class="seg" id="ex-seg" role="group" aria-label="Explain by"><button class="btn" type="button" data-d="product">By product</button><button class="btn on" type="button" data-d="segment">By segment</button><button class="btn" type="button" data-d="region">By region</button></div>
+      <div class="glc-explain" data-draw="explainer" data-source="bridgedata">—</div>
+      <div id="seg-note"></div>
+    </section>
   </section>
 
   <details id="defs">

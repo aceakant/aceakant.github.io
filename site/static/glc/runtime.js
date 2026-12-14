@@ -5,7 +5,7 @@
   var root = document.getElementById("glc"); if (!root) return;
   var BASE = root.getAttribute("data-base") || "static/glc/data/", V = root.getAttribute("data-v") || "";
   var SOURCES = { cube: "cube2.json", channels: "channels.json", collections: "collections.json", countries: "countries2.json",
-    appetite: "appetite.json", fx: "fx.json", world: "world.json", bench: "bench.json", vintage: "vintage.json" };
+    appetite: "appetite.json", fx: "fx.json", world: "world.json", bench: "bench.json", vintage: "vintage.json", teams: "teams.json", teamnorms: "teams.json" };
   var raw = {}, status = {}, loaders = {}, calcs = {}, cache = {}, draws = {}, order = [], onDataFns = [], state = new WeakMap();
   var DEFAULTS = { region: "", product: "", segment: "", country: "", currency: "USD" }, params = Object.assign({}, DEFAULTS);
   try { var saved = JSON.parse(localStorage.getItem("glc-params") || "null"); if (saved && saved.currency) params.currency = saved.currency; } catch (e) {}
