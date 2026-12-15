@@ -322,9 +322,16 @@
    "item": "freeze-or-wait",
    "style": "launch",
    "post": "urn:li:share:7538147445604610048"
+  },
+  {
+   "n": "teaser-cash-flow-underwriting",
+   "date": "2026-12-15",
+   "item": "cash-flow-underwriting",
+   "style": "teaser",
+   "post": "urn:li:share:7538519282662576128"
   }
  ],
- "updated": "2026-12-15T04:59+00:00",
+ "updated": "2026-12-15T20:24+00:00",
  "last_7_days": {
   "posts": {
    "l-risk-appetite-builder": {
@@ -343,7 +350,7 @@
    "how-sure": 2
   },
   "tool_pages": {
-   "lending-command-centre": 6,
+   "lending-command-centre": 8,
    "risk-appetite-builder": 5,
    "ai-governance-grid": 1
   },
@@ -352,7 +359,7 @@
   },
   "game_finishes": {},
   "share_clicks": 0,
-  "pages": 33,
+  "pages": 35,
   "from_linkedin": 8
  },
  "last_30_days": {
@@ -429,8 +436,8 @@
    "scam-or-legit": 1
   },
   "tool_pages": {
+   "lending-command-centre": 8,
    "early-warning-studio": 8,
-   "lending-command-centre": 6,
    "risk-appetite-builder": 5,
    "analyst": 5,
    "eu-rulebook-copilot": 3,
@@ -460,7 +467,7 @@
    "cut-off": 1
   },
   "share_clicks": 8,
-  "pages": 240,
+  "pages": 242,
   "from_linkedin": 94
  }
 }
