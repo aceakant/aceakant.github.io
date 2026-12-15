@@ -324,7 +324,7 @@
    "post": "urn:li:share:7538147445604610048"
   }
  ],
- "updated": "2026-12-14T15:48+00:00",
+ "updated": "2026-12-15T04:59+00:00",
  "last_7_days": {
   "posts": {
    "l-risk-appetite-builder": {
@@ -332,15 +332,15 @@
     "use": 2
    },
    "l-how-sure": {
-    "visit": 3,
-    "start": 2
+    "start": 2,
+    "visit": 2
    },
    "a-failure-to-prevent-fraud-turning-reaso": {
     "visit": 1
    }
   },
   "share_links": {
-   "how-sure": 3
+   "how-sure": 2
   },
   "tool_pages": {
    "lending-command-centre": 6,
@@ -348,13 +348,12 @@
    "ai-governance-grid": 1
   },
   "game_starts": {
-   "how-sure": 2,
-   "sort-it-out": 1
+   "how-sure": 2
   },
   "game_finishes": {},
   "share_clicks": 0,
-  "pages": 39,
-  "from_linkedin": 10
+  "pages": 33,
+  "from_linkedin": 8
  },
  "last_30_days": {
   "posts": {
