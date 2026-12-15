@@ -34,7 +34,14 @@ def at(c, day):
 def busy_days(c):
     """Days that already have a LinkedIn post of their own: an article going out, a teaser or a launch post."""
     days = {a["when"].astimezone(IST).date() for a in share_items.article_releases()}
+    # days whose teaser or launch post is already out stay taken, so slot numbers never shift (from 12 Dec 2026)
+    days |= {datetime.date.fromisoformat(r[1]) for r in read_log() if not r[0].isdigit() and r[1] >= "2026-12-12"}
     return days | {x["when"].date() for x in specials(c)}
+
+
+def allowed(c, kind):
+    """Whether this kind of post goes on LinkedIn at all (`post_kinds` in game-posts.yaml)."""
+    return kind in c.get("post_kinds", ["game", "tool", "article", "insight"])
 
 
 def slots(c, busy=None):
@@ -70,11 +77,12 @@ def insight_for(c, rows):
 
 def is_insight_day(c, when):
     wfrom = c.get("weekdays_from")
-    return bool(c.get("insights")) and wfrom and when.date() >= datetime.date.fromisoformat(wfrom) and when.weekday() == c.get("insight_weekday", 2)
+    return allowed(c, "insight") and bool(c.get("insights")) and wfrom and when.date() >= datetime.date.fromisoformat(wfrom) and when.weekday() == c.get("insight_weekday", 2)
 
 
 def pick(c, games, tools, rows, when, arts):
     """The post for a regular slot that passes the 'already posted?' check, or (None, None, None) if nothing does."""
+    games, tools, arts = [x if allowed(c, kind) else [] for kind, x in (("game", games), ("tool", tools), ("article", arts))]
     # at most one Workbench tool on LinkedIn a week, Monday to Sunday (Sweta, 1 Dec): if a tool post (regular,
     # teaser, launch or upgrade) is already in this slot's week, the slot posts a game or an article instead
     week, tool_ids = when.isocalendar()[:2], {t["id"] for t in tools}
@@ -86,6 +94,8 @@ def pick(c, games, tools, rows, when, arts):
     tried = []
     for _ in range(40):
         item, k = choose(c, games, tools, rows + tried, when, arts)
+        if not item:
+            break
         style, body = share_items.text(c, item, k)
         if not already_done(c, item["id"], style, rows + tried, when):
             return item, style, body
@@ -122,7 +132,8 @@ def specials(c):
     """Teasers the day before anything new goes live, and a launch post on the day, each on a day of its own.
     A teaser that would land on a busy day (an article going out, another teaser or launch) moves a day earlier."""
     now = datetime.datetime.now(IST)
-    teasers_on = c.get("teasers", True)  # teasers: false in game-posts.yaml stops new teasers (ones already out stay listed)
+    teasers_on = c.get("teasers", True)  # teasers: false in game-posts.yaml stops every teaser not already posted
+    out_already = {r[0] for r in read_log()}
     taken = {a["when"].astimezone(IST).date() for a in share_items.article_releases()}
     out = []
     base = yaml.safe_load((ROOT / "config.yaml").read_text())["site"]["base_url"].rstrip("/")
@@ -156,6 +167,8 @@ def specials(c):
         tags = ex.get("hashtags") or ["RiskAnalytics", "Analytics"]
         if L < now - datetime.timedelta(days=3):
             continue
+        if not allowed(c, x["kind"]) and f"launch-{x['id']}" not in out_already:
+            continue
         if x["kind"] == "tool":
             pic = og / f"tool-{x['id']}.jpg"
             pic = pic if pic.exists() else og / "workbench.jpg"
@@ -172,7 +185,7 @@ def specials(c):
                             title=x["name"], description=x["blurb"], tags=tags,
                             text=(ex.get("launch_post") or c["launch_styles"][x["kind"]]).format(name=x["name"], blurb=x["blurb"], where=where, url=live_url)))
         tday = free_day(L.date() - datetime.timedelta(days=1), -1)
-        if tday and at(c, tday) < L and (teasers_on or at(c, tday) <= now):
+        if tday and at(c, tday) < L and (teasers_on or f"teaser-{x['id']}" in out_already):
             taken.add(tday)
             out.append(dict(sid=f"teaser-{x['id']}", when=at(c, tday), kind=x["kind"], item=x["id"], style="teaser", url=tease_url, picture=pic,
                             title=f"Coming {L:%a %d %b}: {x['name']}", description=x["blurb"], tags=tags,
@@ -183,7 +196,7 @@ def specials(c):
         if R <= now or m.get("linkedin_shared"):
             continue  # already out
         tday = free_day(R.date() - datetime.timedelta(days=1), -1)
-        if not tday or at(c, tday) >= R or not (teasers_on or at(c, tday) <= now):
+        if not tday or at(c, tday) >= R or not (teasers_on or f"teaser-article-{m['slug']}"[:120] in out_already):
             continue
         taken.add(tday)
         hook, market = m.get("hook") or {}, m.get("market") or ""
@@ -222,7 +235,9 @@ def choose(c, games, tools, rows, when=None, arts=None):
     want = kinds[len(posted) % len(kinds)]
     pool = {"game": games, "tool": tools, "article": arts}
     if not pool.get(want):
-        want = "game"
+        want = next((k for k in ("game", "tool", "article") if pool[k]), None)
+        if not want:
+            return None, 0
     # every post of an item counts, teasers and launch posts included, so nothing is posted twice in a row
     last, last_day = {}, {}
     for i, r in enumerate(r for r in rows if not r[4].startswith("skipped") and r[2] != "-"):

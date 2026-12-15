@@ -5,6 +5,9 @@
 # Each repeat of the same game or tool uses the next style of text, so no post is a copy.
 # To stop: set enabled: false. To pause one post: add its number to skip.
 enabled: true
+# What goes on LinkedIn: Workbench tools and articles only, no games, insights or teasers (Sweta, 15 Dec 2026).
+# Games still launch on the website. Every new tool needs its own launch_post write-up under `tools:` below.
+post_kinds: [tool, article]
 start: "2026-11-10"        # post #1 went out on 10 Nov (the video post)
 every_days: 3              # used until weekdays_from
 weekdays_from: "2026-11-16"   # from here: a post every weekday (Mon-Fri), agreed 14 Nov to test for 4 weeks, then review
@@ -674,95 +677,202 @@ tools:
     lesson: "A thin credit file says little about someone. Their bank account, shared with consent, can say a lot."
     short: "decide the same 5,000 loan applicants with and without bank-account cash flow."
     hashtags: [OpenBanking, CreditRisk, FinancialInclusion]
-    teaser_post: |-
-      🔜 {when_cap} on the Workbench: Cash-Flow Underwriting Lab
-
-      A quarter of loan applicants have a thin credit file: one or two accounts, under a year of history. The bureau barely sees them.
-
-      Guess 👇 If a lender also reads their bank-account cash flow (with their consent), how many more of them can it approve, at the same bad rate?
-
-      A) A few more
-      B) About a quarter more
-      C) Half as many again, or more
-
-      Comment A, B or C. The answer goes live {launch_day} 👉 {url}
     launch_post: |-
-      🚀 Live now on the Workbench: Cash-Flow Underwriting Lab
+      A quarter of the loan applicants in this sample have a thin credit file: one or two accounts, under a year of history. The credit bureau barely sees them, so most get a no.
 
-      If you guessed C, you were right. On the sample, thin-file approvals go from 40% to 65% once cash flow is added, at the same 5% bad rate. Overall, 520 more people a month get a yes. 🙌
+      What changes if the lender also reads their bank-account cash flow, with their consent?
 
-      But it isn't a free lunch: cash flow also turns down 133 people the credit file would have approved. Their expected bad rate is about 15%.
+      On the sample, at the same 5% bad rate:
+      → Thin-file approvals rise from 40% to 65%
+      → 520 more people a month get a yes
+      → 133 people the credit file would have approved are now turned down, with an expected bad rate of about 15%
 
-      Decide the same 5,000 applicants twice, and see exactly who changes 👉 {url}
+      That last line matters. Cash flow doesn't only open the door wider. It also catches risk the credit file misses.
 
-      Would you lend on cash flow? What's stopping you? 👇
+      I built the Cash-Flow Underwriting Lab so you can decide the same 5,000 applicants twice and see exactly who changes.
+
+      Free, sample data, runs in your browser 👉 {url}
+
+      Would you lend on cash flow? What's stopping you?
   - id: data-quality-scorecard
     hook: "Is this data fit for a risk report? 🧹"
     question: "What share of your loan book would fail a basic data-quality check today?"
     lesson: "A good average can hide one bad feed. Judge data by its weakest dimension, not its overall score."
     short: "score a CSV for completeness, validity, consistency, uniqueness and freshness, in your browser."
     hashtags: [DataQuality, RiskManagement, BCBS239]
-    teaser_post: |-
-      🔜 {when_cap} on the Workbench: Data Quality Scorecard
-
-      A sample loan book scores 96.9 out of 100 for data quality. Blanks, impossible ages, duplicate loans: all rare.
-
-      Would you send it to the board? 👇
-
-      There's a catch hiding in one column. From {launch_day} you can find it, and score your own CSV the same way, without the file ever leaving your browser.
-
-      Yes or no in the comments 👇 Then check on launch day 👉 {url}
     launch_post: |-
-      🚀 Live now on the Workbench: Data Quality Scorecard
+      A sample loan book scores 96.9 out of 100 for data quality. Would you send it to the board?
 
-      The loan book that scored 96.9? Not ready for the board. 🚫
+      I wouldn't. 16% of its records hadn't been updated in over a month, and 97% of those came from one region. One feed had quietly stopped in September.
 
-      16% of its records hadn't been updated in over a month, and 97% of those came from one region. One feed had quietly stopped in September. The average hid it; the weakest dimension didn't.
+      The average hid it. The weakest dimension didn't.
 
-      Score any CSV in a minute:
-      → Completeness, validity, consistency, uniqueness, freshness
+      That's the idea behind the Data Quality Scorecard, now on my Workbench. Drop in a CSV and get:
+      → A score for completeness, validity, consistency, uniqueness and freshness
       → A score for every column
-      → Fixes ranked by the balance they touch
+      → Fixes ranked by how much of the balance they touch
 
-      Your file never leaves your browser. Free 👉 {url}
+      Your file never leaves your browser.
 
-      What's the worst data problem you've found in a risk report? 👇
+      Free to try 👉 {url}
+
+      What's the worst data problem you've found in a risk report?
   - id: model-drift-monitor
     hook: "Is your credit model still working? 🚦"
     question: "If your model's PSI is green, can you stop worrying?"
     lesson: "Stability, power and accuracy fail in different ways. Watch all three, or you'll miss the one that matters."
     short: "watch a credit scorecard drift for 12 months, with PSI, Gini and actual vs expected bad rates."
     hashtags: [ModelRisk, CreditRisk, MachineLearning]
-    teaser_post: |-
-      🔜 {when_cap} on the Workbench: Model Drift Monitor
-
-      A quick one for model-risk people 👇
-
-      A credit model's population stability index (PSI) has been green every month for a year. The applicant mix has barely moved.
-
-      Is the model fine?
-
-      A) Yes, a green PSI means it's working
-      B) Not necessarily
-
-      Comment A or B. From {launch_day} you can watch it happen 👉 {url}
     launch_post: |-
-      🚀 Live now on the Workbench: Model Drift Monitor
+      A credit model's population stability index (PSI) has been green every month for a year. Is the model fine?
 
-      The answer is B. 🚦
+      Not necessarily.
 
-      In the "new kind of debt" scenario, PSI stays green all year. Meanwhile the model's Gini falls from 42 to 31, because defaults now depend on something its inputs can't see. PSI alone would have said all was well.
+      In one scenario in my new Model Drift Monitor, PSI stays green all year while the model's Gini falls from 42 to 31. Defaults now depend on something its inputs can't see, and PSI alone would have said all was well.
 
-      And the reverse: a new partner channel turns PSI amber, yet the model still ranks well. Investigate, don't rebuild.
+      The reverse happens too. A new partner channel turns PSI amber, yet the model still ranks customers well. That calls for a closer look, not a rebuild.
 
-      Watch a scorecard for 12 months:
-      → Stability (PSI), power (Gini), actual vs expected
+      Watch a scorecard for 12 months after launch and see:
+      → Stability (PSI), power (Gini) and actual against expected bad rates, side by side
       → Which inputs moved
-      → Keep, recalibrate or rebuild
+      → Whether to keep, recalibrate or rebuild
 
-      Free 👉 {url}
+      Free, sample data 👉 {url}
 
-      Which check does your team watch most closely? 👇
+      Which check does your team watch most closely?
+  - id: doc-checker
+    hook: "Could every loan file be checked in five minutes? 📄"
+    question: "Which documents in a loan file would you check against each other first?"
+    lesson: "The fraud in a loan file rarely sits in one document. It shows when you compare them."
+    short: "compare four documents in a sample loan file with eight checks, then see what it means for a whole team."
+    hashtags: [GenAI, FraudPrevention, Lending]
+    launch_post: |-
+      Checking a loan file by hand takes about 15 minutes. Read the application, then the payslip, the bank statement and the ID, and look for anything that doesn't add up.
+
+      The hard part isn't reading one document. It's holding four in your head at once.
+
+      My new AI Document Checker shows how that work changes. Open a sample file and watch eight checks run across all four documents: names and addresses that don't match, income that never reaches the bank account, a payslip that doesn't add up, signs of editing.
+
+      Then look at the whole team's month:
+      → Hours given back to staff
+      → How many files still get a full investigation
+      → How much of the fraud those investigations catch
+      → The controls to have in place before go-live
+
+      Every file still gets a person. The checker helps decide how long they spend on it.
+
+      Free, made-up files 👉 {url}
+
+      Where would you set the line for a full investigation?
+  - id: kri-matrix
+    hook: "Who hears about a fraud problem, and when? 🚦"
+    question: "Does every risk indicator you report have an owner and a red line?"
+    lesson: "An indicator without an owner and an escalation path is just a number."
+    short: "set owners, thresholds and escalation paths, then test them on 12 months of sample data."
+    hashtags: [RiskManagement, FraudPrevention, Governance]
+    launch_post: |-
+      A risk indicator turns red. Who hears about it, and by when?
+
+      If the answer is "it depends", the indicator isn't doing its job. It needs an owner, thresholds everyone agreed in advance, and somewhere for red to go.
+
+      I built the KRI Matrix Builder to make that concrete for a fraud portfolio:
+      → First-line indicators that run the business, second-line indicators that oversee it
+      → An owner, an amber line and a red line for each one
+      → 12 months of sample data, so you can see what your thresholds would have flagged
+      → Exactly what lands on the CRO's risk forum, and what goes on to the board
+
+      It also checks the matrix itself: missing owners, uncovered risk areas, amber lines set after red.
+
+      Free, and you can download your matrix 👉 {url}
+
+      Which indicator on your list has no clear owner?
+  - id: unified-risk-scorecard
+    hook: "Six of these 60 dealers are colluding. Can your scorecard find them? 🔎"
+    question: "Which warning signals matter most when you score dealers?"
+    lesson: "Collusion hides in single loans and shows up in patterns."
+    short: "weigh six signals across 60 sample dealers and see who lands on the watch list."
+    hashtags: [FraudDetection, Lending, RiskAnalytics]
+    launch_post: |-
+      In dealer lending, every loan can look fine on its own while one dealer quietly brings in most of the fraud.
+
+      The pattern only shows when every dealer, sales person and branch is scored the same way, on one scale.
+
+      So here's a test. My new Unified Risk Scorecard has 60 sample dealers, and six of them are colluding with fraudsters. You choose the weights for six warning signals, from missed first payments to applicants sharing a device, and see who lands on the stop list.
+
+      Two things to watch:
+      → Size. A dealer with 2 bad loans out of 20 isn't the same as one with 20 out of 200
+      → Cost. Every honest dealer on the stop list is good business you've paused
+
+      Free, made-up data 👉 {url}
+
+      How many of the six did you find, and how many honest dealers did you stop?
+  - id: boardroom-pack
+    hook: "Six numbers, one page, every week. 📋"
+    question: "If your board saw only six risk numbers, which would they be?"
+    lesson: "A good board pack ends in decisions, not charts."
+    short: "run a six-indicator board pack through a shock and choose the response."
+    hashtags: [RiskManagement, BoardReporting, Lending]
+    launch_post: |-
+      A board doesn't need fifty charts. It needs a few numbers it trusts, a clear colour for each, and the decision each one calls for.
+
+      That's the Boardroom Risk Pack, now on my Workbench: six indicators on one page for a sample digital lender, followed over six months.
+
+      Then it gets harder:
+      → Hit the book with a slowdown or a lockdown from week 10
+      → Choose how management responds, and watch the pack and the board's decisions change
+      → Raise cash by picking a pool of loans to sell or securitise. Tighten the rules and the pool gets cleaner, but smaller
+
+      That last trade-off is where the interesting conversations start.
+
+      Free, made-up data 👉 {url}
+
+      If your board could see only six risk numbers a week, which would you choose?
+  - id: fair-outcomes-monitor
+    hook: "Do all your customers get a fair deal? ⚖️"
+    question: "How much of the gap between customer groups does credit risk explain?"
+    lesson: "A raw gap is a question. What's left after risk is the one you have to answer."
+    short: "compare outcomes across customer groups and take out the part credit risk explains."
+    hashtags: [ResponsibleAI, CreditRisk, Fairness]
+    launch_post: |-
+      Two customer groups. One is approved 78% of the time, the other 66%. Is that unfair?
+
+      You can't tell yet. Part of the gap may simply be credit risk. The part that's left is the part you have to explain.
+
+      My new Fair Outcomes Monitor separates the two, for 40,000 applicants at a sample lender:
+      → Compare approvals, price, arrears and complaints by age, vulnerability and channel
+      → Take out what credit risk explains, and see which gaps remain
+      → Size what a pricing gap could cost in redress
+
+      Then one AI drafts the outcomes summary and a second checks every gap it reports.
+
+      There are real problems hidden in the sample. Some look worse in the raw numbers than they are, so look twice.
+
+      Free to try 👉 {url}
+
+      Which outcome does your team find hardest to explain?
+  - id: llm-answer-checker
+    hook: "Did the AI stick to the source? 🔍"
+    question: "How do you check that an AI answer matches its source?"
+    lesson: "An AI answer is only as good as the source line behind it."
+    short: "check an AI answer claim by claim against its source."
+    hashtags: [GenAI, AIGovernance, ResponsibleAI]
+    launch_post: |-
+      "Within 13 months" and "after 13 months" differ by one word. In a customer answer, that word is everything.
+
+      AI assistants usually sound right. The question is whether the source actually says it.
+
+      The LLM Answer Checker, now on my Workbench, takes a question, an AI answer and the source it should come from, then shows:
+      → Which claims the source supports
+      → Which numbers the source never mentions
+      → Which conditions the answer quietly left out
+
+      For a closer read, one AI judges every claim and quotes its evidence, a second checks each verdict, and your browser confirms every quote is really there, word for word.
+
+      It's a teaching tool, not a full evaluation. But it's a good habit to start with.
+
+      Free to try 👉 {url}
+
+      What do you check before an AI answer reaches a customer?
   - id: fraud-roi
     hook: "A fraud model that catches 90% of fraud can still lose money. 💸"
     question: "What does your fraud model really save once false alarms and review costs are counted?"

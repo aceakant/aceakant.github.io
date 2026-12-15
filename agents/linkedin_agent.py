@@ -18,14 +18,9 @@ def escape(text):
 
 
 def short_text(article):
-    """The Saturday post is short, like the teasers: the opening line of the article's post and its closing question.
+    """The article's full LinkedIn write-up (Sweta, 15 Dec 2026: proper write-ups, not a one-line hook).
     An article can set `linkedin_short` to choose the text itself."""
-    if article.get("linkedin_short"):
-        return article["linkedin_short"].strip()
-    paras = [p.strip() for p in article["linkedin_post"].strip().split("\n\n") if p.strip()]
-    if len(paras) > 1 and paras[-1].endswith("?"):
-        return paras[0] + "\n\n" + paras[-1]
-    return paras[0]
+    return (article.get("linkedin_short") or article["linkedin_post"]).strip()
 
 
 def tracked(article, url):

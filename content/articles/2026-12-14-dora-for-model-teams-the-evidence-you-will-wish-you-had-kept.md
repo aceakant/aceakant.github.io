@@ -103,7 +103,7 @@ linkedin_post: 'A supervisor asks: ''Show me what happens to your fraud model if
   Silence. Then someone says, ''I think IT has a spreadsheet.''
 
 
-  DORA has applied since January 2025, and it treats the data and model stack as a chain of ICT dependencies. Three things I would do if I ran an analytics team:
+  DORA has applied since January 2025, and it treats the data and model stack as a chain of ICT dependencies. Three things I would ask of any analytics team:
 
 
   1. Map every model that supports a critical function down to its vendors and feeds, and reconcile that map with the register of information.
