@@ -117,7 +117,8 @@ linkedin_post: 'A supervisor asks: ''Show me what happens to your fraud model if
 
 
   Who owns the resilience evidence for your models today: IT, model risk, or the person who happens to remember where it is?'
-linkedin_shared: false
+linkedin_shared: true
+linkedin_post_id: urn:li:share:7538941708869431296
 ---
 
 ## The problem
