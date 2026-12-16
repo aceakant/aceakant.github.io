@@ -1,0 +1,35 @@
+# Kestriva Bank: data engine
+
+About 10 million records of a synthetic dataset, built month by month, then summarised for the command centre.
+
+| File | Job |
+| --- | --- |
+| config.py | Markets, business lines, targets, lists, seed, opening record counts |
+| engine.py | Growth engine: world cycle and regional shocks, turned into rates, unemployment, demand and fraud pressure per market |
+| generate.py | Builds every record and the monthly tables (about one minute) |
+| metrics.py | The 42 headline figures: formula, plan, target, 12-month forecast with a range, status |
+| archive.py | Fingerprints of every frozen month; quarterly archive for months older than 24 |
+| checks.py | The checks; `--deep` also proves that adding months leaves history alone |
+| selftest.py | Plants seven faults and confirms the checks catch them |
+| review.py | Prints the economics for a human read |
+| run.py | All of the above in order; replaces nothing unless every check passes |
+
+    pip install -r requirements.txt          # exact versions: another numpy could shift the random draws
+    python run.py "reason"                   # build phase: may refreeze history, reason is logged
+    KESTRIVA_LAST=2026-12 python run.py      # monthly update: adds a month, earlier months must match (also raise LAST in config.py)
+    python archive.py publish                # on public launch day: history locks for good
+
+## For the nights that build tabs
+- Read `out/headlines.json` (bank), `out/headlines.csv.gz` (region, market, business line) and `out/forecast.csv.gz` for every headline figure. Never work one out again in a tab.
+- Read `mart/*.csv.gz` for charts; `TABLES.md` lists every table and column, `mart/about.json` the names behind the numbers.
+- Page files go to `site/static/kcc/data/`, one per tab, written by a script in this folder so they can be rebuilt.
+- A fix goes into the generator or metrics.py, never into one page. Extra columns can be added to a table without touching frozen ones.
+- Same results need an x86-64 machine with AVX2 (tested with and without AVX-512). If frozen months do not match, stop: publish nothing.
+
+## How the numbers fit
+- Products belong to customers of the same market; a customer with a live loan or card cannot leave.
+- Business lines are funded at each market's policy rate, so their net interest income adds exactly to the bank's.
+- Equity is shared by risk-weighted assets; dividends hold CET1 near 14%.
+- The yearly plan is set each January from the December level and never looks ahead. The plan for 2027 appears once December 2026 is added.
+- AI tools go live inside the data: contact-time optimiser Sep 2025, support reply assistant Jun 2025, document verifier Jan 2026, investigator data assistant Apr 2026.
+- The draw for late 2026 is a downturn, so several figures sit behind plan in November 2026. That is the story, not a fault.

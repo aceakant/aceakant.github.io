@@ -1,0 +1,189 @@
+{
+ "records": {
+  "customers": 3482667,
+  "accounts": 3087530,
+  "cards": 1227777,
+  "loans": 1418729,
+  "wealth": 407143,
+  "cases": 473783
+ },
+ "total": 10097629,
+ "trace": {
+  "accounts": 0,
+  "credit": 0,
+  "business_loans": 0,
+  "wealth": 0,
+  "cases": 0,
+  "live_products_of_left_customers": 0,
+  "negative_balances": 0
+ },
+ "months": [
+  "2024-12",
+  "2026-11"
+ ],
+ "seed": 2611,
+ "scale": 1.0,
+ "numpy": "2.5.3",
+ "dims": {
+  "market": [
+   "356",
+   "050",
+   "144",
+   "360",
+   "704",
+   "608",
+   "764",
+   "458",
+   "392",
+   "036",
+   "410",
+   "784",
+   "682",
+   "818",
+   "404",
+   "566",
+   "710",
+   "826",
+   "276",
+   "250",
+   "724",
+   "616",
+   "528",
+   "840",
+   "124",
+   "484",
+   "076",
+   "170",
+   "152",
+   "604"
+  ],
+  "region": [
+   "South & Southeast Asia",
+   "East Asia & Pacific",
+   "Middle East & Africa",
+   "Europe",
+   "Americas"
+  ],
+  "line": [
+   "Consumer Banking",
+   "Business Banking",
+   "Card Services",
+   "Connected Commerce",
+   "Home Lending",
+   "Auto & Personal Lending",
+   "Wealth Management",
+   "Payments & FX"
+  ],
+  "segment": [
+   "Young & digital",
+   "Everyday",
+   "Affluent",
+   "Small business",
+   "Mid-size business"
+  ],
+  "age": [
+   "18–25",
+   "26–35",
+   "36–50",
+   "51–65",
+   "Over 65",
+   "Business"
+  ],
+  "channel": [
+   "Mobile app",
+   "Web",
+   "Branch",
+   "Partner apps",
+   "Pre-approved",
+   "Chat & phone"
+  ],
+  "txch": [
+   "Mobile app",
+   "Web",
+   "Branch",
+   "Partner apps",
+   "Pre-approved",
+   "Chat & phone",
+   "Card terminal",
+   "ATM"
+  ],
+  "txtype": [
+   "Card in store",
+   "Card online",
+   "Local transfer",
+   "Bill payment",
+   "Salary & income",
+   "Cash withdrawal",
+   "Cross-border transfer",
+   "Currency exchange"
+  ],
+  "acct": [
+   "Current",
+   "Savings",
+   "Salary",
+   "Premium",
+   "Business current"
+  ],
+  "product": [
+   "Home loan",
+   "Auto loan",
+   "Personal loan",
+   "SME loan",
+   "Credit card"
+  ],
+  "tier": [
+   "Classic",
+   "Rewards",
+   "Premium"
+  ],
+  "bucket": [
+   "1–30 days",
+   "31–60 days",
+   "61–90 days",
+   "90+ days"
+  ],
+  "scorecard": [
+   "Application",
+   "Bureau",
+   "Thin-file",
+   "Fraud",
+   "Behaviour",
+   "Collections"
+  ],
+  "case": [
+   "Application fraud",
+   "Transaction fraud",
+   "Scam claim",
+   "Mule account",
+   "Money-laundering alert",
+   "Sanctions & negative list",
+   "KYC refresh",
+   "Collections"
+  ],
+  "offer": [
+   "Salary account",
+   "Premium upgrade",
+   "Credit card",
+   "Personal loan",
+   "First investment",
+   "FX wallet"
+  ],
+  "team": [
+   "Branch network",
+   "Customer support",
+   "Operations",
+   "Underwriting",
+   "Collections",
+   "Financial crime",
+   "Decision science",
+   "Technology"
+  ],
+  "aitool": [
+   "AI document verifier",
+   "AI investigator data assistant",
+   "Next-best-offer model",
+   "Contact-time optimiser",
+   "Support reply assistant"
+  ]
+ }
+}

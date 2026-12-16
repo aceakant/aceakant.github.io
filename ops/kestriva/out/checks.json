@@ -1,0 +1,421 @@
+{
+ "month": "2026-11",
+ "passed": 69,
+ "total": 69,
+ "results": [
+  {
+   "group": "Data integrity",
+   "check": "Every product, application and case traces to a customer",
+   "ok": true,
+   "detail": "{'accounts': 0, 'credit': 0, 'business_loans': 0, 'wealth': 0, 'cases': 0, 'live_products_of_left_customers': 0, 'negative_balances': 0}"
+  },
+  {
+   "group": "Data integrity",
+   "check": "Joining funnel never grows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Ten-gate credit funnel never grows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Booked = passed the last gate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Auto + referred = passed the scorecard gate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Every approval came by the auto or the underwriter route",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "No negative counts or balances",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Data integrity",
+   "check": "No missing values",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Data integrity",
+   "check": "All 24 months in every table",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Data integrity",
+   "check": "Collections funnel never grows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Bad accounts never exceed accounts seen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Vintage curves never fall",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "About 10 million records at launch",
+   "ok": true,
+   "detail": "10,097,629 records"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Net interest income: business lines = interest earned - interest paid",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Revenue = net interest income + fees",
+   "ok": true,
+   "detail": "largest gap 0.00025%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Operating cost = its five parts",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Credit cost = net charge-offs + reserve build",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Credit cost in profit = credit book",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Reserves: opening + build = closing",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Net income = revenue - costs - credit cost - tax",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Equity moves by profit less dividends",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Business-line equity adds to the bank",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Business-line risk-weighted assets add to the bank",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Balance sheet balances",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Loans: credit book = balance sheet",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Deposits: accounts = balance sheet",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Reserves: stages add up",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Balances: stages add up",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Investments: opening + market + inflow - outflow = closing",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Interest paid on deposits",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Accounting ties",
+   "check": "Quarter = its three months",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Plausibility",
+   "check": "28 headline rates inside their range every month",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Plausibility",
+   "check": "Every headline rate has a range",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Plausibility",
+   "check": "Balances and customers move smoothly",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Plausibility",
+   "check": "Loss order: home < auto < personal; cards highest band",
+   "ok": true,
+   "detail": "[0.01, 0.66, 2.56, 0.94, 2.88]"
+  },
+  {
+   "group": "Plausibility",
+   "check": "All six scorecards separate good from bad (Gini 15 to 95)",
+   "ok": true,
+   "detail": "{'Application': np.float64(36.4), 'Bureau': np.float64(29.9), 'Thin-file': np.float64(19.0), 'Fraud': np.float64(88.8), 'Behaviour': np.float64(65.5), 'Collections': np.float64(55.2)}"
+  },
+  {
+   "group": "Plausibility",
+   "check": "Arrears follow unemployment pressure",
+   "ok": true,
+   "detail": "correlation 0.25"
+  },
+  {
+   "group": "Plausibility",
+   "check": "Every offer beats its control group",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Plausibility",
+   "check": "Approval by age band stays within the four-fifths rule",
+   "ok": true,
+   "detail": "[55.8, 57.8, 61.4, 62.9, 62.7]"
+  },
+  {
+   "group": "Plausibility",
+   "check": "Each business line within 8 points of its return target",
+   "ok": true,
+   "detail": "[25.2, 20.9, 22.0, 28.0, 13.4, 15.0, 22.8, 30.4]"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Card sales: cards = commerce",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Card sales: cards = transactions",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Card balances: cards = credit book",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Cards held: cards = credit book",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Cards opened: cards = journey",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Card charge-offs: cards = credit book",
+   "ok": true,
+   "detail": "largest gap 0.00001%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Accounts: by type = by channel",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Transactions: by channel = by segment",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Transactions: by channel = by hour",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Customers: by segment = by joining cohort",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Branch visits = branch team visits",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Branch staff = branch team staff",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Technology cost: profit = technology",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Connected commerce revenue = its profit line",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "AI document checks: journey = AI tools",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Applications scored = applications received",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Headline loans: regions and markets add to the bank",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Headline deposits: regions and markets add to the bank",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Headline customers: regions and markets add to the bank",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Headline revenue: regions and markets add to the bank",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Headline wealth_assets: regions and markets add to the bank",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Headline payment_volume: regions and markets add to the bank",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "Plan layer",
+   "check": "Actual and plan for all 42 headline figures, every month and view",
+   "ok": true,
+   "detail": "32,016 rows"
+  },
+  {
+   "group": "Plan layer",
+   "check": "Twelve-month forecast with a range for each",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Plan layer",
+   "check": "Target and status for each",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Plan layer",
+   "check": "Some figures ahead and some behind plan",
+   "ok": true,
+   "detail": "23 of 42 off plan two months running"
+  },
+  {
+   "group": "Frozen history",
+   "check": "Frozen months match the archive",
+   "ok": true,
+   "detail": "24 months"
+  },
+  {
+   "group": "Wording",
+   "check": "No internal tool or company names",
+   "ok": true,
+   "detail": "14 files"
+  },
+  {
+   "group": "Wording",
+   "check": "'Synthetic dataset' wording only on site files",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}

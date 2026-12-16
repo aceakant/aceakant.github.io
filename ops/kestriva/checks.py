@@ -1,0 +1,135 @@
+"""Checks before anything is pushed. One failure means nothing is published.
+  python checks.py [mart] [out] [--deep]     --deep also rebuilds a small copy to prove that adding months leaves history alone
+Groups follow the plan: integrity, accounting, plausibility, frozen history, one number one place, plan layer, wording."""
+import sys, os, re, json, hashlib, subprocess, tempfile, html
+import numpy as np, pandas as pd
+import config as C, metrics, archive
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f"{HERE}/../.."); RES = []
+
+
+def ck(group, name, ok, detail=""): RES.append(dict(group=group, check=name, ok=bool(ok), detail=str(detail)))
+
+
+def tie(group, name, a, b, tol=2e-6):
+    a, b = np.asarray(a, float), np.asarray(b, float); d = np.abs(a - b) / np.maximum(np.maximum(np.abs(a), np.abs(b)), 1); ck(group, name, np.nanmax(d) < tol and not np.isnan(d).any(), f"largest gap {np.nanmax(d) * 100:.5f}%")
+
+
+def integrity(M, about):
+    g = "Data integrity"; J = M["credit_journey"]; u = M["customers"]
+    ck(g, "Every product, application and case traces to a customer", sum(about["trace"].values()) == 0, about["trace"])
+    f = u[["started", "documents_passed", "ekyc_passed", "checks_passed", "joined", "funded"]].to_numpy(); ck(g, "Joining funnel never grows", (np.diff(f, axis=1) <= 0).all())
+    f = J[["applications"] + [f"passed_{i}" for i in range(1, 11)]].to_numpy(); ck(g, "Ten-gate credit funnel never grows", (np.diff(f, axis=1) <= 0).all())
+    ck(g, "Booked = passed the last gate", (J.booked == J.passed_10).all()); ck(g, "Auto + referred = passed the scorecard gate", (J.auto_approved + J.referred == J.passed_7).all())
+    ck(g, "Every approval came by the auto or the underwriter route", (J.auto_approved + J.referred_approved == J.approved).all())
+    neg = [f"{k}.{c}" for k, df in M.items() for c in df.select_dtypes("number") if c not in SIGNED and (df[c] < 0).any()]; ck(g, "No negative counts or balances", not neg, neg[:5])
+    nan = [k for k, df in M.items() if df.isna().any().any()]; ck(g, "No missing values", not nan, nan)
+    ms = [C.mname(t) for t in range(C.T)]; miss = [k for k, df in M.items() if sorted(df.month.unique()) != ms]; ck(g, f"All {C.T} months in every table", not miss, miss)
+    c = M["collections"]; ck(g, "Collections funnel never grows", ((c.accounts >= c.contacted) & (c.contacted >= c.promised) & (c.promised >= c.kept) & (c.cured >= c.kept)).all())
+    s = M["scorecards"]; ck(g, "Bad accounts never exceed accounts seen", (s.bad <= s.observed).all()); v = M["vintages"]; ck(g, "Vintage curves never fall", (v.sort_values("month").groupby(["booked_month", "region", "product"]).ever30.diff().fillna(0) >= 0).all())
+    n = about["total"] / about["scale"]; ck(g, "About 10 million records at launch", n >= 9.9e6 and (C.T > 24 or n <= 10.3e6), f"{about['total']:,} records")
+
+
+SIGNED = {"rate_margin", "price_gap", "net_interest_income", "fee_income", "revenue", "net_charge_off", "reserve_build", "credit_cost", "profit_before_tax", "tax", "net_income", "market_move", "rival_rate_extra", "rate_up_100bp"}
+
+
+def accounting(M):
+    g = "Accounting ties"; p = M["profit"]; b = M["balance_sheet"].set_index("month"); m = p.groupby("month").sum(numeric_only=True); k = M["credit_book"]; a = M["accounts"]; km = k.groupby("month").sum(numeric_only=True); am = a.groupby("month").sum(numeric_only=True)
+    tie(g, "Net interest income: business lines = interest earned - interest paid", m.net_interest_income, b.loan_interest + b.other_interest - b.deposit_interest)
+    tie(g, "Revenue = net interest income + fees", p.revenue, p.net_interest_income + p.fee_income, 1e-3); tie(g, "Operating cost = its five parts", m.operating_cost, m.people_cost + m.technology_cost + m.marketing_cost + m.other_cost + m.fraud_loss)
+    tie(g, "Credit cost = net charge-offs + reserve build", m.credit_cost, m.net_charge_off + m.reserve_build); tie(g, "Credit cost in profit = credit book", m.credit_cost, km.charge_off - km.recovered + km.reserve_build)
+    r = k.groupby(["product", "month"]).sum(numeric_only=True).reset_index(); d = r.groupby("product").reserve.diff(); ok = d.notna(); tie(g, "Reserves: opening + build = closing", (r.reserve - d + r.reserve_build)[ok], r.reserve[ok])
+    tie(g, "Net income = revenue - costs - credit cost - tax", m.net_income, m.revenue - m.operating_cost - m.credit_cost - m.tax); tie(g, "Equity moves by profit less dividends", b.equity, b.opening_equity + b.net_income - b.dividends); tie(g, "Business-line equity adds to the bank", m.equity, b.opening_equity); tie(g, "Business-line risk-weighted assets add to the bank", m.rwa, b.rwa)
+    tie(g, "Balance sheet balances", b.loans + b.other_assets, b.deposits + b.equity); tie(g, "Loans: credit book = balance sheet", km.balance, b.loans); tie(g, "Deposits: accounts = balance sheet", am.balance, b.deposits); tie(g, "Reserves: stages add up", km.reserve, km.reserve_1 + km.reserve_2 + km.reserve_3); tie(g, "Balances: stages add up", km.balance, km.stage1 + km.stage2 + km.stage3)
+    w = M["wealth"].groupby("month").sum(numeric_only=True); tie(g, "Investments: opening + market + inflow - outflow = closing", w.assets, w.opening_assets + w.market_move + w.inflow - w.outflow)
+    tie(g, "Interest paid on deposits", am.interest_paid, b.deposit_interest)
+    q = m.reset_index(); q["q"] = q.month.map(lambda x: f"{x[:4]}Q{(int(x[5:]) + 2) // 3}"); tie(g, "Quarter = its three months", q.groupby("q").net_income.sum(), p.assign(q=p.month.map(lambda x: f"{x[:4]}Q{(int(x[5:]) + 2) // 3}")).groupby(["q", "line"]).net_income.sum().groupby("q").sum())
+
+
+def cross(M, A):
+    g = "One number, one place"; S = lambda t, c, w=None: (M[t].query(w) if w else M[t]).groupby("month")[c].sum(); tx = M["transactions"]; J = M["credit_journey"]
+    tie(g, "Card sales: cards = commerce", S("cards", "sales_volume"), S("commerce", "card_sales")); tie(g, "Card sales: cards = transactions", S("cards", "sales_volume"), S("transactions", "value", "txtype < 2")); tie(g, "Card balances: cards = credit book", S("cards", "balance"), S("credit_book", "balance", "product == 4"))
+    tie(g, "Cards held: cards = credit book", S("cards", "cards"), S("credit_book", "loans", "product == 4")); tie(g, "Cards opened: cards = journey", S("cards", "opened"), S("credit_journey", "booked", "product == 4")); tie(g, "Card charge-offs: cards = credit book", S("cards", "charge_off"), S("credit_book", "charge_off", "product == 4"))
+    tie(g, "Accounts: by type = by channel", S("accounts", "accounts"), S("accounts_channel", "accounts")); tie(g, "Transactions: by channel = by segment", S("transactions", "count"), S("transactions_segment", "count")); tie(g, "Transactions: by channel = by hour", S("transactions", "count"), S("transactions_hour", "count"))
+    tie(g, "Customers: by segment = by joining cohort", S("customers", "customers"), S("cohorts", "customers")); tie(g, "Branch visits = branch team visits", S("branches", "visits"), S("teams", "work_items", "team == 0")); tie(g, "Branch staff = branch team staff", S("branches", "staff"), S("teams", "staff", "team == 0")); tie(g, "Technology cost: profit = technology", S("profit", "technology_cost"), S("technology", "technology_cost"))
+    tie(g, "Connected commerce revenue = its profit line", S("commerce", "revenue"), S("profit", "fee_income", "line == 3")); tie(g, "AI document checks: journey = AI tools", J.groupby("month").ai_documents.sum(), S("ai_tools", "uses", "aitool == 0").reindex([C.mname(t) for t in range(C.T)]).fillna(0)); tie(g, "Applications scored = applications received", S("scorecards", "scored", "scorecard == 0"), S("credit_journey", "applications"))
+    for k in ("loans", "deposits", "customers", "revenue", "wealth_assets", "payment_volume"):
+        x = A[A.metric == k]; tie(g, f"Headline {k}: regions and markets add to the bank", np.concatenate([x[x.level == "region"].groupby("month").actual.sum(), x[x.level == "market"].groupby("month").actual.sum()]), np.tile(x[x.level == "bank"].sort_values("month").actual, 2))
+
+
+# bank-wide range each month for every headline rate: (low, high)
+RANGE = dict(roe=(5, 35), cost_income=(45, 75), credit_cost_bps=(0, 250), nim=(2, 6), cet1=(11.5, 18), lcr=(105, 220), join_conversion=(45, 80), digital_active=(65, 95), main_bank=(30, 65), nps=(15, 65), complaints=(2, 9), deposit_margin=(1, 4), money_kept=(35, 80),
+             offer_lift=(.3, 4), card_approval=(35, 65), card_auto=(60, 90), loan_conversion=(30, 55), loan_hours=(12, 72), card_loss=(1.2, 7.5), top_of_wallet=(25, 50), past_due_30=(.4, 3), reserve_cover=(.35, 2), cure_rate=(38, 65), fraud_loss_bps=(2, 16), fraud_caught=(60, 95), cases_on_time=(70, 98), uptime=(99.3, 100), tech_cost=(1, 6))
+STOCK_MOVE = dict(customers=.02, loans=.045, deposits=.05, wealth_assets=.08)
+
+
+def plausible(M, A):
+    g = "Plausibility"; B = A[A.level == "bank"].pivot(index="month", columns="metric", values="actual"); out = []
+    for k, (lo, hi) in RANGE.items():
+        x = B[k]; bad = x[(x < lo) | (x > hi)]; out += [f"{k} {m} {v:.2f}" for m, v in bad.items()]
+    ck(g, f"{len(RANGE)} headline rates inside their range every month", not out, out[:6]); missing = [d["key"] for d in metrics.D if d["unit"] in ("%", "bps", "h", "pts") and d["key"] not in RANGE]; ck(g, "Every headline rate has a range", not missing, missing)
+    mv = [f"{k} {m} {v:+.1%}" for k, lim in STOCK_MOVE.items() for m, v in B[k].pct_change().items() if abs(v) > lim]; ck(g, "Balances and customers move smoothly", not mv, mv[:5])
+    k = M["credit_book"].groupby("product").sum(numeric_only=True); n = 1200 * (k.charge_off - k.recovered) / k.average_balance; ck(g, "Loss order: home < auto < personal; cards highest band", n[0] < n[1] < n[2] < 8 and n[4] > n[1], n.round(2).tolist())
+    s = M["scorecards"].groupby(["scorecard", "band"]).sum(numeric_only=True).reset_index(); gi = {}
+    for i, h in s.groupby("scorecard"):
+        bad = h.bad / h.bad.sum(); good = (h.observed - h.bad) / (h.observed - h.bad).sum(); cb = bad.cumsum(); gi[C.SCORECARDS[i]] = round(100 * (2 * (good * (cb - bad / 2)).sum() - 1), 1)
+    ck(g, "All six scorecards separate good from bad (Gini 15 to 95)", all(15 < v < 95 for v in gi.values()), gi)
+    q = M["market_conditions"]; w = q.assign(w=C.W[q.market]); x = w.groupby("month").apply(lambda d: pd.Series(dict(u=(d.arrears_pressure * d.w).sum()))); e = M["credit_book"].groupby("month").sum(numeric_only=True); rate = e.rolled_in_1 / e.loans; corr = np.corrcoef(x.u.iloc[3:], rate.iloc[3:])[0, 1]; ck(g, "Arrears follow unemployment pressure", corr > 0, f"correlation {corr:.2f}")
+    o = M["offers"].groupby("offer").sum(numeric_only=True); ck(g, "Every offer beats its control group", (o.taken / o.offered > o.control_taken / o.control).all())
+    f = M["fairness"].query("card == 1 and age < 5").groupby("age").sum(numeric_only=True); a = f.approved / f.decided; ck(g, "Approval by age band stays within the four-fifths rule", a.min() / a.max() > .8, (100 * a).round(1).tolist())
+    m = M["profit"].groupby("line").sum(numeric_only=True); r = 1200 * m.net_income / m.equity; ck(g, "Each business line within 8 points of its return target", (abs(r - np.array(C.ROE_TARGET)) < 8).all(), r.round(1).tolist())
+
+
+def plan(A, F, head):
+    g = "Plan layer"; keys = [d["key"] for d in metrics.D]
+    ck(g, f"Actual and plan for all {len(keys)} headline figures, every month and view", set(A.metric) == set(keys) and A[["actual", "plan"]].notna().all().all(), f"{len(A):,} rows"); ck(g, "Twelve-month forecast with a range for each", set(F.metric) == set(keys) and F.notna().all().all() and ((F.low <= F.forecast + 1e-6) & (F.forecast <= F.high + 1e-6)).all())
+    ck(g, "Target and status for each", all(h["target"] is not None and h["status"] in ("green", "amber", "red") for h in head)); n = sum(h["two_month_miss"] for h in head); ck(g, "Some figures ahead and some behind plan", 0 < n < len(head), f"{n} of {len(head)} off plan two months running")
+
+
+# fingerprints of names that must never appear (internal tools, real companies); the names themselves are not stored here
+NAMES = {"444b759c5264422e", "4bfbdf7ebee257ff", "dde6e8974b46a1ed", "d7c3015270137585", "309e31536dcf1556", "4ef9bfe6a5402861", "cdf46f5b1b0bf959", "47a774bacbeb5e6d", "5b3d7e7a15e0c5ff", "ce749e840dcada0f", "2ad55da5b6ea629b", "d1d760dba0da539c", "4b1f6f530975ef68", "71f566aba763fb76", "138df632fd0de206", "a5c1835f2f1f4d4d", "efc68bdfc744cb70", "44c2fc7b06e5b214", "311ff2d71234e230", "2cbb9e58bf3bcbdf", "7105a46cb4c2810f", "6228a5824a1e8d15", "331fde4aa88ec438", "ddcaff469655adca", "56046651cb41a568", "b023b39c07dc15a7", "b1f7021cb83ba1b2", "52cc756414065eef", "8dcd18640a0ac016", "65326aa32ab9fbc5", "066b5b5ad80702e1", "5344ae4677efc34b", "e759968ca9278b8d", "07863e7a6a2154ba", "afe4d16f403a383f", "2bed2032ed3d8300", "67b51232d90eef07", "e2ecda3acc6c5e61", "e5e194ff558e4073", "0d6f52f4c5a8d20c"}
+WORDS = r"\b(simulated|dummy|sample|samples|illustrative|fictional|fictitious|real|fake|made-up)\b"
+
+
+def wording(extra=()):
+    g = "Wording"; vis, all_ = [], []
+    pages = [p for p in (f"{ROOT}/site/templates/bank-command-centre.html", *extra) if os.path.exists(p)]
+    for base in (f"{ROOT}/site/static/kcc", HERE):
+        for d, dn, fs in os.walk(base):
+            dn[:] = [x for x in dn if x not in ("__pycache__", "mart", "archive")]
+            pages += [os.path.join(d, f) for f in fs if f.endswith((".js", ".json", ".html", ".py", ".md", ".css")) and "d3." not in f]
+    for p in pages:
+        s = open(p, encoding="utf8").read(); w = re.findall(r"[a-z0-9.]+", s.lower()); w = [x.strip(".") for x in w]
+        for n in (1, 2, 3, 4):
+            for i in range(len(w) - n + 1):
+                t = " ".join(w[i:i + n])
+                if hashlib.sha256(t.encode()).hexdigest()[:16] in NAMES: all_.append(f"{os.path.relpath(p, ROOT)}: word {i}")
+        if "/site/" in p or p.endswith("out/headlines.json"):
+            t = re.sub(r"//[^\n]*|/\*.*?\*/", " ", s, flags=re.S) if p.endswith(".js") else s
+            t = html.unescape(re.sub(r"<[^>]+>", " ", t)); vis += [f"{os.path.relpath(p, ROOT)}: {x}" for x in re.findall(WORDS, t, flags=re.I)]
+    ck(g, "No internal tool or company names", not all_, all_[:5] or f"{len(pages)} files"); ck(g, "'Synthetic dataset' wording only on site files", not vis, vis[:5])
+    if os.path.exists(f"{ROOT}/site/templates/bank-command-centre.html"): ck(g, "Disclosure line on the page", "every figure comes from a synthetic dataset" in open(f"{ROOT}/site/templates/bank-command-centre.html").read())
+
+
+def deep():
+    """Build a 1/20 copy to the month before, to today, and three months ahead. Shared months must be identical."""
+    g = "Frozen history"; P = []; last = C.T - 1
+    with tempfile.TemporaryDirectory() as d:
+        for t in (last - 1, last, last + 3):
+            e = dict(os.environ, KESTRIVA_SCALE=".05", KESTRIVA_LAST=C.mname(t)); r = subprocess.run([sys.executable, f"{HERE}/generate.py", f"{d}/{t}"], env=e, cwd=HERE, capture_output=True, text=True)
+            if r.returncode: return ck(g, "Small rebuild runs", False, r.stderr[-300:])
+            P.append(archive.prints(f"{d}/{t}"))
+    ck(g, "Adding a month leaves every earlier month identical", all(P[1][m] == v for m, v in P[0].items()), f"{len(P[0])} months compared"); ck(g, "Running three months ahead leaves history identical", all(P[2][m] == v for m, v in P[1].items()) and len(P[2]) == len(P[1]) + 3, f"{len(P[1])} months compared")
+
+
+def main(mart, out, do_deep):
+    M = metrics.load(mart); M.pop("fraud_rate", None); S = M.pop("transaction_stream"); about = json.load(open(f"{mart}/about.json")); A = pd.read_csv(f"{out}/headlines.csv.gz"); F = pd.read_csv(f"{out}/forecast.csv.gz"); head = json.load(open(f"{out}/headlines.json"))["headlines"]
+    integrity(M, about); accounting(M); plausible(M, A); cross(M, A); plan(A, F, head); bad = archive.verify(mart, out); ck("Frozen history", "Frozen months match the archive", not bad, bad[:4] or f"{len(archive.read()['months'])} months")
+    if do_deep: deep()
+    wording(); fails = [r for r in RES if not r["ok"]]
+    for r in RES: print(("PASS " if r["ok"] else "FAIL ") + f"{r['group']:<22} {r['check']}" + (f"  ({r['detail'][:170]})" if r["detail"] else ""))
+    print(f"\n{len(RES) - len(fails)} of {len(RES)} checks passed"); json.dump(dict(month=C.LAST, passed=len(RES) - len(fails), total=len(RES), results=RES), open(f"{out}/checks.json", "w"), indent=1, ensure_ascii=False); return not fails
+
+
+if __name__ == "__main__":
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]; sys.exit(0 if main(a[0] if a else "mart", a[1] if len(a) > 1 else "out", "--deep" in sys.argv) else 1)
