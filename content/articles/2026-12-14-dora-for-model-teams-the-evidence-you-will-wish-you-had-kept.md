@@ -3,7 +3,7 @@ title: 'DORA for model teams: the evidence you will wish you had kept'
 slug: dora-for-model-teams-the-evidence-you-will-wish-you-had-kept
 date: '2026-12-14'
 category: Data Analytics
-status: draft
+status: published
 test_run: false
 market: EU
 scenario: a mid-sized Dutch retail bank (illustrative composite, not a real institution)
