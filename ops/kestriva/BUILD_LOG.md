@@ -8,3 +8,13 @@
 - Left out on purpose: variance bridge and the chance-of-hitting-the-year gauge (with their tabs), public lock of history (launch day).
 - Watch: fixed policy-rate differences make Thailand, Vietnam and Peru low earners; peers and benchmarks are not set yet (night 2).
 - Next: night 2. Page shell (four tab groups, brand, disclosure, filters with channel), tab 1 Bank at a glance, AI notes by role; preview.
+
+## Night 2 of 11: Fri 18 Dec 2026
+- Start 00:22 IST, end 00:52 IST
+- Built: page shell (brand, disclosure, four tab groups with 13 tabs, filters for currency, region, market, business line, segment and channel), tab 1 Bank at a glance, AI notes for six roles (browser and worker, both live), page data script, peer ranges, year-end chance per business line.
+- Tabs 2 to 13 open a short "being built" page with their headline figures; tab 8 has no headline figures yet (add in metrics.py on night 8).
+- Checks: 79 of 79 data checks passed; page checks passed on desktop 1366 and iPhone 13 for all tabs, 8 currencies, every filter value and 3 combinations, with and without motion; screenshots reviewed. The live CEO note test passed (15 numbers checked).
+- Fixed on the way: cut chart labels in rupees and dirhams, gap-to-plan sign when the plan is a loss, rounding of point gaps, CET1 in the severe downturn scenario.
+- Watch: the health score (97) measures limits, not plan, so it can be high while 24 of 42 figures are off track. Year-end chances are near 0 or 100 because only December is left.
+- Not exhaustively checked: the notes for the other five roles were not run live; only their facts and prompts were checked.
+- Next: night 3. Tab 2 Customers and channels, tab 3 Accounts, payments and FX.
