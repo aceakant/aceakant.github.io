@@ -8,16 +8,24 @@
   function track(n) { if (window.akTrack) window.akTrack(n); }
 
   // opts: tool ("cutoff" | "fraud-roi" | "early-warning"), facts() -> flat object of numbers and short labels
+  // optional: roles [["CEO","CEO"], ...] adds a "Draft a note for" picker (facts is then called with the role); sub replaces the intro line
   function mount(container, opts) {
     var url = api();
     if (!url) return null;
     var box = el("div", "ainote");
     box.appendChild(el("span", "mono ainote-k", "AI · maker-checker"));
-    box.appendChild(el("h3", null, "Turn this result into a note for your Chief Risk Officer"));
-    box.appendChild(el("p", "ainote-sub", "One AI drafts a short briefing from the numbers above; a second checks every figure and removes anything the numbers don't support. Only the settings and results are sent."));
+    box.appendChild(el("h3", null, opts.roles ? "Draft a note for a leader" : "Turn this result into a note for your Chief Risk Officer"));
+    box.appendChild(el("p", "ainote-sub", opts.sub || "One AI drafts a short briefing from the numbers above; a second checks every figure and removes anything the numbers don't support. Only the settings and results are sent."));
     var go = el("button", "btn small", "Draft the note"); go.type = "button";
     var left = el("span", "mono ainote-left");
-    var row = el("div", "ainote-row"); row.appendChild(go); row.appendChild(left); box.appendChild(row);
+    var pick = null, done = null;
+    if (opts.roles) {
+      pick = el("select"); opts.roles.forEach(function (r) { var o = el("option", null, r[1]); o.value = r[0]; pick.appendChild(o); });
+      pick.addEventListener("change", function () { if (!go.disabled) go.textContent = "Draft the note"; });
+    }
+    var row = el("div", "ainote-row");
+    if (pick) { var lb = el("label", "ainote-role", "Draft a note for "); lb.appendChild(pick); row.appendChild(lb); }
+    row.appendChild(go); row.appendChild(left); box.appendChild(row);
     var out = el("div", "ainote-out"); out.hidden = true; box.appendChild(out);
     container.appendChild(box);
 
@@ -34,13 +42,14 @@
       out.appendChild(ol); if (text) out.appendChild(el("p", "an-wait", text));
     }
     function asText(n) {
-      return [n.title, "", "What we see: " + n.what_we_see, "What it means: " + n.what_it_means, "",
-        "Recommended actions:"].concat(n.actions.map(function (a) { return "- " + a; }), ["", "Check before acting:"],
+      return (done ? ["For: " + done, ""] : []).concat([n.title, "", "What we see: " + n.what_we_see, "What it means: " + n.what_it_means, "",
+        "Recommended actions:"], n.actions.map(function (a) { return "- " + a; }), ["", "Check before acting:"],
         n.checks.map(function (c) { return "- " + c; }), ["", "Caveat: " + n.caveat]).join("\n");
     }
     function render(d) {
       var n = d.note; out.innerHTML = "";
       var memo = el("div", "ainote-memo");
+      if (done) memo.appendChild(el("span", "mono ainote-k", "For the " + done));
       memo.appendChild(el("h4", null, n.title));
       var p1 = el("p"); p1.appendChild(el("b", null, "What we see. ")); p1.appendChild(document.createTextNode(n.what_we_see)); memo.appendChild(p1);
       var p2 = el("p"); p2.appendChild(el("b", null, "What it means. ")); p2.appendChild(document.createTextNode(n.what_it_means)); memo.appendChild(p2);
@@ -70,14 +79,15 @@
     }
 
     go.addEventListener("click", function () {
+      var role = pick ? pick.value : null, send = { tool: opts.tool, facts: opts.facts(role) }; if (role) { send.role = role; done = pick.options[pick.selectedIndex].text; }
       go.disabled = true; go.textContent = "Drafting…";
       stage(0, "The maker is drafting the note. About 20 to 40 seconds.");
       var t = setTimeout(function () { stage(1, "The checker is checking every number against your result."); }, 14000);
-      fetch(url + "/note", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tool: opts.tool, facts: opts.facts() }) })
+      fetch(url + "/note", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(send) })
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (d) {
           clearTimeout(t); go.disabled = false; go.textContent = "Draft it again";
-          if (d && d.note) { render(d); if (d.remaining != null) left.textContent = d.remaining > 0 ? d.remaining + " of " + d.free + " free notes left" : "Free notes used"; track("tool-ainote-" + opts.tool); }
+          if (d && d.note) { render(d); if (d.remaining != null) left.textContent = d.remaining > 0 ? d.remaining + " of " + d.free + " free notes left" : "Free notes used"; track("tool-ainote-" + opts.tool + (role ? "-" + role.toLowerCase() : "")); }
           else { out.hidden = false; out.innerHTML = ""; out.appendChild(el("p", "an-msg err", (d && d.message) || "That didn't finish. Please try again in a minute.")); if (d && d.error === "visitor_limit") { go.disabled = true; go.textContent = "Free notes used"; } }
         })
         .catch(function () { clearTimeout(t); go.disabled = false; go.textContent = "Draft the note"; out.hidden = false; out.innerHTML = ""; out.appendChild(el("p", "an-msg err", "Couldn't reach the AI service. Check your connection and try again.")); });

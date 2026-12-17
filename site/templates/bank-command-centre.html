@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}Kestriva Bank · Global Command Centre · {{ site.author }}{% endblock %}
+{% block description %}Kestriva Bank's command centre: health, returns by business line, capital, liquidity, plan and forecast across 30 markets and eight business lines. Every figure comes from a synthetic dataset.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ root }}static/kcc/kcc.css?v={{ asset_v }}">{% endblock %}
+{% block content %}
+{% macro star(x, y, r, gold=False) %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ r*2.4 }}" fill="{{ '#F5C04E' if gold else '#2FD3C8' }}" opacity=".16"/><circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}" fill="{{ '#F5C04E' if gold else '#2FD3C8' }}"/><circle cx="{{ x }}" cy="{{ y }}" r="{{ r*0.45 }}" fill="#E9F1F7"/>{% endmacro %}
+<section class="wrap an-head kc-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Global Command Centre</p>
+  <div class="kc-brand">
+    <svg viewBox="0 0 120 150" role="img" aria-label="Kestriva logo: a K drawn as eight stars, one for each business line; the gold star is Wealth">
+      <path d="M24 26V130M24 78H47L63 50L99 21M47 78L67 106L103 134" fill="none" stroke="#2FD3C8" stroke-width="2"/>
+      {{ star(24,26,4) }}{{ star(24,78,5.5) }}{{ star(24,130,4) }}{{ star(47,78,4) }}{{ star(63,50,4) }}{{ star(99,21,5.5,True) }}{{ star(67,106,4) }}{{ star(103,134,4) }}
+    </svg>
+    <div><h1>Kestriva</h1><p class="kc-tag">Banking that sees further.</p></div>
+  </div>
+  <p class="lede">Is the bank healthy, is it on plan, and who acts next? One view for the CEO and the leadership team: eight business lines, 30 markets, 24 months, and every headline figure against its plan, its target and its forecast.</p>
+  <p class="kc-disc">Kestriva is a new-age bank with digital and branch banking; every figure comes from a synthetic dataset.</p>
+</section>
+
+<section class="wrap">
+<div class="gl kc" id="kcc" data-base="{{ root }}static/kcc/data/" data-v="{{ asset_v }}">
+  <div class="bar" id="controls">
+    <nav class="kc-groups" id="kc-groups" aria-label="Tab groups"></nav>
+    <div class="kc-navrow"><div class="tabs" id="kc-tabs" role="tablist" aria-label="Tabs"></div><button class="btn" type="button" id="f-toggle" aria-controls="filters">Filters</button></div>
+    <div class="filters" id="filters">
+      <label>Currency<select class="dash-select" id="f-currency">
+        <option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="INR">INR ₹ (crore)</option><option value="AED">AED</option><option value="SGD">SGD S$</option><option value="AUD">AUD A$</option><option value="JPY">JPY ¥ (billion)</option></select></label>
+      <label>Region<select class="dash-select" id="f-region"><option value="">All regions</option></select></label>
+      <label>Market<select class="dash-select" id="f-market"><option value="">All markets</option></select></label>
+      <label>Business line<select class="dash-select" id="f-line"><option value="">All lines</option></select></label>
+      <label>Segment<select class="dash-select" id="f-segment"><option value="">All segments</option></select></label>
+      <label>Channel<select class="dash-select" id="f-channel"><option value="">All channels</option></select></label>
+      <button class="btn" type="button" id="f-reset">Reset</button>
+    </div>
+  </div>
+  <noscript><p class="card">This page draws its charts with JavaScript. Please turn it on to see them.</p></noscript>
+
+  <section class="tab" id="tab-soon" hidden><div data-draw="soon"></div></section>
+
+  <section class="tab" id="tab-glance">
+    <div class="headline"><p data-draw="story">Loading…</p></div>
+
+    <section class="kc-split">
+      <div class="card" data-follows="region market">
+        <h2>How healthy is the bank?</h2>
+        <p class="sub">Eight measures, each scored 0 to 100 against its limit, not its plan. A longer spoke is healthier. Margin, capital and liquidity are measured for the whole bank only.</p>
+        <div data-draw="ring"></div>
+      </div>
+      <div class="card" data-follows="">
+        <h2>Capital, liquidity and margin</h2>
+        <p class="sub">Green is inside target, amber needs watching, red means act. The dashed mark is the plan.</p>
+        <div data-draw="capital"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>Headline figures against plan</h2>
+      <p class="sub">Latest month. Solid line: the last 24 months. Dashed line: the plan.</p>
+      <div class="kc-tiles" data-draw="tiles"></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>Which business lines earn their keep?</h2>
+      <p class="sub">Return on equity this month. The gold star is each line's target; the dashed mark is this year's plan. Widest shortfall first. Tap a line to filter the page.</p>
+      <div data-draw="lines"></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>Will we hit the year?</h2>
+      <p class="sub">Months already closed plus the forecast for the rest, as a share of the full-year plan. The mark at the top of each dial is 100%. "Chance" is how likely the plan is to be met, from how far past forecasts missed.</p>
+      <div class="seg" id="year-seg" role="group" aria-label="Measure"><button class="btn on" type="button" data-m="net_income">Net income</button><button class="btn" type="button" data-m="revenue">Revenue</button></div>
+      <div class="kc-years" data-draw="year"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="">
+        <h2>Where does the money go?</h2>
+        <p class="sub">Whole bank, latest month: from income at the top to what is left at the bottom.</p>
+        <div data-draw="waterfall"></div>
+      </div>
+      <div class="card" data-follows="">
+        <h2>What if interest rates move?</h2>
+        <p class="sub">Change in a year of net interest income if policy rates move in every market at once.</p>
+        <div data-draw="rates"></div>
+      </div>
+    </section>
+
+    <section class="card" id="globe-card" data-follows="region market">
+      <h2>Thirty markets, 24 months, three minutes</h2>
+      <p class="sub">Shading shows the measure of the current chapter. Bubble size is monthly revenue and bubble colour is the region. Drag the globe to spin it. Tap a market to focus the page on it.</p>
+      <div class="seg" id="geo-mode" role="group" aria-label="Map style"><button class="btn on" type="button" data-m="globe">Globe</button><button class="btn" type="button" data-m="flat">Flat map</button></div>
+      <div data-draw="seq"></div>
+      <div class="rm controls"><label class="sub">Month <input type="range" id="kc-month" min="0" max="23" value="23"></label></div>
+      <div data-draw="globe"></div>
+    </section>
+
+    <section>
+      <h2>Five regions</h2>
+      <p class="sub">Return on equity this month. Tap a region to filter the page to it.</p>
+      <div class="tiles" data-draw="regions"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>What the world did to us</h2>
+      <p class="sub">Each month the dataset draws a world economy and, for each region, an event such as a rate cut or a fraud wave. These move demand, rates, unemployment and fraud, and the bank's results follow.</p>
+      <div class="seg" id="cond-seg" role="group" aria-label="Condition"><button class="btn on" type="button" data-c="rate">Policy rate</button><button class="btn" type="button" data-c="unemployment">Unemployment</button><button class="btn" type="button" data-c="demand">Demand</button><button class="btn" type="button" data-c="fraud_pressure">Fraud pressure</button></div>
+      <div data-draw="world"></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five. The 2027 plan is set in January from December's figures.</p>
+      <div class="glc-fans" data-draw="outlook"></div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>What if things change?</h2>
+      <p class="sub">Pick a scenario or move the levers. The eight health measures are scored again for the whole bank.</p>
+      <div class="seg" id="sc-presets" role="group" aria-label="Ready-made scenarios"></div>
+      <div class="sc-wrap"><div class="sc-levers" id="sc-levers"></div><div class="sc-out" data-draw="scenario"></div></div>
+      <details class="sc-how"><summary>How the scenario is worked out</summary><ul>
+        <li>Policy rates: one point up or down changes yearly net interest income by the amount shown in "What if interest rates move?".</li>
+        <li>Loan growth: net interest income, credit cost and risk-weighted assets grow with loans.</li>
+        <li>Credit losses: the lever multiplies this month's credit cost. If a year's profit falls, the fall comes off CET1. Doubling losses also adds 5% to risk-weighted assets, because weaker loans need more capital.</li>
+        <li>Deposits leaving: half of the money that leaves is paid from liquid assets and half from short-term funding, and the 30-day outflow shrinks with the deposits.</li>
+        <li>Main-bank share and customer score do not move, because no lever acts on them.</li></ul></details>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>How do we compare with other banks?</h2>
+      <p class="sub">Teal band: the middle half of peers. Line: the peer median. Gold star: the market leader. Dot: Kestriva. Peer ranges are settings inside the synthetic dataset.</p>
+      <div data-draw="peers"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>Who are our customers, and how did they join?</h2>
+      <div class="seg" id="cust-seg" role="group" aria-label="Measure"><button class="btn on" type="button" data-m="customers">Customers</button><button class="btn" type="button" data-m="growth">Growth in a year</button><button class="btn" type="button" data-m="main_bank">Main-bank share</button><button class="btn" type="button" data-m="digital_active">Active online</button></div>
+      <div data-draw="custmap"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>Market watchlist</h2>
+      <p class="sub">Act: return under 5%, or 1.5% or more of loans 30+ days late. Watch: return under 14%, or 1% or more late. Scale: return of 20% or more, revenue up 12% or more, and under 1% late. Tap a row to focus on that market.</p>
+      <div class="tablewrap"><table class="wt kc-watch"><thead><tr><th>Market</th><th>Signal</th><th>Return</th><th>Plan</th><th>Revenue, 12 months</th><th>Growth</th><th>30+ days late</th><th>6-month change</th><th class="l">Region</th></tr></thead><tbody data-draw="watch"></tbody></table></div>
+      <button class="btn" type="button" id="watch-all" style="margin-top:12px">Show all 30 markets</button>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>Off plan, and for how long?</h2>
+      <div data-draw="offplan"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="actions"></div>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="tools"></div></section>
+
+    <div id="kc-note"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this page</summary>
+      <ul data-draw="defs"></ul>
+      <ul>
+        <li>Dataset: 10 million customer, account, card, loan, wealth and case records across 30 markets, December 2024 to November 2026. All of it is a synthetic dataset.</li>
+        <li>Status: "On track" is within 1% of plan and inside target. "Watch" is up to 6% behind plan, or outside target. "Act" is further behind, or past the act-now limit.</li>
+        <li>Plan: set each January from the December level. Forecast: the recent trend, with the season put back.</li>
+        <li>Currency: one indicative mid-December 2026 rate for every month. Indian rupee is in crore and yen in billions.</li>
+        <li>Map shapes: Natural Earth (public domain), via world-atlas.</li>
+      </ul></details>
+  </section>
+  <p class="kc-disc foot-line">Kestriva is a new-age bank with digital and branch banking; every figure comes from a synthetic dataset.</p>
+</div>
+</section>
+{% endblock %}

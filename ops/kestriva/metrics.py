@@ -1,6 +1,6 @@
 """One number, one place. Every headline measure is defined once here, with its formula, plan, target and forecast.
 Tabs read the result (out/headlines.json and out/headlines.csv.gz); no tab works a headline figure out for itself."""
-import json, sys, os
+import json, math, sys, os
 import numpy as np, pandas as pd
 import config as C
 from engine import season
@@ -116,6 +116,18 @@ def forecast(a, months, d, h=12):
     sd = np.array([np.sqrt(np.mean(np.square(err[k]))) for k in range(1, 7)]); sd = np.maximum.accumulate(sd); sd = np.concatenate([sd, sd[-1] * np.sqrt(np.arange(7, h + 1) / 6)])
     fm = [C.mname(C.mindex(months[-1]) + i) for i in range(1, h + 1)]; sf = sfac(fm, d["seas"])
     return fm, f * sf, (f - 1.28 * sd) * sf, (f + 1.28 * sd) * sf
+
+
+def year_end(a, months, d):
+    """Will we hit the year? Actual months so far plus the forecast for the rest, against the full-year plan.
+    The chance comes from the forecast range, read as a normal spread. Only for figures that add up over months."""
+    y = months[-1][:4]; mo = int(months[-1][5:]); left = 12 - mo; n = len(a); ext = list(months) + [C.mname(C.mindex(months[-1]) + i) for i in range(1, left + 1)]
+    p = plan_for(np.concatenate([a, np.full(left, np.nan)]), ext, d); now = [i for i, m in enumerate(ext) if m[:4] == y]
+    done = float(np.sum([a[i] for i in now if i < n])); plan = float(np.sum([p[i] for i in now])); plan_ytd = float(np.sum([p[i] for i in now if i < n])); sd = 0.
+    if left: _, f, lo, hi = forecast(a, months, d); done_f = float(np.sum(f[:left])); sd = float(np.sum(hi[:left] - lo[:left])) / 2.56
+    else: done_f = 0.
+    z = (done + done_f - plan) / max(sd, 1e-9 * max(abs(plan), 1)); ch = .5 * (1 + math.erf(max(-9, min(9, z)) / math.sqrt(2)))
+    return dict(year=int(y), months_done=mo, actual=done, plan_to_date=plan_ytd, plan=plan, expected=done + done_f, chance=round(100 * ch, 1))
 
 
 def status(a, p, d):

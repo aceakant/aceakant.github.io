@@ -1,7 +1,7 @@
 {
  "month": "2026-11",
- "passed": 69,
- "total": 69,
+ "passed": 79,
+ "total": 79,
  "results": [
   {
    "group": "Data integrity",
@@ -406,16 +406,76 @@
    "detail": "24 months"
   },
   {
+   "group": "Page files",
+   "check": "Page covers the latest 24 months",
+   "ok": true,
+   "detail": "2026-11"
+  },
+  {
+   "group": "Page files",
+   "check": "Every figure on tab 1 equals the headline file",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Page files",
+   "check": "revenue: business line by region and market adds to the line",
+   "ok": true,
+   "detail": "largest rounding gap 4"
+  },
+  {
+   "group": "Page files",
+   "check": "revenue: year so far equals its months",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "net_income: business line by region and market adds to the line",
+   "ok": true,
+   "detail": "largest rounding gap 4.739999999990687"
+  },
+  {
+   "group": "Page files",
+   "check": "net_income: year so far equals its months",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Customers by segment and channel add to the headline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Income, costs, credit and tax lead to net income",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Peer ranges run from weaker to stronger",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "group": "Wording",
    "check": "No internal tool or company names",
    "ok": true,
-   "detail": "14 files"
+   "detail": "27 files"
   },
   {
    "group": "Wording",
    "check": "'Synthetic dataset' wording only on site files",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "group": "Wording",
+   "check": "Disclosure line on the page",
+   "ok": true,
+   "detail": ""
   }
  ]
 }

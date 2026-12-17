@@ -30,7 +30,9 @@ def main():
     for a, b in ((NEW, "mart"), (NOUT, "out")): shutil.rmtree(b, ignore_errors=True); os.replace(a, b)
     if keep is not None:
         os.makedirs("archive"); import json; json.dump(dict(state="build", log=keep, months={}), open(archive.MAN, "w"))
-    archive.freeze("mart", "out", sys.argv[1] if len(sys.argv) > 1 else f"month {C.LAST}"); tables_md(); bad = archive.verify("mart", "out"); print("frozen", len(archive.read()["months"]), "months;", "archive matches" if not bad else bad[:3]); sys.exit(bool(bad))
+    archive.freeze("mart", "out", sys.argv[1] if len(sys.argv) > 1 else f"month {C.LAST}"); tables_md(); bad = archive.verify("mart", "out"); print("frozen", len(archive.read()["months"]), "months;", "archive matches" if not bad else bad[:3])
+    if not bad and (sh("build_pages.py") or sh("checks.py", "mart", "out")): raise SystemExit("The page files failed a check: do not push.")       # then: site/build.py and page_check.js
+    sys.exit(bool(bad))
 
 
 if __name__ == "__main__": main()

@@ -111,6 +111,24 @@ def wording(extra=()):
     if os.path.exists(f"{ROOT}/site/templates/bank-command-centre.html"): ck(g, "Disclosure line on the page", "every figure comes from a synthetic dataset" in open(f"{ROOT}/site/templates/bank-command-centre.html").read())
 
 
+def pages(A, F, head):
+    """The page files must repeat out/ exactly (one number, one place), and finer splits must add back to the whole."""
+    g = "Page files"; K = f"{ROOT}/site/static/kcc/data"
+    if not os.path.exists(f"{K}/tab1.json"): return
+    sh = json.load(open(f"{K}/shared.json")); T = json.load(open(f"{K}/tab1.json")); Q = json.load(open(f"{K}/customers.json")); code = dict(bank="", region="r", market="m", line="l"); bad = []; near = lambda a, b: abs(a - b) <= max(.51 if abs(b) >= 100 else .00051, 1e-9 * abs(b))
+    ck(g, "Page covers the latest 24 months", sh["months"] == [C.mname(t) for t in range(C.T)][-24:] and sh["months"][-1] == C.LAST, sh["months"][-1])
+    for h, p in zip(head, sh["headlines"]): bad += [h["key"]] if h["key"] != p["key"] or h["status"] != p["status"] or not all(near(p[a], h[b]) for a, b in (("actual", "actual"), ("plan", "plan"), ("target", "target"), ("forecast", "forecast_12m"))) else []
+    for (k, lev, i), x in A[A.metric.isin(T["series"])].groupby(["metric", "level", "id"]):
+        s = T["series"][k]["b" if lev == "bank" else f"{code[lev]}{i}"]; bad += [f"{k} {lev} {i}"] if not all(near(a, b) for a, b in zip(s[0] + s[1], list(x.actual.tail(24)) + list(x.plan.tail(24)))) else []
+    ck(g, "Every figure on tab 1 equals the headline file", not bad and len(sh["headlines"]) == len(head), bad[:5])
+    for k in ("revenue", "net_income"):
+        S = T["series"][k]; off = [(n, abs(sum(S[f"l{n}{c}{i}"][0][t] for i in range(m)) - S[f"l{n}"][0][t])) for n in range(len(C.LINES)) for c, m in (("r", len(C.REGIONS)), ("m", C.NM)) for t in range(24)]; ck(g, f"{k}: business line by region and market adds to the line", max(v for _, v in off) <= 20, f"largest rounding gap {max(v for _, v in off)}")
+        Y = T["year"][k]["b"]; t = [x for m, x in zip(sh["months"], S["b"][0]) if m[:4] == str(T["year"]["year"])]; ck(g, f"{k}: year so far equals its months", abs(sum(t) - Y[0]) <= 12)
+    ck(g, "Customers by segment and channel add to the headline", sum(Q["customers"][2]) == round(next(h["actual"] for h in head if h["key"] == "customers")) and sum(Q["main_bank"][2]) <= sum(Q["customers"][2]))
+    c = T["capital"]; ck(g, "Income, costs, credit and tax lead to net income", abs(c["net_interest_income"][-1] + c["fee_income"][-1] - c["operating_cost"][-1] - c["credit_cost"][-1] - c["tax"][-1] - T["series"]["net_income"]["b"][0][-1]) <= 5)
+    ck(g, "Peer ranges run from weaker to stronger", all((np.diff(v) > 0).all() if metrics.D[[d["key"] for d in metrics.D].index(k)]["better"] == "higher" else (np.diff(v) < 0).all() for k, v in T["peers"].items()))
+
+
 def deep():
     """Build a 1/20 copy to the month before, to today, and three months ahead. Shared months must be identical."""
     g = "Frozen history"; P = []; last = C.T - 1
@@ -126,6 +144,7 @@ def main(mart, out, do_deep):
     M = metrics.load(mart); M.pop("fraud_rate", None); S = M.pop("transaction_stream"); about = json.load(open(f"{mart}/about.json")); A = pd.read_csv(f"{out}/headlines.csv.gz"); F = pd.read_csv(f"{out}/forecast.csv.gz"); head = json.load(open(f"{out}/headlines.json"))["headlines"]
     integrity(M, about); accounting(M); plausible(M, A); cross(M, A); plan(A, F, head); bad = archive.verify(mart, out); ck("Frozen history", "Frozen months match the archive", not bad, bad[:4] or f"{len(archive.read()['months'])} months")
     if do_deep: deep()
+    if mart == "mart": pages(A, F, head)
     wording(); fails = [r for r in RES if not r["ok"]]
     for r in RES: print(("PASS " if r["ok"] else "FAIL ") + f"{r['group']:<22} {r['check']}" + (f"  ({r['detail'][:170]})" if r["detail"] else ""))
     print(f"\n{len(RES) - len(fails)} of {len(RES)} checks passed"); json.dump(dict(month=C.LAST, passed=len(RES) - len(fails), total=len(RES), results=RES), open(f"{out}/checks.json", "w"), indent=1, ensure_ascii=False); return not fails

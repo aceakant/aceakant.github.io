@@ -10,6 +10,9 @@ About 10 million records of a synthetic dataset, built month by month, then summ
 | metrics.py | The 42 headline figures: formula, plan, target, 12-month forecast with a range, status |
 | archive.py | Fingerprints of every frozen month; quarterly archive for months older than 24 |
 | checks.py | The checks; `--deep` also proves that adding months leaves history alone |
+| peers.py | Peer ranges shown on the page (settings inside the synthetic dataset) |
+| build_pages.py | Writes the page files in site/static/kcc/data/ from mart/ and out/ |
+| page_check.js | Opens the built page on desktop and phone: every tab, filter and currency |
 | selftest.py | Plants seven faults and confirms the checks catch them |
 | review.py | Prints the economics for a human read |
 | run.py | All of the above in order; replaces nothing unless every check passes |
@@ -33,3 +36,10 @@ About 10 million records of a synthetic dataset, built month by month, then summ
 - The yearly plan is set each January from the December level and never looks ahead. The plan for 2027 appears once December 2026 is added.
 - AI tools go live inside the data: contact-time optimiser Sep 2025, support reply assistant Jun 2025, document verifier Jan 2026, investigator data assistant Apr 2026.
 - The draw for late 2026 is a downturn, so several figures sit behind plan in November 2026. That is the story, not a fault.
+
+## The page (from night 2)
+- Template `site/templates/bank-command-centre.html`; code in `site/static/kcc/`: `runtime.js` (data loading and redraw), `core.js` (formats, filters, tabs, plan layer, shared cards), one file per tab (`glance.js` is tab 1), `kcc.css`.
+- To add a tab: write its data file in `build_pages.py` and list it in `runtime.js` (SOURCES); add `<section class="tab" id="tab-NAME" hidden>` to the template; set the tab's fifth value to `true` in `K.TABS`; add the script name in `base.html`; add its checks to `pages()` in `checks.py`.
+- `K.at(T, key)` gives a headline figure for the chosen filters with plan, forecast and status. Mark each card with `data-follows="region market ..."`: it then says which chosen filters do not change it.
+- Night order: `python build_pages.py`, `python checks.py mart out`, `python3 ../../site/build.py`, `node page_check.js /tmp/shots`, then look at the pictures.
+- AI notes: roles live in `worker/analyst/src/note.js` (NOTE_ROLES); the facts each role gets are in `ROLE_KEYS` in `glance.js`.

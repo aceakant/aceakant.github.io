@@ -281,6 +281,7 @@ def build():
         "fair-outcomes-monitor.html": {},
         "llm-answer-checker.html": {},
         "lending-command-centre.html": {},
+        "bank-command-centre.html": dict(noindex=True),   # Kestriva Bank: unlisted preview; drop noindex at launch
         "risk-appetite-builder.html": {},
         "cash-flow-underwriting.html": {},
         "data-quality-scorecard.html": {},

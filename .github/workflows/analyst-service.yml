@@ -187,6 +187,15 @@ jobs:
           curl -sS -o /tmp/note.json -X POST -H "Origin: https://aceakant.github.io" -H "X-Analyst-Test: 1" -H "Content-Type: application/json" --data "$body" --max-time 150 "$URL/note" || true
           python3 -c "import json;d=json.load(open('/tmp/note.json'));n=d.get('note');print('NOTE TEST: OK |',n['title'],'|',d.get('numbers_checked'),'numbers checked |','/'.join(r['verdict'] for r in d.get('reviews',[]))) if n else print('NOTE TEST: NOT OK |',d)"
 
+      - name: Live test the AI note by role (one Kestriva figure set, for the CEO)
+        if: steps.ready.outputs.go == 'true'
+        env:
+          URL: ${{ steps.prep.outputs.url }}
+        run: |
+          body='{"tool":"bank-command-centre","role":"CEO","facts":{"report_month":"November 2026","selection":"Whole bank","currency":"US dollar","actions_due_by":"15 January 2027","Return on equity":"18.3%; plan 19.5%; target at least 18.0%; a year ago 18.2%; forecast in 12 months 17.8%; Watch","Net income":"$19.0M; plan $19.8M; target the plan; a year ago $17.1M; Watch","New customers":"35,808; plan 40,508; target the plan; Act","Net income full year 2026":"heading for $229M against a plan of $226M; chance of hitting it over 99%","Card Services return on equity":"20.9% against a target of 25%"}}'
+          curl -sS -o /tmp/note2.json -X POST -H "Origin: https://aceakant.github.io" -H "X-Analyst-Test: 1" -H "Content-Type: application/json" --data "$body" --max-time 150 "$URL/note" || true
+          python3 -c "import json;d=json.load(open('/tmp/note2.json'));n=d.get('note');print('ROLE NOTE TEST: OK |',d.get('role'),'|',json.dumps(n),'|',d.get('numbers_checked'),'numbers checked |','/'.join(r['verdict'] for r in d.get('reviews',[]))) if n else print('ROLE NOTE TEST: NOT OK |',d)"
+
       - name: Check the Hall of Fame answers
         if: steps.ready.outputs.go == 'true'
         env:

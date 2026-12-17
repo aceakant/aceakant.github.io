@@ -3,6 +3,21 @@
 #   status: live = has its own page (url); next = shown as "Coming soon", no link
 #   style:  ai = maker-checker AI tool (teal); lite = free tool with no AI (amber)
 tools:
+  - id: bank-command-centre
+    added: "2026-12-18"
+    seat: Analytics
+    name: Kestriva Bank Command Centre
+    badge: KB
+    style: ai
+    kind: CXO dashboard · 8 business lines · 30 markets
+    status: preview
+    url: bank-command-centre.html
+    cta: Open the command centre
+    blurb: "One view of Kestriva, a new-age bank with digital and branch banking, on a synthetic dataset of 10 million records. Health, returns by business line, capital, liquidity and 30 markets, with every headline figure against its plan, target and forecast. Then one AI drafts a note for the leader you pick and a second checks every number."
+    og: "Health, returns, capital and 30 markets, every figure against plan, target and forecast."
+    facts: ["Health ring, globe and scenario planner", "Actual, plan, target and forecast", "AI notes for six leaders"]
+    tags: [Banking, Strategy, Dashboard]
+
   - id: lending-command-centre
     added: "2026-12-12"
     seat: Analytics
