@@ -10,7 +10,7 @@
 - Next: night 2. Page shell (four tab groups, brand, disclosure, filters with channel), tab 1 Bank at a glance, AI notes by role; preview.
 
 ## Night 2 of 11: Fri 18 Dec 2026
-- Start 00:22 IST, end 00:52 IST
+- Start 00:22 IST, end 00:52 IST, duration 0 h 30 m
 - Built: page shell (brand, disclosure, four tab groups with 13 tabs, filters for currency, region, market, business line, segment and channel), tab 1 Bank at a glance, AI notes for six roles (browser and worker, both live), page data script, peer ranges, year-end chance per business line.
 - Tabs 2 to 13 open a short "being built" page with their headline figures; tab 8 has no headline figures yet (add in metrics.py on night 8).
 - Checks: 79 of 79 data checks passed; page checks passed on desktop 1366 and iPhone 13 for all tabs, 8 currencies, every filter value and 3 combinations, with and without motion; screenshots reviewed. The live CEO note test passed (15 numbers checked).
