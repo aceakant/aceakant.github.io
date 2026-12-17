@@ -19,7 +19,15 @@
             {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
           </div>
         </div>
-        <p class="an-sub">5,000 applicants for a personal loan of about 6,000; a quarter have thin credit files (one or two accounts, under a year of history).</p>
+        <p class="an-sub">5,000 applicants for a personal loan of about 6,000; a quarter have thin credit files (one or two accounts, under a year of history). Almost half of those aren't new to credit at all: they borrow through small app loans or buy-now-pay-later that don't reach the bureau.</p>
+        <div class="cs-row cfu-rd-row">
+          <span class="mono cs-k">App-loan &amp; BNPL money in bank data</span>
+          <div class="roi-cur" role="radiogroup" aria-label="How the bank data reads app-loan and BNPL money" id="cfu-rd">
+            <button type="button" class="roi-c" role="radio" data-r="naive" aria-checked="false">Read as income &amp; spending</button>
+            <button type="button" class="roi-c" role="radio" data-r="sep" aria-checked="true">Separated out</button>
+            <button type="button" class="roi-c" role="radio" data-r="rec" aria-checked="false">+ repayment record</button>
+          </div>
+        </div>
         <div class="cs-jumps"><button type="button" class="btn small ghost" id="cfu-new">Generate new applicants</button></div>
       </div>
       <div class="cfu-sl">
@@ -43,13 +51,16 @@
         <div id="cfu-curve"></div>
       </figure>
       <figure class="cs-fig">
-        <figcaption><b>Who gets approved</b><span>Approval rate for long and thin credit files, with the expected bad rate of those approved underneath. <i class="cfu-key a"></i>bureau only <i class="cfu-key b"></i>with cash flow</span></figcaption>
+        <figcaption><b>Who gets approved</b><span>Approval rate for long credit files and both kinds of thin file, with the expected bad rate of those approved underneath. <i class="cfu-key a"></i>bureau only <i class="cfu-key b"></i>with cash flow</span></figcaption>
         <div id="cfu-groups"></div>
       </figure>
     </div>
 
     <h3 class="cfu-h">Who changes</h3>
     <div class="cs-table-wrap"><table class="cs-table" id="cfu-swap"></table></div>
+    <h3 class="cfu-h">Thin files: new to credit, or new to the bureau?</h3>
+    <p class="cs-story" id="cfu-split-story"></p>
+    <div class="cs-table-wrap"><table class="cs-table" id="cfu-split"></table></div>
     <div class="cfu-apps" id="cfu-apps"></div>
   </div>
 
@@ -60,6 +71,7 @@
     <div class="cs-how-body">
       <p><b>The applicants.</b> 5,000 made-up applicants. Each has a hidden "how well they manage money" value that sets their chance of not repaying (about 8% on average, a little higher for thin files). The bureau file reflects that value well for people with long credit histories, and only faintly for thin files, which also score lower simply for having little history. Bank-account cash flow reflects it about as well for everyone, through four signals: months with steady income, essential spending as a share of income, money left at month end, and days overdrawn. These are combined into a cash-flow score.</p>
       <p><b>The two policies.</b> <em>Bureau only</em> ranks everyone by bureau score. <em>With cash flow</em> ranks applicants who share their bank data on a blend: for long credit files, your chosen weight on cash flow; for thin files, 80% cash flow and 20% bureau, because their bureau file says so little. Applicants who don't share are ranked on the bureau score, as before. Each policy approves from the top of its ranking for as long as the expected bad rate of everyone approved stays within your appetite.</p>
+      <p><b>Two kinds of thin file.</b> 45% of thin-file applicants aren't new to credit: they borrow through small app loans or buy-now-pay-later that don't reach the bureau, so their file looks just as empty. Their real risk is about the same as people genuinely new to credit; the difference is what their bank statement shows. <em>Read as income &amp; spending</em>: app-loan payouts look like income and repayments look like spending, so someone juggling many app lenders looks flush and a careful repayer of one or two looks stretched. <em>Separated out</em> (the default): lender money is recognised and left out of income and spending. <em>+ repayment record</em>: their on-time record with those lenders is also used, the strongest single signal there is. People new to credit have no such record, so for them all three are the same.</p>
       <p><b>Money.</b> Each good loan earns 14% of 6,000 over its life; each bad loan loses 65% of it after recoveries. Extra profit is the difference between the two policies for one month of 5,000 applications, times 12.</p>
       <p class="an-sub">An illustrative sample, not any lender's real data. Real cash-flow underwriting needs the applicant's clear consent, checks the bank data is genuine, tests outcomes for fairness across customer groups, and follows each market's open-banking and credit rules. Built by {{ site.author }}.</p>
     </div>

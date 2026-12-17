@@ -1269,6 +1269,7 @@ a.wb-card.lite:hover{border-color:var(--amber)}
 .cfu-key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:0}.cfu-key.a{background:var(--muted)}.cfu-key.b{background:var(--accent)}
 .cfu-h{margin:6px 0 0;font:700 17px var(--display)}
 .cfu-in td:first-child{color:var(--safe);font-weight:600}.cfu-out td:first-child{color:var(--amber);font-weight:600}
+.cfu-sub td:first-child{padding-left:22px;color:var(--muted)}.cfu-rd-row .roi-cur{flex-wrap:wrap}.cfu-rd-row .roi-c{white-space:nowrap}
 .cfu-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cfu-app{border:1px solid var(--line);border-left:3px solid var(--safe);border-radius:14px;padding:12px 14px;min-width:0;display:grid;gap:4px}
 .cfu-app.cfu-out{border-left-color:var(--amber)}
