@@ -18,3 +18,13 @@
 - Watch: the health score (97) measures limits, not plan, so it can be high while 24 of 42 figures are off track. Year-end chances are near 0 or 100 because only December is left.
 - Not exhaustively checked: the notes for the other five roles were not run live; only their facts and prompts were checked.
 - Next: night 3. Tab 2 Customers and channels, tab 3 Accounts, payments and FX.
+
+## Night 3 of 11: Sat 19 Dec 2026
+- Start 00:22 IST, end 01:04 IST, duration 0 h 42 m
+- Built: tab 2 Customers and channels (customer river, pass rate by channel, branch-to-digital motion chart, branch value by market, main bank, net new current accounts, customer value and pay-back by joining group, customer score and complaints); tab 3 Accounts, payments and FX (a day of payments with moving dots, heat clock, balances and margin by account type, pricing against rivals, money in motion, exchange income and where money travels, scam claims, steadiness of deposits with a withdrawal test). Both have headline figures with plan, forecasts, actions, tools, definitions and AI notes for six roles.
+- Data: new table payment_income (exchange and transfer income, ties to the Payments & FX fee line). No frozen month changed.
+- Checks: 92 of 92 data checks (94 with the deep rebuild), 7 of 7 planted faults caught; page checks passed on desktop 1366 and iPhone 13 for all tabs, currencies, filters and every choice button. Live CFO note on tab 3 passed (19 numbers checked).
+- Went wrong: a late change to axis numbers broke the line and bar charts. It was pushed before the picture was looked at, was live on the unlisted preview for a few minutes, then fixed. page_check.js now fails if a chart is drawn outside its frame or an axis repeats numbers. Look at the pictures before every push, even after a small change.
+- Not shown: share of the deposit market, because the dataset has no market size. The tab shows share by account type instead. The map of money sent comes from the smaller slice of payments.
+- Watch: branch pay-back is over 10 years in six markets (thin margins in Thailand, Peru, Malaysia, Vietnam, the Philippines and Japan). Exchange margin falls in a straight line. Page checks take about 8 minutes: run them in the background.
+- Next: night 4. Tab 4 Premium, wealth and cross-sell, stage 2 checks, preview.
