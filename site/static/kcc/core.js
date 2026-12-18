@@ -65,7 +65,7 @@ const K=window.K={
   sgn(v,n,u){ return v==null||!isFinite(v)?"n/a":(v>=0?"+":"−")+Math.abs(v).toFixed(n==null?1:n)+(u==null?"%":u); },
   chg(v,n){ return v==null||!isFinite(v)?"n/a":(v>=0?"up ":"down ")+Math.abs(v).toFixed(n==null?1:n)+"%"; },
   /* a y scale with round ticks in the currency on screen; t = the tick values */
-  yscale(dm,range,money,n){ const r=money?K.fx().per_usd:1, s=d3.scaleLinear(dm.map(v=>v*r)).nice(n), y=d3.scaleLinear(s.domain().map(v=>v/r),range); y.t=s.ticks(n).map(v=>v/r); return y; },
+  yscale(dm,range,money,n){ const r=money?K.fx().per_usd:1, s=d3.scaleLinear().domain(dm.map(v=>v*r)).nice(n), y=d3.scaleLinear(s.domain().map(v=>v/r),range); y.t=s.ticks(n).map(v=>v/r); return y; },
   peersOf(){ const p=dash.params(), g=p.market!==""?K.sh().markets[+p.market][2]:+p.region; return K.mk({market:"",region:String(g)}); },
   kn(v){ const a=Math.abs(v); return a>=1e6?K.f2(v/1e6)+"M":a>=1e4?K.f1(v/1000)+"K":K.f0(v); },
   many(a,n){ const t=a.slice(); if(!t.length) return ""; return t.length===1?t[0]:t.slice(0,-1).join(", ")+" and "+t[t.length-1]; },
