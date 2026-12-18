@@ -38,6 +38,10 @@
    "read": 2,
    "visit": 2
   },
+  "l-cash-flow-underwriting": {
+   "use": 1,
+   "visit": 1
+  },
   "14": {
    "halloffame": 1,
    "finish": 1,
@@ -329,11 +333,22 @@
    "item": "cash-flow-underwriting",
    "style": "teaser",
    "post": "urn:li:share:7538519282662576128"
+  },
+  {
+   "n": "launch-cash-flow-underwriting",
+   "date": "2026-12-17",
+   "item": "cash-flow-underwriting",
+   "style": "launch",
+   "post": "urn:li:share:7539243959370379264"
   }
  ],
- "updated": "2026-12-17T07:23+00:00",
+ "updated": "2026-12-18T06:31+00:00",
  "last_7_days": {
   "posts": {
+   "l-cash-flow-underwriting": {
+    "use": 1,
+    "visit": 1
+   },
    "a-failure-to-prevent-fraud-turning-reaso": {
     "visit": 1
    }
@@ -341,12 +356,13 @@
   "share_links": {},
   "tool_pages": {
    "lending-command-centre": 9,
-   "ai-governance-grid": 1
+   "cash-flow-underwriting": 1,
+   "analyst": 1
   },
   "game_starts": {},
   "game_finishes": {},
   "share_clicks": 0,
-  "pages": 19,
+  "pages": 26,
   "from_linkedin": 1
  },
  "last_30_days": {
@@ -389,6 +405,10 @@
     "read": 2,
     "visit": 2
    },
+   "l-cash-flow-underwriting": {
+    "use": 1,
+    "visit": 1
+   },
    "14": {
     "halloffame": 1,
     "finish": 1,
@@ -425,11 +445,12 @@
   "tool_pages": {
    "lending-command-centre": 9,
    "early-warning-studio": 8,
+   "analyst": 6,
    "risk-appetite-builder": 5,
-   "analyst": 5,
    "eu-rulebook-copilot": 3,
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
+   "cash-flow-underwriting": 1,
    "ai-governance-grid": 1,
    "rbi-fraud-ews": 1,
    "uk-rulebook-copilot": 1,
@@ -453,7 +474,7 @@
    "cut-off": 1
   },
   "share_clicks": 8,
-  "pages": 231,
-  "from_linkedin": 93
+  "pages": 237,
+  "from_linkedin": 91
  }
 }
