@@ -1,7 +1,7 @@
 {
  "month": "2026-11",
- "passed": 79,
- "total": 79,
+ "passed": 92,
+ "total": 92,
  "results": [
   {
    "group": "Data integrity",
@@ -323,6 +323,24 @@
   },
   {
    "group": "One number, one place",
+   "check": "Payment income: exchange + transfers = its profit line",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Cross-border and exchange value: income table = transactions",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Card fraud, scam and mule losses in cases = fraud loss in profit",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
    "check": "Connected commerce revenue = its profit line",
    "ok": true,
    "detail": "largest gap 0.00000%"
@@ -449,6 +467,66 @@
   },
   {
    "group": "Page files",
+   "check": "Every headline figure on tab 2 equals the headline file",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Page files",
+   "check": "Every headline figure on tab 3 equals the headline file",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Page files",
+   "check": "Customer river never grows, in any market, segment, channel or period",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 2 rates rebuilt from its own counts match the headlines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Customer value uses the bank's own income and cost",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "New customers by channel, joining groups and headline agree",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Balances by account type add to deposits; margin and money kept match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Payments by type, channel, stream and hour agree with the headline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Withdrawal test at normal stress equals the liquidity ratio",
+   "ok": true,
+   "detail": "121.77"
+  },
+  {
+   "group": "Page files",
+   "check": "The moving dots point at valid markets, types and channels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
    "check": "Income, costs, credit and tax lead to net income",
    "ok": true,
    "detail": ""
@@ -463,7 +541,7 @@
    "group": "Wording",
    "check": "No internal tool or company names",
    "ok": true,
-   "detail": "27 files"
+   "detail": "31 files"
   },
   {
    "group": "Wording",

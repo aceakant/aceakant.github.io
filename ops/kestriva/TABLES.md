@@ -20,6 +20,7 @@ Numbers in the first columns are positions in the lists in `mart/about.json` (di
 | fairness | 1,320 | region, card, age | decided, approved, auto_approved, observed, bad |
 | market_conditions | 720 | market | rate, unemployment, demand, fraud_pressure, rival_rate_extra, marketing, price_gap, arrears_pressure |
 | offers | 4,320 | market, offer | offered, opened, taken, control, control_taken, value |
+| payment_income | 720 | market | fx_value, fx_income, transfer_value, transfer_income |
 | profit | 5,760 | market, line | net_interest_income, fee_income, revenue, people_cost, technology_cost, marketing_cost, other_cost, fraud_loss, operating_cost, net_charge_off, reserve_build, credit_cost, profit_before_tax, tax, net_income, equity, rwa |
 | score_matrix | 1,437 | card, bureau_band, application_band | scored, approved, observed, bad |
 | scorecards | 7,189 | region, scorecard, band | scored, observed, bad |

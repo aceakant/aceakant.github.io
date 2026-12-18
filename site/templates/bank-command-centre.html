@@ -170,6 +170,241 @@
         <li>Map shapes: Natural Earth (public domain), via world-atlas.</li>
       </ul></details>
   </section>
+
+  <section class="tab" id="tab-customers" hidden>
+    <div class="headline"><p data-draw="c-story">Loading…</p></div>
+
+    <section class="card" data-follows="region market">
+      <h2>Customer headlines against plan</h2>
+      <p class="sub">Latest month. Solid line: the last 24 months. Dashed line: the plan.</p>
+      <div class="kc-tiles three" data-draw="c-tiles"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>The customer river</h2>
+      <p class="sub">Everyone who starts to join, and where they stop. Each colour is the channel they came through. The points of light are customers: gold once they join, red when they give up.</p>
+      <div class="seg" id="river-seg" role="group" aria-label="Period"><button data-v="2">Last 12 months</button><button data-v="0">Latest month</button></div>
+      <div data-draw="c-river"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>Which channel finishes the job?</h2>
+      <p class="sub">Share that passes each step, last 12 months. A stronger colour is better within each column. "Identity" is the electronic identity check (eKYC). Tap a row to filter by that channel.</p>
+      <div data-draw="c-steps"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>From branch to digital</h2>
+      <p class="sub">Each bubble is a market and its size is the number of customers. Over 24 months most drift right (more people online) and down (fewer branch visits). Tap a bubble to focus on that market.</p>
+      <div data-draw="c-shift"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>Where are products sold?</h2>
+        <p class="sub">Share of new accounts, cards and loans by the channel that sold them.</p>
+        <div data-draw="c-sales"></div>
+      </div>
+      <div class="card" data-follows="region market">
+        <h2>What do branches bring in?</h2>
+        <p class="sub">Latest month, with the change between the last 12 months and the 12 before.</p>
+        <div data-draw="c-branch"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>Branch value by market</h2>
+      <p class="sub">Last 12 months. "Months to earn it back" is the branch cost of one sale divided by what an average customer in that market leaves over each month. Rethink: takes 35% longer than the middle market, and visits are falling. Add reach: pays back 20% faster, and fewer than 55% of customers have a branch nearby.</p>
+      <div data-draw="c-brtable"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market segment channel">
+        <h2>Who makes us their main bank?</h2>
+        <p class="sub">Share of customers who run their main account with us, latest month.</p>
+        <div data-draw="c-mainseg"></div>
+      </div>
+      <div class="card" data-follows="region market">
+        <h2>Net new current accounts</h2>
+        <p class="sub">Opened less closed, each month.</p>
+        <div data-draw="c-current"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>What is a customer worth?</h2>
+      <p class="sub">Per customer, per month, averaged over the last 12 months, before tax. Tap a row to filter.</p>
+      <div data-draw="c-econ"></div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>When does each joining group pay us back?</h2>
+      <p class="sub">What customers have earned us less what we spent to win them, per person who joined. The line falls while we are still recruiting the group, then climbs. Above zero, the group has paid for itself. Each customer is given the bank's average margin for that month, so the groups differ by the cost to win them and by how many stay.</p>
+      <div data-draw="c-cohort"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>What customers say about us</h2>
+      <p class="sub">Last 12 months. The customer score is the share who would recommend us less the share who would not.</p>
+      <div class="seg" id="voice-seg" role="group" aria-label="Split by"><button data-v="region">By place</button><button data-v="segment">By segment</button><button data-v="channel">By joining channel</button></div>
+      <div data-draw="c-voice"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>Segment by joining channel</h2>
+      <div class="seg" id="cheat-seg" role="group" aria-label="Measure"><button data-v="main_bank">Main bank</button><button data-v="digital_active">Active online</button><button data-v="mobile_active">Active on the app</button><button data-v="left">Leaving</button><button data-v="complaints">Complaints</button></div>
+      <div data-draw="c-heat"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five.</p>
+      <div class="glc-fans" data-draw="c-fans"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="c-actions"></div>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="c-tools"></div></section>
+    <div class="kc-notebox" id="kc-note-customers"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this tab</summary>
+      <ul data-draw="c-defs"></ul>
+      <ul>
+        <li>Joining steps: started, documents in, identity confirmed, screening checks passed, joined, and money added in the first month. Each pass rate is the share of the step before.</li>
+        <li>Active digital: used the app or web in the month. Active on the app: used the mobile app.</li>
+        <li>Income per customer: net interest income and fees from all eight business lines / customers. Cost to serve: running costs less marketing / customers. Credit cost: net charge-offs and reserve build / customers.</li>
+        <li>Cost to win a customer: all marketing cost / customers who joined. Pay-back: cost to win / what is left over each month.</li>
+        <li>Products sold: new accounts, cards and loans. "Within reach" is the share of customers with a branch nearby.</li>
+      </ul></details>
+  </section>
+
+  <section class="tab" id="tab-accounts" hidden>
+    <div class="headline"><p data-draw="a-story">Loading…</p></div>
+
+    <section class="card" data-follows="region market">
+      <h2>Deposits and payments against plan</h2>
+      <p class="sub">Latest month. Solid line: the last 24 months. Dashed line: the plan.</p>
+      <div class="kc-tiles" data-draw="a-tiles"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>A day of payments</h2>
+      <p class="sub">On the left, how customers pay; on the right, what for. The width of each stream is the whole of the latest month, for all segments. The dots are 6,000 payments from that month, played through one day: a bigger dot is a bigger payment.</p>
+      <div class="seg" id="flow-seg" role="group" aria-label="Measure"><button data-v="count">Number of payments</button><button data-v="value">Value</button></div>
+      <div data-draw="a-flow"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region">
+        <h2>The heat clock</h2>
+        <p class="sub">Hours run around the dial, days run outwards from Monday to Sunday. Brighter means more payments. Shown by region; a market shows its region.</p>
+        <div data-draw="a-clock"></div>
+      </div>
+      <div class="card" data-follows="region">
+        <h2>When are we busiest?</h2>
+        <div data-draw="a-clocktext"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>What do customers pay for?</h2>
+      <p class="sub">Latest month; growth compares the last 12 months with the 12 before.</p>
+      <div data-draw="a-types"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>Where is the money held?</h2>
+      <p class="sub">Balances at each month end by type of account.</p>
+      <div data-draw="a-bal"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>What do we pay, and what do rivals pay?</h2>
+        <p class="sub">Yearly rate on each account type, weighted by balance. The teal bar up to the policy rate is our margin.</p>
+        <div data-draw="a-price"></div>
+      </div>
+      <div class="card" data-follows="region market">
+        <h2>Where is the margin thinnest?</h2>
+        <p class="sub">Deposit margin, thinnest first. Tap a row to filter.</p>
+        <div data-draw="a-margin"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>Money in motion: did we keep it?</h2>
+      <p class="sub">Larger sums that customers moved out of their deposits, each month.</p>
+      <div data-draw="a-motion"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>Cross-border and currency exchange</h2>
+        <div data-draw="a-fx"></div>
+      </div>
+      <div class="card" data-follows="region market">
+        <h2>Where does money travel?</h2>
+        <p class="sub">Value of cross-border payments by sending region, from a slice of the last 12 months of payments. Arrows point to where it lands.</p>
+        <div data-draw="a-chord"></div>
+      </div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>Scam claims</h2>
+        <p class="sub">Customers who were tricked into paying a criminal and asked for their money back.</p>
+        <div data-draw="a-scam"></div>
+      </div>
+      <div class="card" data-follows="region market">
+        <h2>Where do scams cost most?</h2>
+        <div data-draw="a-scamtab"></div>
+      </div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>How steady are the deposits?</h2>
+        <p class="sub">Insured money and small balances tend to stay. Large, uninsured balances leave first.</p>
+        <div data-draw="a-steady"></div>
+      </div>
+      <div class="card" data-follows="">
+        <h2>What if customers rush to withdraw?</h2>
+        <p class="sub">Move the lever to make the 30-day stress weaker or harsher than the standard one (×1.0). Whole bank.</p>
+        <div class="sc-levers"><label>Stress <output id="run-v">×1.0</output><input type="range" id="run-x" min="0.5" max="5" step="0.1" value="1"></label></div>
+        <div data-draw="a-run"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five.</p>
+      <div class="glc-fans" data-draw="a-fans"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="a-actions"></div>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="a-tools"></div></section>
+    <div class="kc-notebox" id="kc-note-accounts"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this tab</summary>
+      <ul data-draw="a-defs"></ul>
+      <ul>
+        <li>Margin on an account type: the policy rate in each market less the rate we pay, weighted by average balance.</li>
+        <li>Money in motion: larger sums moved out of a deposit account. "Kept" means the money went into another Kestriva product.</li>
+        <li>Exchange margin: income from cross-border transfers and currency exchange / the value exchanged.</li>
+        <li>Insured: the part of each balance up to 100,000 US dollars. Held by the largest 1%: balances in the biggest 1% of accounts of that type.</li>
+        <li>Could leave in 30 days: the share of each balance that leaves under the standard liquidity stress. Uninsured money leaves about three and a half times as fast.</li>
+        <li>Payment counts and values cover every payment in the dataset. The moving dots and the map of money sent use a smaller slice of them.</li>
+      </ul></details>
+  </section>
   <p class="kc-disc foot-line">Kestriva is a new-age bank with digital and branch banking; every figure comes from a synthetic dataset.</p>
 </div>
 </section>

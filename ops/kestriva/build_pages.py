@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "../
 DEF = {d["key"]: d for d in X.D}
 # (pillar, limit on the page) for the ring of eight measures
 RING = ["roe", "cost_income", "nim", "cet1", "lcr", "credit_cost_bps", "main_bank", "nps"]
+TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]
 TAB1 = ["roe", "revenue", "net_income", "cost_income", "nim", "cet1", "lcr", "loans", "deposits", "customers", "credit_cost_bps", "past_due_30", "fraud_loss_bps", "main_bank", "nps"]
 
 
@@ -76,9 +77,62 @@ def customers(M):
     save("customers", dict(at=[months[k] for k in keep], order="market, segment, channel", **o))
 
 
+def headline_block(keys, A, F):
+    """Actual, plan, status and forecast for the bank, each region and each market, straight from out/."""
+    S, ST, FC = {}, {}, {}; code = dict(bank="b", region="r", market="m"); live = C.LIVE_MONTHS; FG = {i: g for i, g in F[F.metric.isin(keys)].groupby(["metric", "level", "id"])}
+    for (k, lev, i), g in A[A.metric.isin(keys) & A.level.isin(list(code))].groupby(["metric", "level", "id"]):
+        u = DEF[k]["unit"]; sc = "b" if lev == "bank" else f"{code[lev]}{i}"; f = FG[(k, lev, i)]
+        S.setdefault(k, {})[sc] = [lst(g.actual.tail(live), u), lst(g.plan.tail(live), u)]; ST.setdefault(k, {})[sc] = X.status(g.actual.iloc[-1], g.plan.iloc[-1], DEF[k]); FC.setdefault(k, {})[sc] = [lst(f[c], u) for c in ("forecast", "low", "high")]
+    return dict(series=S, status=ST, forecast=FC)
+
+
+def grid(df, dims, sizes, cols, months=None):
+    """{column: [month][cell]} as whole numbers, cells in the order of dims."""
+    months = months or live_months(); d = df[df.month.isin(months)]; at = {m: k for k, m in enumerate(months)}; i = (d.month.map(at).to_numpy(), *[d[x].to_numpy() for x in dims]); o = {}
+    for c in cols: x = np.zeros((len(months), *sizes)); np.add.at(x, i, d[c].to_numpy(float)); o[c] = x
+    return o
+
+
+def live_months(): return [C.mname(t) for t in range(C.T)][-C.LIVE_MONTHS:]
+def whole(x): return np.round(x).astype(int).reshape(x.shape[0], -1).tolist()
+
+
+CUBE = ["started", "documents_passed", "ekyc_passed", "checks_passed", "joined", "funded", "customers", "left", "digital_active", "mobile_active", "main_bank", "complaints", "nps_answers", "promoters", "detractors"]
+
+
+def tab2(M, A, F):
+    """Customers and channels. cube: latest month, same month a year ago, latest 12 months, the 12 months before."""
+    n3 = (C.NM, len(C.SEGMENTS), len(C.CHANNELS)); g = grid(M["customers"], ["market", "segment", "channel"], n3, CUBE); cube = {c: whole(np.stack([x[-1], x[-13], x[-12:].sum(0), x[-24:-12].sum(0)])) for c, x in g.items()}
+    by_channel = whole(g["joined"].sum(2)); b = grid(M["branches"], ["market"], (C.NM,), ["branches", "staff", "visits", "branch_sales", "digital_sales", "all_sales", "cost", "customers_in_reach"])
+    P = grid(M["profit"], ["market"], (C.NM,), ["revenue", "operating_cost", "marketing_cost", "credit_cost"]); a = M["accounts"]; cur = grid(a[a.acct.isin([0, 4])], ["market"], (C.NM,), ["opened", "closed"])
+    econ = dict(revenue=P["revenue"], service=P["operating_cost"] - P["marketing_cost"], marketing=P["marketing_cost"], credit=P["credit_cost"], customers=g["customers"].sum((2, 3)), joined=g["joined"].sum((2, 3)))
+    # joining groups of six months that fall inside the window: 5 = the first, see cohorts in generate.py. Average margin per customer, the cost to win them, and how many are still here
+    k = grid(M["cohorts"], ["cohort"], (int(M["cohorts"].cohort.max()) + 1,), ["joined", "customers", "main_bank"]); lm = live_months(); E = {c: x.sum(1) for c, x in econ.items()}; margin = (E["revenue"] - E["service"] - E["credit"]) / E["customers"]; co = []
+    for c in range(5, k["joined"].shape[1]):
+        ix = [t for t in range(len(lm)) if k["joined"][t, c] > 0]
+        if not ix: continue
+        s = ix[0]; end = min(s + 6, len(lm)); win = np.array([E["marketing"][t] if t < end else 0. for t in ix]).cumsum(); earn = np.array([k["customers"][t, c] * margin[t] for t in ix]).cumsum(); j = k["joined"][ix, c]
+        co.append(dict(start=lm[s], end=lm[end - 1], joined=int(j[-1]), here=lst(100 * k["customers"][ix, c] / j, "%"), main=lst(100 * k["main_bank"][ix, c] / k["customers"][ix, c], "%"), net=lst((earn - win) / j[-1], "u"), win=num(win[-1] / j[-1], "u"), earned=num(earn[-1] / j[-1], "u")))
+    save("tab2", dict(headline_block(TAB2, A, F), cube=cube, periods=[lm[-1], lm[-13], f"{lm[-12]}:{lm[-1]}", f"{lm[-24]}:{lm[-13]}"], joined_by_channel=by_channel, branch={c: whole(x) for c, x in b.items()}, current={c: whole(x) for c, x in cur.items()},
+                      mobile=whole(g["mobile_active"].sum((2, 3))), digital=whole(g["digital_active"].sum((2, 3))), econ={c: whole(x) for c, x in econ.items()}, cohorts=co))
+
+
+def tab3(M, A, F):
+    """Accounts, payments and FX."""
+    a = M["accounts"].copy(); a["rate_w"] = a.rate * a.average_balance; a["rival_w"] = a.rate_rivals * a.average_balance; a["paid_w"] = a.rate_paid * a.average_balance; nt, nc = len(C.TXTYPE), len(C.TXCH)
+    acc = {c: whole(x / (100 if c.endswith("_w") else 1)) for c, x in grid(a, ["market", "acct"], (C.NM, len(C.ACCT)), ["accounts", "balance", "average_balance", "rate_w", "rival_w", "paid_w", "quiet", "opened", "closed", "insured_balance", "top1pct_balance", "stress_outflow_30d", "money_moved", "money_kept"]).items()}
+    x = grid(M["transactions"], ["market", "txtype", "txch"], (C.NM, nt, nc), ["count", "value"]); lm = live_months()
+    h = grid(M["transactions_hour"], ["region", "weekday", "hour"], (5, 7, 24), ["count"])["count"]; c = M["cases"]; sc = grid(c[c.case == 2], ["market"], (C.NM,), ["opened", "confirmed", "amount", "loss"]); pi = grid(M["payment_income"], ["market"], (C.NM,), ["fx_value", "fx_income", "transfer_value", "transfer_income"])
+    s = M["transaction_stream"]; q = s[(s.txtype == 6) & (s.market != s.to_market) & s.month.isin(lm[-12:])]; cor = np.zeros((C.NM, C.NM)); np.add.at(cor, (q.market, q.to_market), q.amount)
+    z = s[s.month == lm[-1]].head(6000); minute = np.random.default_rng([C.SEED, 901]).integers(0, 60, len(z)); dots = np.column_stack([z.hour * 60 + minute, z.market, z.txtype, z.txch, z.segment]); o = np.argsort(dots[:, 0], kind="stable"); b = M["balance_sheet"].iloc[-1]
+    save("tab3", dict(headline_block(TAB3, A, F), accts=C.ACCT, types=C.TXTYPE, txch=C.TXCH, acc=acc, pay_value=whole(x["value"].sum(3)), pay_count=whole(x["count"].sum(3)), pay_channel=whole(x["count"].sum(2)), flow={k: whole(x[k][[-1]])[0] for k in ("count", "value")},
+                      hours=[whole(h[[-1]])[0], whole(h[[-13]])[0]], scams={k: whole(v) for k, v in sc.items()}, fx={k: whole(v) for k, v in pi.items()}, cross=whole(x["value"][:, :, 6].sum(2)), corridors=np.round(cor).astype(int).tolist(), corridor_rows=int(len(q)),
+                      stream=dots[o].tolist(), stream_amount=lst(z.amount.to_numpy()[o], "u"), liquid=dict(assets=num(b.liquid_assets, "$"), other_out=num(b.outflow_30d - M["accounts"][M["accounts"].month == lm[-1]].stress_outflow_30d.sum(), "$"), inflow=num(b.inflow_30d, "$"))))
+
+
 def main():
     os.chdir(HERE); M = X.load("mart"); head = json.load(open("out/headlines.json")); A = pd.read_csv("out/headlines.csv.gz"); F = pd.read_csv("out/forecast.csv.gz")
-    shared(head); tab1(M, A, F, head); customers(M)
+    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F)
     for f in ("fx.json", "world.json"):
         s = f"{HERE}/../../site/static/glc/data/{f}"
         if not os.path.exists(f"{OUT}/{f}"): shutil.copy(s, f"{OUT}/{f}")

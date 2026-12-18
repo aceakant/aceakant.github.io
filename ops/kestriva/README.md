@@ -38,8 +38,10 @@ About 10 million records of a synthetic dataset, built month by month, then summ
 - The draw for late 2026 is a downturn, so several figures sit behind plan in November 2026. That is the story, not a fault.
 
 ## The page (from night 2)
-- Template `site/templates/bank-command-centre.html`; code in `site/static/kcc/`: `runtime.js` (data loading and redraw), `core.js` (formats, filters, tabs, plan layer, shared cards), one file per tab (`glance.js` is tab 1), `kcc.css`.
+- Template `site/templates/bank-command-centre.html`; code in `site/static/kcc/`: `runtime.js` (data loading and redraw), `core.js` (formats, filters, tabs, plan layer, shared cards), one file per tab (`glance.js` is tab 1, `customers.js` tab 2, `accounts.js` tab 3), `kcc.css`.
 - To add a tab: write its data file in `build_pages.py` and list it in `runtime.js` (SOURCES); add `<section class="tab" id="tab-NAME" hidden>` to the template; set the tab's fifth value to `true` in `K.TABS`; add the script name in `base.html`; add its checks to `pages()` in `checks.py`.
 - `K.at(T, key)` gives a headline figure for the chosen filters with plan, forecast and status. Mark each card with `data-follows="region market ..."`: it then says which chosen filters do not change it.
 - Night order: `python build_pages.py`, `python checks.py mart out`, `python3 ../../site/build.py`, `node page_check.js /tmp/shots`, then look at the pictures.
 - AI notes: roles live in `worker/analyst/src/note.js` (NOTE_ROLES); the facts each role gets are in `ROLE_KEYS` in `glance.js`.
+- Shared pieces for new tabs are in `core.js`: `K.seg` (choice buttons), `K.factGrid`, `K.table`, `K.lines` (lines or stacked bars with a crosshair), `K.key`, `K.note` (AI note box) and `K.tabFacts` (the facts a note starts from; the worker keeps 40 facts of 160 characters). In `build_pages.py`, `headline_block` copies a tab's headline figures and `grid` turns a monthly table into page arrays. Colours for categories are `K.S` (checked for colour-blind readers, dark and light); regions keep `K.C`.
+- Customer value by joining group (tab 2) gives every customer the bank's average margin for the month; only the cost to win and the number who stay differ by group.

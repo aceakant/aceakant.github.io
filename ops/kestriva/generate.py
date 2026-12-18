@@ -460,6 +460,7 @@ def main(outdir):
         fxv = TV[:, 6:].sum((2, 3)); dom = TV[:, 2:4].sum((1, 2, 3)); domn = TX[:, 2:5].sum((1, 2, 3)); debit = TX[:, 5].sum((1, 2)) * .42 * C.MONEY
         fxmar = .0118 - .00004 * t; fee[:, 0] = acctfee[:, :4].sum(1) + debit + dep[:, :4].sum(1) * .00009; fee[:, 1] = acctfee[:, 4] + orig[:, 3] * .010 + domn * .02 * C.MONEY; fee[:, 2] = cm["interchange"] - cm["rewards"] + cm["card_fees"] + cm["instalment_volume"] * .035
         fee[:, 3] = crev; fee[:, 4] = orig[:, 0] * .0075; fee[:, 5] = orig[:, 1] * .009 + orig[:, 2] * .016; fee[:, 6] = wfee.sum(1) + bc(kw, Q, inn + ouf).reshape(NM, 2).sum(1) * .0011; fee[:, 7] = fxv.sum(1) * fxmar + dom * .00085 + domn * .035 * C.MONEY
+        mart.add("payment_income", t, ["market"], [NM], fx_value=fxv.sum(1), fx_income=fxv.sum(1) * fxmar, transfer_value=dom, transfer_income=dom * .00085 + domn * .035 * C.MONEY)
         appl = bc(cols["mkt"].astype(int) * 5 + cols["prod"], Z5).reshape(NM, 5); inf = 1.0 + .028 * t / 12; cl = COST * inf; K_ = KCOST
         drv = np.column_stack([ncust, bc(mkc[on & (cu.seg >= 3)], NM) * 9 + appl[:, 3] * 60, cm["cards"] + appl[:, 4] * 9, cm["active"], bc(MK[lo & (P == 0)], NM) + appl[:, 0] * 46, bc(MK[lo & ((P == 1) | (P == 2))], NM) + appl[:, 1:3].sum(1) * 9, bc(wm[lv], NM), domn / 3 + TX[:, 6:].sum((1, 2, 3)) * 3])
         base = drv * K_ * cl[:, None]; split = np.array([[.40, .20, .14, .26], [.50, .18, .07, .25], [.30, .26, .20, .24], [.30, .34, .18, .18], [.48, .18, .10, .24], [.40, .22, .14, .24], [.56, .18, .08, .18], [.30, .40, .06, .24]])
