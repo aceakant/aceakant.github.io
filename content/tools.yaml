@@ -3,6 +3,34 @@
 #   status: live = has its own page (url); next = shown as "Coming soon", no link
 #   style:  ai = maker-checker AI tool (teal); lite = free tool with no AI (amber)
 tools:
+  - id: mule-network-explorer
+    seat: Analytics
+    name: Mule Network Explorer
+    badge: NET
+    style: lite
+    kind: Network map · money-mule ring · freeze timing
+    status: preview   # built 19 Dec, waiting for Sweta's approval; next free Wednesday is 3 Mar 2027
+    url: mule-network-explorer.html
+    cta: Find the ring
+    og: "One account is reported. Follow the money, find the ring behind it and freeze it before the cash is gone."
+    blurb: "One account is reported by a scam victim. Follow the money across a map of payments, find the mule ring behind it and choose when to freeze. See what the network view catches that a one-account rule misses, and which genuine customers get caught up by mistake."
+    facts: ["Interactive map of payments", "Network view vs one-account rule", "What each hour of delay costs"]
+    tags: [Fraud, AML, Graph analytics]
+
+  - id: stress-test-sandbox
+    seat: Risk
+    name: Stress Test Sandbox
+    badge: ST
+    style: lite
+    kind: Scenarios · IFRS 9 losses · capital ratio
+    status: preview   # built 19 Dec, waiting for Sweta's approval; after the Mule Network Explorer, Wed 10 Mar 2027
+    url: stress-test-sandbox.html
+    cta: Stress the bank
+    og: "Pick a recession and watch defaults, expected losses and the capital ratio move for three years."
+    blurb: "Pick an economic scenario, or design your own, and watch defaults, expected credit losses and the capital ratio move across a sample bank for three years. Then cut dividends, lend less or raise capital, and see how bad it has to get before the buffer is gone."
+    facts: ["Expected losses by IFRS 9 stage", "What moves the capital ratio", "Reverse stress test built in"]
+    tags: [Credit, Stress testing, IFRS 9]
+
   - id: bank-command-centre
     added: "2026-12-18"
     seat: Analytics

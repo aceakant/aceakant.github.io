@@ -879,4 +879,152 @@
     });
     mtShow();
   }
+
+  /* ---------------- AI Lab: teach the model (which cases are worth an expert's time?) ---------------- */
+  var tmg = $("#teach-game");
+  if (tmg) {
+    var TR = JSON.parse($("#teach-data").textContent).rounds, ti = 0, ttot = 0, TMAX = TR.length * 100, tAsk = [], tPts = [], tTest = [], tDone = false;
+    var tPlot = $("#tm-plot"), tFoot = $("#tm-foot"), TW = 340, TH = 270, TL = 26, TB = 24, GX = 34, GY = 27;
+    function tTruth(r, p) { // the hidden rule: any half-plane [a, b, c] with ax + by > c, or any oval [cx, cy, rx, ry]
+      return (r.lines || []).some(function (l) { return l[0] * p.x + l[1] * p.y > l[2]; }) || (r.ovals || []).some(function (o) { return Math.pow((p.x - o[0]) / o[2], 2) + Math.pow((p.y - o[1]) / o[3], 2) < 1; });
+    }
+    function tMake(r, seed, n, gap) {
+      var g = rng(seed), out = [], tries = 0;
+      while (out.length < n && tries++ < 9000) { var p = { x: 0.03 + 0.94 * g(), y: 0.03 + 0.94 * g() }; if (gap && out.some(function (q) { return Math.hypot(p.x - q.x, p.y - q.y) < gap; })) continue; p.y1 = tTruth(r, p); out.push(p); }
+      return out;
+    }
+    function tGuess(lessons, p) { var b = null, d = 9; lessons.forEach(function (q) { var e = Math.hypot(p.x - q.x, p.y - q.y); if (e < d) { d = e; b = q; } }); return b ? b.y1 : null; }
+    function tAcc(lessons, test) { return test.filter(function (p) { return tGuess(lessons, p) === p.y1; }).length / test.length; }
+    function tBase(test) { var a = test.filter(function (p) { return p.y1; }).length / test.length; return Math.max(a, 1 - a); }
+    function tLuck(pts, n, test, seed) { // what the same number of random lessons achieves, on average over 200 tries
+      var g = rng(seed), sum = 0;
+      for (var k = 0; k < 200; k++) { var c = pts.slice(), pick = []; while (pick.length < n) pick.push(c.splice(Math.floor(g() * c.length), 1)[0]); sum += tAcc(pick, test); }
+      return sum / 200;
+    }
+    function tScore(acc, test) { var b = tBase(test); return Math.round(100 * Math.max(0, Math.min(1, (acc - b) / (0.94 - b)))); }
+    function tSetup(i) { return { pts: tMake(TR[i], 311 + i * 97, 46, 0.085), test: tMake(TR[i], 9001 + i * 131, 200, 0) }; }
+    function tX(x) { return TL + x * (TW - TL - 4); } function tY(y) { return 4 + (1 - y) * (TH - TB - 4); }
+    function tDraw() {
+      var r = TR[ti], L = tAsk.map(function (k) { return tPts[k]; }), h = '<svg viewBox="0 0 ' + TW + " " + TH + '" role="group" aria-label="' + esc(r.x[0]) + " against " + esc(r.y[0]) + '">', cw = (TW - TL - 4) / GX, ch = (TH - TB - 4) / GY;
+      h += '<rect x="' + TL + '" y="4" width="' + (TW - TL - 4) + '" height="' + (TH - TB - 4) + '" class="tm-bg"/>';
+      if (L.length) for (var i = 0; i < GX; i++) for (var j = 0; j < GY; j++) h += '<rect x="' + (TL + i * cw).toFixed(2) + '" y="' + (4 + j * ch).toFixed(2) + '" width="' + cw.toFixed(2) + '" height="' + ch.toFixed(2) + '" class="' + (tGuess(L, { x: (i + 0.5) / GX, y: 1 - (j + 0.5) / GY }) ? "tm-p" : "tm-g") + '"/>';
+      if (tDone) tTest.forEach(function (p) { if (tGuess(L, p) !== p.y1) h += '<path d="M' + (tX(p.x) - 3).toFixed(1) + " " + (tY(p.y) - 3).toFixed(1) + "l6 6m0 -6l-6 6\" class=\"" + (p.y1 ? "tm-xp" : "tm-xg") + '"/>'; });
+      tPts.forEach(function (p, k) {
+        var on = tAsk.indexOf(k) >= 0; if (tDone && !on) return;
+        h += '<g class="tm-d' + (on ? (p.y1 ? " pos" : " neg") : "") + '" data-k="' + k + '"' + (on || tDone ? "" : ' tabindex="0" role="button"') + ' aria-label="Case ' + (k + 1) + (on ? ": " + esc(p.y1 ? r.pos : r.neg) : "") + '"><circle cx="' + tX(p.x).toFixed(1) + '" cy="' + tY(p.y).toFixed(1) + '" r="' + (on ? 7 : 5) + '"/>' + (on ? '<text x="' + tX(p.x).toFixed(1) + '" y="' + (tY(p.y) + 3.2).toFixed(1) + '" text-anchor="middle">' + (p.y1 ? "!" : "✓") + "</text>" : "") + "</g>";
+      });
+      h += '<text x="' + TL + '" y="' + (TH - 8) + '">' + esc(r.x[1]) + '</text><text x="' + (TW - 4) + '" y="' + (TH - 8) + '" text-anchor="end">' + esc(r.x[2]) + '</text><text x="' + ((TL + TW) / 2) + '" y="' + (TH - 8) + '" text-anchor="middle" class="tm-ax">' + esc(r.x[0]) + "</text>";
+      h += '<text transform="translate(16 ' + (TH - TB) + ') rotate(-90)">' + esc(r.y[1]) + '</text><text transform="translate(16 4) rotate(-90)" text-anchor="end">' + esc(r.y[2]) + '</text><text transform="translate(16 ' + (TH - TB) / 2 + ') rotate(-90)" text-anchor="middle" class="tm-ax">' + esc(r.y[0]) + "</text>";
+      tPlot.innerHTML = h + "</svg>";
+    }
+    function tHint() {
+      var r = TR[ti], left = r.budget - tAsk.length;
+      tFoot.innerHTML = '<span class="hint">' + (left ? (tAsk.length ? "Lessons left: " : "You can afford ") + "<b>" + left + "</b>" + (tAsk.length ? "" : " lessons. Tap a dot.") : "That's the budget gone. Ready?") + '</span><span class="score">' + ttot + " / " + TMAX + "</span>" + (left ? "" : '<button class="btn small" type="button" id="tm-test">Test it on 200 new cases</button>');
+    }
+    function tShow() {
+      var r = TR[ti], s = tSetup(ti); tPts = s.pts; tTest = s.test; tAsk = []; tDone = false;
+      $("#tm-round").textContent = (ti + 1) + " of " + TR.length; $("#tm-q").innerHTML = "<b>" + esc(r.title) + "</b> " + esc(r.q);
+      $("#tm-key").innerHTML = '<span><i class="k-u"></i>Not checked</span><span><i class="k-p">!</i>' + esc(r.pos) + '</span><span><i class="k-g">✓</i>' + esc(r.neg) + "</span>";
+      tDraw(); tHint();
+    }
+    function tLesson(k) { if (tDone || tAsk.length >= TR[ti].budget || tAsk.indexOf(k) >= 0) return; tAsk.push(k); tDraw(); tHint(); }
+    tPlot.addEventListener("click", function (e) { // the nearest dot to the tap, so small dots are easy to hit on a phone
+      var svg = tPlot.querySelector("svg"); if (!svg) return; var b = svg.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * TW, py = (e.clientY - b.top) / b.height * TH, best = -1, d = 20;
+      tPts.forEach(function (p, k) { if (tAsk.indexOf(k) >= 0) return; var q = Math.hypot(tX(p.x) - px, tY(p.y) - py); if (q < d) { d = q; best = k; } }); if (best >= 0) tLesson(best);
+    });
+    tPlot.addEventListener("keydown", function (e) { var g = e.target.closest && e.target.closest(".tm-d"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tLesson(+g.dataset.k); var n = tPlot.querySelector('.tm-d[role="button"]'); if (n) n.focus(); } });
+    tFoot.addEventListener("click", function (e) {
+      var r = TR[ti];
+      if (e.target.id === "tm-test") {
+        tDone = true; var L = tAsk.map(function (k) { return tPts[k]; }), acc = tAcc(L, tTest), luck = tLuck(tPts, r.budget, tTest, 77 + ti), pts = tScore(acc, tTest), P = tTest.filter(function (p) { return p.y1; }), got = P.filter(function (p) { return tGuess(L, p); }).length; ttot += pts; tDraw();
+        $("#tm-key").innerHTML = '<span><i class="k-x">✕</i>Cases it got wrong</span><span><i class="k-p">!</i>' + esc(r.pos) + '</span><span><i class="k-g">✓</i>' + esc(r.neg) + "</span>";
+        tFoot.innerHTML = '<div class="verdict"><b>' + (pts >= 80 ? "Star pupil! 🎓" : pts >= 50 ? "A decent student. 📘" : "It needs extra lessons. 🙈") + " +" + pts + "</b>" + Math.round(acc * 100) + "% right on 200 new cases. It caught " + got + " of " + P.length + " " + esc(r.many) + '.<ul class="flags"><li>' + r.budget + " dots picked at random average " + Math.round(luck * 100) + "%" + (acc > luck + 0.005 ? ", so your choices were worth it" : acc < luck - 0.005 ? ", so luck would have beaten you this time" : "") + '</li></ul>' + esc(r.why) + '</div><span class="score">' + ttot + " / " + TMAX + '</span><button class="btn small" type="button" id="tm-next">' + (ti === TR.length - 1 ? "See my score" : "Next model →") + "</button>";
+        if (pts >= 80) party();
+      } else if (e.target.id === "tm-next") {
+        if (ti < TR.length - 1) { ti++; tShow(); tmg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("teach-the-model", ttot / TMAX * 100);
+        $("#tm-q").innerHTML = "<b>Your result</b>"; tPlot.innerHTML = ""; $("#tm-key").innerHTML = "";
+        tFoot.innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + ttot + " / " + TMAX + "</div><p>" + (ttot >= 240 ? "Head teacher. You spent every lesson where it counted. 🏆" : ttot >= 150 ? "Good teaching. Look for the corners nobody has asked about." : "Teaching is hard. The model only ever knows what you chose to show it.") + '</p><p>Golden rule: first look everywhere, then spend what is left near the line where the answers change. Ten examples of the same easy case teach a model one thing.</p></div><span class="btns"><button class="btn small ghost" type="button" id="tm-again">Play again</button></span>';
+        if (ttot >= 240) party();
+      } else if (e.target.id === "tm-again") { ti = 0; ttot = 0; tShow(); }
+    });
+    tShow();
+    window.__tm = { rounds: TR, setup: tSetup, acc: tAcc, score: tScore, base: tBase, luck: tLuck };
+  }
+
+  /* ---------------- Framework Lab: domino day (hidden single points of failure) ---------------- */
+  var dmg = $("#domino-game");
+  if (dmg) {
+    var DR = JSON.parse($("#domino-data").textContent).rounds, di = 0, dtot = 0, DMAX = DR.length * 100, dBk = [], dMode = "place", dTimer = null, dStep = 0;
+    var dMap = $("#dm-map"), dFoot = $("#dm-foot");
+    function dIds(r) { return r.rows.slice(1).reduce(function (a, x) { return a.concat(x); }, []).filter(function (i) { return i !== "_"; }); } // everything except the customer services
+    function dDown(r, hit, bk) { // which boxes fall when one is knocked out; "need" is a list of groups, and any one box in a group will do
+      var down = {}, ch = true; if (bk.indexOf(hit) < 0) down[hit] = 1;
+      while (ch) { ch = false; Object.keys(r.boxes).forEach(function (id) { if (down[id] || bk.indexOf(id) >= 0) return; if ((r.boxes[id].need || []).some(function (g) { return g.every(function (o) { return down[o]; }); })) { down[id] = 1; ch = true; } }); }
+      return down;
+    }
+    function dUp(r, hit, bk) { var d = dDown(r, hit, bk); return r.rows[0].filter(function (s) { return !d[s]; }).length; }
+    function dKept(r, bk) { return dIds(r).reduce(function (a, h) { return a + dUp(r, h, bk); }, 0); }
+    function dBest(r) {
+      var ids = dIds(r), best = { k: -1, sets: [] };
+      (function go(from, pick) { if (pick.length === r.backups) { var k = dKept(r, pick); if (k > best.k) best = { k: k, sets: [pick] }; else if (k === best.k) best.sets.push(pick); return; } for (var i = from; i < ids.length; i++) go(i + 1, pick.concat(ids[i])); })(0, []);
+      return best;
+    }
+    function dNames(r, a) { return a.map(function (i) { return r.boxes[i].t; }).join(" + "); }
+    function dDraw(down, hit) {
+      var r = DR[di];
+      dMap.innerHTML = '<svg class="dm-lines" aria-hidden="true"></svg>' + r.rows.map(function (row, i) {
+        return '<div class="dm-row' + (i ? "" : " first") + '">' + row.map(function (id) {
+          if (id === "_") return "<span></span>"; // an empty place, so lines don't run behind boxes
+          var b = r.boxes[id], bk = dBk.indexOf(id) >= 0, dn = down && down[id], need = (b.need || []).map(function (g) { return g.map(function (o) { return r.boxes[o].t; }).join(" or "); }).join(", and ");
+          return '<button type="button" class="dm-n' + (bk ? " bk" : "") + (hit === id ? " hit" : "") + (dn ? " dn" : "") + '" data-id="' + id + '"' + (i && dMode === "place" ? ' aria-pressed="' + bk + '"' : " disabled") + ' aria-label="' + esc(b.t) + (need ? ", needs " + esc(need) : "") + (bk ? ", has a backup" : "") + (dn ? ", down" : "") + '"><i aria-hidden="true">' + (hit === id && dn ? "💥" : dn ? "🔻" : b.e) + "</i><span>" + esc(b.t) + "</span>" + (bk ? '<em aria-hidden="true">🛡️</em>' : "") + "</button>";
+        }).join("") + "</div>";
+      }).join("");
+      dLines(down);
+    }
+    function dLines(down) {
+      var r = DR[di], svg = dMap.querySelector(".dm-lines"), m = dMap.getBoundingClientRect(); if (!svg || !m.width) return;
+      svg.setAttribute("viewBox", "0 0 " + m.width + " " + m.height); var h = "";
+      function at(id) { var b = dMap.querySelector('[data-id="' + id + '"]').getBoundingClientRect(); return { x: b.left - m.left + b.width / 2, t: b.top - m.top, b: b.bottom - m.top }; }
+      Object.keys(r.boxes).forEach(function (id) { (r.boxes[id].need || []).forEach(function (g) { g.forEach(function (o) { var p = at(id), q = at(o); h += '<path d="M' + p.x.toFixed(1) + " " + p.b.toFixed(1) + "C" + p.x.toFixed(1) + " " + ((p.b + q.t) / 2).toFixed(1) + " " + q.x.toFixed(1) + " " + ((p.b + q.t) / 2).toFixed(1) + " " + q.x.toFixed(1) + " " + q.t.toFixed(1) + '" class="' + (g.length > 1 ? "or" : "") + (down && down[o] ? " cut" : "") + '"/>'; }); }); });
+      svg.innerHTML = h;
+    }
+    function dHint() {
+      var r = DR[di], left = r.backups - dBk.length;
+      dFoot.innerHTML = '<span class="hint">' + (left ? "🛡️ Backups left: <b>" + left + "</b>. Tap a box." : "Backups placed. Tap one to move it, or go.") + '</span><span class="score">' + dtot + " / " + DMAX + '</span><button class="btn small" type="button" id="dm-go"' + (left ? " disabled" : "") + ">Pull the plugs 🔌</button>";
+    }
+    function dShow() { var r = DR[di]; dBk = []; dMode = "place"; $("#dm-round").textContent = (di + 1) + " of " + DR.length; $("#dm-q").innerHTML = "<b>" + esc(r.title) + "</b> " + esc(r.q); dDraw(); dHint(); }
+    function dNextOutage() {
+      var r = DR[di], ids = dIds(r); if (dStep >= ids.length) { dEnd(); return; }
+      var h = ids[dStep], safe = dBk.indexOf(h) >= 0, up = dUp(r, h, dBk), n = r.rows[0].length; dDraw(dDown(r, h, dBk), h);
+      dFoot.innerHTML = '<span class="hint">🔌 <b>' + esc(r.boxes[h].t) + "</b> " + (safe ? "fails. The backup takes over." : "fails.") + " " + (up === n ? "All " + n + " services still up." : up + " of " + n + " services still up.") + '</span><span class="score">' + (dStep + 1) + " of " + ids.length + '</span><button class="btn small ghost" type="button" id="dm-skip">Skip to the score</button>';
+      dStep++; dTimer = setTimeout(dNextOutage, 1300);
+    }
+    function dEnd() {
+      clearTimeout(dTimer); dMode = "end";
+      var r = DR[di], none = dKept(r, []), you = dKept(r, dBk), best = dBest(r), all = dIds(r).length * r.rows[0].length, pts = Math.round(100 * Math.max(0, (you - none) / (best.k - none))); dtot += pts;
+      var worst = dIds(r).map(function (h) { return [h, dUp(r, h, dBk)]; }).sort(function (a, b) { return a[1] - b[1]; })[0]; dDraw(dDown(r, worst[0], dBk), worst[0]);
+      dFoot.innerHTML = '<div class="verdict"><b>' + (pts === 100 ? "Rock solid! 🧱" : pts >= 60 ? "Wobbly, but standing. 🍮" : "Timber! 🌲") + " +" + pts + "</b>You kept " + you + " of " + all + " services running across " + dIds(r).length + " outages. With no backups it would be " + none + '; the best possible is ' + best.k + '.<ul class="flags"><li>' + (pts === 100 ? "You found " + (best.sets.length > 1 ? "one of the best plans" : "the best plan") + ": " + esc(dNames(r, dBk)) : "Best plan: " + esc(dNames(r, best.sets[0]))) + "</li><li>" + (worst[1] === r.rows[0].length ? "No single outage touches your customers" : "Your worst day: " + esc(r.boxes[worst[0]].t) + " fails and " + (worst[1] ? "only " + worst[1] + " of " + r.rows[0].length + " services survive" : "everything stops") + " (shown above)") + "</li></ul>" + esc(r.why) + '</div><span class="score">' + dtot + " / " + DMAX + '</span><button class="btn small" type="button" id="dm-next">' + (di === DR.length - 1 ? "See my score" : "Next bank →") + "</button>";
+      if (pts === 100) party();
+    }
+    dMap.addEventListener("click", function (e) {
+      var b = e.target.closest(".dm-n"); if (!b || dMode !== "place" || b.disabled) return;
+      var id = b.dataset.id, k = dBk.indexOf(id); if (k >= 0) dBk.splice(k, 1); else { if (dBk.length >= DR[di].backups) dBk.shift(); dBk.push(id); }
+      dDraw(); dHint(); var f = dMap.querySelector('[data-id="' + id + '"]'); if (f) f.focus({ preventScroll: true });
+    });
+    dFoot.addEventListener("click", function (e) {
+      if (e.target.id === "dm-go") { dMode = "run"; dStep = 0; dNextOutage(); }
+      else if (e.target.id === "dm-skip") dEnd();
+      else if (e.target.id === "dm-next") {
+        if (di < DR.length - 1) { di++; dShow(); dmg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("domino-day", dtot / DMAX * 100); dMode = "over";
+        $("#dm-q").innerHTML = "<b>Your result</b>"; dMap.innerHTML = "";
+        dFoot.innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + dtot + " / " + DMAX + "</div><p>" + (dtot === DMAX ? "Nothing gets past you, and nothing falls past you. 🏆" : dtot >= 200 ? "Steady hands. You can smell a single point of failure." : "The dominoes won. They usually do the first time.") + '</p><p>Golden rule: don\'t ask "is this supplier big?" Ask "if it stops, what else stops?" And check whether your backup leans on the same box as the thing it backs up.</p></div><span class="btns"><button class="btn small ghost" type="button" id="dm-again">Play again</button></span>';
+        if (dtot === DMAX) party();
+      } else if (e.target.id === "dm-again") { di = 0; dtot = 0; dShow(); }
+    });
+    if (window.ResizeObserver) new ResizeObserver(function () { if (dMap.children.length && dMode === "place") dLines(); else if (dMode === "end") { var d = {}; Array.prototype.forEach.call(dMap.querySelectorAll(".dn"), function (b) { d[b.dataset.id] = 1; }); dLines(d); } }).observe(dMap);
+    dShow();
+    window.__dm = { rounds: DR, kept: dKept, best: dBest, ids: dIds, down: dDown };
+  }
 })();

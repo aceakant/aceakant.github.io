@@ -1,0 +1,22 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Teach the model · 2 minutes</p>
+      <h2 class="game-title">Your model knows nothing. You can afford a few lessons.</h2>
+      <p>Every dot is a case nobody has checked yet. An expert can tell you what a few of them really are, but experts are busy and charge by the dot. The model copies the nearest example you've paid for, and the coloured map shows what it believes so far. Choose your lessons well.</p>
+      <ul class="play-points">
+        <li>Tap a dot to ask the expert about it</li>
+        <li>Watch the model change its mind as it learns</li>
+        <li>Then test it on 200 cases it has never seen</li>
+      </ul>
+    </div>
+    <div class="game" id="teach-game" aria-live="polite">
+      <div class="game-head"><span class="mono">TEACH THE MODEL</span><span class="mono" id="tm-round">1 of 3</span></div>
+      <p class="tm-q" id="tm-q"></p>
+      <div class="tm-plot" id="tm-plot"></div>
+      <div class="tm-key" id="tm-key"></div>
+      <div class="game-foot" id="tm-foot"></div>
+      <script type="application/json" id="teach-data">{{ labs.teach | tojson }}</script>
+    </div>
+  </div>
+</section>

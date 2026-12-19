@@ -132,7 +132,7 @@ tools:
     tags: [GenAI, Validation, AI governance]
   - id: mule-network-explorer
     seat: Analytics
-    date: 2027-03-07
+    date: 2027-03-03
     name: Mule Network Explorer
     badge: NET
     area: Fraud and financial crime
@@ -165,7 +165,7 @@ tools:
     tags: [AML, Transaction monitoring, AMLA]
   - id: stress-test-sandbox
     seat: Risk
-    date: 2027-04-18
+    date: 2027-03-10
     name: Stress Test Sandbox
     badge: ST
     area: Credit risk and capital

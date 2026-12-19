@@ -270,6 +270,8 @@ def build():
         "workbench.html": {},
         "cut-off-studio.html": {},
         "early-warning-studio.html": {},
+        "mule-network-explorer.html": {},
+        "stress-test-sandbox.html": {},
         "portfolio-monte-carlo.html": {},
         "fraud-alert-tuner.html": {},
         "rbi-fraud-ews.html": {},

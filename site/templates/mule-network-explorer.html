@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Mule Network Explorer · {{ site.author }}{% endblock %}
+{% block description %}One account is reported by a scam victim. Follow the money across a map of payments, find the mule ring behind it, and see what the network view catches that a one-account rule misses.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Mule Network Explorer</p>
+  <h1>One reported account. How big is the ring behind it?</h1>
+  <p class="lede">A scam victim reports one account. Stolen money rarely stops there: it moves through a chain of "mule" accounts and out as cash. Follow it across the map, decide who to freeze and when, and compare the network view with a rule that looks at one account at a time. Runs in your browser; nothing is sent.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "One reported account. Can you find the whole money-mule ring behind it before the cash is gone?" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step cs mn">
+    <div class="ews-top mn-top">
+      <div class="cs-controls">
+        <div class="cs-row">
+          <span class="mono cs-k">Show on map</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Show on the map" id="mn-view">
+            <button type="button" class="roi-c" role="radio" data-v="net" aria-checked="true">Network view</button>
+            <button type="button" class="roi-c" role="radio" data-v="rule" aria-checked="false">One-account rule</button>
+          </div>
+        </div>
+        <div class="cs-row">
+          <span class="mono cs-k">Shared devices</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Use shared devices as links" id="mn-dev">
+            <button type="button" class="roi-c" role="radio" data-d="1" aria-checked="true">Use as a link</button>
+            <button type="button" class="roi-c" role="radio" data-d="0" aria-checked="false">Ignore</button>
+          </div>
+        </div>
+        <div class="cs-row">
+          <span class="mono cs-k">Currency</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Currency" id="mn-cur">
+            {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
+          </div>
+        </div>
+        <div class="cs-jumps">
+          <button type="button" class="btn small ghost" id="mn-reveal">Show who the mules are</button>
+          <button type="button" class="btn small ghost" id="mn-new">Generate a new ring</button>
+        </div>
+      </div>
+      <div class="ews-trig">
+        <span class="mono cs-k">Flag an account when…</span>
+        <label class="roi-sl"><span class="roi-top"><span>it passes on at least this share of what it receives</span><b id="mn-pass-v"></b></span><input type="range" id="mn-pass" min="50" max="95" step="5" value="80"></label>
+        <label class="roi-sl"><span class="roi-top"><span>within this time</span><b id="mn-hrs-v"></b></span><input type="range" id="mn-hrs" min="2" max="72" step="2" value="12"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Network view: how far to follow from the reported account</span><b id="mn-hops-v"></b></span><input type="range" id="mn-hops" min="1" max="6" step="1" value="4"></label>
+        <label class="roi-sl"><span class="roi-top"><span>One-account rule: number of different payers</span><b id="mn-payers-v"></b></span><input type="range" id="mn-payers" min="1" max="6" step="1" value="2"></label>
+        <label class="roi-sl"><span class="roi-top"><span>You freeze the flagged accounts after the report…</span><b id="mn-delay-v"></b></span><input type="range" id="mn-delay" min="0" max="96" step="4" value="24"></label>
+      </div>
+    </div>
+
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div><b id="mn-found"></b><span>mule accounts found by the network view</span><em id="mn-found-e"></em></div>
+      <div><b id="mn-wrong"></b><span>genuine customers frozen by mistake</span><em id="mn-wrong-e"></em></div>
+      <div class="good"><b id="mn-saved"></b><span>of victims' money protected</span><em id="mn-saved-e"></em></div>
+      <div class="bad"><b id="mn-lost"></b><span>still gets out as cash</span><em id="mn-lost-e"></em></div>
+    </div>
+    <p class="cs-story" id="mn-story"></p>
+
+    <figure class="cs-fig mn-mapfig">
+      <figcaption><b>The map: who paid whom, up to the moment you act</b><span>Each dot is an account, each arrow a payment; thicker means more money. Tap a dot to look inside.</span></figcaption>
+      <div class="mn-key"><span><i class="k-rep"></i>Reported</span><span><i class="k-flag"></i>Flagged</span><span><i class="k-n"></i>Not flagged</span><span><i class="k-dev"></i>Shared device</span><span id="mn-key-truth" hidden><i class="k-miss"></i>Missed mule <i class="k-wrong"></i>Genuine, frozen by mistake</span></div>
+      <div class="mn-mapgrid"><div id="mn-map"></div><aside class="mn-card" id="mn-card" aria-live="polite"></aside></div>
+    </figure>
+
+    <div class="cs-charts">
+      <figure class="cs-fig">
+        <figcaption><b>Network view against the one-account rule</b><span>Same data, same moment. The ring has 11 mule accounts, including the reported one.</span></figcaption>
+        <div id="mn-bars"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>Money protected, by how fast you act</b><span><i class="mn-sw mn-sw-net"></i>Network view <i class="mn-sw mn-sw-rule"></i>One-account rule. The dashed line is your choice; the top of the chart is all the money that would get out if nobody acted.</span></figcaption>
+        <div id="mn-time"></div>
+      </figure>
+    </div>
+
+    <details class="an-more">
+      <summary>Every flagged account, and why</summary>
+      <div class="cs-table-wrap"><table class="cs-table" id="mn-list"></table></div>
+    </details>
+  </div>
+
+  <div id="mn-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The sample.</b> About 50 accounts. Twelve scam victims pay four collector accounts over five days. The collectors pass the money to five middle accounts, which pass it to two cash-out accounts. Each mule keeps a small cut and moves the rest, usually within a few hours; one waits about two days. Around them, ordinary customers get wages, shop, pay rent, sell a bike and book a trip.</p>
+      <p><b>Money passed on.</b> For each account, the first money in is treated as the first money out. The share that leaves again within your time limit is the "passed on" figure. Money that has only just arrived isn't counted until it has had that long to move. Accounts with less than 800 to judge are left alone.</p>
+      <p><b>One-account rule.</b> Flags any account with enough different payers that passes money on fast. It knows nothing about who is connected to whom.</p>
+      <p><b>Network view.</b> Starts at the reported account and looks at everyone it paid or was paid by. It flags those that also pass money on fast, or that share a device with a flagged account, then repeats from each newly flagged account, up to the number of steps you choose.</p>
+      <p><b>Acting.</b> The first report comes 24 hours after the first scam payment. Both methods only see payments made before you act. From then on flagged accounts can't send or receive, so money in them is held and later payments to them never leave the victim. The sample ring doesn't open replacement accounts; a real one would.</p>
+      <p><b>The catch.</b> A trip organiser and a flat-share treasurer look like mules to the rule. A flatmate who shares a tablet, or someone who sold a mule a bike, can look like one to the network. That's why a person should review the list before customers lose access to their money.</p>
+      <p class="an-sub">An illustrative sample, not any bank's real data. Real systems add device and login history, confirmed-mule lists shared between banks, and account age, and must follow local rules on freezing accounts and reporting suspicions. Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

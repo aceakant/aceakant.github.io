@@ -574,6 +574,74 @@ games:
 
       How many did you get right? 👇
 
+  - id: teach-the-model
+    lab: ai-lab
+    title: "Teach the model: which cases are worth an expert's time?"
+    description: "Your AI model knows nothing and you can afford a few lessons. Pick which cases an expert checks, watch the model learn, then test it on 200 new ones. Free, no sign-up."
+    hook: "Your AI model knows nothing. You can afford 8 lessons. 🎓"
+    teaser: "46 payments nobody has checked. An expert can tell you the truth about 8 of them, and your AI model will copy what it learns. Do you pick the obvious ones or the confusing ones?"
+    more: "teach all three models"
+    blurb: "Every dot is a case nobody has checked. Pay an expert to check a few, watch the model redraw its map of the world after each one, then test it on 200 cases it has never seen. Three models: scam payments, stolen cards and customers who need a person."
+    lesson: "A model only knows what you chose to show it. First look everywhere, then spend what is left near the line where the answers change."
+    time: "2-minute"
+    hashtags: [ArtificialIntelligence, MachineLearning, DataScience]
+    teaser_post: |-
+      🔜 New game {when_word} in the Playground: Teach the model
+
+      You have 46 payments. Some are scams. Nobody has checked any of them.
+
+      An expert can check 8 for you, and your AI model will copy what it learns.
+
+      Do you ask about the obvious ones, or the confusing ones? 👇
+
+      Find out {launch_day}. The other games are here meanwhile 👉 {url}
+    launch_post: |-
+      🚀 New in the Playground: Teach the model
+
+      The obvious cases or the confusing ones? Mostly the confusing ones, once you've looked everywhere. 🎓
+
+      An easy example teaches a model what it already believes. One near the line, where genuine turns into scam, moves the line.
+
+      But there's a trap. In the third round a chatbot learns which customers need a person. Furious messages are easy. The ones it misses are short and calm: "I lost my job." Nobody taught it about those.
+
+      Three models, a few lessons each. 2 minutes, free, no sign-up 👉 {url}
+
+      What's your score out of 300? 👇
+
+  - id: domino-day
+    lab: framework-lab
+    title: "Domino day: one supplier trips, what falls over?"
+    description: "Place two backups in a bank's stack of systems and suppliers, then pull the plug on every box and see which services survive. Free, no sign-up."
+    hook: "It has two data centres, so it's safe. Isn't it? 🧱"
+    teaser: "A bank has two data centres, so if one fails the other takes over. Both are connected by the same fibre cable. How many data centres does it really have?"
+    more: "save all three banks"
+    blurb: "Customers see four services. Behind them is a stack of systems and suppliers, each leaning on the next. Place your backups, then pull the plug on every box in turn and see what's still standing."
+    lesson: "Don't ask whether a supplier is big. Ask what else stops when it stops, and whether your backup leans on the same box."
+    time: "2-minute"
+    hashtags: [OperationalResilience, RiskManagement, ThirdPartyRisk]
+    teaser_post: |-
+      🔜 New game {when_word} in the Playground: Domino day
+
+      A bank has two data centres. If one fails, the other takes over.
+
+      Both are connected by the same fibre cable.
+
+      You can afford two backups for the whole bank. Where do they go? 👇
+
+      Find out {launch_day}. The other games are here meanwhile 👉 {url}
+    launch_post: |-
+      🚀 New in the Playground: Domino day
+
+      Two data centres on one fibre cable? When the cable goes, every service goes with it. 🧱
+
+      Two of something isn't a backup if they share a weak spot.
+
+      It gets sneakier. In the third bank, three suppliers on three contracts all turn out to run on the same cloud. That's concentration risk, and it usually hides in your suppliers' suppliers.
+
+      Place your backups, pull the plugs, see what's still standing. 2 minutes, free, no sign-up 👉 {url}
+
+      How many of the three banks did you save? 👇
+
 # Workbench tools. A live tool that isn't listed here is still posted, using its name and blurb from tools.yaml.
 article_styles:
   - name: quiz
@@ -637,6 +705,50 @@ tool_styles:
       Tell me what you find. 👇
 
 tools:
+  - id: mule-network-explorer
+    hook: "One reported account. How big is the ring behind it? 🕸️"
+    question: "When one mule account is reported, how many others do you find, and how fast?"
+    lesson: "A rule that looks at one account at a time sees fast-moving money. A network view sees who is moving it together."
+    short: "follow stolen money across a map of accounts, find the mule ring and see what each hour of delay costs."
+    hashtags: [FraudPrevention, AML, GraphAnalytics]
+    launch_post: |-
+      A scam victim reports one bank account. How many more are in the ring?
+
+      In the sample that opens my new Mule Network Explorer, the answer is ten. A simple rule, "many payers, money gone within hours", finds five of the eleven mules. Following the money and the shared devices finds eight.
+
+      Two things stand out:
+
+      → Speed matters as much as cleverness. In that sample, freezing accounts at once protects about 26,000 of the 32,000 at risk. Wait a day and it's 23,000. Wait four days and it's nearly nothing.
+      → The network view makes mistakes too. Someone who sold a mule a bike gets caught up in it. A person should check the list before a customer loses access to their money.
+
+      Set your own rules, choose when to act, and see who you catch and who you catch by mistake.
+
+      Free, sample data 👉 {url}
+
+      How does your team decide who to freeze first?
+  - id: stress-test-sandbox
+    hook: "How bad would it have to get before the buffer is gone? 📉"
+    question: "How severe a recession could your capital buffer take?"
+    lesson: "In a downturn the bill arrives before the defaults do: loans move to stage 2 and lifetime losses are booked early."
+    short: "stress a sample bank for three years and watch expected losses and the capital ratio respond."
+    hashtags: [StressTesting, CreditRisk, IFRS9]
+    launch_post: |-
+      Most stress tests ask: what happens in this recession? The better question is often the reverse: how bad would it have to get before the buffer is gone?
+
+      My new Stress Test Sandbox answers both, on a sample bank.
+
+      With a 13% capital ratio, an adverse scenario (unemployment up 3 points, house prices down 15%, rates up 1.5 points) takes the balanced bank to 11.8%. It would take almost twice that shock to reach the 7% line.
+
+      Swap in a consumer lender with the same starting ratio, and it takes less.
+
+      You can see:
+      → Expected losses by IFRS 9 stage and loan type
+      → What moves the ratio: income, losses, dividends, risk weights
+      → What cutting dividends, lending less or raising capital buys you
+
+      Free, sample data, and a much simpler model than a supervisor's 👉 {url}
+
+      Which action would you take first?
   - id: risk-appetite-builder
     hook: "Your board set the limits. Would the warning fire in time to act? 🚦"
     question: "Where would you put the warning line and the limit for your capital ratio?"

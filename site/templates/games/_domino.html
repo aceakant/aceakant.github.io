@@ -1,0 +1,21 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Domino day · 2 minutes</p>
+      <h2 class="game-title">One supplier trips. How much of the bank falls over?</h2>
+      <p>Customers see four services. Behind them sits a stack of systems and suppliers, each leaning on the next. You have a small budget for backups. Place them, then we pull the plug on every box in turn and see what's still standing.</p>
+      <ul class="play-points">
+        <li>A line means "needs the box below it". A dashed line means "either one will do"</li>
+        <li>A backup keeps that box running whatever happens underneath</li>
+        <li>You can't back up the services themselves. Nice try</li>
+      </ul>
+    </div>
+    <div class="game" id="domino-game" aria-live="polite">
+      <div class="game-head"><span class="mono">DOMINO DAY</span><span class="mono" id="dm-round">1 of 3</span></div>
+      <p class="dm-q" id="dm-q"></p>
+      <div class="dm-map" id="dm-map"></div>
+      <div class="game-foot" id="dm-foot"></div>
+      <script type="application/json" id="domino-data">{{ labs.domino | tojson }}</script>
+    </div>
+  </div>
+</section>

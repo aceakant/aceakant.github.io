@@ -106,6 +106,13 @@ labs:
   teaches: How risk responsibilities are split, and the difference between a KPI and a KRI.
   color: green
   games:
+  - id: domino-day
+    name: Domino day
+    part: domino
+    added: February 2027
+    new: true
+    status: preview   # built 19 Dec, waiting for Sweta's approval
+    hook: One supplier trips. How much of the bank falls over? Place your backups, then pull the plugs.
   - id: in-order
     added_on: "2026-11-01"   # first on the site (newest-first lists)
     name: Put it in order
@@ -125,6 +132,13 @@ labs:
   color: violet
   seat: AI
   games:
+  - id: teach-the-model
+    name: Teach the model
+    part: teach
+    added: February 2027
+    new: true
+    status: preview   # built 19 Dec, waiting for Sweta's approval
+    hook: Your AI knows nothing and you can afford a few lessons. Which cases are worth an expert's time?
   - id: real-or-made-up
     added_on: "2026-11-17"   # first on the site (newest-first lists)
     name: Real or made up?
@@ -946,3 +960,94 @@ match:
         - [Email, "zoe.mueller@mail.example", "zoe.mueller@mail.example", same]
       why: "One customer. Both dates are 11 May 1982: one system writes the month first, the other the day. Ü is often written as ue and accents get dropped. Same phone and email. Check each system's formats before you compare."
 
+# AI Lab: teach the model. The hidden rule is any of `lines` [a, b, c] (ax + by > c) or `ovals` [cx, cy, rx, ry],
+# with x and y from 0 to 1. The model copies the nearest case the player paid an expert to check.
+teach:
+  rounds:
+  - title: "Scam payments."
+    q: "Which payments look like scams?"
+    x: ["size of payment", "small", "large"]
+    y: ["how new the payee is", "old friend", "brand new"]
+    pos: "Scam"
+    neg: "Genuine"
+    many: "scams"
+    budget: 8
+    lines: [[1, 1, 1.12]]
+    why: "Big payments to brand-new payees are the risky ones. Dots in the far corners are easy; the useful lessons sit near the line where genuine turns into scam."
+  - title: "Stolen cards."
+    q: "Which cards have been stolen? Thieves don't all behave the same way."
+    x: ["amount", "tiny", "huge"]
+    y: ["payments in the last hour", "one", "dozens"]
+    pos: "Stolen"
+    neg: "Genuine"
+    many: "stolen cards"
+    budget: 9
+    lines: [[1, 0.55, 1.12]]
+    ovals: [[0.16, 0.84, 0.24, 0.26]]
+    why: "There were two patterns: big fast spending, and a cluster of tiny, rapid payments, which is how thieves test whether a card works. A model nobody showed that corner will never look there."
+  - title: "Who needs a person?"
+    q: "A chatbot answers customers. Which chats should go to a human?"
+    x: ["length of message", "few words", "very long"]
+    y: ["how angry it sounds", "calm", "furious"]
+    pos: "Needs a human"
+    neg: "Bot is fine"
+    many: "people who needed a human"
+    budget: 10
+    lines: [[0, 1, 0.7]]
+    ovals: [[0.14, 0.14, 0.25, 0.25]]
+    why: "Furious messages are easy to spot. The ones that get missed are short and calm: 'I lost my job.' 'My husband died.' If nobody teaches the model about quiet people in trouble, it will leave them with the bot."
+
+# Framework Lab: domino day. rows[0] = services customers use (can't be backed up). need = list of groups: every group must
+# be met, and any one box in a group is enough. The best plan is worked out in the browser by trying every combination.
+domino:
+  rounds:
+  - title: "The small bank."
+    q: "Two backups. Which two boxes?"
+    backups: 2
+    rows: [[call, atm, card, app], [_, hub, login], [tel, cloud, sms]]
+    boxes:
+      card: {t: "Card payments", e: "💳", need: [[hub]]}
+      atm: {t: "Cash machines", e: "🏧", need: [[hub], [tel]]}
+      app: {t: "Mobile app", e: "📱", need: [[hub], [login]]}
+      call: {t: "Call centre", e: "🎧", need: [[tel]]}
+      hub: {t: "Payments hub", e: "🔁", need: [[cloud]]}
+      login: {t: "Login", e: "🔑", need: [[cloud], [sms]]}
+      cloud: {t: "Cloud", e: "☁️"}
+      tel: {t: "Phone network", e: "📡"}
+      sms: {t: "Text sender", e: "✉️"}
+    why: "The cloud looks like the scary one. But three services lean on the payments hub and the app needs login too. Back up those two and the cloud itself can fail without a single customer noticing."
+  - title: "The careful bank."
+    q: "It has two data centres, so it's safe. Isn't it? Two backups."
+    backups: 2
+    rows: [[call, app, card, loan], [_, login, hub, fraud], [_, north, south, ai], [fibre, power]]
+    boxes:
+      card: {t: "Card payments", e: "💳", need: [[hub], [fraud]]}
+      app: {t: "Mobile app", e: "📱", need: [[login], [hub]]}
+      loan: {t: "Online loans", e: "🏠", need: [[login], [fraud]]}
+      call: {t: "Call centre", e: "🎧", need: [[fibre]]}
+      hub: {t: "Payments hub", e: "🔁", need: [[north, south]]}
+      login: {t: "Login", e: "🔑", need: [[north, south]]}
+      fraud: {t: "Fraud checks", e: "🕵️", need: [[ai]]}
+      north: {t: "Data centre North", e: "🏢", need: [[fibre]]}
+      south: {t: "Data centre South", e: "🏢", need: [[fibre]]}
+      ai: {t: "AI supplier", e: "🤖", need: [[power]]}
+      fibre: {t: "Fibre cable", e: "🧵"}
+      power: {t: "Power company", e: "⚡"}
+    why: "North and South cover for each other, so neither needs a backup. But both hang off the same fibre cable, and two of something isn't a backup if they share a weak spot. Fraud checks are the other trap: two services stop without them."
+  - title: "The modern bank."
+    q: "Three suppliers, three contracts, nothing in common. Right? Two backups."
+    backups: 2
+    rows: [[app, loan, card, chat], [login, score, hub, _], [idc, fraud, _, bot], [cloud]]
+    boxes:
+      card: {t: "Card payments", e: "💳", need: [[hub]]}
+      app: {t: "Mobile app", e: "📱", need: [[login]]}
+      loan: {t: "Online loans", e: "🏠", need: [[score]]}
+      chat: {t: "Customer help", e: "💬", need: [[bot]]}
+      hub: {t: "Payments hub", e: "🔁", need: [[fraud]]}
+      login: {t: "Login", e: "🔑", need: [[idc], [fraud]]}
+      score: {t: "Credit score", e: "📊", need: [[fraud]]}
+      fraud: {t: "Fraud checker", e: "🕵️", need: [[cloud]]}
+      idc: {t: "ID checker", e: "🪪", need: [[cloud]]}
+      bot: {t: "Chat helper", e: "🤖", need: [[cloud]]}
+      cloud: {t: "Cloud", e: "☁️"}
+    why: "Three suppliers, but all three run on the same cloud: with no backups, one cloud outage takes down everything. That's concentration risk, and it hides in your suppliers' suppliers. The quiet star is the fraud checker: login, credit scores and payments all wait for it."

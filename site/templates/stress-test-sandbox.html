@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Stress Test Sandbox · {{ site.author }}{% endblock %}
+{% block description %}Pick an economic scenario and watch defaults, expected credit losses and the capital ratio move across a sample bank for three years. Then try management actions and see how bad it has to get before the buffer is gone.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Stress Test Sandbox</p>
+  <h1>How bad would it have to get before the buffer is gone?</h1>
+  <p class="lede">Pick a recession, or design your own. Watch a sample bank with a {{ "10bn" }} loan book for three years: who defaults, how much it must set aside, and how low its capital falls. Then take action and see what it buys you. Runs in your browser; nothing is sent.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "How bad would a recession have to get before a bank's capital buffer is gone? Try it on a sample bank" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step cs sts">
+    <div class="ews-top sts-top">
+      <div class="cs-controls">
+        <div class="cs-row">
+          <span class="mono cs-k">The bank</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Type of bank" id="sts-mix">
+            <button type="button" class="roi-c" role="radio" data-m="home" aria-checked="false">Home loans</button>
+            <button type="button" class="roi-c" role="radio" data-m="bal" aria-checked="true">Balanced</button>
+            <button type="button" class="roi-c" role="radio" data-m="cons" aria-checked="false">Consumer lender</button>
+          </div>
+        </div>
+        <label class="roi-sl"><span class="roi-top"><span>Capital ratio today (CET1)</span><b id="sts-cet-v"></b></span><input type="range" id="sts-cet" min="8" max="20" step="0.5" value="13"></label>
+        <div class="cs-row">
+          <span class="mono cs-k">Currency</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Currency" id="sts-cur">
+            {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
+          </div>
+        </div>
+        <fieldset class="sts-acts">
+          <legend class="mono cs-k">What will you do about it?</legend>
+          <label><input type="checkbox" id="sts-a-div"> <span>Stop dividends while the ratio is under 11%</span></label>
+          <label><input type="checkbox" id="sts-a-slow"> <span>Lend less: shrink the book 2% a quarter from quarter 3</span></label>
+          <label><input type="checkbox" id="sts-a-raise"> <span>Raise new capital in quarter 5, worth 1% of risk-weighted assets</span></label>
+        </fieldset>
+      </div>
+      <div class="ews-trig">
+        <span class="mono cs-k">The economy</span>
+        <div class="roi-cur" role="radiogroup" aria-label="Scenario" id="sts-sc">
+          <button type="button" class="roi-c" role="radio" data-s="base" aria-checked="false">Baseline</button>
+          <button type="button" class="roi-c" role="radio" data-s="adv" aria-checked="true">Adverse</button>
+          <button type="button" class="roi-c" role="radio" data-s="sev" aria-checked="false">Severe</button>
+        </div>
+        <label class="roi-sl"><span class="roi-top"><span>Unemployment rises by, at its peak</span><b id="sts-u-v"></b></span><input type="range" id="sts-u" min="0" max="8" step="0.5" value="3"></label>
+        <label class="roi-sl"><span class="roi-top"><span>House prices fall by</span><b id="sts-h-v"></b></span><input type="range" id="sts-h" min="0" max="40" step="1" value="15"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Interest rates change by</span><b id="sts-r-v"></b></span><input type="range" id="sts-r" min="-2" max="5" step="0.5" value="1.5"></label>
+        <p class="sts-revbox"><b class="mono">Reverse stress test</b><span id="sts-rev"></span></p>
+      </div>
+    </div>
+
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div><b id="sts-low"></b><span>lowest capital ratio</span><em id="sts-low-e"></em></div>
+      <div><b id="sts-loss"></b><span>charged for credit losses over 3 years</span><em id="sts-loss-e"></em></div>
+      <div><b id="sts-ecl-k" class="sts-small"></b><span>expected losses set aside, today → peak</span><em id="sts-ecl-e"></em></div>
+      <div><b id="sts-gap"></b><span id="sts-gap-l"></span></div>
+    </div>
+    <p class="cs-story" id="sts-story"></p>
+
+    <div class="cs-charts">
+      <figure class="cs-fig">
+        <figcaption><b>The capital ratio, quarter by quarter</b><span><i class="sts-sw"></i>Your result <span id="sts-leg0" hidden><i class="sts-sw sts-sw0"></i>Without your actions</span></span></figcaption>
+        <div id="sts-cap"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>What moves the ratio, from today to the lowest point</b><span>In percentage points. The bars add up.</span></figcaption>
+        <div id="sts-bridge"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>Expected losses set aside, by loan type</b><span>Upper bar today, lower bar at the peak. <i class="sts-k sts-s1"></i>Stage 1, healthy <i class="sts-k sts-s2"></i>Stage 2, riskier than when lent <i class="sts-k sts-s3"></i>Stage 3, in default</span></figcaption>
+        <div id="sts-ecl"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>The scenario you chose</b><span>Each line runs for 12 quarters; the number is its furthest point from today.</span></figcaption>
+        <div id="sts-econ"></div>
+      </figure>
+    </div>
+
+    <details class="an-more">
+      <summary>Loan by loan type: today → worst point</summary>
+      <div class="cs-table-wrap"><table class="cs-table" id="sts-table"></table></div>
+    </details>
+  </div>
+
+  <div id="sts-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The scenario.</b> Unemployment peaks in quarter 6, house prices bottom out in quarter 7, and rates move first, over three quarters. All three then ease part of the way back by quarter 12. "Baseline" means today's conditions continue.</p>
+      <p><b>Defaults.</b> Each loan type starts from a yearly default rate (0.8% for mortgages up to 4% for cards) that rises with unemployment and interest rates. Small companies and mortgages react most to rates; cards and personal loans mostly to jobs.</p>
+      <p><b>Losses.</b> A defaulted mortgage loses money only if a forced sale, at 15% below the market, doesn't cover the loan. So falling house prices hurt the loans with small deposits first. Unsecured loans lose 65% to 75%, a little more as unemployment rises.</p>
+      <p><b>Expected credit losses.</b> As under IFRS 9, healthy loans (stage 1) carry one year of expected losses; loans whose risk has risen a lot (stage 2) carry losses for their whole remaining life; defaulted loans (stage 3) carry the full expected loss. As defaults rise, more loans move to stage 2, which is why the bill arrives before the defaults do. Defaulted loans are written off after four quarters.</p>
+      <p><b>Capital.</b> The ratio is CET1 capital divided by risk-weighted assets. Each quarter, income is added and credit losses, 25% tax on profits and dividends (40% of profits) come out. Income falls 4% for each extra point of unemployment. Risk weights rise as defaults rise, as they do for banks using their own models. The 4.5% minimum and 2.5% conservation buffer, 7% together, are the Basel III figures; most banks face extra buffers on top.</p>
+      <p><b>The loan book.</b> It stays the same size unless you choose to lend less, so a bank can't simply grow out of trouble.</p>
+      <p><b>Reverse stress test.</b> All three parts of your scenario are scaled up or down together until the lowest ratio touches 7%.</p>
+      <p class="an-sub">An illustrative sample bank, not a real one, and a much simpler model than a supervisor's stress test: no trading losses, funding stress or cures, and no averaging over several scenarios. Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}
