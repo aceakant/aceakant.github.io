@@ -28,3 +28,12 @@
 - Not shown: share of the deposit market, because the dataset has no market size. The tab shows share by account type instead. The map of money sent comes from the smaller slice of payments.
 - Watch: branch pay-back is over 10 years in six markets (thin margins in Thailand, Peru, Malaysia, Vietnam, the Philippines and Japan). Exchange margin falls in a straight line. Page checks take about 8 minutes: run them in the background.
 - Next: night 4. Tab 4 Premium, wealth and cross-sell, stage 2 checks, preview.
+
+## Night 4 of 11: Sun 20 Dec 2026
+- Start 00:22 IST, end 00:56 IST, duration 0 h 34 m
+- Built: tab 4 Premium, wealth and cross-sell (products per customer, product constellation with moving lights, moves up to premium and who is ready, what moved client investments, advised against self-directed clients, first-time investors, a thousand customers offered against the control group, which offers pay with a range, next best offer by segment, a planner for better-aimed offers, Wealth Management results, forecasts, actions, tools, definitions, AI notes for six roles).
+- Data: five new tables (products_held, premium_ready, investor_pool, wealth_segment, offers_segment). All earlier tables came out byte for byte the same.
+- Stage 2 checks: 115 of 115 data checks (92 with the deep rebuild), 7 of 7 planted faults caught; page checks passed on desktop 1366 and iPhone 13 for all four tabs, currencies, filters and buttons; pictures looked at before the push. Live note for the Chief AI and Data Officer on tab 4 passed (19 numbers checked).
+- Fixed on the way: axis labels cut by a few pixels in Singapore and Australian dollars; account colours now match between tabs 3 and 4.
+- Watch: the best offer for two segments is a personal loan, before credit losses, so the planner has a "No extra lending" choice. Regions differ little in lift and months to reach. The plan for AI hours saved (9,581) is far below actual (27,385), because the plan was set before the tools went live: look at it on night 10.
+- Next: night 5. Tab 5 Card acquisition journey (10 gates).
