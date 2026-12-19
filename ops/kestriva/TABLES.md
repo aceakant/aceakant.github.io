@@ -18,9 +18,13 @@ Numbers in the first columns are positions in the lists in `mart/about.json` (di
 | credit_journey | 21,513 | market, product, channel | applications, passed_1, passed_2, passed_3, passed_4, passed_5, passed_6, passed_7, passed_8, passed_9, passed_10, hours_1, hours_2, hours_3, hours_4, hours_5, hours_6, hours_7, hours_8, hours_9, hours_10, thin_checked, thin_passed, auto_approved, auto_declined, referred, referred_approved, ai_documents, approved, booked, amount, hours_booked, fraud_attempts, fraud_caught, fraud_missed, fraud_false_stop |
 | customers | 21,600 | market, segment, channel | started, documents_passed, ekyc_passed, checks_passed, joined, funded, customers, left, digital_active, mobile_active, main_bank, branch_visits, complaints, nps_answers, promoters, detractors |
 | fairness | 1,320 | region, card, age | decided, approved, auto_approved, observed, bad |
+| investor_pool | 2,160 | market, segment | customers, balance |
 | market_conditions | 720 | market | rate, unemployment, demand, fraud_pressure, rival_rate_extra, marketing, price_gap, arrears_pressure |
 | offers | 4,320 | market, offer | offered, opened, taken, control, control_taken, value |
+| offers_segment | 14,400 | market, offer, segment | offered, opened, taken, control, control_taken, value |
 | payment_income | 720 | market | fx_value, fx_income, transfer_value, transfer_income |
+| premium_ready | 2,160 | market, acct | accounts, balance |
+| products_held | 67,095 | market, segment, held | customers, main_bank |
 | profit | 5,760 | market, line | net_interest_income, fee_income, revenue, people_cost, technology_cost, marketing_cost, other_cost, fraud_loss, operating_cost, net_charge_off, reserve_build, credit_cost, profit_before_tax, tax, net_income, equity, rwa |
 | score_matrix | 1,437 | card, bureau_band, application_band | scored, approved, observed, bad |
 | scorecards | 7,189 | region, scorecard, band | scored, observed, bad |
@@ -32,3 +36,4 @@ Numbers in the first columns are positions in the lists in `mart/about.json` (di
 | transactions_segment | 4,320 | region, txtype, segment | count, value |
 | vintages | 7,500 | booked_month, region, product | loans, ever30, ever60, charged_off, original |
 | wealth | 1,440 | market, advised | accounts, opened, closed, first_time, opening_assets, market_move, inflow, outflow, assets, fees, clients_affluent, advisors |
+| wealth_segment | 2,160 | market, segment | accounts, opened, first_time, assets |

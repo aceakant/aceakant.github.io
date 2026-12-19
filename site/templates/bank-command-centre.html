@@ -405,6 +405,134 @@
         <li>Payment counts and values cover every payment in the dataset. The moving dots and the map of money sent use a smaller slice of them.</li>
       </ul></details>
   </section>
+  <section class="tab" id="tab-wealth" hidden>
+    <div class="headline"><p data-draw="w-story">Loading…</p></div>
+
+    <section class="card" data-follows="region market">
+      <h2>Investments and offers against plan</h2>
+      <p class="sub">Latest month. Solid line: the last 24 months. Dashed line: the plan.</p>
+      <div class="kc-tiles three" data-draw="w-tiles"></div>
+    </section>
+
+    <section class="kc-split">
+      <div class="card" data-follows="region market segment">
+        <h2>How many products do customers hold?</h2>
+        <p class="sub">Five kinds: everyday account, premium account, credit card, loan and investments.</p>
+        <div data-draw="w-count"></div>
+      </div>
+      <div class="card" data-follows="region market segment">
+        <h2>The product constellation</h2>
+        <p class="sub">What customers hold, and what they hold together.</p>
+        <div data-draw="w-stars"></div>
+      </div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>Moving up to premium</h2>
+        <p class="sub">Accounts gained and closed each month.</p>
+        <div data-draw="w-prem"></div>
+      </div>
+      <div class="card" data-follows="region market">
+        <h2>Who is next to move up?</h2>
+        <div data-draw="w-ladder"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>What moved client investments?</h2>
+      <p class="sub">New money is what we win. Markets are what we cannot control.</p>
+      <div class="seg" id="w-adv-seg" role="group" aria-label="Clients"><button data-v="all">All clients</button><button data-v="1">Advised</button><button data-v="0">On their own</button></div>
+      <div data-draw="w-flow"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>With an advisor, or on their own?</h2>
+        <div data-draw="w-advice"></div>
+      </div>
+      <div class="card" data-follows="region market">
+        <h2>First-time investors</h2>
+        <div data-draw="w-first"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>Who is ready for more?</h2>
+      <p class="sub">Customers with enough money to qualify who have not taken the next step. Tap a row to filter.</p>
+      <div data-draw="w-ready"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment">
+      <h2>Did the offer make the difference?</h2>
+      <p class="sub">A thousand customers who got the offer, next to a thousand who were left alone on purpose. Last 12 months.</p>
+      <div class="seg" id="w-dot-seg" role="group" aria-label="Offer"><button data-v="1">Premium upgrade</button><button data-v="4">First investment</button><button data-v="2">Credit card</button><button data-v="3">Personal loan</button><button data-v="0">Salary account</button><button data-v="5">FX wallet</button></div>
+      <div data-draw="w-dots"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment">
+      <h2>Which offers pay?</h2>
+      <div data-draw="w-offers"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment">
+      <h2>The next best offer</h2>
+      <div data-draw="w-nbo"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="">
+        <h2>What if we aimed offers better?</h2>
+        <p class="sub">Move some offers from weaker ones to each segment's best one. Whole bank.</p>
+        <div class="seg" id="nbo-seg" role="group" aria-label="Offers allowed"><button data-v="all">All offers</button><button data-v="safe">No extra lending</button></div>
+        <div class="sc-levers"><label>Offers we move <output id="nbo-mv">30%</output><input type="range" id="nbo-m" min="0" max="100" step="5" value="30"></label><label>Drop in what each moved offer earns <output id="nbo-fv">30%</output><input type="range" id="nbo-f" min="0" max="80" step="5" value="30"></label></div>
+        <div data-draw="w-plan"></div>
+      </div>
+      <div class="card" data-follows="">
+        <h2>The next-best-offer model</h2>
+        <div data-draw="w-model"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>Where is it working?</h2>
+      <p class="sub">Largest client investments first, over 12 months. Tap a row to filter.</p>
+      <div data-draw="w-where"></div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>Wealth Management as a business</h2>
+      <p class="sub">The same figures as tab 1, for this business line across the whole bank.</p>
+      <div data-draw="w-line"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five.</p>
+      <div class="glc-fans three" data-draw="w-fans"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="w-actions"></div>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="w-tools"></div></section>
+    <div class="kc-notebox" id="kc-note-wealth"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this tab</summary>
+      <ul data-draw="w-defs"></ul>
+      <ul>
+        <li>Products held: five kinds (everyday account, premium account, credit card, loan, investments). Two loans count as one kind. Everyday accounts are current, savings, salary and business current accounts.</li>
+        <li>Times what chance would give: the share of customers who hold both / (the share who hold one x the share who hold the other).</li>
+        <li>Ready for premium: current, savings or salary accounts holding more than 21,000 US dollars, scaled to local incomes. Ready to invest: people with more than 6,000 US dollars in deposits, scaled the same way, and no investments.</li>
+        <li>Income from an account: the policy rate less the rate we pay, on the average balance, plus account fees.</li>
+        <li>Net new money: money clients put in less money they took out. Markets: the change in value of what they already held.</li>
+        <li>Lift: take-up among customers offered less take-up in the control group. Extra sales: lift x customers offered. Extra income: extra sales x the income each taker brings in the first year, before credit losses and the cost of contact.</li>
+        <li>Offers in the 12-month tables are added up offer by offer. The headline lift is for the latest month and all offers together.</li>
+      </ul></details>
+  </section>
   <p class="kc-disc foot-line">Kestriva is a new-age bank with digital and branch banking; every figure comes from a synthetic dataset.</p>
 </div>
 </section>

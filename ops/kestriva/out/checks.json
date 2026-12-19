@@ -1,7 +1,7 @@
 {
  "month": "2026-11",
- "passed": 92,
- "total": 92,
+ "passed": 115,
+ "total": 115,
  "results": [
   {
    "group": "Data integrity",
@@ -72,6 +72,24 @@
   {
    "group": "Data integrity",
    "check": "Vintage curves never fall",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Offer funnel never grows, in any market, offer or segment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Holders of a product never exceed the products held",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Accounts ready for premium are part of the accounts on the books",
    "ok": true,
    "detail": ""
   },
@@ -233,6 +251,18 @@
   },
   {
    "group": "Plausibility",
+   "check": "Offers beat the control group in every segment they reach",
+   "ok": true,
+   "detail": "20 pairs"
+  },
+  {
+   "group": "Plausibility",
+   "check": "Product families per customer between 0.8 and 3",
+   "ok": true,
+   "detail": "1.06 to 1.14"
+  },
+  {
+   "group": "Plausibility",
    "check": "Approval by age band stays within the four-fifths rule",
    "ok": true,
    "detail": "[55.8, 57.8, 61.4, 62.9, 62.7]"
@@ -359,6 +389,78 @@
   },
   {
    "group": "One number, one place",
+   "check": "Customers: by products held = customers",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Main-bank customers: by products held = customers",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Investments by segment = by advice: accounts",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Investments by segment = by advice: opened",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Investments by segment = by advice: first_time",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Investments by segment = by advice: assets",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Offers by segment = offers: offered",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Offers by segment = offers: opened",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Offers by segment = offers: taken",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Offers by segment = offers: control",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Offers by segment = offers: control_taken",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Offers by segment = offers: value",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
    "check": "Headline loans: regions and markets add to the bank",
    "ok": true,
    "detail": "largest gap 0.00000%"
@@ -479,6 +581,12 @@
   },
   {
    "group": "Page files",
+   "check": "Every headline figure on tab 4 equals the headline file",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Page files",
    "check": "Customer river never grows, in any market, segment, channel or period",
    "ok": true,
    "detail": ""
@@ -527,6 +635,36 @@
   },
   {
    "group": "Page files",
+   "check": "Tab 4 figures rebuilt from its own counts match the headlines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Investment bridge closes every month",
+   "ok": true,
+   "detail": "largest gap 0"
+  },
+  {
+   "group": "Page files",
+   "check": "Offers by segment add to offers by month",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Customers by products held add to the headline on tab 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Wealth Management's own results equal tab 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
    "check": "Income, costs, credit and tax lead to net income",
    "ok": true,
    "detail": ""
@@ -541,7 +679,7 @@
    "group": "Wording",
    "check": "No internal tool or company names",
    "ok": true,
-   "detail": "31 files"
+   "detail": "33 files"
   },
   {
    "group": "Wording",

@@ -27,6 +27,9 @@ def integrity(M, about):
     ms = [C.mname(t) for t in range(C.T)]; miss = [k for k, df in M.items() if sorted(df.month.unique()) != ms]; ck(g, f"All {C.T} months in every table", not miss, miss)
     c = M["collections"]; ck(g, "Collections funnel never grows", ((c.accounts >= c.contacted) & (c.contacted >= c.promised) & (c.promised >= c.kept) & (c.cured >= c.kept)).all())
     s = M["scorecards"]; ck(g, "Bad accounts never exceed accounts seen", (s.bad <= s.observed).all()); v = M["vintages"]; ck(g, "Vintage curves never fall", (v.sort_values("month").groupby(["booked_month", "region", "product"]).ever30.diff().fillna(0) >= 0).all())
+    o = M["offers_segment"]; ck(g, "Offer funnel never grows, in any market, offer or segment", ((o.offered >= o.opened) & (o.opened >= o.taken) & (o.control >= o.control_taken)).all())
+    h = M["products_held"]; T = lambda b: h[(h.held.to_numpy() >> b) & 1 == 1].groupby("month").customers.sum(); a = M["accounts"]; ck(g, "Holders of a product never exceed the products held", (T(4) <= M["wealth"].groupby("month").accounts.sum()).all() and (T(1) <= a[a.acct == 3].groupby("month").accounts.sum()).all() and (T(0) <= a[a.acct != 3].groupby("month").accounts.sum()).all())
+    q = M["premium_ready"].merge(a, on=["month", "market", "acct"], suffixes=("", "_all")); ck(g, "Accounts ready for premium are part of the accounts on the books", (q.accounts <= q.accounts_all).all() and (q.balance <= q.balance_all + 1).all())
     n = about["total"] / about["scale"]; ck(g, "About 10 million records at launch", n >= 9.9e6 and (C.T > 24 or n <= 10.3e6), f"{about['total']:,} records")
 
 
@@ -55,6 +58,9 @@ def cross(M, A):
     tie(g, "Payment income: exchange + transfers = its profit line", S("payment_income", "fx_income") + S("payment_income", "transfer_income"), S("profit", "fee_income", "line == 7")); tie(g, "Cross-border and exchange value: income table = transactions", S("payment_income", "fx_value"), S("transactions", "value", "txtype >= 6"))
     tie(g, "Card fraud, scam and mule losses in cases = fraud loss in profit", S("cases", "loss", "case == 2") + S("cases", "loss", "case == 3") + S("cases", "loss", "case == 1"), S("profit", "fraud_loss"))
     tie(g, "Connected commerce revenue = its profit line", S("commerce", "revenue"), S("profit", "fee_income", "line == 3")); tie(g, "AI document checks: journey = AI tools", J.groupby("month").ai_documents.sum(), S("ai_tools", "uses", "aitool == 0").reindex([C.mname(t) for t in range(C.T)]).fillna(0)); tie(g, "Applications scored = applications received", S("scorecards", "scored", "scorecard == 0"), S("credit_journey", "applications"))
+    tie(g, "Customers: by products held = customers", M["products_held"].groupby(["month", "market", "segment"]).customers.sum(), M["customers"].groupby(["month", "market", "segment"]).customers.sum()); tie(g, "Main-bank customers: by products held = customers", S("products_held", "main_bank"), S("customers", "main_bank"))
+    for k in ("accounts", "opened", "first_time", "assets"): tie(g, f"Investments by segment = by advice: {k}", M["wealth_segment"].groupby(["month", "market"])[k].sum(), M["wealth"].groupby(["month", "market"])[k].sum(), 2e-5)
+    for k in ("offered", "opened", "taken", "control", "control_taken", "value"): tie(g, f"Offers by segment = offers: {k}", M["offers_segment"].groupby(["month", "market", "offer"])[k].sum(), M["offers"].groupby(["month", "market", "offer"])[k].sum(), 1e-4)
     for k in ("loans", "deposits", "customers", "revenue", "wealth_assets", "payment_volume"):
         x = A[A.metric == k]; tie(g, f"Headline {k}: regions and markets add to the bank", np.concatenate([x[x.level == "region"].groupby("month").actual.sum(), x[x.level == "market"].groupby("month").actual.sum()]), np.tile(x[x.level == "bank"].sort_values("month").actual, 2))
 
@@ -78,6 +84,7 @@ def plausible(M, A):
     ck(g, "All six scorecards separate good from bad (Gini 15 to 95)", all(15 < v < 95 for v in gi.values()), gi)
     q = M["market_conditions"]; w = q.assign(w=C.W[q.market]); x = w.groupby("month").apply(lambda d: pd.Series(dict(u=(d.arrears_pressure * d.w).sum()))); e = M["credit_book"].groupby("month").sum(numeric_only=True); rate = e.rolled_in_1 / e.loans; corr = np.corrcoef(x.u.iloc[3:], rate.iloc[3:])[0, 1]; ck(g, "Arrears follow unemployment pressure", corr > 0, f"correlation {corr:.2f}")
     o = M["offers"].groupby("offer").sum(numeric_only=True); ck(g, "Every offer beats its control group", (o.taken / o.offered > o.control_taken / o.control).all())
+    o = M["offers_segment"].groupby(["offer", "segment"]).sum(numeric_only=True); o = o[o.offered > 0]; ck(g, "Offers beat the control group in every segment they reach", (o.taken / o.offered > o.control_taken / o.control).all(), f"{len(o)} pairs"); h = M["products_held"]; n = sum((h.held.to_numpy() >> b) & 1 for b in range(5)); r = (h.customers * n).groupby(h.month).sum() / h.groupby("month").customers.sum(); ck(g, "Product families per customer between 0.8 and 3", r.between(.8, 3).all(), f"{r.iloc[0]:.2f} to {r.iloc[-1]:.2f}")
     f = M["fairness"].query("card == 1 and age < 5").groupby("age").sum(numeric_only=True); a = f.approved / f.decided; ck(g, "Approval by age band stays within the four-fifths rule", a.min() / a.max() > .8, (100 * a).round(1).tolist())
     m = M["profit"].groupby("line").sum(numeric_only=True); r = 1200 * m.net_income / m.equity; ck(g, "Each business line within 8 points of its return target", (abs(r - np.array(C.ROE_TARGET)) < 8).all(), r.round(1).tolist())
 
@@ -127,9 +134,9 @@ def pages(A, F, head):
         S = T["series"][k]; off = [(n, abs(sum(S[f"l{n}{c}{i}"][0][t] for i in range(m)) - S[f"l{n}"][0][t])) for n in range(len(C.LINES)) for c, m in (("r", len(C.REGIONS)), ("m", C.NM)) for t in range(24)]; ck(g, f"{k}: business line by region and market adds to the line", max(v for _, v in off) <= 20, f"largest rounding gap {max(v for _, v in off)}")
         Y = T["year"][k]["b"]; t = [x for m, x in zip(sh["months"], S["b"][0]) if m[:4] == str(T["year"]["year"])]; ck(g, f"{k}: year so far equals its months", abs(sum(t) - Y[0]) <= 12)
     ck(g, "Customers by segment and channel add to the headline", sum(Q["customers"][2]) == round(next(h["actual"] for h in head if h["key"] == "customers")) and sum(Q["main_bank"][2]) <= sum(Q["customers"][2]))
-    # tabs 2 and 3: headline copies, then every chart adds back to its headline
-    H = lambda k: next(h["actual"] for h in head if h["key"] == k); N = C.NM; U = json.load(open(f"{K}/tab2.json")); V = json.load(open(f"{K}/tab3.json"))
-    for n, Z in ((2, U), (3, V)):
+    # tabs 2 to 4: headline copies, then every chart adds back to its headline
+    H = lambda k: next(h["actual"] for h in head if h["key"] == k); N = C.NM; U = json.load(open(f"{K}/tab2.json")); V = json.load(open(f"{K}/tab3.json")); Y = json.load(open(f"{K}/tab4.json"))
+    for n, Z in ((2, U), (3, V), (4, Y)):
         bad = []
         for (k, lev, i), x in A[A.metric.isin(Z["series"]) & (A.level != "line")].groupby(["metric", "level", "id"]):
             s = Z["series"][k]["b" if lev == "bank" else f"{code[lev]}{i}"]; bad += [f"{k} {lev} {i}"] if not all(near(a, b) for a, b in zip(s[0] + s[1], list(x.actual.tail(24)) + list(x.plan.tail(24)))) else []
@@ -142,6 +149,10 @@ def pages(A, F, head):
     pv = np.array(V["pay_value"]).sum(1); pn = np.array(V["pay_count"]).sum(1); ck(g, "Payments by type, channel, stream and hour agree with the headline", abs(pv[-1] - H("payment_volume")) < 150 and (np.array(V["pay_channel"]).sum(1) == pn).all() and sum(V["flow"]["count"]) == pn[-1] == sum(V["hours"][0]) and abs(sum(V["flow"]["value"]) - pv[-1]) < 900)
     q = V["liquid"]; o = ac["stress_outflow_30d"][-1] + q["other_out"] - q["inflow"]; ck(g, "Withdrawal test at normal stress equals the liquidity ratio", abs(100 * q["assets"] / o - H("lcr")) < .01, f"{100 * q['assets'] / o:.2f}")
     ck(g, "The moving dots point at valid markets, types and channels", all(0 <= r[0] < 1440 and 0 <= r[1] < N and V["flow"]["count"][r[1] * 64 + r[2] * 8 + r[3]] > 0 for r in V["stream"]) and all(V["corridors"][i][i] == 0 for i in range(N)))
+    w = {k: np.array(v, float).sum(1) for k, v in Y["wealth"].items()}; om = {k: np.array(v, float).sum(1) for k, v in Y["offer_month"].items()}; o = {k: np.array(v, float).sum(1) for k, v in Y["offer"].items()}
+    ck(g, "Tab 4 figures rebuilt from its own counts match the headlines", abs(w["assets"][-1] - H("wealth_assets")) < 60 and abs(w["inflow"][-1] - w["outflow"][-1] - H("wealth_inflow")) < 60 and abs(100 * (om["taken"][-1] / om["offered"][-1] - om["control_taken"][-1] / om["control"][-1]) - H("offer_lift")) < 1e-4)
+    ck(g, "Investment bridge closes every month", np.abs(w["opening_assets"] + w["market_move"] + w["inflow"] - w["outflow"] - w["assets"]).max() < 200 and np.abs(w["opening_assets"][1:] - w["assets"][:-1]).max() < 2000, f"largest gap {np.abs(w['opening_assets'][1:] - w['assets'][:-1]).max():,.0f}"); ck(g, "Offers by segment add to offers by month", all(o[k][0] == om[k][-12:].sum() and o[k][1] == om[k][-24:-12].sum() for k in om))
+    h = np.array(Y["held"]); ck(g, "Customers by products held add to the headline on tab 1", h.sum(1)[0] == round(H("customers")) and (np.array(Y["customers"]).sum(1) == E["customers"].sum(1)).all()); ck(g, "Wealth Management's own results equal tab 1", all(Y["line"][k][0] == T["series"][k][f"l{C.LINES.index('Wealth Management')}"][0] for k in Y["line"]))
     c = T["capital"]; ck(g, "Income, costs, credit and tax lead to net income", abs(c["net_interest_income"][-1] + c["fee_income"][-1] - c["operating_cost"][-1] - c["credit_cost"][-1] - c["tax"][-1] - T["series"]["net_income"]["b"][0][-1]) <= 5)
     ck(g, "Peer ranges run from weaker to stronger", all((np.diff(v) > 0).all() if metrics.D[[d["key"] for d in metrics.D].index(k)]["better"] == "higher" else (np.diff(v) < 0).all() for k, v in T["peers"].items()))
 

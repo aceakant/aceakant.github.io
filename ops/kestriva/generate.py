@@ -62,6 +62,38 @@ class CustomerPicker:
         return self.ids[s + (r.random(len(k)) * (e - s)).astype(int)]
 
 
+# how each offer is aimed today, how readily each segment says yes unasked, and how far an offer moves it (rows: OFFERS, columns: SEGMENTS)
+OFFER_AIM = np.array([[1.4, 1.2, .5, 0, 0], [.15, .6, 3.0, 0, 0], [1.0, 1.1, 1.2, 0, 0], [1.1, 1.2, .5, 0, 0], [.8, .9, 1.6, 0, 0], [1.2, .8, 1.3, 1.6, 2.0]])
+OFFER_BASE = np.array([[1.1, 1.0, .6, 0, 0], [.3, .7, 1.5, 0, 0], [1.2, 1.0, .8, 0, 0], [1.3, 1.0, .5, 0, 0], [.9, .8, 1.6, 0, 0], [1.2, .7, 1.2, 1.3, 1.2]])
+OFFER_LIFT = np.array([[1.3, 1.0, .3, 0, 0], [.2, .6, 1.7, 0, 0], [.8, 1.0, 1.4, 0, 0], [1.2, 1.0, .4, 0, 0], [1.4, .8, 1.2, 0, 0], [1.1, .5, 1.3, 1.7, 1.5]])
+
+
+def share_out(r, cell, seg, weight, want, size):
+    """Pick want[cell] rows from each cell, likelier rows first, and count them by segment. Never picks more than a cell holds."""
+    key = np.log(np.maximum(r.random(len(cell)), 1e-12)) / weight; o = np.lexsort((-key, cell)); c = cell[o]
+    start = np.searchsorted(c, np.arange(size)); took = np.zeros(len(cell), bool); took[o] = np.arange(len(c)) - start[c] < want[c]
+    return took, bc(cell[took] * 5 + seg[took], size * 5)
+
+
+def cross_sell(mart, t, cu, ac, cr, wl, w0, offers, base, lift, worth):
+    """What each customer holds, who qualifies for more, and the offers split by segment. Reads the month-end records; draws from its own seed."""
+    fam = np.zeros(cu.n, np.int64); fam[ac.cust[ac.live & (ac.typ != 3)]] |= 1; fam[ac.cust[ac.live & (ac.typ == 3)]] |= 2
+    on = (cr.st >= 1) & (cr.st <= 5); fam[cr.cust[on & (cr.prod == 4)]] |= 4; fam[cr.cust[on & (cr.prod < 4)]] |= 8; fam[wl.cust[wl.live]] |= 16
+    lv = np.flatnonzero(cu.live); k = (cu.mkt[lv].astype(int) * 5 + cu.seg[lv]) * 32 + fam[lv]; mb = cu.main[lv]
+    mart.add("products_held", t, ["market", "segment", "held"], [NM, 5, 32], customers=bc(k, NM * 160), main_bank=bc(k[mb], NM * 160))
+    q = ac.live & (ac.typ < 3) & (ac.bal > 21000 * C.MONEY[ac.mkt]); ka = ac.mkt[q].astype(int) * 3 + ac.typ[q]; mart.add("premium_ready", t, ["market", "acct"], [NM, 3], accounts=bc(ka, NM * 3), balance=bc(ka, NM * 3, ac.bal[q].astype(float)))
+    dep = bc(ac.cust[ac.live], cu.n, ac.bal[ac.live].astype(float)); p = cu.live & (cu.seg < 3) & ((fam & 16) == 0) & (dep > 6000 * C.MONEY[cu.mkt]); kp = cu.mkt[p].astype(int) * 3 + cu.seg[p]
+    mart.add("investor_pool", t, ["market", "segment"], [NM, 3], customers=bc(kp, NM * 3), balance=bc(kp, NM * 3, dep[p]))
+    kw = wl.mkt.astype(int) * 3 + wl.seg; lw = wl.live; new = np.arange(wl.n) >= w0
+    mart.add("wealth_segment", t, ["market", "segment"], [NM, 3], accounts=bc(kw[lw], NM * 3), opened=bc(kw[new], NM * 3), first_time=bc(kw[new & wl.first], NM * 3), assets=bc(kw[lw], NM * 3, wl.ast[lw].astype(float)))
+    # offers: each contact belongs to a segment; openers, takers and the control group's takers are picked from them
+    r = rng(20, t); n5 = bc(cu.mkt[lv].astype(int) * 5 + cu.seg[lv], NM * 5).reshape(NM, 1, 5); aim = n5 * OFFER_AIM[None]; aim = (aim / aim.sum(2, keepdims=True)).reshape(-1, 5); tg, seen, tak, ct, ctk = [x.reshape(-1).astype(int) for x in offers]; Z = NM * 6; o = np.arange(Z) % 6
+    def people(n): cell = np.repeat(np.arange(Z), n); return cell, pick(r, aim[cell]).astype(int)
+    c1, s1 = people(tg); yes = (base[:, None] * OFFER_BASE + lift.mean(0)[:, None] * OFFER_LIFT); w_open = np.array([1.1, 1.0, .9, .8, .8])
+    op, n_open = share_out(r, c1, s1, w_open[s1], seen, Z); co, so = c1[op], s1[op]; _, n_take = share_out(r, co, so, yes[o[co], so] / w_open[so], tak, Z); c2, s2 = people(ct); _, n_ctk = share_out(r, c2, s2, OFFER_BASE[o[c2], s2], ctk, Z)
+    mart.add("offers_segment", t, ["market", "offer", "segment"], [NM, 6, 5], offered=bc(c1 * 5 + s1, Z * 5), opened=n_open, taken=n_take, control=bc(c2 * 5 + s2, Z * 5), control_taken=n_ctk, value=n_take.reshape(NM, 6, 5) * worth[None, :, None] * C.MONEY[:, None, None])
+
+
 # ------------------------------------------------------------------ customers
 SEGP = np.array([.27, .52, .125, .072, .013])
 AGEP = np.array([[.42, .48, .10, 0, 0], [.08, .24, .33, .22, .13], [.02, .14, .36, .32, .16]])
@@ -448,6 +480,7 @@ def main(outdir):
         lamo = ncust[:, None] * np.array([.030, .012, .030, .022, .020, .024]); tg = r.poisson(lamo); ct = r.poisson(lamo * .1); baseo = np.array([.021, .016, .017, .015, .012, .026]); lift = np.array([.012, .011, .014, .010, .012, .013]) * (1 + .02 * t) * m["demand"][:, None]
         seen = r.binomial(tg, .46); tak = r.binomial(seen, np.clip((baseo + lift) / .46 * 1.0, 0, 1)); ctk_ = r.binomial(ct, baseo); orev = tak * np.array([46., 120., 64., 170., 58., 38.]) * C.MONEY[:, None]
         mart.add("offers", t, ["market", "offer"], [NM, 6], offered=tg, opened=seen, taken=tak, control=ct, control_taken=ctk_, value=orev)
+        cross_sell(mart, t, cu, ac, cr, wl, w0, (tg, seen, tak, ct, ctk_), baseo, lift, np.array([46., 120., 64., 170., 58., 38.]))
         sv_m = cm["sales_volume"]; trav = sv_m * (.030 + .0006 * t) * (1 + .03 * r.standard_normal(NM)) * (1.15 if C.moy(t) in (6, 7, 12) else 1.); offv = sv_m * (.046 + .0007 * t) * (1 + .02 * r.standard_normal(NM)); shop = cm["rewards"] * .34
         crev = trav * .082 + offv * .047 + shop * .11; mart.add("commerce", t, ["market"], [NM], card_sales=sv_m, travel_bookings=trav, offer_sales=offv, rewards_spent=shop, revenue=crev)
         # ---------------- 10 profit and loss by market and business line

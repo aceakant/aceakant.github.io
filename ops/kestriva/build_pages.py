@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "../
 DEF = {d["key"]: d for d in X.D}
 # (pillar, limit on the page) for the ring of eight measures
 RING = ["roe", "cost_income", "nim", "cet1", "lcr", "credit_cost_bps", "main_bank", "nps"]
-TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]
+TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]
 TAB1 = ["roe", "revenue", "net_income", "cost_income", "nim", "cet1", "lcr", "loans", "deposits", "customers", "credit_cost_bps", "past_due_30", "fraud_loss_bps", "main_bank", "nps"]
 
 
@@ -130,9 +130,24 @@ def tab3(M, A, F):
                       stream=dots[o].tolist(), stream_amount=lst(z.amount.to_numpy()[o], "u"), liquid=dict(assets=num(b.liquid_assets, "$"), other_out=num(b.outflow_30d - M["accounts"][M["accounts"].month == lm[-1]].stress_outflow_30d.sum(), "$"), inflow=num(b.inflow_30d, "$"))))
 
 
+def tab4(M, A, F):
+    """Premium, wealth and cross-sell. held: customers by market, segment and the set of product families they hold (bits: everyday account, premium account, card, loan, investments)."""
+    lm = live_months(); h = M["products_held"]; H = grid(h, ["market", "segment", "held"], (C.NM, 5, 32), ["customers"])["customers"]; bits = (np.arange(32)[:, None] >> np.arange(5)) & 1
+    a = M["accounts"].copy(); a["rate_w"] = a.rate * a.average_balance / 100; a["paid_w"] = a.rate_paid * a.average_balance / 100; a = a[a.acct < 4]
+    acc = {k: whole(x) for k, x in grid(a, ["market", "acct"], (C.NM, 4), ["accounts", "opened", "closed", "upgraded_in", "upgraded_out", "balance", "fees", "rate_w", "paid_w"]).items()}
+    w = {k: whole(x) for k, x in grid(M["wealth"], ["market", "advised"], (C.NM, 2), ["accounts", "opened", "closed", "first_time", "opening_assets", "market_move", "inflow", "outflow", "assets", "fees", "advisors"]).items()}
+    seg = {k: whole(x) for k, x in grid(M["wealth_segment"], ["market", "segment"], (C.NM, 3), ["accounts", "opened", "first_time", "assets"]).items()}
+    ready = {k: whole(x) for k, x in grid(M["premium_ready"], ["market", "acct"], (C.NM, 3), ["accounts", "balance"]).items()}; pool = {k: whole(x) for k, x in grid(M["investor_pool"], ["market", "segment"], (C.NM, 3), ["customers", "balance"]).items()}
+    cols = ["offered", "opened", "taken", "control", "control_taken", "value"]; o = {k: whole(np.stack([x[-12:].sum(0), x[-24:-12].sum(0)])) for k, x in grid(M["offers_segment"], ["market", "offer", "segment"], (C.NM, 6, 5), cols).items()}
+    om = {k: whole(x) for k, x in grid(M["offers"], ["market", "offer"], (C.NM, 6), ["offered", "taken", "control", "control_taken"]).items()}; i = C.LINES.index("Wealth Management"); L = A[(A.level == "line") & (A.id == i)]
+    line = {k: [lst(L[L.metric == k][c].tail(C.LIVE_MONTHS), DEF[k]["unit"]) for c in ("actual", "plan")] for k in ("roe", "revenue", "net_income", "cost_income")}; t = M["ai_tools"]; t = t[(t.aitool == 2) & t.month.isin(lm)]
+    save("tab4", dict(headline_block(TAB4, A, F), families=["Everyday account", "Premium account", "Credit card", "Loan", "Investments"], offers=C.OFFERS, accts=C.ACCT[:4], held=whole(H[[-1, -13]]), family=whole(np.einsum("tmsh,hf->tmf", H, bits)), customers=whole(H.sum((2, 3))), acc=acc, wealth=w, wseg=seg, ready=ready, pool=pool,
+                      offer=o, offer_month=om, line=line, line_target=C.ROE_TARGET[i], model=dict(uses=lst(t.uses, "n"), accuracy=lst(t.accuracy_pct, "%"), cost=lst(t.run_cost, "$"), hours=lst(t.hours_saved, "n"))))
+
+
 def main():
     os.chdir(HERE); M = X.load("mart"); head = json.load(open("out/headlines.json")); A = pd.read_csv("out/headlines.csv.gz"); F = pd.read_csv("out/forecast.csv.gz")
-    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F)
+    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F)
     for f in ("fx.json", "world.json"):
         s = f"{HERE}/../../site/static/glc/data/{f}"
         if not os.path.exists(f"{OUT}/{f}"): shutil.copy(s, f"{OUT}/{f}")
