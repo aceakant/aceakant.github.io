@@ -349,27 +349,24 @@
    "post": "skipped-nothing-fresh"
   }
  ],
- "updated": "2026-12-19T06:27+00:00",
+ "updated": "2026-12-20T01:26+00:00",
  "last_7_days": {
   "posts": {
    "l-cash-flow-underwriting": {
     "use": 1,
     "visit": 1
-   },
-   "a-failure-to-prevent-fraud-turning-reaso": {
-    "visit": 1
    }
   },
   "share_links": {},
   "tool_pages": {
-   "lending-command-centre": 9,
+   "lending-command-centre": 5,
    "cash-flow-underwriting": 1,
    "analyst": 1
   },
   "game_starts": {},
   "game_finishes": {},
   "share_clicks": 0,
-  "pages": 24,
+  "pages": 18,
   "from_linkedin": 0
  },
  "last_30_days": {
@@ -406,10 +403,6 @@
     "start": 1
    },
    "t-early-warning-studio": {
-    "visit": 2
-   },
-   "ta-fraud-model-roi-look-past-the-detecti": {
-    "read": 2,
     "visit": 2
    },
    "l-cash-flow-underwriting": {
@@ -477,7 +470,7 @@
    "cut-off": 1
   },
   "share_clicks": 8,
-  "pages": 229,
-  "from_linkedin": 89
+  "pages": 216,
+  "from_linkedin": 82
  }
 }
