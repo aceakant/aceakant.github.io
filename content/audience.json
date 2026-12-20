@@ -349,7 +349,7 @@
    "post": "skipped-nothing-fresh"
   }
  ],
- "updated": "2026-12-20T01:26+00:00",
+ "updated": "2026-12-20T06:34+00:00",
  "last_7_days": {
   "posts": {
    "l-cash-flow-underwriting": {
@@ -360,13 +360,14 @@
   "share_links": {},
   "tool_pages": {
    "lending-command-centre": 5,
+   "bank-command-centre": 1,
    "cash-flow-underwriting": 1,
    "analyst": 1
   },
   "game_starts": {},
   "game_finishes": {},
   "share_clicks": 0,
-  "pages": 18,
+  "pages": 19,
   "from_linkedin": 0
  },
  "last_30_days": {
@@ -446,6 +447,7 @@
    "eu-rulebook-copilot": 3,
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
+   "bank-command-centre": 1,
    "cash-flow-underwriting": 1,
    "ai-governance-grid": 1,
    "rbi-fraud-ews": 1,
@@ -470,7 +472,7 @@
    "cut-off": 1
   },
   "share_clicks": 8,
-  "pages": 216,
+  "pages": 217,
   "from_linkedin": 82
  }
 }
