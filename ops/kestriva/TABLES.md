@@ -9,6 +9,11 @@ Numbers in the first columns are positions in the lists in `mart/about.json` (di
 | ai_tools | 76 | aitool | uses, hours_saved, accuracy_pct, value, run_cost |
 | balance_sheet | 24 | bank | loans, deposits, other_assets, average_loans, average_deposits, average_other_assets, loan_interest, other_interest, deposit_interest, net_interest_income, opening_equity, net_income, dividends, equity, intangibles, rwa, liquid_assets, outflow_30d, inflow_30d, rate_up_100bp, reserve |
 | branches | 720 | market | branches, staff, visits, branch_sales, digital_sales, all_sales, cost, customers_in_reach |
+| card_cost | 47,407 | market, channel, gate | cost |
+| card_desk | 1,050 | market, with_ai | referred, approved, hours, fraud, fraud_caught, observed, late |
+| card_journey | 12,920 | market, channel, segment | applications, passed_1, passed_2, passed_3, passed_4, passed_5, passed_6, passed_7, passed_8, passed_9, passed_10, hours_1, hours_2, hours_3, hours_4, hours_5, hours_6, hours_7, hours_8, hours_9, hours_10, thin_checked, thin_passed, thin_booked, auto_approved, auto_declined, referred, referred_approved, ai_documents, approved, booked, limits, fraud_attempts, fraud_caught, fraud_missed, fraud_false_stop, observed, late, thin_observed, thin_late, referred_observed, referred_late |
+| card_offer | 2,160 | market, tier | offered, accepted, activated, limit_offered, limit_accepted |
+| card_speed | 21,502 | market, channel, route, speed | cards, hours |
 | cards | 2,160 | market, tier | cards, opened, active, top_of_wallet, revolvers, sales_volume, balance, limits, limit_increases, limit_added, interest, interchange, rewards, card_fees, instalment_volume, charge_off, past_due_30 |
 | cases | 5,760 | market, case | opened, confirmed, closed, waiting, days_to_close, closed_late, amount, loss |
 | cohorts | 900 | cohort, segment | joined, customers, main_bank |

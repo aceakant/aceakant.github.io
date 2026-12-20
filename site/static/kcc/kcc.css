@@ -56,3 +56,4 @@
 .kc-key+.kc-line,.kc-key+.tablewrap,.tablewrap+.kc-line{margin-top:14px}.kc-gap{margin:18px 0 6px}[data-draw="a-run"]{margin-top:18px}
 @media (min-width:901px){.gl.kc .glc-fans.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tablewrap+.sub{margin-top:12px}@media (min-width:901px){.kc-facts.wide{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media (max-width:560px){.kc-heat.tight{border-spacing:2px;font-size:12px}.kc-heat.tight th{padding:4px 1px;font-size:11px}.kc-heat.tight td{padding:10px 1px}}

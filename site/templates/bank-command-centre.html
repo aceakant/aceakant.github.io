@@ -533,6 +533,125 @@
         <li>Offers in the 12-month tables are added up offer by offer. The headline lift is for the latest month and all offers together.</li>
       </ul></details>
   </section>
+  <section class="tab" id="tab-cardjourney" hidden>
+    <div class="headline"><p data-draw="j-story">Loading…</p></div>
+
+    <section class="card" data-follows="region market">
+      <h2>Card applications against plan</h2>
+      <p class="sub">Latest month. Solid line: the last 24 months. Dashed line: the plan.</p>
+      <div class="kc-tiles three" data-draw="j-tiles"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>Ten gates from application to first use</h2>
+      <p class="sub">Last 12 months. Bigger star: more people checked. Thicker line: more people pass. Tap a star to look closer.</p>
+      <div data-draw="j-sky"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>One gate, up close</h2>
+      <div class="seg" id="cj-gate" role="group" aria-label="Gate"><button data-v="1">1 Application</button><button data-v="2">2 Identity</button><button data-v="3">3 Negative lists</button><button data-v="4">4 Fraud score</button><button data-v="5">5 Bureau</button><button data-v="6">6 Thin-file</button><button data-v="7">7 Scorecards</button><button data-v="8">8 Underwriter</button><button data-v="9">9 Offer</button><button data-v="10">10 First use</button></div>
+      <div data-draw="j-gate"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>All ten gates side by side</h2>
+      <p class="sub">Last 12 months. Tap a gate to look closer.</p>
+      <div data-draw="j-table"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>Which channels bring good customers?</h2>
+      <div data-draw="j-chan"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>Where does each channel lose people?</h2>
+      <div data-draw="j-heat"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market channel">
+        <h2>Approve, decline or ask a person?</h2>
+        <div data-draw="j-routes"></div>
+      </div>
+      <div class="card" data-follows="">
+        <h2>Two scores, one decision</h2>
+        <div class="seg" id="cj-mx" role="group" aria-label="Show"><button data-v="ap">Approved</button><button data-v="bad">Late within 6 months</button></div>
+        <div data-draw="j-matrix"></div>
+      </div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>Does AI help the underwriter?</h2>
+        <div data-draw="j-desk"></div>
+      </div>
+      <div class="card" data-follows="region market channel">
+        <h2>How soon is the card in the phone?</h2>
+        <div data-draw="j-speed"></div>
+      </div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market segment channel">
+        <h2>Customers without a credit history</h2>
+        <div data-draw="j-thin"></div>
+      </div>
+      <div class="card" data-follows="region market segment channel">
+        <h2>Fraud at the gate</h2>
+        <div data-draw="j-fraud"></div>
+      </div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>The offer: limit and price</h2>
+        <div data-draw="j-offer"></div>
+      </div>
+      <div class="card" data-follows="region market channel">
+        <h2>What if we fixed the last steps?</h2>
+        <p class="sub">Three changes that need no change to the risk cut-off.</p>
+        <div class="sc-levers"><label>Underwriter cases read with AI <output id="cj-aiv">100%</output><input type="range" id="cj-ai" min="0" max="100" step="5" value="100"></label><label>More customers accept the offer <output id="cj-ofv">+3 points</output><input type="range" id="cj-of" min="0" max="10" step="1" value="3"></label><label>More use the card in the first month <output id="cj-usv">+3 points</output><input type="range" id="cj-us" min="0" max="10" step="1" value="3"></label></div>
+        <div data-draw="j-plan" style="margin-top:18px"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>Where does the journey work best?</h2>
+      <p class="sub">Last 12 months, most applications first. Tap a row to filter.</p>
+      <div data-draw="j-where"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five.</p>
+      <div class="glc-fans three" data-draw="j-fans"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="j-actions"></div>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="j-tools"></div></section>
+    <div class="kc-notebox" id="kc-note-cardjourney"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this tab</summary>
+      <ul data-draw="j-defs"></ul>
+      <ul>
+        <li>Checked: the applications a gate looks at. Pass: those that go on / those checked. Customers with a credit history go through the bureau check; those without go through the thin-file check. The underwriter sees only cases the scorecards send on.</li>
+        <li>Approved: passed every risk gate, which is gates 1 to 8. Card in use: the offer was accepted and the card was used or set up in the same month.</li>
+        <li>Without a person: decisions made by rules and scores alone. Branch officers check identity in branches, and underwriters decide the cases in the middle.</li>
+        <li>Cost: the part of Card Services running cost that applications drive, about a third of it. One fifth is marketing, shared by channel; the rest is shared over the gates by the effort of each check. Cost per card in use: all of that cost / cards in use. Branch buildings and card losses are not included.</li>
+        <li>Time to virtual card: from application to an accepted offer, gates 1 to 9, for customers who accept.</li>
+        <li>Late within 6 months: cards that were 30 or more days late at least once in their first six months / cards that reached six months in the last 12 months. ± is the range that should hold 95 times in 100.</li>
+        <li>Fraud caught: stopped by the fraud score or by the underwriter. Some fraud stops at other gates. Missed: a fraud that ended with a card in use.</li>
+        <li>Card rate: the yearly rate charged on card balances, weighted by applications. Peer median: a benchmark inside the synthetic dataset.</li>
+        <li>Each 12-month figure compares with the 12 months before. Headline figures are for the latest month.</li>
+      </ul></details>
+  </section>
   <p class="kc-disc foot-line">Kestriva is a new-age bank with digital and branch banking; every figure comes from a synthetic dataset.</p>
 </div>
 </section>

@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "../
 DEF = {d["key"]: d for d in X.D}
 # (pillar, limit on the page) for the ring of eight measures
 RING = ["roe", "cost_income", "nim", "cet1", "lcr", "credit_cost_bps", "main_bank", "nps"]
-TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]
+TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]; TAB5 = ["card_applications", "card_approval", "card_auto"]
 TAB1 = ["roe", "revenue", "net_income", "cost_income", "nim", "cet1", "lcr", "loans", "deposits", "customers", "credit_cost_bps", "past_due_30", "fraud_loss_bps", "main_bank", "nps"]
 
 
@@ -145,9 +145,25 @@ def tab4(M, A, F):
                       offer=o, offer_month=om, line=line, line_target=C.ROE_TARGET[i], model=dict(uses=lst(t.uses, "n"), accuracy=lst(t.accuracy_pct, "%"), cost=lst(t.run_cost, "$"), hours=lst(t.hours_saved, "n"))))
 
 
+PASS = [f"passed_{g}" for g in range(1, 11)]; HRS = [f"hours_{g}" for g in range(1, 11)]
+ROUTES = ["thin_checked", "thin_passed", "auto_approved", "auto_declined", "referred", "referred_approved", "ai_documents", "approved", "booked", "fraud_attempts", "fraud_caught", "fraud_missed", "fraud_false_stop"]
+
+
+def tab5(M, A, F):
+    """Card acquisition journey. Pairs hold the latest 12 months and the 12 months before; cells run market, channel, segment."""
+    two = lambda x: whole(np.stack([x[-12:].sum(0), x[-24:-12].sum(0)])); J = M["card_journey"]; n3 = (C.NM, 6, 3); every = ["applications", *PASS, *HRS, *ROUTES, "thin_booked", "limits", "observed", "late", "thin_observed", "thin_late", "referred_observed", "referred_late"]
+    g = grid(J, ["market", "channel", "segment"], n3, every); cube = {k: two(x) for k, x in g.items()}; month = {k: whole(g[k].sum(3)) for k in ["applications", *PASS, *ROUTES]}
+    cost = two(grid(M["card_cost"], ["market", "channel", "gate"], (C.NM, 6, 11), ["cost"])["cost"]); v = grid(M["card_speed"], ["market", "channel", "route", "speed"], (C.NM, 6, 3, 6), ["cards", "hours"]); lm = live_months()
+    desk = {k: whole(x) for k, x in grid(M["card_desk"], ["market", "with_ai"], (C.NM, 2), ["referred", "approved", "hours", "fraud", "fraud_caught", "observed", "late"]).items()}; tier = {k: two(x) for k, x in grid(M["card_offer"], ["market", "tier"], (C.NM, 3), ["offered", "accepted", "activated", "limit_offered", "limit_accepted"]).items()}
+    m = M["score_matrix"]; m = m[(m.card == 1) & m.month.isin(lm[-12:])].groupby(["bureau_band", "application_band"])[["scored", "approved", "observed", "bad"]].sum().reindex(pd.MultiIndex.from_product([range(6), range(5)]), fill_value=0)
+    q = grid(M["market_conditions"], ["market"], (C.NM,), ["rate", "price_gap"]); from generate import SPREAD; price = q["rate"] * .55 + C.RATE0 * .45 + SPREAD[4]      # the card rate charged, as in generate.book_step
+    i = C.LINES.index("Card Services"); opx = M["profit"]; opx = opx[(opx.line == i) & opx.month.isin(lm[-12:])].operating_cost.sum()
+    save("tab5", dict(headline_block(TAB5, A, F), tiers=C.TIERS, cube=cube, month=month, cost=cost, card_cost_base=num(opx, "$"), speed=two(v["cards"]), speed_hours=two(v["hours"].sum(4)), desk=desk, tier=tier, matrix={k: [int(x) for x in m[k]] for k in m}, price=[lst(r, "%") for r in price], price_gap=[lst(r, "%") for r in q["price_gap"]]))
+
+
 def main():
     os.chdir(HERE); M = X.load("mart"); head = json.load(open("out/headlines.json")); A = pd.read_csv("out/headlines.csv.gz"); F = pd.read_csv("out/forecast.csv.gz")
-    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F)
+    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F)
     for f in ("fx.json", "world.json"):
         s = f"{HERE}/../../site/static/glc/data/{f}"
         if not os.path.exists(f"{OUT}/{f}"): shutil.copy(s, f"{OUT}/{f}")

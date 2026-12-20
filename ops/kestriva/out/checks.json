@@ -1,7 +1,7 @@
 {
  "month": "2026-11",
- "passed": 115,
- "total": 115,
+ "passed": 129,
+ "total": 129,
  "results": [
   {
    "group": "Data integrity",
@@ -90,6 +90,18 @@
   {
    "group": "Data integrity",
    "check": "Accounts ready for premium are part of the accounts on the books",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Card journey never grows from gate to gate, in any market, channel or segment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Card offers: made >= accepted >= used",
    "ok": true,
    "detail": ""
   },
@@ -461,6 +473,42 @@
   },
   {
    "group": "One number, one place",
+   "check": "Card journey by segment = the ten-gate journey, 24 counts",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Card journey hours = the ten-gate journey",
+   "ok": true,
+   "detail": "largest gap 0.00329%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Cards accepted: by speed = by gate = by tier",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Underwriting desk = card journey",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Cards opened by tier: journey = cards",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Journey cost is a part of Card Services cost",
+   "ok": true,
+   "detail": "27% to 34%"
+  },
+  {
+   "group": "One number, one place",
    "check": "Headline loans: regions and markets add to the bank",
    "ok": true,
    "detail": "largest gap 0.00000%"
@@ -526,6 +574,18 @@
    "detail": "24 months"
   },
   {
+   "group": "Frozen history",
+   "check": "Adding a month leaves every earlier month identical",
+   "ok": true,
+   "detail": "23 months compared"
+  },
+  {
+   "group": "Frozen history",
+   "check": "Running three months ahead leaves history identical",
+   "ok": true,
+   "detail": "24 months compared"
+  },
+  {
    "group": "Page files",
    "check": "Page covers the latest 24 months",
    "ok": true,
@@ -582,6 +642,12 @@
   {
    "group": "Page files",
    "check": "Every headline figure on tab 4 equals the headline file",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Page files",
+   "check": "Every headline figure on tab 5 equals the headline file",
    "ok": true,
    "detail": "[]"
   },
@@ -665,6 +731,24 @@
   },
   {
    "group": "Page files",
+   "check": "Tab 5 figures rebuilt from its own counts match the headlines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 5: 12-month totals equal their months; speed, tiers and desk agree",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 5: every stopped application is counted at one gate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
    "check": "Income, costs, credit and tax lead to net income",
    "ok": true,
    "detail": ""
@@ -679,7 +763,7 @@
    "group": "Wording",
    "check": "No internal tool or company names",
    "ok": true,
-   "detail": "33 files"
+   "detail": "35 files"
   },
   {
    "group": "Wording",

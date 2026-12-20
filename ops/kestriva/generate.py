@@ -94,6 +94,35 @@ def cross_sell(mart, t, cu, ac, cr, wl, w0, offers, base, lift, worth):
     mart.add("offers_segment", t, ["market", "offer", "segment"], [NM, 6, 5], offered=bc(c1 * 5 + s1, Z * 5), opened=n_open, taken=n_take, control=bc(c2 * 5 + s2, Z * 5), control_taken=n_ctk, value=n_take.reshape(NM, 6, 5) * worth[None, :, None] * C.MONEY[:, None, None])
 
 
+# ------------------------------------------------------------------ the card journey in detail (night 5)
+#                      marketing by channel: app, web, branch, partners, pre-approved, phone;   handling effort per check at each of the ten gates
+CARD_MKT = np.array([1., 1.1, .5, 1.9, .35, .8]); CARD_SHARE = .20; CARD_WORK = np.array([.8, 1.6, .25, .35, 1.3, 2.4, .3, 14., 1.2, 4.5])
+SPEED = [.25, .5, 1., 4., 24.]                       # hours: edges of the six speed bands
+
+
+def card_journey(mart, t, cols, h, cr, old, spent, marketing):
+    """The ten card gates by market, channel and segment, with cost, speed, underwriting desk and offers. Reads the month's applications; draws nothing."""
+    c = np.flatnonzero(cols["prod"] == 4); q = {k: v[c] for k, v in cols.items()}; h = h[c].astype(float); ex, mk, ch, rf, doc, thin, fr = q["ex"], q["mkt"].astype(int), q["ch"].astype(int), q["refer"], q["doc"], q["thin"], q["fraud"]
+    k = (mk * 6 + ch) * 3 + q["seg"]; n = NM * 18; B = lambda f, w=None: bc(k[f], n, None if w is None else w[f]); past = lambda g: (ex == 0) | (ex > g); J = {f"passed_{g}": B(past(g)) for g in range(1, 11)}; J.update({f"hours_{g}": B(past(g - 1), h[:, g - 1]) for g in range(1, 11)})
+    o = old[cr.prod[old] == 4]; ko = (cr.mkt[o].astype(int) * 6 + cr.ch[o]) * 3 + cr.seg[o]; late = cr.ever30[o]; O = lambda f: bc(ko[f], n); every = np.ones(len(o), bool)
+    mart.add("card_journey", t, ["market", "channel", "segment"], [NM, 6, 3], applications=bc(k, n), **J, thin_checked=B(thin & past(5)), thin_passed=B(thin & past(6)), thin_booked=B(thin & (ex == 0)), auto_approved=B(past(7) & ~rf), auto_declined=B(ex == 7), referred=B(rf), referred_approved=B(rf & past(8)),
+             ai_documents=B(doc), approved=B(past(8)), booked=B(ex == 0), limits=B(ex == 0, q["amt"].astype(float)), fraud_attempts=B(fr), fraud_caught=B(q["fcaught"]), fraud_missed=B(fr & (ex == 0)), fraud_false_stop=B(~fr & (ex == 4)),
+             observed=O(every), late=O(late), thin_observed=O(cr.thin[o]), thin_late=O(cr.thin[o] & late), referred_observed=O(cr.refer[o]), referred_late=O(cr.refer[o] & late))
+    # time to the virtual card: gates 1 to 9, for everyone who accepted the offer. route 0 automatic, 1 underwriter, 2 underwriter with the AI document verifier
+    won = past(9); hv = h[:, :9].sum(1); route = np.where(doc, 2, np.where(rf, 1, 0)); ks = ((mk * 6 + ch) * 3 + route) * 6 + np.digitize(hv, SPEED)
+    mart.add("card_speed", t, ["market", "channel", "route", "speed"], [NM, 6, 3, 6], cards=bc(ks[won], NM * 108), hours=bc(ks[won], NM * 108, hv[won]))
+    kd = mk[rf] * 2 + doc[rf]; D = lambda w: bc(kd, NM * 2, w[rf].astype(float)); rfo = cr.refer[o]; kdo = (cr.mkt[o].astype(int) * 2 + cr.doc[o])[rfo]
+    mart.add("card_desk", t, ["market", "with_ai"], [NM, 2], referred=D(rf), approved=D(past(8)), hours=D(h[:, 7]), fraud=D(fr), fraud_caught=D(fr & (ex == 8) & q["fcaught"]), observed=bc(kdo, NM * 2), late=bc(kdo, NM * 2, late[rfo] * 1.))
+    kt = mk * 3 + q["tier"]; A = lambda f, w=None: bc(kt[f], NM * 3, None if w is None else w[f].astype(float))
+    mart.add("card_offer", t, ["market", "tier"], [NM, 3], offered=A(past(8)), accepted=A(won), activated=A(ex == 0), limit_offered=A(past(8), q["amt"]), limit_accepted=A(won, q["amt"]))
+    # cost: what Card Services spent on applications, shared over the channels (marketing) and over the gates by effort. Adds back to the profit and loss
+    U = np.zeros((NM * 6, 11)); kc = mk * 6 + ch; U[:, 0] = bc(kc, NM * 6) * np.tile(CARD_MKT, NM)
+    for g in range(1, 11):
+        w = CARD_WORK[g - 1] * (np.where(ch == 2, 2.6, 1) if g == 2 else ~thin if g == 5 else thin if g == 6 else rf * np.where(doc, .62, 1) if g == 8 else 1.) * np.ones(len(ch)); s = past(g - 1); U[:, g] = bc(kc[s], NM * 6, w[s])
+    U = U.reshape(NM, 6, 11); a = U[:, :, 0].sum(1); z = U[:, :, 1:].sum((1, 2)); U[:, :, 0] *= (spent * marketing / np.maximum(a, 1))[:, None]; U[:, :, 1:] *= (spent * (1 - CARD_SHARE) / np.maximum(z, 1))[:, None, None]
+    mart.add("card_cost", t, ["market", "channel", "gate"], [NM, 6, 11], cost=U)
+
+
 # ------------------------------------------------------------------ customers
 SEGP = np.array([.27, .52, .125, .072, .013])
 AGEP = np.array([[.42, .48, .10, 0, 0], [.08, .24, .33, .22, .13], [.02, .14, .36, .32, .16]])
@@ -498,6 +527,7 @@ def main(outdir):
         drv = np.column_stack([ncust, bc(mkc[on & (cu.seg >= 3)], NM) * 9 + appl[:, 3] * 60, cm["cards"] + appl[:, 4] * 9, cm["active"], bc(MK[lo & (P == 0)], NM) + appl[:, 0] * 46, bc(MK[lo & ((P == 1) | (P == 2))], NM) + appl[:, 1:3].sum(1) * 9, bc(wm[lv], NM), domn / 3 + TX[:, 6:].sum((1, 2, 3)) * 3])
         base = drv * K_ * cl[:, None]; split = np.array([[.40, .20, .14, .26], [.50, .18, .07, .25], [.30, .26, .20, .24], [.30, .34, .18, .18], [.48, .18, .10, .24], [.40, .22, .14, .24], [.56, .18, .08, .18], [.30, .40, .06, .24]])
         cost[:, :, 0] = base * split[:, 0]; cost[:, :, 1] = base * split[:, 1]; cost[:, :, 2] = base * split[:, 2] * m["marketing"][:, None]; cost[:, :, 3] = base * split[:, 3]
+        card_journey(mart, t, cols, h, cr, old, appl[:, 4] * 9 * K_[2] * cl, CARD_SHARE * m["marketing"])                        # the part of Card Services cost that applications drive
         cost[:, 0, 4] = floss[:, 2] * .5 + floss[:, 3]; cost[:, 2, 4] = floss[:, 1]; cost[:, 7, 4] = floss[:, 2] * .5
         brs = np.array([.70, .16, 0, 0, .08, .06, 0, 0]); cost[:, :, 3] += brcost[:, None] * brs                       # branch cost shared by the lines that use branches
         collm = colc.reshape(NM, 4).sum(1); shr = np.column_stack([loan[:, p] for p in range(5)]); shr = shr / np.maximum(shr.sum(1, keepdims=True), 1)

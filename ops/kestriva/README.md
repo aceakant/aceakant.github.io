@@ -38,7 +38,7 @@ About 10 million records of a synthetic dataset, built month by month, then summ
 - The draw for late 2026 is a downturn, so several figures sit behind plan in November 2026. That is the story, not a fault.
 
 ## The page (from night 2)
-- Template `site/templates/bank-command-centre.html`; code in `site/static/kcc/`: `runtime.js` (data loading and redraw), `core.js` (formats, filters, tabs, plan layer, shared cards), one file per tab (`glance.js` is tab 1, `customers.js` tab 2, `accounts.js` tab 3, `wealth.js` tab 4), `kcc.css`.
+- Template `site/templates/bank-command-centre.html`; code in `site/static/kcc/`: `runtime.js` (data loading and redraw), `core.js` (formats, filters, tabs, plan layer, shared cards), one file per tab (`glance.js` is tab 1, `customers.js` tab 2, `accounts.js` tab 3, `wealth.js` tab 4, `cardjourney.js` tab 5), `kcc.css`.
 - To add a tab: write its data file in `build_pages.py` and list it in `runtime.js` (SOURCES); add `<section class="tab" id="tab-NAME" hidden>` to the template; set the tab's fifth value to `true` in `K.TABS`; add the script name in `base.html`; add its checks to `pages()` in `checks.py`.
 - `K.at(T, key)` gives a headline figure for the chosen filters with plan, forecast and status. Mark each card with `data-follows="region market ..."`: it then says which chosen filters do not change it.
 - Night order: `python build_pages.py`, `python checks.py mart out`, `python3 ../../site/build.py`, `node page_check.js /tmp/shots`, then look at the pictures.
@@ -47,3 +47,6 @@ About 10 million records of a synthetic dataset, built month by month, then summ
 - Customer value by joining group (tab 2) gives every customer the bank's average margin for the month; only the cost to win and the number who stay differ by group.
 - Cross-sell tables (from night 4) are made in `cross_sell` in `generate.py` from the month-end records. `products_held.held` is a set of bits: 1 everyday account, 2 premium account, 4 credit card, 8 loan, 16 investments. `offers_segment` splits each market's offers by segment with its own seed (20) and always adds back to `offers`.
 - Adding a table never needs a new draw in an existing seed. Before a refreeze, compare the rebuilt files in `mart/` with the old ones byte for byte.
+- Card journey tables (from night 5) are made in `card_journey` in `generate.py` and draw nothing: `card_journey` (gates by market, channel, segment), `card_speed` (time to the virtual card), `card_desk` (underwriter with and without the AI document verifier), `card_offer` (tier, limit) and `card_cost`. Night 6 can reuse the same function for loans by changing the product filter.
+- `card_cost` shares out the part of Card Services cost that applications drive (the 9 x applications term in the cost driver). The effort weights are `CARD_WORK`, the marketing weights `CARD_MKT`. Gate 0 is marketing.
+- "Checked" at a gate is not always everyone who arrives: the bureau gate skips customers with no credit history, the thin-file gate sees only them, the underwriter sees only referred cases. `seen` in `cardjourney.js` holds that rule.
