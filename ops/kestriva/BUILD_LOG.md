@@ -37,3 +37,12 @@
 - Fixed on the way: axis labels cut by a few pixels in Singapore and Australian dollars; account colours now match between tabs 3 and 4.
 - Watch: the best offer for two segments is a personal loan, before credit losses, so the planner has a "No extra lending" choice. Regions differ little in lift and months to reach. The plan for AI hours saved (9,581) is far below actual (27,385), because the plan was set before the tools went live: look at it on night 10.
 - Next: night 5. Tab 5 Card acquisition journey (10 gates).
+
+## Night 5 of 11: Mon 21 Dec 2026
+- Start 00:22 IST, end 00:59 IST, duration 0 h 37 m
+- Built: tab 5 Card acquisition journey (ten gates as a constellation with moving lights, each gate up close with its owner, time, cost and 24-month pass rate, all gates side by side, channels compared, pass rate by channel and gate, approve/decline/ask a person, two-score grid, underwriter with and without the AI document verifier, time to the virtual card, customers without a credit history, fraud at the gate, offer limit and price, a planner for the last steps, places, forecasts, actions, tools, definitions, AI notes for six roles).
+- Data: five new tables (card_journey, card_speed, card_desk, card_offer, card_cost). All earlier tables came out byte for byte the same.
+- Checks: 129 of 129 data checks with the deep rebuild, 7 of 7 planted faults caught; page checks passed on desktop 1366 and iPhone 13 for all five tabs, currencies, filters and buttons; pictures looked at before the push. Live COO note on tab 5 passed (15 numbers checked). The other five roles: only their facts were checked.
+- Fixed on the way: the COO note quoted a loan figure without saying it was about loans; loan figures are now labelled in this tab's facts (changed after the full page check, then checked on its own for all six roles). An action that advised lowering the cut-off for people who are already all approved was rewritten.
+- Watch: cost per gate is shared out by set effort weights, so the total ties to Card Services cost but the split is a setting. Take-up of the offer and first use hardly differ by card tier or channel (except pre-approved). "Within an hour" has not moved in a year although the average wait fell. Partners are one channel: the dataset has no split by partner.
+- Next: night 6. Tab 6 Loan journeys (home, auto, personal, SME by channel), stage 3 checks, preview.
