@@ -89,7 +89,7 @@
 {% if page == 'fair-outcomes-monitor.html' %}<script src="{{ root }}static/fom/fom.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if page == 'llm-answer-checker.html' %}<script src="{{ root }}static/llm/llm.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if page == 'lending-command-centre.html' %}{% for f in ['d3.v7.min','runtime','core','command','apps','bench','next','stage2','stage3'] %}<script src="{{ root }}static/glc/{{ f }}.js?v={{ asset_v }}" defer></script>{% endfor %}{% endif %}
-{% if page == 'bank-command-centre.html' %}{% for f in ['d3.v7.min','runtime','core','glance','customers','accounts','wealth','cardjourney'] %}<script src="{{ root }}static/kcc/{{ f }}.js?v={{ asset_v }}" defer></script>{% endfor %}{% endif %}
+{% if page == 'bank-command-centre.html' %}{% for f in ['d3.v7.min','runtime','core','glance','customers','accounts','wealth','cardjourney','loanjourney'] %}<script src="{{ root }}static/kcc/{{ f }}.js?v={{ asset_v }}" defer></script>{% endfor %}{% endif %}
 {% if page == 'portfolio-monte-carlo.html' %}<script src="{{ root }}static/montecarlo/montecarlo.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if page == 'analyst.html' %}<script src="{{ root }}static/analyst/profile.js?v={{ asset_v }}" defer></script><script src="{{ root }}static/analyst/analyst.js?v={{ asset_v }}" defer></script>{% endif %}
 {% if analytics.goatcounter and not (a is defined and a.status != 'published') %}<script>window.goatcounter={path:function(p){return p.replace(/([?&])ln=[\w-]+&?/,"$1").replace(/[?&]$/,"")}}</script><script data-goatcounter="https://{{ analytics.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}

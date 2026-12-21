@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "../
 DEF = {d["key"]: d for d in X.D}
 # (pillar, limit on the page) for the ring of eight measures
 RING = ["roe", "cost_income", "nim", "cet1", "lcr", "credit_cost_bps", "main_bank", "nps"]
-TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]; TAB5 = ["card_applications", "card_approval", "card_auto"]
+TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]; TAB5 = ["card_applications", "card_approval", "card_auto"]; TAB6 = ["loan_payouts", "loan_conversion", "loan_hours"]
 TAB1 = ["roe", "revenue", "net_income", "cost_income", "nim", "cet1", "lcr", "loans", "deposits", "customers", "credit_cost_bps", "past_due_30", "fraud_loss_bps", "main_bank", "nps"]
 
 
@@ -161,9 +161,24 @@ def tab5(M, A, F):
     save("tab5", dict(headline_block(TAB5, A, F), tiers=C.TIERS, cube=cube, month=month, cost=cost, card_cost_base=num(opx, "$"), speed=two(v["cards"]), speed_hours=two(v["hours"].sum(4)), desk=desk, tier=tier, matrix={k: [int(x) for x in m[k]] for k in m}, price=[lst(r, "%") for r in price], price_gap=[lst(r, "%") for r in q["price_gap"]]))
 
 
+KIND = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2), (3, 3), (3, 4)]     # (loan, segment): people borrow home, auto and personal loans, businesses the fourth
+
+
+def tab6(M, A, F):
+    """Loan journeys. Pairs hold the latest 12 months and the 12 months before. Cube cells run market, channel, kind (KIND); time at a gate is in minutes; month cells run market, loan, channel."""
+    two = lambda x: whole(np.stack([x[-12:].sum(0), x[-24:-12].sum(0)])); J = M["loan_journey"].copy(); J["kind"] = J["product"] * 3 + J.segment - (J["product"] == 3) * 3; n = (C.NM, 6, len(KIND)); lm = live_months(); lt = lm[-12:]
+    for i, h in enumerate(HRS): J[f"mins_{i + 1}"] = J[h] * 60
+    cols = ["applications", *PASS, *[f"mins_{g}" for g in range(1, 11)], *[c for c in ROUTES if c not in ("approved", "booked")], "thin_booked", "amount", "amount_offered", "amount_accepted", "observed", "late", "thin_observed", "thin_late"]
+    cube = {k: two(x) for k, x in grid(J, ["market", "channel", "kind"], n, cols).items()}; n3 = (C.NM, 4, 6); month = {k: whole(x) for k, x in grid(J, ["market", "product", "channel"], n3, ["applications", "approved", "booked", "amount", "referred", "ai_documents", "auto_approved", "auto_declined"]).items()}
+    month.update({k[6:]: whole(x) for k, x in grid(M["loan_time"], ["market", "product", "channel"], n3, ["hours_checks", "hours_underwriter", "hours_offer", "hours_payout"]).items()}); d = grid(M["loan_desk"], ["market", "product", "with_ai"], (C.NM, 4, 2), ["referred", "approved", "hours", "fraud", "fraud_caught", "observed", "late"])
+    q = grid(M["market_conditions"], ["market"], (C.NM,), ["rate", "price_gap"]); from generate import SPREAD; price = q["rate"] * .55 + C.RATE0 * .45                                                     # add SPREAD for the rate of each loan, as in generate.book_step
+    save("tab6", dict(headline_block(TAB6, A, F), cube=cube, month=month, cost=two(grid(M["loan_cost"], ["market", "product", "channel", "gate"], (*n3, 11), ["cost"])["cost"]), speed=two(grid(M["loan_speed"], ["market", "product", "channel", "speed"], (*n3, 6), ["loans"])["loans"]),
+                      desk={k: two(x) for k, x in d.items()}, ltv={k: two(x) for k, x in grid(M["home_ltv"], ["market", "ltv_band"], (C.NM, 5), ["loans", "amount"]).items()}, spread=[float(x) for x in SPREAD[:4]], price=[lst(r, "%") for r in price], price_gap=[lst(r, "%") for r in q["price_gap"]]))
+
+
 def main():
     os.chdir(HERE); M = X.load("mart"); head = json.load(open("out/headlines.json")); A = pd.read_csv("out/headlines.csv.gz"); F = pd.read_csv("out/forecast.csv.gz")
-    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F)
+    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F); tab6(M, A, F)
     for f in ("fx.json", "world.json"):
         s = f"{HERE}/../../site/static/glc/data/{f}"
         if not os.path.exists(f"{OUT}/{f}"): shutil.copy(s, f"{OUT}/{f}")

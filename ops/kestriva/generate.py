@@ -123,6 +123,35 @@ def card_journey(mart, t, cols, h, cr, old, spent, marketing):
     mart.add("card_cost", t, ["market", "channel", "gate"], [NM, 6, 11], cost=U)
 
 
+# ------------------------------------------------------------------ the loan journeys in detail (night 6)
+#                handling effort per check at each of the ten gates: home, auto, personal, small business
+LOAN_WORK = np.array([[1.5, 2.2, .4, .4, 2.0, 3.0, .5, 40., 12., 60.], [1., 1.6, .25, .35, 1.3, 2.4, .3, 14., 2., 8.], [.8, 1.6, .25, .35, 1.3, 2.4, .3, 14., 1.2, 2.5], [2., 3., .5, .4, 2.5, 3.0, .6, 40., 8., 12.]])
+LOAN_SHARE = np.array([.10, .14, .14, .07])          # marketing part of each loan's cost, as in the profit and loss split
+LOAN_SPEED = [4., 24., 72., 168., 336.]              # hours: edges of the six bands from application to money
+LTV_EDGES = [.6, .7, .8, .9]
+
+
+def loan_journey(mart, t, cols, h, cr, old, spent, marketing):
+    """Home, auto, personal and small-business loans through the ten gates by market, channel and segment, with time, cost, desk and offers. Reads the month's applications; draws nothing."""
+    c = np.flatnonzero(cols["prod"] < 4); q = {k: v[c] for k, v in cols.items()}; h = h[c].astype(float); ex, mk, ch, pr = q["ex"], q["mkt"].astype(int), q["ch"].astype(int), q["prod"].astype(int); rf, doc, thin, fr = q["refer"], q["doc"], q["thin"], q["fraud"]; amt = q["amt"].astype(float)
+    k = ((mk * 4 + pr) * 6 + ch) * 5 + q["seg"]; n = NM * 120; B = lambda f, w=None: bc(k[f], n, None if w is None else w[f]); past = lambda g: (ex == 0) | (ex > g); J = {f"passed_{g}": B(past(g)) for g in range(1, 11)}; J.update({f"hours_{g}": B(past(g - 1), h[:, g - 1]) for g in range(1, 11)}); on = ex == 0
+    o = old[cr.prod[old] < 4]; ko = ((cr.mkt[o].astype(int) * 4 + cr.prod[o]) * 6 + cr.ch[o]) * 5 + cr.seg[o]; late = cr.ever30[o]; O = lambda f: bc(ko[f], n); every = np.ones(len(o), bool)
+    mart.add("loan_journey", t, ["market", "product", "channel", "segment"], [NM, 4, 6, 5], applications=bc(k, n), **J, thin_checked=B(thin & past(5)), thin_passed=B(thin & past(6)), thin_booked=B(thin & on), auto_approved=B(past(7) & ~rf), auto_declined=B(ex == 7), referred=B(rf), referred_approved=B(rf & past(8)),
+             ai_documents=B(doc), approved=B(past(8)), booked=B(on), amount=B(on, amt), amount_offered=B(past(8), amt), amount_accepted=B(past(9), amt), fraud_attempts=B(fr), fraud_caught=B(q["fcaught"]), fraud_missed=B(fr & on), fraud_false_stop=B(~fr & (ex == 4)), observed=O(every), late=O(late), thin_observed=O(cr.thin[o]), thin_late=O(cr.thin[o] & late))
+    # where the time goes for loans that were paid out: checks (gates 1 to 7), underwriter, offer, payout
+    kp = (mk * 4 + pr) * 6 + ch; Q = NM * 24; H = lambda a, b: bc(kp[on], Q, h[on, a:b].sum(1)); mart.add("loan_time", t, ["market", "product", "channel"], [NM, 4, 6], loans=bc(kp[on], Q), hours_checks=H(0, 7), hours_underwriter=H(7, 8), hours_offer=H(8, 9), hours_payout=H(9, 10))
+    ks = kp[on] * 6 + np.digitize(h[on].sum(1), LOAN_SPEED); mart.add("loan_speed", t, ["market", "product", "channel", "speed"], [NM, 4, 6, 6], loans=bc(ks, Q * 6))
+    kd = (mk * 4 + pr)[rf] * 2 + doc[rf]; D = lambda w: bc(kd, NM * 8, w[rf].astype(float)); ro = cr.refer[o]; kdo = ((cr.mkt[o].astype(int) * 4 + cr.prod[o]) * 2 + cr.doc[o])[ro]
+    mart.add("loan_desk", t, ["market", "product", "with_ai"], [NM, 4, 2], referred=D(rf), approved=D(past(8)), hours=D(h[:, 7]), fraud=D(fr), fraud_caught=D(fr & (ex == 8) & q["fcaught"]), observed=bc(kdo, NM * 8), late=bc(kdo, NM * 8, late[ro] * 1.))
+    z = on & (pr == 0); kl = mk[z] * 5 + np.digitize(q["ltv"][z], LTV_EDGES); mart.add("home_ltv", t, ["market", "ltv_band"], [NM, 5], loans=bc(kl, NM * 5), amount=bc(kl, NM * 5, amt[z]))
+    # cost: what each business line spent on loan applications, shared over channels (marketing) and gates (effort). Adds back to the profit and loss
+    U = np.zeros((Q, 11)); U[:, 0] = bc(kp, Q) * np.tile(CARD_MKT, NM * 4); W = LOAN_WORK[pr]
+    for g in range(1, 11):
+        w = W[:, g - 1] * (np.where(ch == 2, 2.6, 1) if g == 2 else ~thin if g == 5 else thin if g == 6 else rf * np.where(doc, .62, 1) if g == 8 else 1.); s = past(g - 1); U[:, g] = bc(kp[s], Q, w[s])
+    U = U.reshape(NM, 4, 6, 11); a = U[..., 0].sum(2); z = U[..., 1:].sum((2, 3)); U[..., 0] *= (spent * LOAN_SHARE * marketing[:, None] / np.maximum(a, 1))[:, :, None]; U[..., 1:] *= (spent * (1 - LOAN_SHARE) / np.maximum(z, 1))[:, :, None, None]
+    mart.add("loan_cost", t, ["market", "product", "channel", "gate"], [NM, 4, 6, 11], cost=U)
+
+
 # ------------------------------------------------------------------ customers
 SEGP = np.array([.27, .52, .125, .072, .013])
 AGEP = np.array([[.42, .48, .10, 0, 0], [.08, .24, .33, .22, .13], [.02, .14, .36, .32, .16]])
@@ -528,6 +557,7 @@ def main(outdir):
         base = drv * K_ * cl[:, None]; split = np.array([[.40, .20, .14, .26], [.50, .18, .07, .25], [.30, .26, .20, .24], [.30, .34, .18, .18], [.48, .18, .10, .24], [.40, .22, .14, .24], [.56, .18, .08, .18], [.30, .40, .06, .24]])
         cost[:, :, 0] = base * split[:, 0]; cost[:, :, 1] = base * split[:, 1]; cost[:, :, 2] = base * split[:, 2] * m["marketing"][:, None]; cost[:, :, 3] = base * split[:, 3]
         card_journey(mart, t, cols, h, cr, old, appl[:, 4] * 9 * K_[2] * cl, CARD_SHARE * m["marketing"])                        # the part of Card Services cost that applications drive
+        loan_journey(mart, t, cols, h, cr, old, appl[:, :4] * np.array([46, 9, 9, 60]) * K_[[4, 5, 5, 1]] * cl[:, None], m["marketing"])                        # and the same for loans, in three business lines
         cost[:, 0, 4] = floss[:, 2] * .5 + floss[:, 3]; cost[:, 2, 4] = floss[:, 1]; cost[:, 7, 4] = floss[:, 2] * .5
         brs = np.array([.70, .16, 0, 0, .08, .06, 0, 0]); cost[:, :, 3] += brcost[:, None] * brs                       # branch cost shared by the lines that use branches
         collm = colc.reshape(NM, 4).sum(1); shr = np.column_stack([loan[:, p] for p in range(5)]); shr = shr / np.maximum(shr.sum(1, keepdims=True), 1)

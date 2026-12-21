@@ -1,7 +1,7 @@
 {
  "month": "2026-11",
- "passed": 129,
- "total": 129,
+ "passed": 142,
+ "total": 142,
  "results": [
   {
    "group": "Data integrity",
@@ -102,6 +102,18 @@
   {
    "group": "Data integrity",
    "check": "Card offers: made >= accepted >= used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Loan journeys never grow from gate to gate, in any market, loan, channel or segment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Data integrity",
+   "check": "Home, auto and personal loans go to people, small-business loans to businesses",
    "ok": true,
    "detail": ""
   },
@@ -509,6 +521,48 @@
   },
   {
    "group": "One number, one place",
+   "check": "Loan journeys by segment = the ten-gate journey, 25 counts",
+   "ok": true,
+   "detail": "largest gap 0.00021%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Loan journey hours = the ten-gate journey",
+   "ok": true,
+   "detail": "largest gap 0.00134%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Loan time: its four parts = hours from application to payout",
+   "ok": true,
+   "detail": "largest gap 0.00006%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Loans paid out: by time = by speed = by gate",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Loan underwriting desk = loan journeys",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Home loans by loan-to-value = home loans paid out",
+   "ok": true,
+   "detail": "largest gap 0.00000%"
+  },
+  {
+   "group": "One number, one place",
+   "check": "Loan journey cost = the application part of three business lines",
+   "ok": true,
+   "detail": "largest gap 0.00601%"
+  },
+  {
+   "group": "One number, one place",
    "check": "Headline loans: regions and markets add to the bank",
    "ok": true,
    "detail": "largest gap 0.00000%"
@@ -653,6 +707,12 @@
   },
   {
    "group": "Page files",
+   "check": "Every headline figure on tab 6 equals the headline file",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Page files",
    "check": "Customer river never grows, in any market, segment, channel or period",
    "ok": true,
    "detail": ""
@@ -749,6 +809,24 @@
   },
   {
    "group": "Page files",
+   "check": "Tab 6 figures rebuilt from its own counts match the headlines",
+   "ok": true,
+   "detail": "31.644 hours"
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 6: 12-month totals equal their months; speed, desk and loan-to-value agree",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 6: every loan application ends at one gate or is paid out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
    "check": "Income, costs, credit and tax lead to net income",
    "ok": true,
    "detail": ""
@@ -763,7 +841,7 @@
    "group": "Wording",
    "check": "No internal tool or company names",
    "ok": true,
-   "detail": "35 files"
+   "detail": "37 files"
   },
   {
    "group": "Wording",

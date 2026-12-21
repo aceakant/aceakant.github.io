@@ -19,6 +19,7 @@ const who=()=>{ const p=dash.params(), S=K.sh(); return (p.segment!==""?" from "
 const per100=(a,n)=>(a/n*100).toFixed(0), se=(x,n)=>{ const r=x/n; return 196*Math.sqrt(r*(1-r)/n); }, clr=(v,up)=>v==null?null:Math.abs(v)<.05?null:(v>0)===up?"good":"badc", tint=(v,hi,c)=>`color-mix(in srgb,${c||"var(--accent)"} ${Math.round(6+54*Math.max(0,Math.min(1,v/hi)))}%,transparent)`;
 const places=()=>{ const p=dash.params(), S=K.sh(); return p.region===""&&p.market===""?S.regions.map((n,i)=>({n,c:K.C[i],q:{region:String(i),market:""}})):K.peersOf().map(i=>({n:S.markets[i][1],c:K.C[S.markets[i][2]],q:{region:"",market:String(i)},on:p.market===String(i),i})); };
 const plName=(r)=>{ const c=el("span"), w=el("i","sw"), k=el("button","kc-link",r.n); k.type="button"; w.style.background=r.c; c.append(w,k); return c; }, lead=(n,c)=>{ const s=el("span"), w=el("i","sw"); w.style.background=c; s.append(w,b(n)); return s; };
+K.J={dur,se,tint,places,plName,per100,div,pt,clr,who,autoShare,lead};                       // reused by tab 6
 const worst=(T,o)=>d3.greatest(G,g=>gate(T,g,0,o).x);
 
 draw("j-story",(e,T,S)=>{ const a=K.at(T,"card_applications"), r=K.at(T,"card_approval"), u=K.at(T,"card_auto"), g=K.gap("card_applications",a.now,a.plan), o={segment:"",channel:""}, f=(k)=>q(T,k,0,o), w=worst(T,o), x=gate(T,w,0,o), hv=T.speed_hours[0], mk=K.mk(), mid=sum(mk,i=>sum(C6,c=>sum(S3,j=>hv[(i*6+c)*3+j])))/f("passed_9");

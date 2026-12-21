@@ -13,7 +13,7 @@ def sh(*a): return subprocess.run([sys.executable, *a]).returncode
 
 def tables_md():
     d = {f[:-7]: pd.read_csv(f"mart/{f}", nrows=None) for f in sorted(os.listdir("mart")) if f.endswith(".csv.gz")}
-    keys = set(C.DIMS) | {"cohort", "band", "bureau_band", "application_band", "card", "advised", "bank", "booked_month", "weekday", "hour", "age", "to_market", "day", "held", "gate", "route", "speed", "with_ai"}
+    keys = set(C.DIMS) | {"cohort", "band", "bureau_band", "application_band", "card", "advised", "bank", "booked_month", "weekday", "hour", "age", "to_market", "day", "held", "gate", "route", "speed", "with_ai", "ltv_band"}
     with open("TABLES.md", "w") as f:
         f.write(f"# Monthly tables in mart/ ({C.FIRST} to {C.LAST})\n\nNumbers in the first columns are positions in the lists in `mart/about.json` (dims). Money is in US dollars, for the month or at month end.\n\n| Table | Rows | Split by | Figures |\n| --- | --- | --- | --- |\n")
         for k, x in d.items(): f.write(f"| {k} | {len(x):,} | {', '.join(c for c in x if c in keys)} | {', '.join(c for c in x if c not in keys and c != 'month')} |\n")

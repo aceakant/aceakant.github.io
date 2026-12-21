@@ -4,7 +4,7 @@
   "use strict";
   var root = document.getElementById("kcc"); if (!root) return;
   var BASE = root.getAttribute("data-base") || "static/kcc/data/", V = root.getAttribute("data-v") || "";
-  var SOURCES = { shared: "shared.json", tab1: "tab1.json", tab2: "tab2.json", tab3: "tab3.json", tab4: "tab4.json", tab5: "tab5.json", customers: "customers.json", fx: "fx.json", world: "world.json" };
+  var SOURCES = { shared: "shared.json", tab1: "tab1.json", tab2: "tab2.json", tab3: "tab3.json", tab4: "tab4.json", tab5: "tab5.json", tab6: "tab6.json", customers: "customers.json", fx: "fx.json", world: "world.json" };
   var raw = {}, status = {}, calcs = {}, cache = {}, draws = {}, order = [], onDataFns = [], state = new WeakMap();
   var DEFAULTS = { currency: "USD", region: "", market: "", line: "", segment: "", channel: "" }, params = Object.assign({}, DEFAULTS);
   try { var saved = JSON.parse(localStorage.getItem("kcc-params") || "null"); if (saved && saved.currency) params.currency = saved.currency; } catch (e) {}

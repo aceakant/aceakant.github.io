@@ -652,6 +652,133 @@
         <li>Each 12-month figure compares with the 12 months before. Headline figures are for the latest month.</li>
       </ul></details>
   </section>
+  <section class="tab" id="tab-loanjourney" hidden>
+    <div class="headline"><p data-draw="l-story">Loading…</p></div>
+
+    <section class="card" data-follows="region market">
+      <h2>Loans against plan</h2>
+      <p class="sub">Latest month. Solid line: the last 24 months. Dashed line: the plan.</p>
+      <div class="kc-tiles three" data-draw="l-tiles"></div>
+    </section>
+
+    <section class="card" data-follows="region market segment channel">
+      <h2>Four loans, four journeys</h2>
+      <p class="sub">Pick a loan: the cards below follow it. Last 12 months.</p>
+      <div class="seg" id="lj-pick" role="group" aria-label="Loan"><button data-v="all">All loans</button><button data-v="0">Home</button><button data-v="1">Auto</button><button data-v="2">Personal</button><button data-v="3">Small business</button></div>
+      <div data-draw="l-four"></div>
+    </section>
+    <section class="card" data-follows="region market segment channel">
+      <h2>The loan race: how long until the money arrives?</h2>
+      <p class="sub">A hundred applications of each loan start together. Each light is one of them. The scale is stretched near the start, so that short waits can be seen.</p>
+      <div data-draw="l-race"></div>
+    </section>
+    <section class="kc-split even">
+      <div class="card" data-follows="region market segment channel">
+        <h2>What happens to every 100 applications?</h2>
+        <div data-draw="l-fate"></div>
+      </div>
+      <div class="card" data-follows="region market channel">
+        <h2>How soon do customers get the money?</h2>
+        <div data-draw="l-speed"></div>
+      </div>
+    </section>
+    <section class="card" data-follows="region market segment channel">
+      <h2>Where does each loan and channel lose people?</h2>
+      <div class="seg" id="lj-heat" role="group" aria-label="Rows"><button data-v="loan">By loan</button><button data-v="channel">By channel</button></div>
+      <div data-draw="l-heat"></div>
+    </section>
+    <section class="card" data-follows="region market segment channel">
+      <h2>All ten gates for the loan you picked</h2>
+      <p class="sub">Last 12 months.</p>
+      <div data-draw="l-table"></div>
+    </section>
+    <section class="card" data-follows="region market segment channel">
+      <h2>Which channels bring good loans?</h2>
+      <div data-draw="l-chan"></div>
+    </section>
+    <section class="kc-split even">
+      <div class="card" data-follows="region market channel">
+        <h2>Where does the time go?</h2>
+        <div data-draw="l-time"></div>
+      </div>
+      <div class="card" data-follows="region market channel">
+        <h2>Approve, decline or ask a person?</h2>
+        <div data-draw="l-routes"></div>
+      </div>
+    </section>
+    <section class="kc-split even">
+      <div class="card" data-follows="region market segment channel">
+        <h2>Why did the money paid out change?</h2>
+        <div data-draw="l-bridge"></div>
+      </div>
+      <div class="card" data-follows="region market">
+        <h2>Does AI help the loan underwriter?</h2>
+        <div data-draw="l-desk"></div>
+      </div>
+    </section>
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>The offer: rate and take-up</h2>
+        <div data-draw="l-price"></div>
+      </div>
+      <div class="card" data-follows="region market">
+        <h2>How much of the home's value do we lend?</h2>
+        <div data-draw="l-ltv"></div>
+      </div>
+    </section>
+    <section class="kc-split even">
+      <div class="card" data-follows="region market segment channel">
+        <h2>Customers without a credit history</h2>
+        <div data-draw="l-thin"></div>
+      </div>
+      <div class="card" data-follows="region market segment channel">
+        <h2>Fraud at the gate</h2>
+        <div data-draw="l-fraud"></div>
+      </div>
+    </section>
+    <section>
+      <div class="card" data-follows="region market channel">
+        <h2>What if we were faster?</h2>
+        <p class="sub">Three changes that need no change to the risk cut-off.</p>
+        <div class="sc-levers"><label>Underwriter cases read with AI <output id="lj-aiv">100%</output><input type="range" id="lj-ai" min="0" max="100" step="5" value="100"></label><label>Less time on papers and payout <output id="lj-payv">−25%</output><input type="range" id="lj-pay" min="0" max="50" step="5" value="25"></label><label>More customers accept the offer <output id="lj-ofv">+3 points</output><input type="range" id="lj-of" min="0" max="10" step="1" value="3"></label></div>
+        <div data-draw="l-plan" style="margin-top:18px"></div>
+      </div>
+    </section>
+    <section class="card" data-follows="region market segment channel">
+      <h2>Where do we lend most?</h2>
+      <p class="sub">Last 12 months, most money paid out first. Tap a row to filter.</p>
+      <div data-draw="l-where"></div>
+    </section>
+    <section class="card" data-follows="region market">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five.</p>
+      <div class="glc-fans three" data-draw="l-fans"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="l-actions"></div>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="l-tools"></div></section>
+    <div class="kc-notebox" id="kc-note-loanjourney"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this tab</summary>
+      <ul data-draw="l-defs"></ul>
+      <ul>
+        <li>Loans: home loans, auto loans, personal loans and small-business loans. Cards have their own tab. People take the first three; businesses take the last.</li>
+        <li>Checked: the applications a gate looks at. Pass: those that go on / those checked. Customers with a credit history go through the bureau check; those without go through the thin-file check. The underwriter sees only cases the scorecards send on.</li>
+        <li>Approved: passed every risk gate, which is gates 1 to 8. Paid out: the offer was accepted and the money reached the customer.</li>
+        <li>Time to money: from application to payout, for loans that were paid out. It has four parts: checks by machine and by branch officers, the underwriter, the customer's own decision, and papers and payout, which for a home loan means the valuation, the title check and signing.</li>
+        <li>Cost of one loan: the part of running cost that loan applications drive in Home Lending, Auto &amp; Personal Lending and Business Banking / loans paid out. Marketing is shared by channel, the rest over the gates by effort. Branch buildings and loan losses are not included.</li>
+        <li>Late within 6 months: loans that were 30 or more days late at least once in their first six months / loans that reached six months in the last 12 months. ± is the range that should hold 95 times in 100.</li>
+        <li>Why the money changed: applications, mix of loans, share paid out and size of a loan, taken one after the other. The parts add up to the whole change.</li>
+        <li>Rate: the yearly rate charged on the loan, weighted by applications. Peer median: a benchmark inside the synthetic dataset.</li>
+        <li>Loan as a share of the home's value: the loan / the value of the home on the day of the loan.</li>
+        <li>Each 12-month figure compares with the 12 months before. Headline figures are for the latest month.</li>
+      </ul></details>
+  </section>
   <p class="kc-disc foot-line">Kestriva is a new-age bank with digital and branch banking; every figure comes from a synthetic dataset.</p>
 </div>
 </section>

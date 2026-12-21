@@ -23,7 +23,13 @@ Numbers in the first columns are positions in the lists in `mart/about.json` (di
 | credit_journey | 21,513 | market, product, channel | applications, passed_1, passed_2, passed_3, passed_4, passed_5, passed_6, passed_7, passed_8, passed_9, passed_10, hours_1, hours_2, hours_3, hours_4, hours_5, hours_6, hours_7, hours_8, hours_9, hours_10, thin_checked, thin_passed, auto_approved, auto_declined, referred, referred_approved, ai_documents, approved, booked, amount, hours_booked, fraud_attempts, fraud_caught, fraud_missed, fraud_false_stop |
 | customers | 21,600 | market, segment, channel | started, documents_passed, ekyc_passed, checks_passed, joined, funded, customers, left, digital_active, mobile_active, main_bank, branch_visits, complaints, nps_answers, promoters, detractors |
 | fairness | 1,320 | region, card, age | decided, approved, auto_approved, observed, bad |
+| home_ltv | 3,234 | market, ltv_band | loans, amount |
 | investor_pool | 2,160 | market, segment | customers, balance |
+| loan_cost | 181,484 | market, product, channel, gate | cost |
+| loan_desk | 4,197 | market, product, with_ai | referred, approved, hours, fraud, fraud_caught, observed, late |
+| loan_journey | 44,911 | market, product, channel, segment | applications, passed_1, passed_2, passed_3, passed_4, passed_5, passed_6, passed_7, passed_8, passed_9, passed_10, hours_1, hours_2, hours_3, hours_4, hours_5, hours_6, hours_7, hours_8, hours_9, hours_10, thin_checked, thin_passed, thin_booked, auto_approved, auto_declined, referred, referred_approved, ai_documents, approved, booked, amount, amount_offered, amount_accepted, fraud_attempts, fraud_caught, fraud_missed, fraud_false_stop, observed, late, thin_observed, thin_late |
+| loan_speed | 34,445 | market, product, channel, speed | loans |
+| loan_time | 16,698 | market, product, channel | loans, hours_checks, hours_underwriter, hours_offer, hours_payout |
 | market_conditions | 720 | market | rate, unemployment, demand, fraud_pressure, rival_rate_extra, marketing, price_gap, arrears_pressure |
 | offers | 4,320 | market, offer | offered, opened, taken, control, control_taken, value |
 | offers_segment | 14,400 | market, offer, segment | offered, opened, taken, control, control_taken, value |

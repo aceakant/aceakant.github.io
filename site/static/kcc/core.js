@@ -110,7 +110,7 @@ K.TABS=[
  ["accounts",3,"Accounts, payments and FX",0,true,"Balances by account type, deposit margin, money in motion kept, payments and currency exchange, and how steady the deposits are, with a live stream of transactions and an hour-by-day heat clock."],
  ["wealth",4,"Premium, wealth and cross-sell",0,true,"Upgrades to premium, client investment assets and inflows, first-time investors, and every offer measured against a control group."],
  ["cardjourney",5,"Card acquisition journey",1,true,"Ten gates from application to first spend, by channel and partner, with volume, pass rate, time and automatic share at each gate."],
- ["loanjourney",6,"Loan journeys",1,false,"Home, auto, personal and small-business loans from application to payout, by channel."],
+ ["loanjourney",6,"Loan journeys",1,true,"Home, auto, personal and small-business loans from application to payout, by channel."],
  ["cards",7,"Cards and connected commerce",1,false,"The card book, spend, rewards, travel and offers, instalment plans, and the case for a new card with its break-even point."],
  ["scorecards",8,"Scorecards and cut-offs",1,false,"Six scorecards, how well each separates good from bad, the two-score matrix, cut-off lines and fairness by age band and region."],
  ["portfolio",9,"Portfolio and credit cost",2,false,"Arrears, roll rates, loan vintages, expected-loss stages and credit cost against plan."],
