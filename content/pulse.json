@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-20T06:34:34Z",
+  "updated": "2026-12-21T02:00:01Z",
   "since": "2026-11-02",
-  "visitors": 340,
+  "visitors": 344,
   "players": 27,
   "article_reads": 27,
   "countries": 6,
   "country_list": [
     {
       "name": "India",
-      "count": 464
+      "count": 468
     },
     {
       "name": "United Kingdom",
@@ -32,10 +32,6 @@
     }
   ],
   "weekly": [
-    {
-      "week": "2026-10-26",
-      "players": 0
-    },
     {
       "week": "2026-11-02",
       "players": 6
@@ -63,6 +59,10 @@
     {
       "week": "2026-12-14",
       "players": 0
+    },
+    {
+      "week": "2026-12-21",
+      "players": 0
     }
   ],
   "sources": [
@@ -80,7 +80,7 @@
     },
     {
       "name": "Other sites",
-      "count": 379
+      "count": 383
     }
   ],
   "games": {
@@ -244,21 +244,21 @@
     },
     "notes": {
       "since": "2026-12-01",
-      "notes": 5,
-      "numbers": 80,
+      "notes": 6,
+      "numbers": 95,
       "tools": {
         "monte-carlo": 1,
         "lending-command-centre": 2,
-        "bank-command-centre": 2
+        "bank-command-centre": 3
       },
-      "seconds": 147,
+      "seconds": 175,
       "verdicts": {
-        "confirmed": 36,
-        "corrected": 11,
+        "confirmed": 41,
+        "corrected": 16,
         "removed": 1,
         "added": 0
       },
-      "last": "2026-12-19"
+      "last": "2026-12-20"
     }
   }
 }
