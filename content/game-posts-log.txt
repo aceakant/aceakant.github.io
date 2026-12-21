@@ -37,3 +37,4 @@ launch-freeze-or-wait 2026-12-14 freeze-or-wait launch urn:li:share:753814744560
 teaser-cash-flow-underwriting 2026-12-15 cash-flow-underwriting teaser urn:li:share:7538519282662576128
 launch-cash-flow-underwriting 2026-12-17 cash-flow-underwriting launch urn:li:share:7539243959370379264
 23 2026-12-18 - - skipped-nothing-fresh
+upgrade-portfolio-monte-carlo-2026-12 2026-12-21 portfolio-monte-carlo upgrade urn:li:share:7540693453240942592
