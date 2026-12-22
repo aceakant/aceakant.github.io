@@ -111,7 +111,7 @@ K.TABS=[
  ["wealth",4,"Premium, wealth and cross-sell",0,true,"Upgrades to premium, client investment assets and inflows, first-time investors, and every offer measured against a control group."],
  ["cardjourney",5,"Card acquisition journey",1,true,"Ten gates from application to first spend, by channel and partner, with volume, pass rate, time and automatic share at each gate."],
  ["loanjourney",6,"Loan journeys",1,true,"Home, auto, personal and small-business loans from application to payout, by channel."],
- ["cards",7,"Cards and connected commerce",1,false,"The card book, spend, rewards, travel and offers, instalment plans, and the case for a new card with its break-even point."],
+ ["cards",7,"Cards and connected commerce",1,true,"The card book, spend, rewards, travel and offers, instalment plans, and the case for a new card with its break-even point."],
  ["scorecards",8,"Scorecards and cut-offs",1,false,"Six scorecards, how well each separates good from bad, the two-score matrix, cut-off lines and fairness by age band and region."],
  ["portfolio",9,"Portfolio and credit cost",2,false,"Arrears, roll rates, loan vintages, expected-loss stages and credit cost against plan."],
  ["collections",10,"Collections and recoveries",2,false,"Contact, promises, accounts brought up to date, recoveries and hardship plans."],

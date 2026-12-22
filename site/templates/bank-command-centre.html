@@ -779,6 +779,127 @@
         <li>Each 12-month figure compares with the 12 months before. Headline figures are for the latest month.</li>
       </ul></details>
   </section>
+  <section class="tab" id="tab-cards" hidden>
+    <div class="headline"><p data-draw="cc-story">Loading…</p></div>
+
+    <section class="card" data-follows="region market">
+      <h2>Cards against plan</h2>
+      <p class="sub">Latest month. Solid line: the last 24 months. Dashed line: the plan.</p>
+      <div class="kc-tiles three" data-draw="cc-tiles"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>The card book</h2>
+      <p class="sub">Pick a tier: the cards marked "by tier" below follow it. Cards are not split by segment or channel.</p>
+      <div class="seg" id="c7-tier" role="group" aria-label="Card tier"><button data-v="all">All tiers</button><button data-v="0">Classic</button><button data-v="1">Rewards</button><button data-v="2">Premium</button></div>
+      <div class="kc-split even" style="margin-top:14px">
+        <div><h3>What customers spend, by tier</h3><div data-draw="cc-spend"></div></div>
+        <div><h3>What they owe us, by tier</h3><div data-draw="cc-owe"></div></div>
+      </div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>What a card balance earns</h2>
+        <p class="sub">Card Services over the last 12 months, all tiers: income and cost are not split by tier.</p>
+        <div class="seg" id="c7-wf" role="group" aria-label="Show as"><button data-v="money">Money</button><button data-v="rate">% of balances</button></div>
+        <div data-draw="cc-earn" style="margin-top:12px"></div>
+      </div>
+      <div class="card" data-follows="region market">
+        <h2>Card losses</h2>
+        <div data-draw="cc-loss"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>Where card spend goes</h2>
+      <p class="sub">Last 12 months, all tiers. Each light is a slice of spend; the small flows keep their true share.</p>
+      <div data-draw="cc-river"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>Main card, used, paying interest: by tier</h2>
+        <div data-draw="cc-wallet"></div>
+      </div>
+      <div class="card" data-follows="region market">
+        <h2>Limit increases, by tier</h2>
+        <div data-draw="cc-limits"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>What rewards cost</h2>
+      <p class="sub">Last 12 months. Tap a tier to pick it.</p>
+      <div data-draw="cc-rewards"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market">
+        <h2>Travel, offers and our shop</h2>
+        <div data-draw="cc-commerce"></div>
+      </div>
+      <div class="card" data-follows="region market">
+        <h2>Instalment plans, by tier</h2>
+        <div data-draw="cc-instal"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>Three tiers side by side</h2>
+      <div data-draw="cc-tiers"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>The case for a new card</h2>
+      <p class="sub">Start from one of today's tiers, then set the fee, the rewards and how many cards we win. The planner shows profit before tax and when the card pays back.</p>
+      <div class="seg" id="c7-base" role="group" aria-label="Start from"><button data-v="0">Like Classic</button><button data-v="1">Like Rewards</button><button data-v="2">Like Premium</button></div>
+      <div class="sc-levers"><label>Yearly fee <output id="c7-feev">0</output><input type="range" id="c7-fee" min="0" max="300" step="5" value="30"></label><label>Rewards, share of spend <output id="c7-rwv">1%</output><input type="range" id="c7-rw" min="0" max="2.5" step="0.05" value="1"></label><label>Cards won in year 1 <output id="c7-nv">20,000</output><input type="range" id="c7-n" min="5" max="80" step="5" value="20"></label><label>Cost to win one card <output id="c7-cwv">100%</output><input type="range" id="c7-cw" min="50" max="200" step="10" value="100"></label></div>
+      <div data-draw="cc-plan" style="margin-top:18px"></div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>Card Services and Connected Commerce as businesses</h2>
+      <p class="sub">The same figures as tab 1, for these two business lines across the whole bank.</p>
+      <div data-draw="cc-lines"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>Where do cards do best?</h2>
+      <p class="sub">Last 12 months, most spend first. Tap a row to filter.</p>
+      <div data-draw="cc-where"></div>
+    </section>
+    <section class="card" data-follows="region market">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five.</p>
+      <div class="glc-fans three" data-draw="cc-fans"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="cc-actions"></div>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="cc-tools"></div></section>
+    <div class="kc-notebox" id="kc-note-cards"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this tab</summary>
+      <ul data-draw="cc-defs"></ul>
+      <ul>
+        <li>Tiers: Classic, Rewards and Premium credit cards. Cards are for people, so this tab is not split by segment or channel.</li>
+        <li>Card spend: purchases on Kestriva cards in the month. Used in a month: cards with at least one purchase. Main card: cards that carry most of the customer's card spending. Pays interest: cards that carry a balance from one month to the next.</li>
+        <li>Net revenue rate: Card Services revenue (interest, interchange, card fees and instalment plan fees, less rewards and funding) / average card balances, over 12 months.</li>
+        <li>Funding the balances: what the balances cost at each market's policy rate, less the credit for the equity the business holds.</li>
+        <li>Charged off by tier: amounts written off / average month-end balances, before recoveries. The headline net charge-off rate takes off recoveries and uses average balances, so the two differ.</li>
+        <li>Interchange: what shops pay when a card is used. Rewards: what we give back to the customer. Kept per card: interchange and card fees less rewards.</li>
+        <li>Connected Commerce: travel booked with us, partner offers bought with our cards, and rewards spent in our shop. Revenue is the commission we keep.</li>
+        <li>Instalment plans: purchases the customer splits into monthly payments, for a fee of 3.5% of the purchase.</li>
+        <li>Cards closed a month: cards a month before + cards opened - cards at month end, / cards a month before.</li>
+        <li>New card planner: built from the chosen tier's last 12 months in the chosen place. Cost to win one card: the part of Card Services cost that card applications drive, marketing included / cards issued, as on tab 5. Running cost per card: Card Services running cost less marketing / cards. Profit is before tax and has no cost of capital.</li>
+        <li>Each 12-month figure compares with the 12 months before. Headline figures are for the latest month.</li>
+      </ul></details>
+  </section>
   <p class="kc-disc foot-line">Kestriva is a new-age bank with digital and branch banking; every figure comes from a synthetic dataset.</p>
 </div>
 </section>

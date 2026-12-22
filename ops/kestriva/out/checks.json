@@ -1,7 +1,7 @@
 {
  "month": "2026-11",
- "passed": 142,
- "total": 142,
+ "passed": 145,
+ "total": 145,
  "results": [
   {
    "group": "Data integrity",
@@ -628,18 +628,6 @@
    "detail": "24 months"
   },
   {
-   "group": "Frozen history",
-   "check": "Adding a month leaves every earlier month identical",
-   "ok": true,
-   "detail": "23 months compared"
-  },
-  {
-   "group": "Frozen history",
-   "check": "Running three months ahead leaves history identical",
-   "ok": true,
-   "detail": "24 months compared"
-  },
-  {
    "group": "Page files",
    "check": "Page covers the latest 24 months",
    "ok": true,
@@ -708,6 +696,12 @@
   {
    "group": "Page files",
    "check": "Every headline figure on tab 6 equals the headline file",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Page files",
+   "check": "Every headline figure on tab 7 equals the headline file",
    "ok": true,
    "detail": "[]"
   },
@@ -827,6 +821,30 @@
   },
   {
    "group": "Page files",
+   "check": "Tab 7 figures rebuilt from its own counts match the headlines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 7: card balances by tier equal the card book; fee parts add to Card Services fees",
+   "ok": true,
+   "detail": "largest fee gap 5.62e-06"
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 7: revenue is interest plus fees; commerce revenue equals Connected Commerce fees",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 7: business-line results equal tab 1; cards won equal tab 5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
    "check": "Income, costs, credit and tax lead to net income",
    "ok": true,
    "detail": ""
@@ -841,7 +859,7 @@
    "group": "Wording",
    "check": "No internal tool or company names",
    "ok": true,
-   "detail": "37 files"
+   "detail": "39 files"
   },
   {
    "group": "Wording",

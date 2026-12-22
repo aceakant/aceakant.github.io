@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "../
 DEF = {d["key"]: d for d in X.D}
 # (pillar, limit on the page) for the ring of eight measures
 RING = ["roe", "cost_income", "nim", "cet1", "lcr", "credit_cost_bps", "main_bank", "nps"]
-TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]; TAB5 = ["card_applications", "card_approval", "card_auto"]; TAB6 = ["loan_payouts", "loan_conversion", "loan_hours"]
+TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]; TAB5 = ["card_applications", "card_approval", "card_auto"]; TAB6 = ["loan_payouts", "loan_conversion", "loan_hours"]; TAB7 = ["card_sales", "card_loss", "top_of_wallet"]
 TAB1 = ["roe", "revenue", "net_income", "cost_income", "nim", "cet1", "lcr", "loans", "deposits", "customers", "credit_cost_bps", "past_due_30", "fraud_loss_bps", "main_bank", "nps"]
 
 
@@ -176,9 +176,24 @@ def tab6(M, A, F):
                       desk={k: two(x) for k, x in d.items()}, ltv={k: two(x) for k, x in grid(M["home_ltv"], ["market", "ltv_band"], (C.NM, 5), ["loans", "amount"]).items()}, spread=[float(x) for x in SPREAD[:4]], price=[lst(r, "%") for r in price], price_gap=[lst(r, "%") for r in q["price_gap"]]))
 
 
+def tab7(M, A, F):
+    """Cards and connected commerce. cards: [month][market*3+tier]; book (the card part of the credit book) and commerce: [month][market]; line: [month][market*2+k], k 0 Card Services, 1 Connected Commerce."""
+    lm = live_months(); n3 = (C.NM, 3); CC = ["cards", "opened", "active", "top_of_wallet", "revolvers", "sales_volume", "balance", "limits", "limit_increases", "limit_added", "interest", "interchange", "rewards", "card_fees", "instalment_volume", "charge_off", "past_due_30"]
+    cards = {k: whole(x) for k, x in grid(M["cards"], ["market", "tier"], n3, CC).items()}; b = M["credit_book"]; b = b[b["product"] == 4].copy(); b["late"] = b.balance_2 + b.balance_3 + b.balance_4
+    book = {k: whole(x) for k, x in grid(b, ["market"], (C.NM,), ["balance", "average_balance", "interest", "charge_off", "recovered", "reserve_build", "late"]).items()}
+    P = M["profit"]; P = P[P.line.isin([2, 3])].copy(); P["k"] = P.line - 2; line = {k: whole(x) for k, x in grid(P, ["market", "k"], (C.NM, 2), ["net_interest_income", "fee_income", "revenue", "people_cost", "technology_cost", "marketing_cost", "other_cost", "fraud_loss", "operating_cost", "credit_cost", "tax", "net_income", "equity"]).items()}
+    com = {k: whole(x) for k, x in grid(M["commerce"], ["market"], (C.NM,), ["card_sales", "travel_bookings", "offer_sales", "rewards_spent", "revenue"]).items()}
+    two = lambda x: whole(np.stack([x[-12:].sum(0), x[-24:-12].sum(0)])); J = M["card_journey"]; win = dict(cost=two(grid(M["card_cost"], ["market"], (C.NM,), ["cost"])["cost"]), booked=two(grid(J, ["market"], (C.NM,), ["booked"])["booked"]))
+    res = {}
+    for j, nm in enumerate(("Card Services", "Connected Commerce")):
+        i = C.LINES.index(nm); L = A[(A.level == "line") & (A.id == i)]; res[nm] = dict(target=C.ROE_TARGET[i], **{k: [lst(L[L.metric == k][c].tail(C.LIVE_MONTHS), DEF[k]["unit"]) for c in ("actual", "plan")] for k in ("roe", "revenue", "net_income", "cost_income")})
+    q = grid(M["market_conditions"], ["market"], (C.NM,), ["rate"])
+    save("tab7", dict(headline_block(TAB7, A, F), tiers=C.TIERS, cards=cards, book=book, line=line, commerce=com, win=win, results=res, rate=[lst(r, "%") for r in q["rate"]], instalment_fee=.035, instalment_share=.045))
+
+
 def main():
     os.chdir(HERE); M = X.load("mart"); head = json.load(open("out/headlines.json")); A = pd.read_csv("out/headlines.csv.gz"); F = pd.read_csv("out/forecast.csv.gz")
-    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F); tab6(M, A, F)
+    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F); tab6(M, A, F); tab7(M, A, F)
     for f in ("fx.json", "world.json"):
         s = f"{HERE}/../../site/static/glc/data/{f}"
         if not os.path.exists(f"{OUT}/{f}"): shutil.copy(s, f"{OUT}/{f}")
