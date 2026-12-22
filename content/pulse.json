@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T07:22:01Z",
+  "updated": "2026-12-22T01:21:30Z",
   "since": "2026-11-02",
   "visitors": 344,
   "players": 27,
@@ -244,21 +244,21 @@
     },
     "notes": {
       "since": "2026-12-01",
-      "notes": 6,
-      "numbers": 95,
+      "notes": 7,
+      "numbers": 114,
       "tools": {
         "monte-carlo": 1,
         "lending-command-centre": 2,
-        "bank-command-centre": 3
+        "bank-command-centre": 4
       },
-      "seconds": 175,
+      "seconds": 199,
       "verdicts": {
-        "confirmed": 41,
-        "corrected": 16,
+        "confirmed": 46,
+        "corrected": 21,
         "removed": 1,
         "added": 0
       },
-      "last": "2026-12-20"
+      "last": "2026-12-21"
     }
   }
 }
