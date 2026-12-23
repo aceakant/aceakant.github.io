@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "../
 DEF = {d["key"]: d for d in X.D}
 # (pillar, limit on the page) for the ring of eight measures
 RING = ["roe", "cost_income", "nim", "cet1", "lcr", "credit_cost_bps", "main_bank", "nps"]
-TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]; TAB5 = ["card_applications", "card_approval", "card_auto"]; TAB6 = ["loan_payouts", "loan_conversion", "loan_hours"]; TAB7 = ["card_sales", "card_loss", "top_of_wallet"]
+TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]; TAB5 = ["card_applications", "card_approval", "card_auto"]; TAB6 = ["loan_payouts", "loan_conversion", "loan_hours"]; TAB7 = ["card_sales", "card_loss", "top_of_wallet"]; TAB8 = ["sc_gini", "early_bad", "age_gap"]
 TAB1 = ["roe", "revenue", "net_income", "cost_income", "nim", "cet1", "lcr", "loans", "deposits", "customers", "credit_cost_bps", "past_due_30", "fraud_loss_bps", "main_bank", "nps"]
 
 
@@ -191,9 +191,54 @@ def tab7(M, A, F):
     save("tab7", dict(headline_block(TAB7, A, F), tiers=C.TIERS, cards=cards, book=book, line=line, commerce=com, win=win, results=res, rate=[lst(r, "%") for r in q["rate"]], instalment_fee=.035, instalment_share=.045))
 
 
+def ks(g):
+    """Largest gap between the share of bad and the share of good loans at or below a band, in %."""
+    x = g.groupby("band")[["observed", "bad"]].sum().reindex(range(10), fill_value=0); b = x.bad.to_numpy(float); gd = x.observed.to_numpy(float) - b
+    return np.nan if b.sum() <= 0 or gd.sum() <= 0 else 100 * float(np.max(np.abs(np.cumsum(b) / b.sum() - np.cumsum(gd) / gd.sum())))
+
+
+def psi(now, ref):
+    """Population stability index of the band mix against the reference mix (the first six months)."""
+    a = np.maximum(now / max(now.sum(), 1), 1e-4); r = np.maximum(ref / max(ref.sum(), 1), 1e-4); return float(np.sum((a - r) * np.log(a / r)))
+
+
+def infer(m):
+    """Reject inference for the two-score matrix: a logistic fit, bad odds = bureau band effect x application band effect, on the cells with a known outcome.
+    It gives a bad rate for every cell, including cells where nobody was approved. Newton steps with a small ridge so empty rows stay finite."""
+    R, Cc = 6, 5; X = np.zeros((R * Cc, 1 + R - 1 + Cc - 1)); X[:, 0] = 1
+    for i in range(R):
+        for j in range(Cc):
+            k = i * Cc + j
+            if i: X[k, i] = 1
+            if j: X[k, R - 1 + j] = 1
+    n = m.observed.to_numpy(float); y = m.bad.to_numpy(float); w = np.zeros(X.shape[1])
+    for _ in range(60):
+        p = 1 / (1 + np.exp(-X @ w)); g = X.T @ (y - n * p) - 1e-3 * w; Hs = X.T @ (X * (n * p * (1 - p))[:, None]) + 1e-3 * np.eye(len(w)); w = w + np.linalg.solve(Hs, g)
+    return 1 / (1 + np.exp(-X @ w))
+
+
+def tab8(M, A, F):
+    """Scorecards and cut-offs. sc: [month][region*60+scorecard*10+band]; fair: [month][region*12+card*6+age]; mx: [month][card*30+bureau_band*5+application_band].
+    stats: Gini and KS (the latest 3 months of known outcomes pooled, as the headline) and PSI against the first six months, by scorecard and scope."""
+    lm = live_months(); S = M["scorecards"]; Fa = M["fairness"]; Mx = M["score_matrix"]
+    sc = {k: whole(x) for k, x in grid(S, ["region", "scorecard", "band"], (len(C.REGIONS), 6, 10), ["scored", "observed", "bad"]).items()}
+    fair = {k: whole(x) for k, x in grid(Fa, ["region", "card", "age"], (len(C.REGIONS), 2, 6), ["decided", "approved", "auto_approved", "observed", "bad"]).items()}
+    mx = {k: whole(x) for k, x in grid(Mx, ["card", "bureau_band", "application_band"], (2, 6, 5), ["scored", "approved", "observed", "bad"]).items()}
+    stats = {}
+    for c in range(6):
+        for sc_, t in [("b", S[S.scorecard == c])] + [(f"r{r}", S[(S.scorecard == c) & (S.region == r)]) for r in range(len(C.REGIONS))]:
+            g = X.gini3(t); q = [ks(t[t.month.isin(lm[max(0, i - 2):i + 1])]) for i in range(len(lm))]
+            mix = t.pivot_table(index="month", columns="band", values="scored", aggfunc="sum").reindex(index=lm, columns=range(10), fill_value=0).fillna(0).to_numpy(float); ref = mix[:6].sum(0)
+            known = [m for m in lm if t[t.month == m].observed.sum() > 0][:6]                                   # the first six months with known outcomes, pooled: the yardstick for "weaker since"
+            stats.setdefault(str(c), {})[sc_] = dict(gini=lst(g.reindex(lm).to_numpy(), "%"), ks=lst(q, "%"), psi=[round(psi(x, ref), 4) for x in mix], gini_first=num(X.gini(t[t.month.isin(known)]), "%"), first=known)
+    last = Mx[Mx.month.isin(lm[-12:])].groupby(["card", "bureau_band", "application_band"])[["scored", "approved", "observed", "bad"]].sum().reindex(pd.MultiIndex.from_product([range(2), range(6), range(5)]), fill_value=0)
+    inf = {str(c): [round(float(v), 5) for v in infer(last.loc[c])] for c in range(2)}
+    save("tab8", dict(headline_block(TAB8, A, F), scorecards=C.SCORECARDS, ages=C.AGE, sc=sc, fair=fair, mx=mx, stats=stats, infer=inf, ref_months=lm[:6]))
+
+
 def main():
     os.chdir(HERE); M = X.load("mart"); head = json.load(open("out/headlines.json")); A = pd.read_csv("out/headlines.csv.gz"); F = pd.read_csv("out/forecast.csv.gz")
-    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F); tab6(M, A, F); tab7(M, A, F)
+    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F); tab6(M, A, F); tab7(M, A, F); tab8(M, A, F)
     for f in ("fx.json", "world.json"):
         s = f"{HERE}/../../site/static/glc/data/{f}"
         if not os.path.exists(f"{OUT}/{f}"): shutil.copy(s, f"{OUT}/{f}")

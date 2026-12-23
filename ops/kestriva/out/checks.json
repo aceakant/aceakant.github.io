@@ -1,7 +1,7 @@
 {
  "month": "2026-11",
- "passed": 145,
- "total": 145,
+ "passed": 151,
+ "total": 151,
  "results": [
   {
    "group": "Data integrity",
@@ -233,7 +233,7 @@
   },
   {
    "group": "Plausibility",
-   "check": "28 headline rates inside their range every month",
+   "check": "31 headline rates inside their range every month",
    "ok": true,
    "detail": "[]"
   },
@@ -599,9 +599,9 @@
   },
   {
    "group": "Plan layer",
-   "check": "Actual and plan for all 42 headline figures, every month and view",
+   "check": "Actual and plan for all 45 headline figures, every month and view",
    "ok": true,
-   "detail": "32,016 rows"
+   "detail": "32,448 rows; figures that need an outcome six months on start in June 2025, their plan in 2026"
   },
   {
    "group": "Plan layer",
@@ -619,7 +619,7 @@
    "group": "Plan layer",
    "check": "Some figures ahead and some behind plan",
    "ok": true,
-   "detail": "23 of 42 off plan two months running"
+   "detail": "25 of 45 off plan two months running"
   },
   {
    "group": "Frozen history",
@@ -845,6 +845,42 @@
   },
   {
    "group": "Page files",
+   "check": "Every headline figure on tab 8 equals the headline file",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 8: the application scorecard's Gini on the page equals the headline, bank and regions",
+   "ok": true,
+   "detail": "both rounded to 0.001"
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 8 figures rebuilt from its own counts match the headlines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 8: the two-score matrix and the fairness table count the same decisions, approvals and outcomes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 8: approvals never exceed decisions, bad never exceeds followed, in any cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 8: reject inference gives back the known bad on the approved cells",
+   "ok": true,
+   "detail": "largest gap 1.68e-05"
+  },
+  {
+   "group": "Page files",
    "check": "Income, costs, credit and tax lead to net income",
    "ok": true,
    "detail": ""
@@ -859,7 +895,7 @@
    "group": "Wording",
    "check": "No internal tool or company names",
    "ok": true,
-   "detail": "39 files"
+   "detail": "41 files"
   },
   {
    "group": "Wording",

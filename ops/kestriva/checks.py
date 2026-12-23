@@ -79,7 +79,7 @@ def cross(M, A):
 
 # bank-wide range each month for every headline rate: (low, high)
 RANGE = dict(roe=(5, 35), cost_income=(45, 75), credit_cost_bps=(0, 250), nim=(2, 6), cet1=(11.5, 18), lcr=(105, 220), join_conversion=(45, 80), digital_active=(65, 95), main_bank=(30, 65), nps=(15, 65), complaints=(2, 9), deposit_margin=(1, 4), money_kept=(35, 80),
-             offer_lift=(.3, 4), card_approval=(35, 65), card_auto=(60, 90), loan_conversion=(30, 55), loan_hours=(12, 72), card_loss=(1.2, 7.5), top_of_wallet=(25, 50), past_due_30=(.4, 3), reserve_cover=(.35, 2), cure_rate=(38, 65), fraud_loss_bps=(2, 16), fraud_caught=(60, 95), cases_on_time=(70, 98), uptime=(99.3, 100), tech_cost=(1, 6))
+             offer_lift=(.3, 4), card_approval=(35, 65), card_auto=(60, 90), loan_conversion=(30, 55), loan_hours=(12, 72), card_loss=(1.2, 7.5), top_of_wallet=(25, 50), past_due_30=(.4, 3), reserve_cover=(.35, 2), cure_rate=(38, 65), fraud_loss_bps=(2, 16), fraud_caught=(60, 95), cases_on_time=(70, 98), uptime=(99.3, 100), tech_cost=(1, 6), sc_gini=(25, 60), early_bad=(1.5, 9), age_gap=(0, 15))
 STOCK_MOVE = dict(customers=.02, loans=.045, deposits=.05, wealth_assets=.08)
 
 
@@ -103,7 +103,7 @@ def plausible(M, A):
 
 def plan(A, F, head):
     g = "Plan layer"; keys = [d["key"] for d in metrics.D]
-    ck(g, f"Actual and plan for all {len(keys)} headline figures, every month and view", set(A.metric) == set(keys) and A[["actual", "plan"]].notna().all().all(), f"{len(A):,} rows"); ck(g, "Twelve-month forecast with a range for each", set(F.metric) == set(keys) and F.notna().all().all() and ((F.low <= F.forecast + 1e-6) & (F.forecast <= F.high + 1e-6)).all())
+    ck(g, f"Actual and plan for all {len(keys)} headline figures, every month and view", set(A.metric) == set(keys) and (A[["actual", "plan"]].notna().all(axis=1) | (A.metric.isin(["sc_gini", "early_bad"]) & (A.month < "2026-01") & (A.actual.notna() | (A.month < "2025-06")))).all(), f"{len(A):,} rows; figures that need an outcome six months on start in June 2025, their plan in 2026"); ck(g, "Twelve-month forecast with a range for each", set(F.metric) == set(keys) and F.notna().all().all() and ((F.low <= F.forecast + 1e-6) & (F.forecast <= F.high + 1e-6)).all())
     ck(g, "Target and status for each", all(h["target"] is not None and h["status"] in ("green", "amber", "red") for h in head)); n = sum(h["two_month_miss"] for h in head); ck(g, "Some figures ahead and some behind plan", 0 < n < len(head), f"{n} of {len(head)} off plan two months running")
 
 
@@ -176,6 +176,19 @@ def pages(A, F, head):
     fee = cd["interchange"].sum(1) - cd["rewards"].sum(1) + cd["card_fees"].sum(1) + cd["instalment_volume"].sum(1) * X7["instalment_fee"]; ck(g, "Tab 7: card balances by tier equal the card book; fee parts add to Card Services fees", np.abs(cd["balance"].sum(1) - bk["balance"].sum(1)).max() < 100 and np.abs(fee / li["fee_income"][:, :, 0].sum(1) - 1).max() < 1e-4, f"largest fee gap {np.abs(fee / li['fee_income'][:, :, 0].sum(1) - 1).max():.2e}")
     ck(g, "Tab 7: revenue is interest plus fees; commerce revenue equals Connected Commerce fees", np.abs(li["net_interest_income"] + li["fee_income"] - li["revenue"]).max() <= 2 and np.abs(co["revenue"] - li["fee_income"][:, :, 1]).max() <= 1 and (co["card_sales"] - cd["sales_volume"].reshape(24, N, 3).sum(2)).__abs__().max() <= 3)
     ck(g, "Tab 7: business-line results equal tab 1; cards won equal tab 5", all(X7["results"][nm][k][0] == T["series"][k][f"l{C.LINES.index(nm)}"][0] for nm in X7["results"] for k in ("roe", "revenue", "net_income", "cost_income")) and sum(X7["win"]["booked"][0]) == np.array(X5["cube"]["booked"][0]).sum() and abs(sum(X7["win"]["cost"][0]) - sum(X5["cost"][0])) <= 40)
+    # tab 8: scorecards and cut-offs (figures that need an outcome six months on are empty until June 2025)
+    X8 = json.load(open(f"{K}/tab8.json")); same = lambda a, b: (a is None and not np.isfinite(b)) or (a is not None and np.isfinite(b) and near(a, b)); bad = []
+    for (k, lev, i), x in A[A.metric.isin(X8["series"])].groupby(["metric", "level", "id"]):
+        s = X8["series"][k]["b" if lev == "bank" else f"{code[lev]}{i}"]; bad += [f"{k} {lev} {i}"] if not all(same(a, b) for a, b in zip(s[0] + s[1], list(x.actual.tail(24)) + list(x.plan.tail(24)))) else []
+    ck(g, "Every headline figure on tab 8 equals the headline file", not bad and set(X8["series"]) >= {d["key"] for d in metrics.D if d["tab"] == 8}, bad[:5])
+    ck(g, "Tab 8: the application scorecard's Gini on the page equals the headline, bank and regions", all((a is None) == (b is None) and (a is None or abs(a - b) <= .0015) for sc in ["b"] + [f"r{r}" for r in range(len(C.REGIONS))] for a, b in zip(X8["stats"]["0"][sc]["gini"], X8["series"]["sc_gini"][sc][0])), "both rounded to 0.001")
+    fr = {k: np.array(v, float).reshape(24, len(C.REGIONS), 2, 6) for k, v in X8["fair"].items()}; mx = {k: np.array(v, float).reshape(24, 2, 6, 5) for k, v in X8["mx"].items()}; scg = {k: np.array(v, float).reshape(24, len(C.REGIONS), 6, 10) for k, v in X8["sc"].items()}
+    ap = fr["approved"][-1].sum((0, 1))[:5] / fr["decided"][-1].sum((0, 1))[:5] * 100
+    ck(g, "Tab 8 figures rebuilt from its own counts match the headlines", abs(100 * fr["bad"][-1].sum() / fr["observed"][-1].sum() - H("early_bad")) < 1e-3 and abs(ap.max() - ap.min() - H("age_gap")) < 1e-3)
+    ck(g, "Tab 8: the two-score matrix and the fairness table count the same decisions, approvals and outcomes", all((mx[a].sum((2, 3)) == fr[b].sum((1, 3))).all() for a, b in (("scored", "decided"), ("approved", "approved"), ("observed", "observed"), ("bad", "bad"))))
+    ck(g, "Tab 8: approvals never exceed decisions, bad never exceeds followed, in any cell", (mx["approved"] <= mx["scored"]).all() and (mx["bad"] <= mx["observed"]).all() and (fr["approved"] <= fr["decided"]).all() and (fr["auto_approved"] <= fr["approved"]).all() and (scg["bad"] <= scg["observed"]).all())
+    l12 = {k: v[-12:].sum(0).reshape(2, 30) for k, v in mx.items()}; fit = [abs((np.array(X8["infer"][str(c)]) * l12["observed"][c]).sum() / l12["bad"][c].sum() - 1) for c in range(2)]
+    ck(g, "Tab 8: reject inference gives back the known bad on the approved cells", max(fit) < 2e-3 and all(0 < v < 1 for c in range(2) for v in X8["infer"][str(c)]), f"largest gap {max(fit):.2e}")
     c = T["capital"]; ck(g, "Income, costs, credit and tax lead to net income", abs(c["net_interest_income"][-1] + c["fee_income"][-1] - c["operating_cost"][-1] - c["credit_cost"][-1] - c["tax"][-1] - T["series"]["net_income"]["b"][0][-1]) <= 5)
     ck(g, "Peer ranges run from weaker to stronger", all((np.diff(v) > 0).all() if metrics.D[[d["key"] for d in metrics.D].index(k)]["better"] == "higher" else (np.diff(v) < 0).all() for k, v in T["peers"].items()))
 

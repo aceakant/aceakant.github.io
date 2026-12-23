@@ -900,6 +900,107 @@
         <li>Each 12-month figure compares with the 12 months before. Headline figures are for the latest month.</li>
       </ul></details>
   </section>
+
+  <section class="tab" id="tab-scorecards" hidden>
+    <div class="headline"><p data-draw="sk-story">Loading…</p></div>
+
+    <section class="card" data-follows="region">
+      <h2>Scorecards against plan</h2>
+      <p class="sub">Latest month. Solid line: the months with known outcomes. Dashed line: the plan. Outcomes are known six months after a loan or card is booked.</p>
+      <div class="kc-tiles three" data-draw="sk-tiles"></div>
+    </section>
+
+    <section class="card" data-follows="region">
+      <h2>Six scorecards: the register</h2>
+      <p class="sub">How well each separates good from bad, whether the people scored have changed, and who owns it.</p>
+      <div data-draw="sk-register"></div>
+    </section>
+
+    <section class="card" data-follows="region">
+      <h2>One scorecard up close</h2>
+      <div class="seg" id="c8-card" role="group" aria-label="Scorecard"><button data-v="0">Application</button><button data-v="1">Bureau</button><button data-v="2">Thin-file</button><button data-v="3">Fraud</button><button data-v="4">Behaviour</button><button data-v="5">Collections</button></div>
+      <div class="kc-split even" style="margin-top:14px">
+        <div><h3>Strength over time</h3><div data-draw="sk-power"></div></div>
+        <div><h3>Bad met against good given up</h3><div data-draw="sk-curve"></div></div>
+      </div>
+      <div class="kc-split even" style="margin-top:18px">
+        <div><h3>Bad rate by band</h3><p class="sub">Last 12 months. Band 1 is the riskiest. Grey: share of everyone scored.</p><div data-draw="sk-bands"></div></div>
+        <div><h3>Has the population moved?</h3><div data-draw="sk-psi"></div></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>The two-score matrix and its cut-offs</h2>
+      <p class="sub">The application score and the bureau score read together. Pick loans or cards and what to show, then move the cut-off line.</p>
+      <div class="sk-bar"><div class="seg" id="c8-mc" role="group" aria-label="Product"><button data-v="1">Cards</button><button data-v="0">Loans</button></div><div class="seg" id="c8-mv" role="group" aria-label="Show"><button data-v="ap">Approved today</button><button data-v="bad">Bad rate</button><button data-v="n">Applications</button></div></div>
+      <div data-draw="sk-matrix"></div>
+      <div class="sk-bar"><button id="c8-reset">Today's cut-offs</button><button id="c8-tight">One band tighter</button><button id="c8-loose">One band looser</button></div>
+      <h3 style="margin-top:16px">What the new cut-offs would do</h3>
+      <div data-draw="sk-swap"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="">
+        <h2>Reject inference</h2>
+        <p class="sub">We only see how approved customers pay. For the declined, the bad rate is inferred from a fit on the approved cells, then made worse by the factor you set, because the declined often hide more risk than the scores show.</p>
+        <div class="sc-levers"><label>Declined are worse than the fit by <output id="c8-rifv">× 1.25</output><input type="range" id="c8-rif" min="1" max="2" step="0.05" value="1.25"></label></div>
+        <div data-draw="sk-reject" style="margin-top:10px"></div>
+      </div>
+      <div class="card" data-follows="">
+        <h2>Champion and challenger</h2>
+        <p class="sub">The champion is today's cut-offs. The challenger is the planner above, tried on a share of applications first.</p>
+        <div class="seg" id="c8-share" role="group" aria-label="Share for the challenger"><button data-v="5">5%</button><button data-v="10">10%</button><button data-v="20">20%</button><button data-v="50">50%</button></div>
+        <div data-draw="sk-cc"></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="region">
+      <h2>Fairness by age band and region</h2>
+      <p class="sub">Last 12 months of credit decisions. Age is never an input to a scorecard; this checks the outcome.</p>
+      <div class="sk-bar"><div class="seg" id="c8-fv" role="group" aria-label="Group by"><button data-v="age">Age band</button><button data-v="region">Region</button></div><div class="seg" id="c8-fc" role="group" aria-label="Product"><button data-v="all">Loans and cards</button><button data-v="0">Loans</button><button data-v="1">Cards</button></div></div>
+      <div class="kc-split">
+        <div><h3>Approved against went bad</h3><div data-draw="sk-fairdot"></div></div>
+        <div><div data-draw="sk-fair"></div></div>
+      </div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>Which regions score best?</h2>
+      <p class="sub">Latest three months of known outcomes for Gini and KS; last 12 months for approvals. Tap a row to filter.</p>
+      <div data-draw="sk-where"></div>
+    </section>
+    <section class="card" data-follows="region">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five.</p>
+      <div class="glc-fans three" data-draw="sk-fans"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="sk-actions"></div>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="sk-tools"></div></section>
+    <div class="kc-notebox" id="kc-note-scorecards"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this tab</summary>
+      <ul data-draw="sk-defs"></ul>
+      <ul>
+        <li>Scorecards are kept by region, not by market: choosing a market shows its region. Scorecards are not split by business line, segment or channel.</li>
+        <li>Bands: each score is cut into ten bands, band 1 the riskiest. The two-score matrix uses five application bands and five bureau bands, plus a row for applicants with no credit history.</li>
+        <li>Bad: for the application, bureau and thin-file scorecards, 30 or more days late within six months of booking; fraud: confirmed fraud; behaviour: 30 or more days late six months after the score; collections: not brought up to date in the month.</li>
+        <li>Gini: 2 x the area under the curve of bad against good, from the riskiest band, - 1. 0% is a coin toss, 100% a perfect split. KS: the largest gap between the share of bad and the share of good at or below a band. Both pool the latest three months of known outcomes.</li>
+        <li>Gini at first: the first six months in which outcomes were known (June to November 2025), pooled. Drift (PSI): the sum over bands of (share now - share then) x ln(share now / share then), against the first six months. Below 0.10 stable, above 0.25 act.</li>
+        <li>Bands in order: bad rates should fall from band to band. A band with fewer than 200 followed is skipped.</li>
+        <li>Today's cut-off in each row of the matrix: the first application band where at least half are approved. Cells the planner's line does not cross keep today's decisions. A cell moved inside the line is approved at the rate the best cell is approved today, because the other checks (identity, lists, fraud) still apply; a cell moved outside is declined.</li>
+        <li>Swap-ins: approved by the planner but not today. Swap-outs: approved today but not by the planner. Expected bad: known bad rates where at least 30 were followed, inferred rates elsewhere.</li>
+        <li>Reject inference: a logistic fit, bad odds = bureau band effect x application band effect, on the cells with known outcomes over the last 12 months. It gives a rate for every cell. Declined applicants get that rate times the factor you set.</li>
+        <li>Champion and challenger: approvals needed in each group to see the change in bad rate with 95% confidence four times in five: (1.96 + 0.84)² x (p1(1 - p1) + p2(1 - p2)) / (p1 - p2)².</li>
+        <li>Fairness: approved / decided by age band. Against the highest: approval rate / the highest of the five age bands of people (below 0.80 we stop and review). Businesses are shown but not compared. Approved without a person: approved automatically / approved.</li>
+        <li>Each 12-month figure covers December 2025 to November 2026. Headline figures are for the latest month.</li>
+      </ul></details>
+  </section>
   <p class="kc-disc foot-line">Kestriva is a new-age bank with digital and branch banking; every figure comes from a synthetic dataset.</p>
 </div>
 </section>

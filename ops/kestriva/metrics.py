@@ -8,8 +8,28 @@ from engine import season
 # key, label, tab, unit, better, table, filter, numerator, denominator, scale, yearly ambition (relative for "x", points for "+"), limits (good, warn), seasonal, formula in words
 # Tables with a market column give bank, region and market views; "line" adds the business-line view; "bank" is bank-wide only.
 D = []
-def H(key, label, tab, unit, better, table, num, den=None, scale=1., amb=("x", 0.), limit=None, seas=False, words="", where=None, line=False):
-    D.append(dict(key=key, label=label, tab=tab, unit=unit, better=better, table=table, num=num, den=den, scale=scale, amb=amb, limit=limit, seas=seas, words=words, where=where, line=line))
+def H(key, label, tab, unit, better, table, num, den=None, scale=1., amb=("x", 0.), limit=None, seas=False, words="", where=None, line=False, calc=None):
+    D.append(dict(key=key, label=label, tab=tab, unit=unit, better=better, table=table, num=num, den=den, scale=scale, amb=amb, limit=limit, seas=seas, words=words, where=where, line=line, calc=calc))
+
+
+def gini3(t):
+    """Gini for each month, from the outcomes that became known in that month and the two before (one month alone is too few loans for a region)."""
+    ms = sorted(t.month.unique()); return pd.Series([gini(t[t.month.isin(ms[max(0, i - 2):i + 1])]) for i in range(len(ms))], index=ms)
+
+
+def gini(g, card=None):
+    """Gini of a banded score from the loans and cards whose outcome is known: 2 x area under the curve - 1, in %. Band 0 is the riskiest."""
+    x = g.groupby("band")[["observed", "bad"]].sum().reindex(range(10), fill_value=0); b = x.bad.to_numpy(float); gd = x.observed.to_numpy(float) - b
+    if b.sum() <= 0 or gd.sum() <= 0: return np.nan
+    cb = np.r_[0, np.cumsum(b) / b.sum()]; cg = np.r_[0, np.cumsum(gd) / gd.sum()]; return 100 * (np.sum(np.diff(cg) * (cb[1:] + cb[:-1])) - 1)
+
+
+def age_gap(t): return t.groupby("month").apply(gap1)
+
+
+def gap1(g):
+    """Highest approval rate among the five age bands of people - the lowest, in points (cards and loans together)."""
+    x = g[g.age < 5].groupby("age")[["decided", "approved"]].sum(); a = 100 * x.approved / x.decided.where(x.decided > 0); return float(a.max() - a.min())
 
 H("roe", "Return on equity", 1, "%", "higher", "profit", "net_income", "equity", 1200, ("+", 1.2), (18, 14), words="Net income for the month x 12 / equity", line=True)
 H("revenue", "Revenue", 13, "$", "higher", "profit", "revenue", amb=("x", .11), words="Net interest income + fee income", line=True)
@@ -43,6 +63,9 @@ H("loan_hours", "Hours, application to payout", 6, "h", "lower", "credit_journey
 H("card_sales", "Card sales volume", 7, "$", "higher", "cards", "sales_volume", amb=("x", .14), seas=True, words="Spend on Kestriva cards in the month")
 H("card_loss", "Card net charge-off rate", 7, "%", "lower", "credit_book", "charge_off - recovered", "average_balance", 1200, ("+", -.1), (3.2, 4.2), where="product == 4", words="(Charged off - recovered) x 12 / average card balances")
 H("top_of_wallet", "Top-of-wallet cards", 7, "%", "higher", "cards", "top_of_wallet", "cards", 100, ("+", .8), (35, 28), words="Cards used as the customer's main card / all cards")
+H("sc_gini", "Application scorecard strength (Gini)", 8, "%", "higher", "scorecards", "observed", where="scorecard == 0", amb=("+", .3), limit=(35, 30), calc=gini3, words="2 x area under the curve - 1, for loans and cards booked six months earlier, the latest 3 months pooled")
+H("early_bad", "Early bad rate", 8, "%", "lower", "fairness", "bad", "observed", 100, ("+", -.1), (4.5, 5.5), words="Loans and cards 30+ days late within six months of booking / those booked six months earlier")
+H("age_gap", "Approval gap across age bands", 8, "pts", "lower", "fairness", "approved", calc=age_gap, amb=("+", -.5), limit=(6, 9), words="Highest approval rate of the five age bands of people - the lowest")
 H("past_due_30", "Loans 30+ days late", 9, "%", "lower", "credit_book", "balance_2 + balance_3 + balance_4", "balance", 100, ("+", -.03), (1.0, 1.5), words="Balances 30 or more days late / loans")
 H("reserve_cover", "Reserves to loans", 9, "%", "band", "credit_book", "reserve", "balance", 100, ("+", .02), None, words="Expected-loss reserves / loans")
 H("cure_rate", "Late accounts brought up to date", 10, "%", "higher", "collections", "cured", "accounts", 100, ("+", .8), (55, 48), words="Late accounts cured in the month / late accounts worked")
@@ -75,8 +98,15 @@ def value(g, d):
 def series(M, d):
     """Actuals by scope. Every scope is worked out from summed numerators and denominators, never by averaging rates."""
     t = table(M, d).copy(); out = {}
+    if d["calc"]:                                                    # a figure that is not a ratio of sums (Gini, a gap between groups): worked out from the rows of each scope
+        f = d["calc"]
+        out[("bank", 0)] = f(t)
+        for k, x in t.groupby("region"): out[("region", int(k))] = f(x)
+        return out
     def put(name, g): out[name] = value(g, d) - (100 * g.control_taken / g.control.where(g.control > 0) if d["key"] == "offer_lift" else 0)
     put(("bank", 0), t.groupby("month").sum(numeric_only=True))
+    if "market" not in t and "region" in t:                          # tables kept by region only
+        for k, x in t.groupby("region"): put(("region", int(k)), x.groupby("month").sum(numeric_only=True))
     if "market" in t:
         t["region"] = C.MREG[t.market]
         for lev in ("region", "market"):
@@ -146,11 +176,15 @@ def build(mart="mart", out="out"):
     M = load(mart); rows, frows, head = [], [], []
     for d in D:
         for (lev, k), a in series(M, d).items():
-            months = list(a.index); v = a.to_numpy(dtype=float)
-            if not np.isfinite(v).all(): v = pd.Series(v).interpolate(limit_direction="both").to_numpy()
-            p = plan_for(v, months, d); fm, f, lo, hi = forecast(v, months, d)
+            months = list(a.index); v = a.to_numpy(dtype=float); known = np.isfinite(v)                # figures that need an outcome six months on start late; the gap is filled only to fit plan and forecast
+            if not known.all(): v = pd.Series(v).interpolate(limit_direction="both").to_numpy()
+            p = plan_for(v, months, d)
+            for i, m in enumerate(months):                                   # no plan for a year whose December level was not yet known
+                y0 = i - int(m[5:])
+                if not known[max(y0, 0)]: p[i] = np.nan
+            fm, f, lo, hi = forecast(v, months, d)
             if d["unit"] == "%" and d["key"] not in ("roe", "lcr", "credit_cost_bps"): hi = np.minimum(hi, 100); f = np.minimum(f, 100)
-            rows += [(m, d["key"], lev, k, x, y) for m, x, y in zip(months, v, p)]; frows += [(m, d["key"], lev, k, *z) for m, *z in zip(fm, f, lo, hi)]
+            rows += [(m, d["key"], lev, k, x if ok else np.nan, y) for m, x, y, ok in zip(months, v, p, known)]; frows += [(m, d["key"], lev, k, *z) for m, *z in zip(fm, f, lo, hi)]
             if lev == "bank":
                 miss = [status(v[i], p[i], d) != "green" for i in (-2, -1)]
                 head.append(dict(key=d["key"], label=d["label"], tab=d["tab"], unit=d["unit"], better=d["better"], formula=d["words"], month=months[-1], actual=round(v[-1], 5), plan=round(p[-1], 5),
