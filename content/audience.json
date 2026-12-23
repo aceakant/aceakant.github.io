@@ -16,6 +16,10 @@
    "visit": 3,
    "start": 2
   },
+  "l-cash-flow-underwriting": {
+   "visit": 2,
+   "use": 1
+  },
   "l-portfolio-monte-carlo": {
    "use": 2,
    "visit": 2
@@ -37,10 +41,6 @@
   "ta-fraud-model-roi-look-past-the-detecti": {
    "read": 2,
    "visit": 2
-  },
-  "l-cash-flow-underwriting": {
-   "use": 1,
-   "visit": 1
   },
   "14": {
    "halloffame": 1,
@@ -354,39 +354,42 @@
    "item": "portfolio-monte-carlo",
    "style": "upgrade",
    "post": "urn:li:share:7540693453240942592"
+  },
+  {
+   "n": "24",
+   "date": "2026-12-22",
+   "item": "-",
+   "style": "-",
+   "post": "skipped-nothing-fresh"
   }
  ],
- "updated": "2026-12-22T07:37+00:00",
+ "updated": "2026-12-23T02:15+00:00",
  "last_7_days": {
   "posts": {
    "l-cash-flow-underwriting": {
-    "use": 1,
-    "visit": 1
+    "visit": 2,
+    "use": 1
    }
   },
   "share_links": {},
   "tool_pages": {
-   "lending-command-centre": 3,
    "bank-command-centre": 2,
-   "cash-flow-underwriting": 1,
+   "cash-flow-underwriting": 2,
+   "lending-command-centre": 1,
    "risk-appetite-builder": 1,
    "analyst": 1
   },
   "game_starts": {},
   "game_finishes": {},
   "share_clicks": 0,
-  "pages": 17,
-  "from_linkedin": 0
+  "pages": 16,
+  "from_linkedin": 2
  },
  "last_30_days": {
   "posts": {
    "l-risk-appetite-builder": {
     "visit": 5,
     "use": 2
-   },
-   "l-early-warning-studio": {
-    "visit": 5,
-    "use": 3
    },
    "a-failure-to-prevent-fraud-turning-reaso": {
     "visit": 4,
@@ -395,6 +398,10 @@
    "l-how-sure": {
     "visit": 3,
     "start": 2
+   },
+   "l-cash-flow-underwriting": {
+    "visit": 2,
+    "use": 1
    },
    "l-portfolio-monte-carlo": {
     "use": 2,
@@ -411,9 +418,8 @@
     "finish": 1,
     "start": 1
    },
-   "l-cash-flow-underwriting": {
-    "use": 1,
-    "visit": 1
+   "l-early-warning-studio": {
+    "visit": 2
    },
    "14": {
     "halloffame": 1,
@@ -446,14 +452,14 @@
   },
   "tool_pages": {
    "lending-command-centre": 9,
-   "early-warning-studio": 7,
    "risk-appetite-builder": 6,
    "analyst": 6,
+   "early-warning-studio": 4,
    "eu-rulebook-copilot": 3,
    "bank-command-centre": 2,
+   "cash-flow-underwriting": 2,
    "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
-   "cash-flow-underwriting": 1,
    "ai-governance-grid": 1,
    "rbi-fraud-ews": 1,
    "uk-rulebook-copilot": 1
@@ -476,7 +482,7 @@
    "cut-off": 1
   },
   "share_clicks": 8,
-  "pages": 216,
-  "from_linkedin": 78
+  "pages": 213,
+  "from_linkedin": 67
  }
 }
