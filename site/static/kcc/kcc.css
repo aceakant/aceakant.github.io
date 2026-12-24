@@ -62,3 +62,5 @@
 .sk-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:0 0 12px}.gl.kc .sk-bar .seg{margin:0}.sk-bar>button{margin:10px 0 0}
 .gl.kc .sk-mx td{cursor:pointer;position:relative;transition:opacity .2s}.gl.kc .sk-mx td.out{opacity:.38}.gl.kc .sk-mx td.edge{box-shadow:inset 3px 0 0 var(--amber)}.gl.kc .sk-mx td.moved{outline:2px dashed var(--amber);outline-offset:-3px}
 .gl.kc .sk-mx td:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+.kc-tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}

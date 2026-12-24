@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "../
 DEF = {d["key"]: d for d in X.D}
 # (pillar, limit on the page) for the ring of eight measures
 RING = ["roe", "cost_income", "nim", "cet1", "lcr", "credit_cost_bps", "main_bank", "nps"]
-TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]; TAB5 = ["card_applications", "card_approval", "card_auto"]; TAB6 = ["loan_payouts", "loan_conversion", "loan_hours"]; TAB7 = ["card_sales", "card_loss", "top_of_wallet"]; TAB8 = ["sc_gini", "early_bad", "age_gap"]
+TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]; TAB5 = ["card_applications", "card_approval", "card_auto"]; TAB6 = ["loan_payouts", "loan_conversion", "loan_hours"]; TAB7 = ["card_sales", "card_loss", "top_of_wallet"]; TAB8 = ["sc_gini", "early_bad", "age_gap"]; TAB9 = ["credit_cost_bps", "past_due_30", "reserve_cover"]; TAB10 = ["cure_rate", "recoveries"]
 TAB1 = ["roe", "revenue", "net_income", "cost_income", "nim", "cet1", "lcr", "loans", "deposits", "customers", "credit_cost_bps", "past_due_30", "fraud_loss_bps", "main_bank", "nps"]
 
 
@@ -236,9 +236,45 @@ def tab8(M, A, F):
     save("tab8", dict(headline_block(TAB8, A, F), scorecards=C.SCORECARDS, ages=C.AGE, sc=sc, fair=fair, mx=mx, stats=stats, infer=inf, ref_months=lm[:6]))
 
 
+BOOK = ["loans", "balance", "average_balance", "interest", *[f"{a}_{k}" for a in ("balance", "loans", "rolled_in", "cured") for k in range(1, 5)], "charged_off", "charge_off", "recovered", "closed", "stage1", "stage2", "stage3", "reserve_1", "reserve_2", "reserve_3", "reserve", "reserve_build", "hardship"]
+
+
+def tab9(M, A, F):
+    """Portfolio and credit cost. book: [month][market*5+product]. vint: [booked month][months on book][region*5+product], None where the month is not reached yet.
+    prod: headline formulas worked out for each product, bank and region (same functions as metrics.py, finer split): [actual, plan] and status. health: behaviour bands of live loans and cards, [month][region*10+band]."""
+    lm = live_months(); b = {k: whole(x) for k, x in grid(M["credit_book"], ["market", "product"], (C.NM, 5), BOOK).items()}
+    v = M["vintages"]; at = {m: k for k, m in enumerate(lm)}; v = v[v.month.isin(lm)].copy(); v["t"] = v.month.map(at); v["age"] = v.t - v.booked_month; n = len(lm); vint = {}
+    for c in ("loans", "ever30", "ever60", "charged_off", "original"):
+        x = np.full((n, n, 25), np.nan); y = np.zeros((n, n, 25)); np.add.at(y, (v.booked_month.to_numpy(), v.age.to_numpy(), (v.region * 5 + v["product"]).to_numpy()), v[c].to_numpy(float))
+        for bm in range(n): x[bm, :n - bm] = y[bm, :n - bm]
+        vint[c] = [[None if np.isnan(r[0]) else [int(round(z)) for z in r] for r in x[bm]] for bm in range(n)]
+    t = M["credit_book"].copy(); t["region"] = C.MREG[t.market]; prod = {}
+    for k in TAB9:
+        d = DEF[k]; bank = X.value(t.groupby("month").sum(numeric_only=True), d); kind, amb = d["amb"]
+        if kind == "+": d = dict(d, amb=("x", amb / float(bank.loc[C.mname(C.T - 12)])))     # the bank's yearly ambition in points, as a share of the bank's level last December, so a small product is not asked for the bank's points
+        for pr in range(5):
+            for sc, g in [("", t[t["product"] == pr])] + [(f"r{r}", t[(t["product"] == pr) & (t.region == r)]) for r in range(len(C.REGIONS))]:
+                g = g.groupby("month").sum(numeric_only=True); a = X.value(g, d); months = list(a.index); a = a.to_numpy(float); p = X.plan_for(a, months, d)
+                prod.setdefault(k, {})[f"p{pr}{sc}"] = [lst(a[-C.LIVE_MONTHS:], "%"), lst(p[-C.LIVE_MONTHS:], "%"), X.status(a[-1], p[-1], dict(d, limit=None))]          # against its own plan: the bank's appetite limits are not set by product
+    q = grid(M["market_conditions"], ["market"], (C.NM,), ["unemployment", "arrears_pressure"]); s = M["scorecards"]; s = s[s.scorecard == 4]
+    hb = whole(grid(s, ["region", "band"], (len(C.REGIONS), 10), ["scored"])["scored"]); P = M["profit"]; P = P[P.line.isin(sorted(set(C.PLINE)))]
+    line = {k: whole(x) for k, x in grid(P, ["market", "line"], (C.NM, 8), ["net_charge_off", "reserve_build", "credit_cost"]).items()}
+    save("tab9", dict(headline_block(TAB9, A, F), products=C.PRODUCTS, pline=C.PLINE, book=b, vint=vint, prod=prod, unemployment=[lst(r, "%") for r in q["unemployment"]], pressure=[lst(r, "%") for r in q["arrears_pressure"]], health=hb, line=line))
+
+
+def tab10(M, A, F):
+    """Collections and recoveries. col: [month][market*4+bucket] (accounts late at the start of the month, by how late). book: [month][market*5+product]. team: [month][region]; cases: [month][market]."""
+    lm = live_months(); col = {k: whole(x) for k, x in grid(M["collections"], ["market", "bucket"], (C.NM, 4), ["accounts", "contacted", "promised", "kept", "cured", "balance", "cured_balance", "cost", "hardship_plans"]).items()}
+    bk = {k: whole(x) for k, x in grid(M["credit_book"], ["market", "product"], (C.NM, 5), ["loans", "balance", *[f"{a}_{k}" for a in ("balance", "loans", "rolled_in") for k in range(1, 5)], "charged_off", "charge_off", "recovered", "hardship"]).items()}
+    tm = M["teams"]; tm = tm[tm.team == C.TEAMS.index("Collections")].copy(); tm["on_time_w"] = tm.on_time_pct * tm.work_items / 100; team = {k: whole(x) for k, x in grid(tm, ["region"], (len(C.REGIONS),), ["work_items", "work_hours", "capacity_hours", "staff", "on_time_w"]).items()}
+    cs = M["cases"]; cs = cs[cs["case"] == C.CASES.index("Collections")]; cases = {k: whole(x) for k, x in grid(cs, ["market"], (C.NM,), ["opened", "closed", "waiting", "days_to_close", "closed_late", "amount"]).items()}
+    ai = M["ai_tools"]; ai = ai[(ai.aitool == C.AITOOLS.index("Contact-time optimiser"))].set_index("month").reindex(lm)
+    save("tab10", dict(headline_block(TAB10, A, F), buckets=C.BUCKETS, products=C.PRODUCTS, col=col, book=bk, team=team, cases=cases, ai={k: [None if not np.isfinite(x) else round(float(x), 2) for x in ai[k]] for k in ("uses", "hours_saved", "accuracy_pct", "value", "run_cost")}))
+
+
 def main():
     os.chdir(HERE); M = X.load("mart"); head = json.load(open("out/headlines.json")); A = pd.read_csv("out/headlines.csv.gz"); F = pd.read_csv("out/forecast.csv.gz")
-    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F); tab6(M, A, F); tab7(M, A, F); tab8(M, A, F)
+    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F); tab6(M, A, F); tab7(M, A, F); tab8(M, A, F); tab9(M, A, F); tab10(M, A, F)
     for f in ("fx.json", "world.json"):
         s = f"{HERE}/../../site/static/glc/data/{f}"
         if not os.path.exists(f"{OUT}/{f}"): shutil.copy(s, f"{OUT}/{f}")

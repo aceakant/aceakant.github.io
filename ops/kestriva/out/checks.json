@@ -1,7 +1,7 @@
 {
  "month": "2026-11",
- "passed": 151,
- "total": 151,
+ "passed": 166,
+ "total": 166,
  "results": [
   {
    "group": "Data integrity",
@@ -628,6 +628,18 @@
    "detail": "24 months"
   },
   {
+   "group": "Frozen history",
+   "check": "Adding a month leaves every earlier month identical",
+   "ok": true,
+   "detail": "23 months compared"
+  },
+  {
+   "group": "Frozen history",
+   "check": "Running three months ahead leaves history identical",
+   "ok": true,
+   "detail": "24 months compared"
+  },
+  {
    "group": "Page files",
    "check": "Page covers the latest 24 months",
    "ok": true,
@@ -881,6 +893,84 @@
   },
   {
    "group": "Page files",
+   "check": "Every headline figure on tab 9 equals the headline file",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Page files",
+   "check": "Every headline figure on tab 10 equals the headline file",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 9 figures rebuilt from its own counts match the headlines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 9: stages add to loans, stage reserves add to reserves, stage 3 is the 90+ balance, in every cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 9: reserve build is the change in reserves; late loans never exceed loans",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 9: credit cost by product adds to the business lines' credit cost",
+   "ok": true,
+   "detail": "largest gap 2.0"
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 9: vintages: 60 days late within 30 days late within booked; ever late never falls with age; no month ahead of today",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 9: credit cost by product rebuilt from the book",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 10 figures rebuilt from its own counts match the headlines",
+   "ok": true,
+   "detail": "cells rounded to whole dollars"
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 10: the collections funnel never grows, in any market, stage or month",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 10: accounts worked are last month's late loans, stage by stage; cures are at least the book's",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 10: recoveries and charge-offs equal tab 9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 10: the contact-time optimiser has no figures before it went live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
    "check": "Income, costs, credit and tax lead to net income",
    "ok": true,
    "detail": ""
@@ -895,7 +985,7 @@
    "group": "Wording",
    "check": "No internal tool or company names",
    "ok": true,
-   "detail": "41 files"
+   "detail": "45 files"
   },
   {
    "group": "Wording",

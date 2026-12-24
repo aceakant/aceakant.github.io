@@ -1001,6 +1001,178 @@
         <li>Each 12-month figure covers December 2025 to November 2026. Headline figures are for the latest month.</li>
       </ul></details>
   </section>
+  <section class="tab" id="tab-portfolio" hidden>
+    <div class="headline"><p data-draw="pf-story">Loading…</p></div>
+
+    <section class="card" data-follows="region market">
+      <h2>Credit risk against plan</h2>
+      <p class="sub">Latest month for all loans and cards. Solid line: actual. Dashed line: the plan.</p>
+      <div class="kc-tiles three" data-draw="pf-tiles"></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>The arrears ladder</h2>
+      <p class="sub">Every loan and card is up to date or sits on one step of lateness. Each month some roll one step later, some come back up to date, and some are charged off after 90 days. Lights follow the number of loans on each path, at least four on each so small paths still show.</p>
+      <div class="seg" id="c9-prod" role="group" aria-label="Product"><button data-v="all">All</button><button data-v="0">Home</button><button data-v="1">Auto</button><button data-v="2">Personal</button><button data-v="3">SME</button><button data-v="4">Cards</button></div>
+      <div data-draw="pf-ladder" style="margin-top:12px"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market line"><h2>How late the book is</h2><p class="sub">Late balances as a share of all balances, by stage. The product buttons above apply to every card below them.</p><div data-draw="pf-arrears"></div></div>
+      <div class="card" data-follows="region market line"><h2>Roll rates by month</h2><p class="sub">Share of last month's loans in a stage that are one stage later this month; dashed: share of loans 1–30 days late that came back up to date.</p><div data-draw="pf-rolls"></div></div>
+    </section>
+
+    <section class="card" data-follows="region line">
+      <h2>Loan vintages</h2>
+      <p class="sub">Each line follows the loans and cards booked in one quarter, month by month after booking. A later line above an earlier one means new bookings go bad faster.</p>
+      <div class="seg" id="c9-vv" role="group" aria-label="Show"><button data-v="ever30">Ever 30 days late</button><button data-v="ever60">Ever 60 days late</button><button data-v="charged_off">Charged off</button></div>
+      <div data-draw="pf-vint" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>Expected-loss stages and reserves</h2>
+      <p class="sub">Latest month. Stage 1: performing. Stage 2: risk has risen a lot since booking, or 31 to 90 days late. Stage 3: 90 days or more late. Cover: reserves held as a share of the balance in each stage.</p>
+      <div data-draw="pf-stages"></div>
+      <h3 style="margin-top:18px">What if more loans move stage?</h3>
+      <div class="sc-levers"><label>Stage 1 balances moving to stage 2 <output id="c9-s12v">2%</output><input type="range" id="c9-s12" min="0" max="10" step="0.5" value="2"></label><label>Stage 2 balances moving to stage 3 <output id="c9-s23v">5%</output><input type="range" id="c9-s23" min="0" max="30" step="1" value="5"></label></div>
+      <div data-draw="pf-whatif" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>Credit cost by product, against plan</h2>
+      <p class="sub">Credit cost is what lending costs us in losses: loans charged off, less cash recovered, plus the change in reserves.</p>
+      <div data-draw="pf-cost"></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>Why credit cost changed</h2>
+      <p class="sub">Credit cost over the 12 months before against the latest 12 months.</p>
+      <div class="seg" id="c9-br" role="group" aria-label="Split by"><button data-v="prod">By product</button><button data-v="part">By part</button></div>
+      <div data-draw="pf-bridge" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>Borrowers' financial health</h2>
+      <p class="sub">Signs that customers are finding it harder to pay, before it shows in charge-offs.</p>
+      <div data-draw="pf-health"></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>Where is credit risk highest?</h2>
+      <div data-draw="pf-where"></div>
+    </section>
+    <section class="card" data-follows="region market">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five.</p>
+      <div class="glc-fans three" data-draw="pf-fans"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="pf-actions"></div>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="pf-tools"></div></section>
+    <div class="kc-notebox" id="kc-note-portfolio"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this tab</summary>
+      <ul data-draw="pf-defs"></ul>
+      <ul>
+        <li>Stages of lateness: up to date; 1–30, 31–60, 61–90 and 90 or more days past the payment date. A loan 90+ days late is charged off after a set number of months that depends on the product; the part we expect to lose is taken as a loss then.</li>
+        <li>Roll rate: loans that moved from one stage to the next in the month / loans in that stage at the end of the month before. Back up to date: loans in a late stage last month that are up to date this month.</li>
+        <li>Vintage: all loans and cards booked in the same months, followed month by month. Ever 30 days late: the share that has been 30 or more days late at least once since booking. Vintages start in December 2024 and are kept by region (a market shows its region).</li>
+        <li>Expected-loss stages: stage 1 performing, with reserves for twelve months of expected loss; stage 2 a large rise in risk since booking (a weak behaviour score or 31 to 90 days late), with reserves for the life of the loan; stage 3 90 or more days late. Reserves rise with unemployment in each market.</li>
+        <li>Credit cost: (charged off - recovered + reserve build) for the months / average loans, as basis points a year (1 bp = 0.01%). Reserve build: the change in reserves over the month. Plans by product use the same method as the headline plan, set each January from the December level; the bank's yearly aim in points is turned into a share of the bank's level, so each product is asked for the same share. A product's status is against its own plan: the bank's appetite limits are not set by product.</li>
+        <li>Stage what-if: the balances moved take today's cover of their new stage, product by product; the extra reserves are booked as credit cost in one month and shown against the latest 12 months.</li>
+        <li>Behaviour bands: the behaviour scorecard on tab 8 scores every live loan and card each month in ten bands; bands 1 to 3 are the weakest. Unemployment is each market's rate, weighted by the loans in view.</li>
+        <li>The product buttons and the business line filter both choose products: Home Lending holds home loans, Auto & Personal Lending auto and personal loans, Business Banking SME loans and Card Services cards. Other business lines do not lend. Each 12-month figure covers December 2025 to November 2026.</li>
+      </ul></details>
+  </section>
+
+  <section class="tab" id="tab-collections" hidden>
+    <div class="headline"><p data-draw="co-story">Loading…</p></div>
+
+    <section class="card" data-follows="region market">
+      <h2>Collections and recoveries against plan</h2>
+      <p class="sub">Latest month. Solid line: actual. Dashed line: the plan.</p>
+      <div class="kc-tiles two" data-draw="co-tiles"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>A month of collections</h2>
+      <p class="sub">Every account that was late at the start of the month, and how far it got. Pick a stage of lateness; it applies to every card below.</p>
+      <div class="seg" id="c10-b" role="group" aria-label="Stage of lateness"><button data-v="all">All late</button><button data-v="0">1–30 days</button><button data-v="1">31–60</button><button data-v="2">61–90</button><button data-v="3">90+</button></div>
+      <div data-draw="co-funnel" style="margin-top:12px"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>By how late</h2>
+      <div data-draw="co-buckets"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market"><h2>Back up to date, by stage</h2><p class="sub">Share of late accounts at each stage that came back up to date in the month.</p><div data-draw="co-cure"></div></div>
+      <div class="card" data-follows="region market"><h2>Reached, promised and kept</h2><p class="sub">The dashed line marks September 2025, when the contact-time optimiser went live.</p><div data-draw="co-reach"></div></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market"><h2>What collections cost</h2><div data-draw="co-cost"></div></div>
+      <div class="card" data-follows=""><h2>Contact-time optimiser</h2><p class="sub">An AI model that picks the hour and the way (call, message or app) each late customer is most likely to answer.</p><div data-draw="co-ai"></div></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market"><h2>Hardship plans</h2><div data-draw="co-hard"></div></div>
+      <div class="card" data-follows="region"><h2>The collections team and its cases</h2><div data-draw="co-team"></div></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>Recoveries after charge-off</h2>
+      <p class="sub">Cash collected on loans and cards already charged off, from customers, agencies and the sale of security.</p>
+      <div data-draw="co-rec"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>Planner: reach more late customers</h2>
+      <p class="sub">What it would be worth to reach more of the customers at one stage of lateness each month.</p>
+      <div class="seg" id="c10-pb" role="group" aria-label="Stage of lateness"><button data-v="0">1–30 days</button><button data-v="1">31–60</button><button data-v="2">61–90</button><button data-v="3">90+</button></div>
+      <div class="sc-levers" style="margin-top:12px"><label>More of them reached <output id="c10-prv">+5 pts</output><input type="range" id="c10-pr" min="0" max="20" step="1" value="5"></label><label>Cost of each extra contact against today <output id="c10-pcv">× 1.5</output><input type="range" id="c10-pc" min="1" max="3" step="0.1" value="1.5"></label></div>
+      <div data-draw="co-plan" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>Which places collect best?</h2>
+      <div data-draw="co-where"></div>
+    </section>
+    <section class="card" data-follows="region market">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five.</p>
+      <div class="glc-fans" data-draw="co-fans"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="co-actions"></div>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="co-tools"></div></section>
+    <div class="kc-notebox" id="kc-note-collections"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this tab</summary>
+      <ul data-draw="co-defs"></ul>
+      <ul>
+        <li>Late accounts worked: loans and cards that were late at the end of the month before, by how late they were then. Every one is worked; none is left out.</li>
+        <li>Reached: we spoke to or exchanged messages with the customer in the month. Promised to pay: the customer agreed a date and an amount. Kept: the payment came in. Back up to date: no payment is late at month end, whether or not a promise was kept, so it includes customers who paid on their own.</li>
+        <li>Balance back up to date: the balance at the start of the month of the accounts that came back / the balance of all late accounts worked.</li>
+        <li>Collections cost: the cost of contacting and working late accounts; it is part of the bank's operating cost. Cost per account: collections cost / late accounts worked.</li>
+        <li>Hardship plan: lower or paused payments for a time for a customer who has lost income, is ill or faces a family event. Counted when agreed.</li>
+        <li>Recoveries: cash received in the month on loans and cards charged off in any earlier month. Charged off: the part of the balance taken as a loss when a loan is charged off.</li>
+        <li>Collections team: collectors, the accounts they work and the hours used against the hours available, kept by region. Collections cases: opened by a collector for a person to look at, such as a dispute or a complaint; days to close is counted from opening.</li>
+        <li>Planner: uses the last three months. Extra customers reached promise and keep at today's rates; each extra contact costs the factor you set times today's cost per account. Losses avoided: balance brought back x the chance it would have rolled to charge-off at today's roll rates x the share of a balance lost at charge-off today.</li>
+        <li>Collections figures are not split by product, business line, segment or channel; recoveries follow the business line filter. Each 12-month figure covers December 2025 to November 2026.</li>
+      </ul></details>
+  </section>
   <p class="kc-disc foot-line">Kestriva is a new-age bank with digital and branch banking; every figure comes from a synthetic dataset.</p>
 </div>
 </section>

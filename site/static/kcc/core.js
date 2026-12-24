@@ -113,8 +113,8 @@ K.TABS=[
  ["loanjourney",6,"Loan journeys",1,true,"Home, auto, personal and small-business loans from application to payout, by channel."],
  ["cards",7,"Cards and connected commerce",1,true,"The card book, spend, rewards, travel and offers, instalment plans, and the case for a new card with its break-even point."],
  ["scorecards",8,"Scorecards and cut-offs",1,true,"Six scorecards, how well each separates good from bad, the two-score matrix, cut-off lines and fairness by age band and region."],
- ["portfolio",9,"Portfolio and credit cost",2,false,"Arrears, roll rates, loan vintages, expected-loss stages and credit cost against plan."],
- ["collections",10,"Collections and recoveries",2,false,"Contact, promises, accounts brought up to date, recoveries and hardship plans."],
+ ["portfolio",9,"Portfolio and credit cost",2,true,"Arrears, roll rates, loan vintages, expected-loss stages and credit cost against plan."],
+ ["collections",10,"Collections and recoveries",2,true,"Contact, promises, accounts brought up to date, recoveries and hardship plans."],
  ["fraud",11,"Fraud, crime and compliance",2,false,"Application and transaction fraud, scams, mule accounts, money-laundering alerts, sanctions checks and audit findings."],
  ["teams",12,"Teams, technology and process",3,false,"Branches, support, operations, uptime and incidents, and what each AI tool saves."],
  ["results",13,"Quarterly results",3,false,"Profit and loss, returns, capital, the business-line scorecard, a stress test and a board pack."]];

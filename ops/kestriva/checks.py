@@ -189,6 +189,31 @@ def pages(A, F, head):
     ck(g, "Tab 8: approvals never exceed decisions, bad never exceeds followed, in any cell", (mx["approved"] <= mx["scored"]).all() and (mx["bad"] <= mx["observed"]).all() and (fr["approved"] <= fr["decided"]).all() and (fr["auto_approved"] <= fr["approved"]).all() and (scg["bad"] <= scg["observed"]).all())
     l12 = {k: v[-12:].sum(0).reshape(2, 30) for k, v in mx.items()}; fit = [abs((np.array(X8["infer"][str(c)]) * l12["observed"][c]).sum() / l12["bad"][c].sum() - 1) for c in range(2)]
     ck(g, "Tab 8: reject inference gives back the known bad on the approved cells", max(fit) < 2e-3 and all(0 < v < 1 for c in range(2) for v in X8["infer"][str(c)]), f"largest gap {max(fit):.2e}")
+    # tabs 9 and 10: portfolio and credit cost, collections and recoveries
+    X9 = json.load(open(f"{K}/tab9.json")); X10 = json.load(open(f"{K}/tab10.json"))
+    for n, Z in ((9, X9), (10, X10)):
+        bad = []
+        for (k, lev, i), x in A[A.metric.isin(Z["series"]) & (A.level != "line")].groupby(["metric", "level", "id"]):
+            s = Z["series"][k]["b" if lev == "bank" else f"{code[lev]}{i}"]; bad += [f"{k} {lev} {i}"] if not all(near(a, b) for a, b in zip(s[0] + s[1], list(x.actual.tail(24)) + list(x.plan.tail(24)))) else []
+        ck(g, f"Every headline figure on tab {n} equals the headline file", not bad and set(Z["series"]) >= {d["key"] for d in metrics.D if d["tab"] == n}, bad[:5])
+    bk = {k: np.array(v, float).reshape(24, N, 5) for k, v in X9["book"].items()}; L = lambda k, t=-1: bk[k][t].sum()
+    ck(g, "Tab 9 figures rebuilt from its own counts match the headlines", abs(12e4 * (L("charge_off") - L("recovered") + L("reserve_build")) / L("average_balance") - H("credit_cost_bps")) < .05 and abs(100 * (L("balance_2") + L("balance_3") + L("balance_4")) / L("balance") - H("past_due_30")) < 1e-3 and abs(100 * L("reserve") / L("balance") - H("reserve_cover")) < 1e-3)
+    ck(g, "Tab 9: stages add to loans, stage reserves add to reserves, stage 3 is the 90+ balance, in every cell", np.abs(bk["stage1"] + bk["stage2"] + bk["stage3"] - bk["balance"]).max() <= 3 and np.abs(bk["reserve_1"] + bk["reserve_2"] + bk["reserve_3"] - bk["reserve"]).max() <= 3 and np.abs(bk["stage3"] - bk["balance_4"]).max() <= 1 and (bk["balance_1"] + bk["balance_2"] + bk["balance_3"] + bk["balance_4"] <= bk["balance"] + 1).all())
+    ck(g, "Tab 9: reserve build is the change in reserves; late loans never exceed loans", np.abs(bk["reserve"][1:] - bk["reserve"][:-1] - bk["reserve_build"][1:]).max() <= 2 and (bk["loans_1"] + bk["loans_2"] + bk["loans_3"] + bk["loans_4"] <= bk["loans"]).all() and all((bk[f"rolled_in_{j + 1}"][1:] <= (bk["loans"] - bk["loans_1"] - bk["loans_2"] - bk["loans_3"] - bk["loans_4"] if j == 0 else bk[f"loans_{j}"])[:-1]).all() for j in range(4)))
+    ln = {k: np.array(v, float).reshape(24, N, 8) for k, v in X9["line"].items()}; pl = np.array(X9["pline"]); by = lambda k: np.stack([bk[k][:, :, pl == l].sum(2) for l in range(8)], 2)
+    ck(g, "Tab 9: credit cost by product adds to the business lines' credit cost", np.abs(by("charge_off") - by("recovered") - ln["net_charge_off"]).max() <= 3 and np.abs(by("reserve_build") - ln["reserve_build"]).max() <= 3 and np.abs(ln["credit_cost"].sum((1, 2)) - np.array(T["capital"]["credit_cost"])).max() <= 40, f"largest gap {np.abs(by('charge_off') - by('recovered') - ln['net_charge_off']).max():.1f}")
+    v = {k: [[r for r in row] for row in x] for k, x in X9["vint"].items()}; vs = []
+    for bm in range(24):
+        a = np.array([r for r in v["loans"][bm] if r is not None], float); e3 = np.array([r for r in v["ever30"][bm] if r is not None], float); e6 = np.array([r for r in v["ever60"][bm] if r is not None], float); co = np.array([r for r in v["charged_off"][bm] if r is not None], float)
+        vs.append(len(a) == 24 - bm and (e6 <= e3).all() and (e3 <= a).all() and (co <= a).all() and (np.diff(e3, axis=0) >= 0).all() and (np.diff(e6, axis=0) >= 0).all())
+    ck(g, "Tab 9: vintages: 60 days late within 30 days late within booked; ever late never falls with age; no month ahead of today", all(vs))
+    pr = X9["prod"]["credit_cost_bps"]; ck(g, "Tab 9: credit cost by product rebuilt from the book", all(abs(pr[f"p{q}"][0][-1] - 12e4 * (bk["charge_off"][-1, :, q].sum() - bk["recovered"][-1, :, q].sum() + bk["reserve_build"][-1, :, q].sum()) / bk["average_balance"][-1, :, q].sum()) < .002 for q in range(5)))
+    co = {k: np.array(v, float).reshape(24, N, 4) for k, v in X10["col"].items()}; b10 = {k: np.array(v, float).reshape(24, N, 5) for k, v in X10["book"].items()}
+    ck(g, "Tab 10 figures rebuilt from its own counts match the headlines", abs(100 * co["cured"][-1].sum() / co["accounts"][-1].sum() - H("cure_rate")) < 1e-3 and abs(b10["recovered"][-1].sum() - H("recoveries")) < 80, "cells rounded to whole dollars")
+    ck(g, "Tab 10: the collections funnel never grows, in any market, stage or month", (co["contacted"] <= co["accounts"]).all() and (co["promised"] <= co["contacted"]).all() and (co["kept"] <= co["promised"]).all() and (co["kept"] <= co["cured"]).all() and (co["cured"] <= co["accounts"]).all() and (co["cured_balance"] <= co["balance"] + 1).all() and (co["hardship_plans"] <= co["accounts"]).all())
+    ck(g, "Tab 10: accounts worked are last month's late loans, stage by stage; cures are at least the book's", all((co["accounts"][1:, :, j] == bk[f"loans_{j + 1}"][:-1].sum(2)).all() and (co["cured"][1:, :, j] >= bk[f"cured_{j + 1}"][1:].sum(2)).all() for j in range(4)))
+    ck(g, "Tab 10: recoveries and charge-offs equal tab 9", all((b10[k] == bk[k]).all() for k in ("recovered", "charge_off", "charged_off", "loans_1", "loans_4")))
+    ai = X10["ai"]["uses"]; ck(g, "Tab 10: the contact-time optimiser has no figures before it went live", all(x is None for x in ai[:9]) and all(x is not None and x > 0 for x in ai[9:]))
     c = T["capital"]; ck(g, "Income, costs, credit and tax lead to net income", abs(c["net_interest_income"][-1] + c["fee_income"][-1] - c["operating_cost"][-1] - c["credit_cost"][-1] - c["tax"][-1] - T["series"]["net_income"]["b"][0][-1]) <= 5)
     ck(g, "Peer ranges run from weaker to stronger", all((np.diff(v) > 0).all() if metrics.D[[d["key"] for d in metrics.D].index(k)]["better"] == "higher" else (np.diff(v) < 0).all() for k, v in T["peers"].items()))
 
