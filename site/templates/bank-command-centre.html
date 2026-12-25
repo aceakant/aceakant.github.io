@@ -1173,6 +1173,195 @@
         <li>Collections figures are not split by product, business line, segment or channel; recoveries follow the business line filter. Each 12-month figure covers December 2025 to November 2026.</li>
       </ul></details>
   </section>
+  <section class="tab" id="tab-fraud" hidden>
+    <div class="headline"><p data-draw="fr-story">Loading…</p></div>
+
+    <section class="card" data-follows="region market">
+      <h2>Fraud, crime and compliance against plan</h2>
+      <p class="sub">Latest month. Solid line: actual. Dashed line: the plan.</p>
+      <div class="kc-tiles three" data-draw="fr-tiles"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>A month of cases</h2>
+      <p class="sub">Every case opened in the month, by kind: how many, how many turned out to be crime, and how long each kind takes to close.</p>
+      <div data-draw="fr-lanes"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market"><h2>What fraud and scams cost</h2><div data-draw="fr-loss"></div></div>
+      <div class="card" data-follows="region market line"><h2>Fraud losses by business line</h2><div data-draw="fr-lines"></div></div>
+    </section>
+
+    <section class="card" data-follows="region market line channel">
+      <h2>Application fraud at the gates</h2>
+      <p class="sub">People who apply for a loan or a card with a stolen or false identity, and how many we stop. Pick a product; it applies to the planner too.</p>
+      <div class="seg" id="c11-p" role="group" aria-label="Product"><button data-v="all">All</button><button data-v="4">Cards</button><button data-v="0">Home</button><button data-v="1">Auto</button><button data-v="2">Personal</button><button data-v="3">SME</button></div>
+      <div data-draw="fr-app" style="margin-top:12px"></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>Application fraud by channel</h2>
+      <div data-draw="fr-channel"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market"><h2>Scams</h2><p class="sub">Customers tricked into sending money to a criminal, who then ask us for help.</p><div data-draw="fr-scam"></div></div>
+      <div class="card" data-follows="region market"><h2>Mule accounts</h2><p class="sub">Accounts used to receive and pass on stolen money, often opened or lent by people paid to do it.</p><div data-draw="fr-mule"></div></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market"><h2>Money-laundering alerts from transactions</h2><div data-draw="fr-aml"></div></div>
+      <div class="card" data-follows="region market"><h2>Sanctions checks and KYC refresh</h2><p class="sub">Names that may match a sanctions or negative list, and customers whose identity details are due to be checked again.</p><div data-draw="fr-sanc"></div></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>Every kind of case</h2>
+      <div data-draw="fr-cases"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market"><h2>AI investigator data assistant</h2><div data-draw="fr-ai"></div></div>
+      <div class="card" data-follows="region"><h2>The financial crime team</h2><div data-draw="fr-team"></div></div>
+    </section>
+
+    <section class="card" data-follows="region">
+      <h2>Internal audit findings</h2>
+      <p class="sub">Weaknesses internal audit has found, by area, and how fast their owners fix them. Pick an area.</p>
+      <div class="seg" id="c11-a" role="group" aria-label="Audit area"><button data-v="all">All</button><button data-v="0">Credit</button><button data-v="1">Financial crime</button><button data-v="2">Conduct</button><button data-v="3">Technology</button><button data-v="4">Operations</button><button data-v="5">Models and AI</button></div>
+      <div data-draw="fr-audit" style="margin-top:12px"></div>
+    </section>
+
+    <section class="card" data-follows="region market line channel">
+      <h2>Planner: catch more application fraud</h2>
+      <p class="sub">What catching more of the fraud that gets through the gates would keep, and how many good applicants it would stop.</p>
+      <div class="sc-levers"><label>More of the fraud that gets through caught <output id="c11-pav">+20%</output><input type="range" id="c11-pa" min="0" max="60" step="5" value="20"></label><label>Good applicants stopped for each extra fraud caught <output id="c11-pfv">4</output><input type="range" id="c11-pf" min="1" max="15" step="1" value="4"></label></div>
+      <div data-draw="fr-plan" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>Which places are hit hardest?</h2>
+      <div data-draw="fr-where"></div>
+    </section>
+    <section class="card" data-follows="region market">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five.</p>
+      <div class="glc-fans" data-draw="fr-fans"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="fr-actions"></div>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="fr-tools"></div></section>
+    <div class="kc-notebox" id="kc-note-fraud"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this tab</summary>
+      <ul data-draw="fr-defs"></ul>
+      <ul>
+        <li>Cases: application fraud, transaction fraud, scam claims, mule accounts, money-laundering alerts, sanctions and negative-list checks, KYC refresh and collections (tab 10). Confirmed: the case turned out to be crime, a true match or a genuine problem. Days to close: from opening to closing. Target days: application fraud 5, transaction fraud 15, scams 21, mule accounts 20, money-laundering alerts 30, sanctions checks 4, KYC refresh 45, collections 75.</li>
+        <li>Money involved: the amount at stake in a case. Lost: what could not be stopped, frozen or got back. Money at risk stopped: (money involved - lost) / money involved, for transaction fraud, scams and mule accounts.</li>
+        <li>Application fraud: attempts are applications made with a stolen or false identity. Caught: stopped at a gate before a card or a loan was given. Got through: given a card or a loan. Good applicants stopped: genuine applicants stopped as suspected fraud.</li>
+        <li>Rates per transaction use every customer transaction in the month; scam claims per 100,000 use local and cross-border transfers.</li>
+        <li>Internal audit findings: raised by severity (high, medium, low), each with an agreed date to fix (2, 3 or 4 months after it is raised). Overdue: still open after its date. Fixed late: fixed after its date. Kept by region.</li>
+        <li>Planner: last three months. A fraudulent application that gets through is taken to draw the average amount of the application fraud cases opened and to lose all of it; the number of good applicants stopped for each extra fraud caught is set by you.</li>
+        <li>Fraud pressure comes from the growth engine of the synthetic dataset: how hard criminals push in each market, 1 being normal. Each 12-month figure covers December 2025 to November 2026.</li>
+      </ul></details>
+  </section>
+
+  <section class="tab" id="tab-teams" hidden>
+    <div class="headline"><p data-draw="te-story">Loading…</p></div>
+
+    <section class="card" data-follows="">
+      <h2>Teams and technology against plan</h2>
+      <p class="sub">Latest month, whole bank. Solid line: actual. Dashed line: the plan.</p>
+      <div class="kc-tiles three" data-draw="te-tiles"></div>
+    </section>
+
+    <section class="card" data-follows="region">
+      <h2>The bank at work</h2>
+      <p class="sub">Our eight teams in the latest month: how many people, how much of their time the work takes, and how much is done on time.</p>
+      <div data-draw="te-sky"></div>
+    </section>
+
+    <section class="card" data-follows="region">
+      <h2>All eight teams</h2>
+      <div data-draw="te-teams"></div>
+    </section>
+
+    <section class="card" data-follows="region">
+      <h2>One team over two years</h2>
+      <p class="sub">Pick a team; it applies to the planner too.</p>
+      <div class="seg" id="c12-t" role="group" aria-label="Team"><button data-v="0">Branches</button><button data-v="1">Support</button><button data-v="2">Operations</button><button data-v="3">Underwriting</button><button data-v="4">Collections</button><button data-v="5">Financial crime</button><button data-v="6">Decision science</button><button data-v="7">Technology</button></div>
+      <div data-draw="te-load" style="margin-top:12px"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market"><h2>Branch network</h2><div data-draw="te-branch"></div></div>
+      <div class="card" data-follows="region"><h2>Customer support</h2><div data-draw="te-support"></div></div>
+    </section>
+
+    <section class="card" data-follows="region">
+      <h2>Operations, underwriting, decision science and technology</h2>
+      <div data-draw="te-ops"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows=""><h2>Uptime and incidents</h2><div data-draw="te-up"></div></div>
+      <div class="card" data-follows=""><h2>How often we release changes</h2><div data-draw="te-rel"></div></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>What technology costs</h2>
+      <div data-draw="te-cost"></div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>AI value tracker</h2>
+      <p class="sub">What each of the five AI tools does, saves and costs.</p>
+      <div data-draw="te-ai"></div>
+    </section>
+
+    <section class="card" data-follows="region">
+      <h2>Planner: the people a team needs</h2>
+      <p class="sub">How many people the team picked above needs if its work grows, AI tools take on part of it, and you set how full the team may be.</p>
+      <div class="sc-levers"><label>Growth in work <output id="c12-pwv">+10%</output><input type="range" id="c12-pw" min="0" max="40" step="1" value="10"></label><label>Share of the work AI tools take on <output id="c12-pav">5%</output><input type="range" id="c12-pa" min="0" max="30" step="1" value="5"></label><label>Hours used you aim for <output id="c12-puv">85%</output><input type="range" id="c12-pu" min="70" max="95" step="1" value="85"></label></div>
+      <div data-draw="te-plan" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>Which places run leanest?</h2>
+      <div data-draw="te-where"></div>
+    </section>
+    <section class="card" data-follows="">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five.</p>
+      <div class="glc-fans" data-draw="te-fans"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="te-actions"></div>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="te-tools"></div></section>
+    <div class="kc-notebox" id="kc-note-teams"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this tab</summary>
+      <ul data-draw="te-defs"></ul>
+      <ul>
+        <li>Teams: people (full-time equivalent), the work they handled in the month, hours the work took and hours available. Hours used: hours the work took / hours available. Work on time: work done inside its target time. Kept by region; a market shows its region.</li>
+        <li>Work counted: branch visits; customer contacts; applications handled; cases referred to an underwriter; late accounts worked; financial crime cases worked; models looked after; systems looked after by technology.</li>
+        <li>Branches: branches open at month end, branch staff, customer visits, sales made in branches against all sales, and branch cost. Customers within reach: customers living near enough to a branch to use it.</li>
+        <li>Uptime: minutes the customer services were available / minutes in the month (30 days). Incidents: major ones stop a service for many customers; minor ones slow it or stop a part of it. Changes that failed: changes rolled back or fixed after release.</li>
+        <li>Technology cost: the technology part of each business line's operating cost. A customer: technology cost in the month / customers at month end.</li>
+        <li>AI value: money kept or earned that the tool can be credited with, plus each hour saved at a set rate; running cost: computing and upkeep. Live since: the month the tool started work.</li>
+        <li>Planner: last three months. Hours of work grow with the work; AI tools take the share you set; people needed = hours of work / (the aim for hours used x hours available per person). Each 12-month figure covers December 2025 to November 2026.</li>
+      </ul></details>
+  </section>
   <p class="kc-disc foot-line">Kestriva is a new-age bank with digital and branch banking; every figure comes from a synthetic dataset.</p>
 </div>
 </section>

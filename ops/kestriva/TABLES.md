@@ -7,6 +7,7 @@ Numbers in the first columns are positions in the lists in `mart/about.json` (di
 | accounts | 3,600 | market, acct | accounts, opened, closed, quiet, upgraded_in, upgraded_out, balance, average_balance, interest_paid, rate_paid, rate_rivals, fees, insured_balance, top1pct_balance, stress_outflow_30d, money_moved, money_kept |
 | accounts_channel | 4,320 | market, channel | opened, closed, accounts, balance |
 | ai_tools | 76 | aitool | uses, hours_saved, accuracy_pct, value, run_cost |
+| audit | 639 | region, audit | raised_high, raised_medium, raised_low, closed, closed_late, open, open_high, overdue, opened_before, months_open |
 | balance_sheet | 24 | bank | loans, deposits, other_assets, average_loans, average_deposits, average_other_assets, loan_interest, other_interest, deposit_interest, net_interest_income, opening_equity, net_income, dividends, equity, intangibles, rwa, liquid_assets, outflow_30d, inflow_30d, rate_up_100bp, reserve |
 | branches | 720 | market | branches, staff, visits, branch_sales, digital_sales, all_sales, cost, customers_in_reach |
 | card_cost | 47,407 | market, channel, gate | cost |

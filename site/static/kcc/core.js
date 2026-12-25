@@ -115,8 +115,8 @@ K.TABS=[
  ["scorecards",8,"Scorecards and cut-offs",1,true,"Six scorecards, how well each separates good from bad, the two-score matrix, cut-off lines and fairness by age band and region."],
  ["portfolio",9,"Portfolio and credit cost",2,true,"Arrears, roll rates, loan vintages, expected-loss stages and credit cost against plan."],
  ["collections",10,"Collections and recoveries",2,true,"Contact, promises, accounts brought up to date, recoveries and hardship plans."],
- ["fraud",11,"Fraud, crime and compliance",2,false,"Application and transaction fraud, scams, mule accounts, money-laundering alerts, sanctions checks and audit findings."],
- ["teams",12,"Teams, technology and process",3,false,"Branches, support, operations, uptime and incidents, and what each AI tool saves."],
+ ["fraud",11,"Fraud, crime and compliance",2,true,"Application and transaction fraud, scams, mule accounts, money-laundering alerts, sanctions checks and audit findings."],
+ ["teams",12,"Teams, technology and process",3,true,"Branches, support, operations, uptime and incidents, and what each AI tool saves."],
  ["results",13,"Quarterly results",3,false,"Profit and loss, returns, capital, the business-line scorecard, a stress test and a board pack."]];
 const $$=(q)=>document.querySelectorAll("#kcc "+q);
 K.headTable=(keys)=>{ const s=K.sh(); const w=K.el("div","tablewrap"), t=K.el("table","wt kc-heads"); const hr=K.el("tr"); ["Figure","Status","Actual","Plan","In 12 months","Target"].forEach(x=>hr.appendChild(K.el("th",null,x))); const th=K.el("thead"); th.appendChild(hr); const tb=K.el("tbody");

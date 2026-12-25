@@ -1,7 +1,7 @@
 {
  "month": "2026-11",
- "passed": 166,
- "total": 166,
+ "passed": 178,
+ "total": 178,
  "results": [
   {
    "group": "Data integrity",
@@ -905,6 +905,18 @@
   },
   {
    "group": "Page files",
+   "check": "Every headline figure on tab 11 equals the headline file",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Page files",
+   "check": "Every headline figure on tab 12 equals the headline file",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "Page files",
    "check": "Tab 9 figures rebuilt from its own counts match the headlines",
    "ok": true,
    "detail": ""
@@ -971,6 +983,66 @@
   },
   {
    "group": "Page files",
+   "check": "Tab 11 figures rebuilt from its own counts match the headlines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 11: confirmed never above opened, lost never above money involved, losses only on fraud, scams and mules; fraud caught and missed within attempts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 11: fraud losses by business line add to the case losses, market by market",
+   "ok": true,
+   "detail": "largest gap 1.0, cells rounded to whole dollars"
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 11: card applications equal tab 5 and payment value equals tab 3, latest month",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 11: audit findings: open = open last month + raised - fixed; overdue and high within open; fixed late within fixed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 11: the AI investigator data assistant has no figures before it went live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 12 figures rebuilt from its own counts match the headlines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 12: technology cost by line adds to the bank's; customers by market add to the bank's; uptime ties to downtime",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 12: branch staff equal the branch network team; collections and financial crime teams equal tabs 10 and 11",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
+   "check": "Tab 12: each AI tool is silent before it went live and at work after",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "Page files",
    "check": "Income, costs, credit and tax lead to net income",
    "ok": true,
    "detail": ""
@@ -985,7 +1057,7 @@
    "group": "Wording",
    "check": "No internal tool or company names",
    "ok": true,
-   "detail": "45 files"
+   "detail": "49 files"
   },
   {
    "group": "Wording",

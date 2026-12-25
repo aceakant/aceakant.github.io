@@ -77,6 +77,7 @@ CASES = ["Application fraud", "Transaction fraud", "Scam claim", "Mule account",
 OFFERS = ["Salary account", "Premium upgrade", "Credit card", "Personal loan", "First investment", "FX wallet"]
 TEAMS = ["Branch network", "Customer support", "Operations", "Underwriting", "Collections", "Financial crime",
          "Decision science", "Technology"]
+AUDIT = ["Credit risk", "Financial crime", "Conduct and complaints", "Technology and data", "Operations", "Models and AI"]
 AITOOLS = ["AI document verifier", "AI investigator data assistant", "Next-best-offer model", "Contact-time optimiser", "Support reply assistant"]
 PHASES = ["Expansion", "Slowdown", "Downturn", "Recovery"]
 SHOCKS = ["None", "Rate rise", "Rate cut", "Deposit war", "Fraud wave", "Festive boom", "Strong economy"]
@@ -84,7 +85,7 @@ ADVERSE = (1, 3, 4)
 
 DIMS = dict(market=[m[0] for m in MARKETS], region=REGIONS, line=LINES, segment=SEGMENTS, age=AGE, channel=CHANNELS, txch=TXCH,
             txtype=TXTYPE, acct=ACCT, product=PRODUCTS, tier=TIERS, bucket=BUCKETS, scorecard=SCORECARDS, case=CASES, offer=OFFERS,
-            team=TEAMS, aitool=AITOOLS)
+            team=TEAMS, aitool=AITOOLS, audit=AUDIT)
 
 # Record counts already on the books at the end of November 2024 (the rest arrive month by month)
 OPEN = dict(customers=2_690_000, accounts=2_230_000, cards=585_000, loans=487_000, wealth=287_000)

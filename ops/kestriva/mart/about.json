@@ -184,6 +184,14 @@
    "Next-best-offer model",
    "Contact-time optimiser",
    "Support reply assistant"
+  ],
+  "audit": [
+   "Credit risk",
+   "Financial crime",
+   "Conduct and complaints",
+   "Technology and data",
+   "Operations",
+   "Models and AI"
   ]
  }
 }

@@ -304,6 +304,7 @@ def main(outdir):
     log("opening stock", cu.n, ac.n, cr.n, wl.n)
 
     prev = {}; equity = None; team_fte = None; sample = []
+    au = audit_open(); 
     recovery_pool = np.zeros((NM, 5))
 
     def book_step(t, r, emit):
@@ -588,6 +589,7 @@ def main(outdir):
         nd, ni_ = cols["doc"].sum(), cnt[:, [1, 3, 4]].sum(); us = np.array([nd if t >= 13 else 0, ni_ * np.clip(.35 + .06 * (t - 16), 0, .9) if t >= 16 else 0, tg.sum(), bc(MK[d], NM).sum() if t >= 9 else 0, ncust.sum() * .095 * np.clip(.10 + .03 * (t - 6), 0, .6) if t >= 6 else 0]); hs = us * np.array([.75, .85, .004, .03, .07]); acc = np.clip(np.array([93.5, 91.0, 78, 81, 90]) + .12 * t + .5 * r.standard_normal(5), 0, 99)
         ret = np.array([amt[(cty == 0)].sum() * .10 if t >= 13 else 0, floss[:, 1].sum() * .12 if t >= 16 else 0, orev.sum() - (ctk_.sum(0) / np.maximum(ct.sum(0), 1) * tg.sum(0) * np.array([46., 120., 64., 170., 58., 38.]) * .5).sum(), bc(kb[d & q["cured"]], NM * 4, q["openb"][d & q["cured"]]).sum() * .0011 if t >= 9 else 0, 0])
         mart.add("ai_tools", t, ["aitool"], [5], uses=us, hours_saved=hs, accuracy_pct=acc * (us > 0), value=np.maximum(ret, 0) + hs * 17, run_cost=us * np.array([.06, .09, .0006, .004, .012]) + 9000 * S * (us > 0))
+        audit_month(mart, t, m, au, rs(ncust), inc1 + inc2)                       # internal audit findings: own seed, draws nothing from the others
         prev.update(loan=loan, res=res, dep=dep, ast=ast)
         if t % 4 == 0 or t == T - 1: log(C.mname(t), f"cust {ncust.sum():,.0f} loans {loan.sum() / 1e9:.2f} dep {dep.sum() / 1e9:.2f} wealth {ast.sum() / 1e9:.2f}bn rev {12 * (nii + fee).sum() / 1e6:,.0f} cost {12 * opx.sum() / 1e6:,.0f} cred {12 * cred.sum() / 1e6:,.0f} ROE {1200 * ni.sum() / openeq:.1f} txn {TX.sum() / 1e6:.2f}M")
     rec = dict(customers=cu.n, accounts=ac.n, cards=int((cr.prod == 4).sum()), loans=int((cr.prod < 4).sum()), wealth=wl.n, cases=cs.n)
@@ -595,6 +597,32 @@ def main(outdir):
                  business_loans=int(((cr.prod == 3) & (cr.seg < 3)).sum() + ((cr.prod != 3) & (cr.seg >= 3)).sum()), wealth=int((cu.mkt[wl.cust] != wl.mkt).sum()), cases=int((cu.mkt[cs.cust] != cs.mkt).sum()),
                  live_products_of_left_customers=int((~cu.live[ac.cust[ac.live]]).sum() + (~cu.live[cr.cust[(cr.st >= 1) & (cr.st <= 5)]]).sum() + (~cu.live[wl.cust[wl.live]]).sum()), negative_balances=int((ac.bal < 0).sum() + (cr.bal < 0).sum() + (wl.ast < 0).sum()))
     return mart.frames(), rec, trace, pd.concat(sample, ignore_index=True)
+
+
+AU_RATE = np.array([.9, 1.1, .7, 1.0, .8, .45]); AU_SEV = np.array([.16, .44, .40]); AU_DUE = np.array([2, 3, 4]); AU_DAYS = np.array([1.6, 2.3, 2.9])          # findings a month per region at the bank's opening size, share by severity, months to fix (due, typical)
+
+
+def audit_open():
+    """Findings still open at the start: raised in the six months before the first month, from their own seed."""
+    r = rng(21, -99); n = r.poisson(AU_RATE[None, :] * 6 * .55 * np.array([1.3, .9, .8, .7, .8])[:, None]); reg, ar = np.nonzero(n); reg, ar = np.repeat(reg, n[reg, ar]), np.repeat(ar, n[reg, ar])
+    sev = r.choice(3, len(reg), p=AU_SEV); op = -r.integers(1, 7, len(reg)); fix = op + np.maximum(1, np.round(AU_DAYS[sev] * np.exp(.55 * r.standard_normal(len(reg))))).astype(int)
+    return dict(reg=reg, area=ar, sev=sev, open=op, due=op + AU_DUE[sev], fix=np.maximum(fix, 0))
+
+
+def audit_month(mart, t, m, au, cust_r, incidents):
+    """Raised by area: more in credit when arrears press, in financial crime when fraud presses, in technology after incidents. Each is fixed some months later; late if after its due month."""
+    r = rng(21, t); size = cust_r / cust_r.sum() * 5 * (1 + .006 * t); rg = np.array([np.average(m[k], weights=C.W * (C.MREG == g)) for g in range(5) for k in ("arrears", "fraud")]).reshape(5, 2)
+    lam = AU_RATE[None, :] * size[:, None]; lam[:, 0] *= rg[:, 0] ** 1.5; lam[:, 1] *= rg[:, 1]; lam[:, 3] *= (1 + .08 * incidents) / 1.4; lam[:, 5] *= 1 + .05 * t
+    n = r.poisson(lam); reg, ar = np.nonzero(n); reg, ar = np.repeat(reg, n[reg, ar]), np.repeat(ar, n[reg, ar]); k = len(reg); sev = r.choice(3, k, p=AU_SEV)
+    fix = t + np.maximum(1, np.round(AU_DAYS[sev] * np.exp(.55 * r.standard_normal(k)) * (1.3 if m["crisis"] else 1))).astype(int)
+    new = dict(reg=reg, area=ar, sev=sev, open=np.full(k, t), due=t + AU_DUE[sev], fix=fix)
+    for c in au: au[c] = np.concatenate([au[c], new[c]])
+    key = au["reg"] * 6 + au["area"]; Z = 30; now = au["fix"] == t; raised = au["open"] == t; still = au["fix"] > t
+    sv = {f"raised_{s}": bc(key[raised & (au["sev"] == i)], Z) for i, s in enumerate(("high", "medium", "low"))}
+    mart.add("audit", t, ["region", "audit"], [5, 6], **sv, closed=bc(key[now], Z), closed_late=bc(key[now & (au["fix"] > au["due"])], Z), open=bc(key[still], Z), open_high=bc(key[still & (au["sev"] == 0)], Z), overdue=bc(key[still & (au["due"] < t)], Z),
+             opened_before=bc(key[(au["open"] < t) & (au["fix"] >= t)], Z), months_open=bc(key[now], Z, (t - au["open"][now]).astype(float)))
+    keep = au["fix"] > t
+    for c in au: au[c] = au[c][keep]
 
 
 def booked_m(cols, booked): return bc(cols["mkt"][booked].astype(int), NM)

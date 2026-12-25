@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "../
 DEF = {d["key"]: d for d in X.D}
 # (pillar, limit on the page) for the ring of eight measures
 RING = ["roe", "cost_income", "nim", "cet1", "lcr", "credit_cost_bps", "main_bank", "nps"]
-TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]; TAB5 = ["card_applications", "card_approval", "card_auto"]; TAB6 = ["loan_payouts", "loan_conversion", "loan_hours"]; TAB7 = ["card_sales", "card_loss", "top_of_wallet"]; TAB8 = ["sc_gini", "early_bad", "age_gap"]; TAB9 = ["credit_cost_bps", "past_due_30", "reserve_cover"]; TAB10 = ["cure_rate", "recoveries"]
+TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]; TAB5 = ["card_applications", "card_approval", "card_auto"]; TAB6 = ["loan_payouts", "loan_conversion", "loan_hours"]; TAB7 = ["card_sales", "card_loss", "top_of_wallet"]; TAB8 = ["sc_gini", "early_bad", "age_gap"]; TAB9 = ["credit_cost_bps", "past_due_30", "reserve_cover"]; TAB10 = ["cure_rate", "recoveries"]; TAB11 = ["fraud_loss_bps", "fraud_caught", "cases_on_time"]; TAB12 = ["uptime", "tech_cost", "ai_hours"]
 TAB1 = ["roe", "revenue", "net_income", "cost_income", "nim", "cet1", "lcr", "loans", "deposits", "customers", "credit_cost_bps", "past_due_30", "fraud_loss_bps", "main_bank", "nps"]
 
 
@@ -272,9 +272,36 @@ def tab10(M, A, F):
     save("tab10", dict(headline_block(TAB10, A, F), buckets=C.BUCKETS, products=C.PRODUCTS, col=col, book=bk, team=team, cases=cases, ai={k: [None if not np.isfinite(x) else round(float(x), 2) for x in ai[k]] for k in ("uses", "hours_saved", "accuracy_pct", "value", "run_cost")}))
 
 
+def tab11(M, A, F):
+    """Fraud, financial crime and compliance. cases: [month][market*8+case]. app: [month][market*5*6 + product*6 + channel] (applications and fraud at the gates). tx: [month][market*8+txtype].
+    line: fraud losses by business line [month][market*8+line]. audit: [month][region*6+area]. team: Financial crime team [month][region]. ai: the AI investigator data assistant."""
+    cs = {k: whole(x) for k, x in grid(M["cases"], ["market", "case"], (C.NM, 8), ["opened", "confirmed", "closed", "waiting", "days_to_close", "closed_late", "amount", "loss"]).items()}
+    app = {k: whole(x) for k, x in grid(M["credit_journey"], ["market", "product", "channel"], (C.NM, 5, 6), ["applications", "fraud_attempts", "fraud_caught", "fraud_missed", "fraud_false_stop"]).items()}
+    tx = {k: whole(x) for k, x in grid(M["transactions"], ["market", "txtype"], (C.NM, 8), ["count", "value"]).items()}
+    line = whole(grid(M["profit"], ["market", "line"], (C.NM, 8), ["fraud_loss"])["fraud_loss"])
+    au = {k: whole(x) for k, x in grid(M["audit"], ["region", "audit"], (len(C.REGIONS), 6), ["raised_high", "raised_medium", "raised_low", "closed", "closed_late", "open", "open_high", "overdue", "opened_before", "months_open"]).items()}
+    tm = M["teams"]; tm = tm[tm.team == C.TEAMS.index("Financial crime")].copy(); tm["on_time_w"] = tm.on_time_pct * tm.work_items / 100; team = {k: whole(x) for k, x in grid(tm, ["region"], (len(C.REGIONS),), ["work_items", "work_hours", "capacity_hours", "staff", "on_time_w"]).items()}
+    ai = M["ai_tools"]; ai = ai[ai.aitool == C.AITOOLS.index("AI investigator data assistant")].set_index("month").reindex(live_months())
+    pr = grid(M["market_conditions"], ["market"], (C.NM,), ["fraud_pressure"])["fraud_pressure"]
+    save("tab11", dict(headline_block(TAB11, A, F), cases_list=C.CASES, products=C.PRODUCTS, types=C.TXTYPE, areas=C.AUDIT, cases=cs, app=app, tx=tx, line=line, audit=au, team=team, pressure=[lst(r, "%") for r in pr],
+                       ai={k: [None if not np.isfinite(x) else round(float(x), 2) for x in ai[k]] for k in ("uses", "hours_saved", "accuracy_pct", "value", "run_cost")}))
+
+
+def tab12(M, A, F):
+    """Teams, technology and process. team: [month][region*8+team]. tech: bank by month. ai: [month][tool]. branch: [month][market]. cost: technology and people cost [month][market*8+line]. customers: [month][market]."""
+    tm = M["teams"].copy(); tm["on_time_w"] = tm.on_time_pct * tm.work_items / 100
+    team = {k: [[round(v, 1) for v in r] for r in x.reshape(x.shape[0], -1).tolist()] for k, x in grid(tm, ["region", "team"], (len(C.REGIONS), 8), ["work_items", "work_hours", "capacity_hours", "staff", "on_time_w"]).items()}
+    tc = M["technology"].set_index("month").reindex(live_months()); tech = {c: [round(float(v), 4) for v in tc[c]] for c in tc.columns if c != "bank"}
+    ai = grid(M["ai_tools"], ["aitool"], (5,), ["uses", "hours_saved", "accuracy_pct", "value", "run_cost"]); ai = {k: [[round(float(v), 2) for v in r] for r in x] for k, x in ai.items()}
+    br = {k: whole(x) for k, x in grid(M["branches"], ["market"], (C.NM,), ["branches", "staff", "visits", "branch_sales", "digital_sales", "all_sales", "cost", "customers_in_reach"]).items()}
+    cost = {k: whole(x) for k, x in grid(M["profit"], ["market", "line"], (C.NM, 8), ["technology_cost", "people_cost", "operating_cost"]).items()}
+    cu = whole(grid(M["customers"], ["market"], (C.NM,), ["customers"])["customers"])
+    save("tab12", dict(headline_block(TAB12, A, F), teams=C.TEAMS, tools=C.AITOOLS, team=team, tech=tech, ai=ai, branch=br, cost=cost, customers=cu, live=[13, 16, 0, 9, 6]))
+
+
 def main():
     os.chdir(HERE); M = X.load("mart"); head = json.load(open("out/headlines.json")); A = pd.read_csv("out/headlines.csv.gz"); F = pd.read_csv("out/forecast.csv.gz")
-    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F); tab6(M, A, F); tab7(M, A, F); tab8(M, A, F); tab9(M, A, F); tab10(M, A, F)
+    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F); tab6(M, A, F); tab7(M, A, F); tab8(M, A, F); tab9(M, A, F); tab10(M, A, F); tab11(M, A, F); tab12(M, A, F)
     for f in ("fx.json", "world.json"):
         s = f"{HERE}/../../site/static/glc/data/{f}"
         if not os.path.exists(f"{OUT}/{f}"): shutil.copy(s, f"{OUT}/{f}")
