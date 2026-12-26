@@ -1362,6 +1362,88 @@
         <li>Planner: last three months. Hours of work grow with the work; AI tools take the share you set; people needed = hours of work / (the aim for hours used x hours available per person). Each 12-month figure covers December 2025 to November 2026.</li>
       </ul></details>
   </section>
+  <section class="tab" id="tab-results" hidden>
+    <div class="headline"><p data-draw="rs-story">Loading…</p></div>
+
+    <section class="card" data-follows="region market line">
+      <h2>Results against plan</h2>
+      <p class="sub">Latest month. Solid line: actual. Dashed line: the plan. Return on tangible equity and tangible book value are for the whole bank.</p>
+      <div class="kc-tiles three" data-draw="rs-tiles"></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>The quarter's profit and loss</h2>
+      <p class="sub">Pick a quarter; it applies to the business-line scorecard too. <span data-draw="rs-qnote"></span></p>
+      <div class="seg" id="c13-q" role="group" aria-label="Quarter"><button data-v="0">Latest</button><button data-v="1">One before</button><button data-v="2">Two before</button><button data-v="3">Three before</button><button data-v="td">To date</button></div>
+      <div data-draw="rs-pl" style="margin-top:12px"></div>
+    </section>
+
+    <section class="card" data-follows="region market line">
+      <h2>Net income by quarter</h2>
+      <div data-draw="rs-trend"></div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>Returns, capital and tangible book value</h2>
+      <div data-draw="rs-returns"></div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>Actual, plan and the medium-term ambitions</h2>
+      <p class="sub">Where the bank is today, where the plan said it would be, and where it aims to be.</p>
+      <div data-draw="rs-amb"></div>
+    </section>
+
+    <section class="card" data-follows="region market">
+      <h2>Business-line scorecard</h2>
+      <div data-draw="rs-lines"></div>
+    </section>
+
+    <section class="kc-split even">
+      <div class="card" data-follows="region market line"><h2>Where the gap to plan comes from</h2><p class="sub">Net income for the year so far, from the plan to the actual, one business line at a time.</p><div data-draw="rs-gap"></div></div>
+      <div class="card" data-follows="region market line"><h2>What moved net income</h2><div class="seg" id="c13-b" role="group" aria-label="Period"><button data-v="q">Latest quarter</button><button data-v="y">12 months</button></div><div data-draw="rs-bridge" style="margin-top:12px"></div></div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>Stress test</h2>
+      <p class="sub">What a year of each scenario would do to profit, capital and liquidity.</p>
+      <div data-draw="rs-stress"></div>
+    </section>
+
+    <section class="card" data-follows="">
+      <h2>The next 12 months</h2>
+      <p class="sub">Solid: actual. Gold dots: plan. Dashed: forecast, with the range it should stay inside four times in five.</p>
+      <div class="glc-fans" data-draw="rs-fans"></div>
+    </section>
+
+    <section>
+      <h2>Suggested actions</h2>
+      <p class="sub">Written by fixed rules from the whole bank's latest figures, not by AI.</p>
+      <div class="actions" data-draw="rs-actions"></div>
+    </section>
+
+    <section class="card kc-pack" data-follows="">
+      <h2>Board pack</h2>
+      <p class="sub">The whole of this tab with every headline figure, ready for the board. The PDF is for the whole bank in US dollars and is rebuilt with each month's data; printing uses the filters and currency you have chosen.</p>
+      <p class="kc-pack-btns"><a class="btn" id="c13-pdf" href="{{ root }}static/kcc/board-pack.pdf" download>Download the board pack (PDF)</a> <button class="btn" type="button" id="c13-print">Print this tab</button></p>
+      <details class="kc-all"><summary>Every headline figure</summary><div data-draw="rs-all"></div></details>
+    </section>
+
+    <section class="card"><h2>Tools for this tab</h2><div class="kc-tools" data-draw="rs-tools"></div></section>
+    <div class="kc-notebox" id="kc-note-results"></div>
+
+    <details class="card kc-defs"><summary>Definitions and how to read this tab</summary>
+      <ul data-draw="rs-defs"></ul>
+      <ul>
+        <li>Quarters are calendar quarters. A quarter's amount is the sum of its three months; its plan is the sum of the three monthly plans. "To date" is the quarter under way.</li>
+        <li>Revenue: net interest income + fee income. Operating cost: people, technology, marketing, other running costs and fraud and scam losses. Credit cost: net charge-offs + reserve build. Net income: revenue - operating cost - credit cost - tax.</li>
+        <li>Quarter return on equity: the quarter's net income x 4 / its average month-end equity. Return on tangible equity uses equity less intangibles. CET1 and tangible book value: at quarter end.</li>
+        <li>Business-line scorecard: each line's own profit and loss and the equity it is given (equity is shared by risk-weighted assets). Status: return on equity against the line's own target.</li>
+        <li>Gap to plan: each business line's net income for the year so far less its plan. Plans by line add up to the plan of the place chosen.</li>
+        <li>What moved net income: Volume = change in risk-weighted assets x last year's revenue on each 1 of them. Mix = the same change, priced at each business line and market's own rate, less volume. Market rates = last year's net interest income x the bank's rate sensitivity x the change in policy rates. Price = the rest of the change in revenue. Risk = change in credit cost and fraud losses. The steps add up exactly.</li>
+        <li>Stress test: the scenario planner from tab 1, run for a year at the latest month's pace. Medium-term ambitions: set for the plan from January 2027.</li>
+      </ul></details>
+  </section>
   <p class="kc-disc foot-line">Kestriva is a new-age bank with digital and branch banking; every figure comes from a synthetic dataset.</p>
 </div>
 </section>

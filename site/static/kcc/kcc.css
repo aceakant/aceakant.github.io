@@ -64,3 +64,5 @@
 .gl.kc .sk-mx td:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
 .kc-tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gl.kc .kc-pack-btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}.gl.kc .kc-pack-btns .btn{text-decoration:none}.gl.kc details.kc-all summary{cursor:pointer;font-weight:700;margin-top:10px}
+@media print{header,footer,nav,.site-nav,#controls,.kc-notebox,.kc-pack-btns,.seg,.kc-tools,.tip,.kc-head .lede{display:none!important}.gl.kc .card,.gl.kc section{break-inside:avoid;page-break-inside:avoid;box-shadow:none!important}.gl.kc .tablewrap{overflow:visible!important}.gl.kc table{font-size:10.5px}}

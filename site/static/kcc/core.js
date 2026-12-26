@@ -117,7 +117,7 @@ K.TABS=[
  ["collections",10,"Collections and recoveries",2,true,"Contact, promises, accounts brought up to date, recoveries and hardship plans."],
  ["fraud",11,"Fraud, crime and compliance",2,true,"Application and transaction fraud, scams, mule accounts, money-laundering alerts, sanctions checks and audit findings."],
  ["teams",12,"Teams, technology and process",3,true,"Branches, support, operations, uptime and incidents, and what each AI tool saves."],
- ["results",13,"Quarterly results",3,false,"Profit and loss, returns, capital, the business-line scorecard, a stress test and a board pack."]];
+ ["results",13,"Quarterly results",3,true,"Profit and loss, returns, capital, the business-line scorecard, a stress test and a board pack."]];
 const $$=(q)=>document.querySelectorAll("#kcc "+q);
 K.headTable=(keys)=>{ const s=K.sh(); const w=K.el("div","tablewrap"), t=K.el("table","wt kc-heads"); const hr=K.el("tr"); ["Figure","Status","Actual","Plan","In 12 months","Target"].forEach(x=>hr.appendChild(K.el("th",null,x))); const th=K.el("thead"); th.appendChild(hr); const tb=K.el("tbody");
   s.headlines.filter(h=>keys(h)).forEach(h=>{ const tr=K.el("tr"); const c1=K.el("td"), c=K.el("td"); c1.append(K.el("b",null,s.defs[h.key].label)); c.appendChild(K.el("span","pill "+K.SCL[h.status],K.SW[h.status])); tr.append(c1,c,K.el("td",null,K.fmt(h.key,h.actual)),K.el("td",null,K.fmt(h.key,h.plan)),K.el("td",null,K.fmt(h.key,h.forecast)),K.el("td",null,h.basis==="plan"?"the plan":K.lim(h.key))); tb.appendChild(tr); }); t.append(th,tb); w.appendChild(t); return w; };

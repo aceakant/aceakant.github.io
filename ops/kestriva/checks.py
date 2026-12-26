@@ -78,7 +78,7 @@ def cross(M, A):
 
 
 # bank-wide range each month for every headline rate: (low, high)
-RANGE = dict(roe=(5, 35), cost_income=(45, 75), credit_cost_bps=(0, 250), nim=(2, 6), cet1=(11.5, 18), lcr=(105, 220), join_conversion=(45, 80), digital_active=(65, 95), main_bank=(30, 65), nps=(15, 65), complaints=(2, 9), deposit_margin=(1, 4), money_kept=(35, 80),
+RANGE = dict(roe=(5, 35), rotce=(5, 40), cost_income=(45, 75), credit_cost_bps=(0, 250), nim=(2, 6), cet1=(11.5, 18), lcr=(105, 220), join_conversion=(45, 80), digital_active=(65, 95), main_bank=(30, 65), nps=(15, 65), complaints=(2, 9), deposit_margin=(1, 4), money_kept=(35, 80),
              offer_lift=(.3, 4), card_approval=(35, 65), card_auto=(60, 90), loan_conversion=(30, 55), loan_hours=(12, 72), card_loss=(1.2, 7.5), top_of_wallet=(25, 50), past_due_30=(.4, 3), reserve_cover=(.35, 2), cure_rate=(38, 65), fraud_loss_bps=(2, 16), fraud_caught=(60, 95), cases_on_time=(70, 98), uptime=(99.3, 100), tech_cost=(1, 6), sc_gini=(25, 60), early_bad=(1.5, 9), age_gap=(0, 15))
 STOCK_MOVE = dict(customers=.02, loans=.045, deposits=.05, wealth_assets=.08)
 
@@ -227,6 +227,22 @@ def pages(A, F, head):
     tm12 = {k: np.array(v, float).reshape(24, 5, 8) for k, v in X12["team"].items()}; b12 = {k: np.array(v, float) for k, v in X12["branch"].items()}
     ck(g, "Tab 12: branch staff equal the branch network team; collections and financial crime teams equal tabs 10 and 11", np.abs(tm12["staff"][:, :, 0].sum(1) - b12["staff"].sum(1)).max() <= 1 and np.abs(tm12["staff"][:, :, 4] - np.array(X10["team"]["staff"], float)).max() <= 1 and np.abs(tm12["staff"][:, :, 5] - np.array(X11["team"]["staff"], float)).max() <= 1)
     ck(g, "Tab 12: each AI tool is silent before it went live and at work after", all((ai12["uses"][:l, j] == 0).all() and (ai12["uses"][l:, j] > 0).all() for j, l in enumerate(X12["live"])) and np.allclose(ai12["uses"][16:, 1], np.array(X11["ai"]["uses"][16:], float), atol=.01))
+    # tab 13: headline copies (with business lines), quarters add up their months, P&L cells tie to the bank, line plans add to the place's plan
+    if os.path.exists(f"{K}/tab13.json"):
+        X13 = json.load(open(f"{K}/tab13.json")); code13 = dict(bank="b", region="r", market="m", line="l"); bad = []
+        for (k, lev, i), x in A[A.metric.isin(X13["series"])].groupby(["metric", "level", "id"]):
+            s13 = X13["series"][k].get("b" if lev == "bank" else f"{code13[lev]}{i}"); bad += [f"{k} {lev} {i}"] if s13 is None or not all(near(a, b) for a, b in zip(s13[0] + s13[1], list(x.actual.tail(24)) + list(x.plan.tail(24)))) else []
+        ck(g, "Every headline figure on tab 13 equals the headline file, business lines included", not bad and set(X13["series"]) >= {d["key"] for d in metrics.D if d["tab"] == 13}, bad[:5])
+        pl = {k: np.array(v, float).reshape(24, N, 8) for k, v in X13["pl"].items()}; rev = pl["net_interest_income"] + pl["fee_income"]; opx = sum(pl[c] for c in ("people_cost", "technology_cost", "marketing_cost", "other_cost", "fraud_loss")); cc = pl["net_charge_off"] + pl["reserve_build"]; ni = rev - opx - cc - pl["tax"]
+        P13 = pd.read_csv(f"{ROOT}/ops/kestriva/mart/profit.csv.gz"); P13 = P13[P13.month.isin(sh["months"])]; lm = sh["months"]
+        qok = all(abs(ni[q["at"]].sum() - P13[P13.month.isin([lm[t] for t in q["at"]])].net_income.sum()) < 400 and abs(rev[q["at"]].sum(axis=(0, 1)) - P13[P13.month.isin([lm[t] for t in q["at"]])].groupby("line").revenue.sum().reindex(range(8)).to_numpy()).max() < 400 for q in X13["quarters"])
+        ck(g, "Tab 13: every quarter equals the sum of its months (bank net income, revenue by business line)", qok and all(len(q["at"]) == 3 for q in X13["quarters"] if q["full"]) and sum(len(q["at"]) for q in X13["quarters"]) == 24)
+        bn = np.array(T["series"]["net_income"]["b"][0], float); ck(g, "Tab 13: profit cells add to the bank's net income on tab 1 and in the balance sheet", np.abs(ni.sum((1, 2)) - bn).max() < 300 and np.abs(np.array(X13["bs"]["net_income"], float) - bn).max() < 300, f"largest gap {np.abs(ni.sum((1, 2)) - bn).max():,.0f}")
+        yr = str(T["year"]["year"]); at = [t for t, m in enumerate(lm) if m.startswith(yr)]; S1 = T["series"]["net_income"]; gaps = []
+        for sc in ["b"] + [f"r{i}" for i in range(len(C.REGIONS))] + [f"m{i}" for i in range(N)]:
+            base = sum(S1[sc][1][t] for t in at); parts = sum(sum(S1[f"l{n}" + ("" if sc == "b" else sc)][1][t] for t in at) for n in range(8)); gaps.append(abs(parts - base) / max(abs(base), 1))
+        ck(g, "Tab 13: plans by business line add to the plan of the bank, each region and each market (gap to plan bridge)", max(gaps) < 1e-4, f"largest {max(gaps):.2e}")
+        ck(g, "Tab 13: medium-term ambitions name headline figures; quarterly return and capital figures are inside plausible ranges", all(a["key"] in {d["key"] for d in metrics.D} for a in X13["ambitions"]) and all(5 < 1200 * ni[q["at"]].sum() / pl["equity"][q["at"]].sum() < 35 for q in X13["quarters"] if q["full"]))
     c = T["capital"]; ck(g, "Income, costs, credit and tax lead to net income", abs(c["net_interest_income"][-1] + c["fee_income"][-1] - c["operating_cost"][-1] - c["credit_cost"][-1] - c["tax"][-1] - T["series"]["net_income"]["b"][0][-1]) <= 5)
     ck(g, "Peer ranges run from weaker to stronger", all((np.diff(v) > 0).all() if metrics.D[[d["key"] for d in metrics.D].index(k)]["better"] == "higher" else (np.diff(v) < 0).all() for k, v in T["peers"].items()))
 

@@ -76,6 +76,8 @@ H("cases_on_time", "Cases closed on time", 11, "%", "higher", "cases", "closed -
 H("uptime", "Service uptime", 12, "%", "higher", "technology", "uptime_pct", "bank + 1", 1, ("+", .005), (99.9, 99.7), words="Minutes available / minutes in the month")
 H("tech_cost", "Technology cost per customer", 12, "$u", "lower", "technology", "technology_cost", "customers", 1, ("x", .01), None, words="Technology cost in the month / customers")
 H("ai_hours", "Hours saved by AI tools", 12, "n", "higher", "ai_tools", "hours_saved", amb=("x", .30), words="Hours saved across the five AI tools")
+H("rotce", "Return on tangible equity", 13, "%", "higher", "balance_sheet", "net_income", "equity - intangibles", 1200, ("+", 1.2), (20, 15), words="Net income for the month x 12 / (equity - intangibles)")
+H("tbv", "Tangible book value", 13, "$", "higher", "balance_sheet", "equity - intangibles", amb=("x", .08), words="Equity - intangibles at month end")
 
 
 def load(mart):

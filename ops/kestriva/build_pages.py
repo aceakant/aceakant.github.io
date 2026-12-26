@@ -10,6 +10,7 @@ DEF = {d["key"]: d for d in X.D}
 # (pillar, limit on the page) for the ring of eight measures
 RING = ["roe", "cost_income", "nim", "cet1", "lcr", "credit_cost_bps", "main_bank", "nps"]
 TAB2 = ["joined", "join_conversion", "digital_active", "main_bank", "nps", "complaints", "customers"]; TAB3 = ["deposits", "deposit_margin", "money_kept", "payment_volume"]; TAB4 = ["wealth_assets", "wealth_inflow", "offer_lift"]; TAB5 = ["card_applications", "card_approval", "card_auto"]; TAB6 = ["loan_payouts", "loan_conversion", "loan_hours"]; TAB7 = ["card_sales", "card_loss", "top_of_wallet"]; TAB8 = ["sc_gini", "early_bad", "age_gap"]; TAB9 = ["credit_cost_bps", "past_due_30", "reserve_cover"]; TAB10 = ["cure_rate", "recoveries"]; TAB11 = ["fraud_loss_bps", "fraud_caught", "cases_on_time"]; TAB12 = ["uptime", "tech_cost", "ai_hours"]
+TAB13 = ["revenue", "net_income", "cost_income", "rotce", "tbv", "roe", "cet1"]
 TAB1 = ["roe", "revenue", "net_income", "cost_income", "nim", "cet1", "lcr", "loans", "deposits", "customers", "credit_cost_bps", "past_due_30", "fraud_loss_bps", "main_bank", "nps"]
 
 
@@ -77,9 +78,9 @@ def customers(M):
     save("customers", dict(at=[months[k] for k in keep], order="market, segment, channel", **o))
 
 
-def headline_block(keys, A, F):
-    """Actual, plan, status and forecast for the bank, each region and each market, straight from out/."""
-    S, ST, FC = {}, {}, {}; code = dict(bank="b", region="r", market="m"); live = C.LIVE_MONTHS; FG = {i: g for i, g in F[F.metric.isin(keys)].groupby(["metric", "level", "id"])}
+def headline_block(keys, A, F, lines=False):
+    """Actual, plan, status and forecast for the bank, each region and each market (and each business line if asked), straight from out/."""
+    S, ST, FC = {}, {}, {}; code = dict(bank="b", region="r", market="m", **(dict(line="l") if lines else {})); live = C.LIVE_MONTHS; FG = {i: g for i, g in F[F.metric.isin(keys)].groupby(["metric", "level", "id"])}
     for (k, lev, i), g in A[A.metric.isin(keys) & A.level.isin(list(code))].groupby(["metric", "level", "id"]):
         u = DEF[k]["unit"]; sc = "b" if lev == "bank" else f"{code[lev]}{i}"; f = FG[(k, lev, i)]
         S.setdefault(k, {})[sc] = [lst(g.actual.tail(live), u), lst(g.plan.tail(live), u)]; ST.setdefault(k, {})[sc] = X.status(g.actual.iloc[-1], g.plan.iloc[-1], DEF[k]); FC.setdefault(k, {})[sc] = [lst(f[c], u) for c in ("forecast", "low", "high")]
@@ -299,9 +300,27 @@ def tab12(M, A, F):
     save("tab12", dict(headline_block(TAB12, A, F), teams=C.TEAMS, tools=C.AITOOLS, team=team, tech=tech, ai=ai, branch=br, cost=cost, customers=cu, live=[13, 16, 0, 9, 6]))
 
 
+def quarters(months):
+    """Calendar quarters inside the live months: name, positions of its months, and whether all three are in."""
+    q = {}
+    for i, m in enumerate(months): q.setdefault(f"Q{(int(m[5:]) + 2) // 3} {m[:4]}", []).append(i)
+    return [dict(name=k, at=v, full=len(v) == 3) for k, v in q.items()]
+
+
+def tab13(M, A, F):
+    """Quarterly results. pl: profit parts [month][market*8+line] in whole dollars (revenue, costs, credit cost and net income are added up on the page);
+    bs: the bank's balance sheet by month; rate: policy rate [month][market]; quarters; ambitions from config."""
+    lm = live_months(); P = M["profit"]
+    pl = {k: whole(x) for k, x in grid(P, ["market", "line"], (C.NM, 8), ["net_interest_income", "fee_income", "people_cost", "technology_cost", "marketing_cost", "other_cost", "fraud_loss", "net_charge_off", "reserve_build", "tax", "equity", "rwa"]).items()}
+    B = M["balance_sheet"].set_index("month").reindex(lm); bs = {c: lst(B[c], "$") for c in ("equity", "intangibles", "rwa", "net_income", "opening_equity", "dividends", "liquid_assets", "outflow_30d", "inflow_30d", "loans", "deposits", "net_interest_income", "rate_up_100bp", "reserve")}
+    q = M["market_conditions"].set_index(["month", "market"]).rate.unstack("market").reindex(lm); rate = [[round(float(v), 3) for v in r] for r in q.to_numpy()]
+    amb = [dict(key=k, value=v, way=w) for k, v, w in C.AMBITIONS]
+    save("tab13", dict(headline_block(TAB13, A, F, lines=True), pl=pl, bs=bs, rate=rate, quarters=quarters(lm), ambitions=amb, growth=C.AMBITION_GROWTH, roe_targets=C.ROE_TARGET, tax_rate=round(float(P.tax.sum() / P.profit_before_tax.sum()), 4)))
+
+
 def main():
     os.chdir(HERE); M = X.load("mart"); head = json.load(open("out/headlines.json")); A = pd.read_csv("out/headlines.csv.gz"); F = pd.read_csv("out/forecast.csv.gz")
-    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F); tab6(M, A, F); tab7(M, A, F); tab8(M, A, F); tab9(M, A, F); tab10(M, A, F); tab11(M, A, F); tab12(M, A, F)
+    shared(head); tab1(M, A, F, head); customers(M); tab2(M, A, F); tab3(M, A, F); tab4(M, A, F); tab5(M, A, F); tab6(M, A, F); tab7(M, A, F); tab8(M, A, F); tab9(M, A, F); tab10(M, A, F); tab11(M, A, F); tab12(M, A, F); tab13(M, A, F)
     for f in ("fx.json", "world.json"):
         s = f"{HERE}/../../site/static/glc/data/{f}"
         if not os.path.exists(f"{OUT}/{f}"): shutil.copy(s, f"{OUT}/{f}")

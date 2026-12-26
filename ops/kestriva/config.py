@@ -89,3 +89,6 @@ DIMS = dict(market=[m[0] for m in MARKETS], region=REGIONS, line=LINES, segment=
 
 # Record counts already on the books at the end of November 2024 (the rest arrive month by month)
 OPEN = dict(customers=2_690_000, accounts=2_230_000, cards=585_000, loans=487_000, wealth=287_000)
+# Medium-term ambitions for the plan from January 2027 (shown on tab 13 beside actual and plan): key, ambition, "at least" or "at most"
+AMBITIONS = [("roe", 20, "at least"), ("rotce", 22, "at least"), ("cost_income", 58, "at most"), ("cet1", 13.5, "at least"), ("credit_cost_bps", 50, "at most"), ("nim", 4.0, "at least")]
+AMBITION_GROWTH = dict(revenue=10, net_income=14)    # yearly growth in %, at least
