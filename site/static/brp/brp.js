@@ -86,7 +86,9 @@
     ordered(R).forEach(function (r, i) {
       var y = Tp + i * rowH + 14, a = X(r.hrPrev), b = X(r.hr);
       svg += '<text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end" class="rab-lab">' + esc(r.k.name) + "</text>";
-      if (Math.abs(b - a) > 2) svg += '<line x1="' + a.toFixed(1) + '" x2="' + (b + (b > a ? -6 : 6)).toFixed(1) + '" y1="' + y + '" y2="' + y + '" class="brp-arr ' + r.tr + '"/><path d="M' + b.toFixed(1) + " " + y + "l" + (b > a ? -7 : 7) + " -4.5v9z\" class=\"brp-arrh " + r.tr + '"/>';
+      var sg = b > a ? -1 : 1, tip = b + sg * 6; // the tip touches the dot's edge, so the dot doesn't hide it
+      if (Math.abs(b - a) > 14) svg += '<line x1="' + a.toFixed(1) + '" x2="' + (tip + sg * 6).toFixed(1) + '" y1="' + y + '" y2="' + y + '" class="brp-arr ' + r.tr + '"/><path d="M' + tip.toFixed(1) + " " + y + "l" + (sg * 7) + " -4.5v9z\" class=\"brp-arrh " + r.tr + '"/>';
+      else if (Math.abs(b - a) > 2) svg += '<line x1="' + a.toFixed(1) + '" x2="' + b.toFixed(1) + '" y1="' + y + '" y2="' + y + '" class="brp-arr ' + r.tr + '"/>';
       svg += '<circle cx="' + b.toFixed(1) + '" cy="' + y + '" r="5" class="brp-dot ' + r.s + '"><title>' + esc(r.k.name) + ": headroom " + r.hr.toFixed(2) + " (last quarter " + r.hrPrev.toFixed(2) + ")" + (r.hr < lo || r.hr > hi ? ", off the scale" : "") + "</title></circle>";
       if (r.hr > hi) svg += '<text x="' + (X(hi) - 8) + '" y="' + (y - 7) + '" text-anchor="end">' + r.hr.toFixed(1) + "</text>";
     });
