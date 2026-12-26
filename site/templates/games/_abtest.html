@@ -1,0 +1,22 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Stop the test · 2 minutes</p>
+      <h2 class="game-title">Version B is winning. Do you call it, or wait?</h2>
+      <p>Two versions of something run side by side, 400 people each a day, for up to four weeks. You watch the results come in. Stop whenever you like and call the winner: the sooner you call it right, the more you score. Call it wrong and you score nothing, and somebody ships a button that does nothing.</p>
+      <ul class="play-points">
+        <li>The shaded bands show how unsure each number still is</li>
+        <li>"Chance it's just luck" is what most dashboards show. Watch it wobble</li>
+        <li>"No real difference" is a perfectly good answer</li>
+      </ul>
+    </div>
+    <div class="game" id="abtest-game" aria-live="polite">
+      <div class="game-head"><span class="mono">STOP THE TEST</span><span class="mono" id="ab-round">1 of 3</span></div>
+      <p class="ab-q" id="ab-q"></p>
+      <div class="ab-board" id="ab-board"></div>
+      <div class="ab-plot" id="ab-plot"></div>
+      <div class="game-foot" id="ab-foot"></div>
+      <script type="application/json" id="abtest-data">{{ labs.abtest | tojson }}</script>
+    </div>
+  </div>
+</section>

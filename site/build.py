@@ -272,6 +272,8 @@ def build():
         "early-warning-studio.html": {},
         "mule-network-explorer.html": {},
         "stress-test-sandbox.html": {},
+        "risk-function-maturity.html": {},
+        "board-risk-pack.html": {},
         "portfolio-monte-carlo.html": {},
         "fraud-alert-tuner.html": {},
         "rbi-fraud-ews.html": {},

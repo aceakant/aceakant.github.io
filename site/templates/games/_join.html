@@ -1,0 +1,22 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Join the tables · 2 minutes</p>
+      <h2 class="game-title">Two small tables. How many rows come out?</h2>
+      <p>Joining tables is the most ordinary thing in data work, and one of the easiest ways to get a report badly wrong. Four quick joins: guess the answer, then watch the rows match up. Somewhere in here, a customer borrows twice as much as he did.</p>
+      <ul class="play-points">
+        <li>Colours show which rows match on the key</li>
+        <li>Rows that find no match fade out</li>
+        <li>No code needed. Just count carefully</li>
+      </ul>
+    </div>
+    <div class="game" id="join-game" aria-live="polite">
+      <div class="game-head"><span class="mono">JOIN THE TABLES</span><span class="mono" id="jn-round">1 of 4</span></div>
+      <p class="jn-q" id="jn-q"></p>
+      <div class="jn-src" id="jn-src"></div>
+      <div class="jn-out" id="jn-out"></div>
+      <div class="game-foot" id="jn-foot"></div>
+      <script type="application/json" id="join-data">{{ labs.join | tojson }}</script>
+    </div>
+  </div>
+</section>

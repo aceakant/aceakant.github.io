@@ -3,6 +3,34 @@
 #   status: live = has its own page (url); next = shown as "Coming soon", no link
 #   style:  ai = maker-checker AI tool (teal); lite = free tool with no AI (amber)
 tools:
+  - id: risk-function-maturity
+    seat: Risk
+    name: Risk Function Maturity Check
+    badge: RFM
+    style: lite
+    kind: 10 questions · maturity by area · 90-day plan
+    status: preview   # built 26 Dec, waiting for Sweta's approval
+    url: risk-function-maturity.html
+    cta: Check your function
+    og: "Ten questions on strategy, data, models, governance and people. A score by area and a 90-day plan that fits your team."
+    blurb: "Answer 10 quick questions about your risk function: strategy, data, models, governance and people. Get a maturity score by area, the gaps against where you want to be, and a 90-day plan sized to your team's time and budget."
+    facts: ["10 questions, 5 areas", "Maturity score and gaps to your aim", "90-day plan that fits time and budget"]
+    tags: [Risk leadership, Operating model, Governance]
+
+  - id: board-risk-pack
+    seat: AI
+    name: Board Risk Pack Drafter
+    badge: BRP
+    style: ai
+    kind: KRIs vs limits · red-amber-green · AI board summary, checked
+    status: preview   # built 26 Dec, waiting for Sweta's approval; AI part uses /board-pack on the analyst service
+    url: board-risk-pack.html
+    cta: Draft the board summary
+    og: "Enter the quarter's risk indicators and limits. One AI drafts the board summary; a second checks every number."
+    blurb: "Enter this quarter's key risk indicators, triggers and limits. See each one red, amber or green, how close it is to its limit and which way it's moving. One AI drafts a one-page board summary; a second checks every number and status against what you entered."
+    facts: ["KRIs vs limits, red/amber/green", "AI-drafted board summary, checked", "5 free drafts"]
+    tags: [Board reporting, KRIs, Governance]
+
   - id: mule-network-explorer
     seat: Analytics
     name: Mule Network Explorer

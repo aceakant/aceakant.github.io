@@ -1027,4 +1027,139 @@
     dShow();
     window.__dm = { rounds: DR, kept: dKept, best: dBest, ids: dIds, down: dDown };
   }
+  /* ---------------- Analytics Lab: stop the test (peeking at an A/B test) ---------------- */
+  var abg = $("#abtest-game");
+  if (abg) {
+    var AB = JSON.parse($("#abtest-data").textContent), AR = AB.rounds, ADAYS = AB.days, AN = AB.n, ai = 0, atot = 0, AMAX = AR.length * 100, aDay = 0, aTimer = null, aData = [], aMode = "ready";
+    var aPlot = $("#ab-plot"), aFoot = $("#ab-foot"), aBoard = $("#ab-board"), ACALL = { A: "A is better", B: "B is better", same: "No real difference" };
+    function aPhi(z) { var t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), q = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - q : q; }
+    function aSim(r) { // the same visitors for everyone: A's 400, then B's 400, each day
+      var g = rng(r.seed), ca = 0, cb = 0, out = [];
+      for (var d = 1; d <= ADAYS; d++) {
+        for (var i = 0; i < AN; i++) if (g() < r.a) ca++;
+        for (i = 0; i < AN; i++) if (g() < r.b) cb++;
+        var N = AN * d, pa = ca / N, pb = cb / N, pp = (ca + cb) / (2 * N), se = Math.sqrt(pp * (1 - pp) * 2 / N), z = se ? (pb - pa) / se : 0;
+        out.push({ d: d, pa: pa, pb: pb, ea: 1.96 * Math.sqrt(pa * (1 - pa) / N), eb: 1.96 * Math.sqrt(pb * (1 - pb) / N), p: 2 * (1 - aPhi(Math.abs(z))) });
+      }
+      return out;
+    }
+    function aPct(v) { return (v * 100).toFixed(1) + "%"; }
+    function aLuck(p) { return p < 0.001 ? "under 0.1%" : p < 0.01 ? (p * 100).toFixed(1) + "%" : Math.round(p * 100) + "%"; }
+    function aDraw(upto, reveal) {
+      var r = AR[ai], W = 340, H = 220, L = 40, Rr = 8, T = 10, B = 24, lo = 1, hi = 0;
+      aData.forEach(function (o) { lo = Math.min(lo, o.pa - o.ea, o.pb - o.eb); hi = Math.max(hi, o.pa + o.ea, o.pb + o.eb); });
+      lo = Math.max(0, Math.min(lo, r.a, r.b) - 0.005); hi = Math.max(hi, r.a, r.b) + 0.005;
+      var X = function (d) { return L + d / ADAYS * (W - L - Rr); }, Y = function (v) { return T + (1 - (v - lo) / (hi - lo)) * (H - T - B); };
+      var h = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Running results for A and B up to day ' + upto + '">', step = hi - lo > 0.08 ? 0.02 : 0.01;
+      for (var v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) h += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" class="ab-grid"/><text x="' + (L - 4) + '" y="' + (Y(v) + 3).toFixed(1) + '" text-anchor="end">' + Math.round(v * 100) + "%</text>";
+      [0, 7, 14, 21, 28].forEach(function (d) { h += '<text x="' + X(d).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + (d === ADAYS ? "end" : "middle") + '">' + (d ? "day " + d : "0") + "</text>"; });
+      var seen = aData.slice(0, upto);
+      ["a", "b"].forEach(function (k) {
+        if (!seen.length) return;
+        var up = seen.map(function (o) { return X(o.d).toFixed(1) + " " + Y(o["p" + k] + o["e" + k]).toFixed(1); }), dn = seen.slice().reverse().map(function (o) { return X(o.d).toFixed(1) + " " + Y(o["p" + k] - o["e" + k]).toFixed(1); });
+        h += '<path d="M' + up.join("L") + "L" + dn.join("L") + 'Z" class="ab-band ' + k + '"/>';
+        h += '<path d="M' + seen.map(function (o) { return X(o.d).toFixed(1) + " " + Y(o["p" + k]).toFixed(1); }).join("L") + '" class="ab-line ' + k + '"/>';
+        var e = seen[seen.length - 1]; h += '<circle cx="' + X(e.d).toFixed(1) + '" cy="' + Y(e["p" + k]).toFixed(1) + '" r="3.5" class="ab-dot ' + k + '"/>';
+      });
+      if (reveal) ["a", "b"].forEach(function (k) { var y = Y(r[k]); h += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" class="ab-true ' + k + '"/><text x="' + (W - Rr - 2) + '" y="' + (y + (k === "a" ? (r.a >= r.b ? -4 : 11) : (r.b > r.a ? -4 : 11))).toFixed(1) + '" text-anchor="end" class="ab-tt ' + k + '">' + (r.a === r.b ? "true A and B" : "true " + k.toUpperCase()) + " " + aPct(r[k]) + "</text>"; });
+      aPlot.innerHTML = h + "</svg>";
+      var o = aData[upto - 1];
+      aBoard.innerHTML = o ? '<span><b>Day ' + upto + "</b> of " + ADAYS + '</span><span class="a">A ' + aPct(o.pa) + '</span><span class="b">B ' + aPct(o.pb) + "</span><span>" + (Math.abs(o.pb - o.pa) < 0.0005 ? "level" : (o.pb > o.pa ? "B" : "A") + " ahead by " + (Math.abs(o.pb - o.pa) * 100).toFixed(1) + " pts") + '</span><span class="luck' + (o.p < 0.05 ? " hot" : "") + '">Chance it\'s just luck: <b>' + aLuck(o.p) + "</b></span>"
+        : '<span><b>Day 0</b> of ' + ADAYS + '</span><span class="a">A</span><span class="b">B</span><span>' + AN + " people each a day</span>";
+    }
+    function aFootRun() { aFoot.innerHTML = '<span class="hint">Results are coming in…</span><span class="score">' + atot + " / " + AMAX + '</span><button class="btn small" type="button" id="ab-stop">✋ Stop and call it</button>'; }
+    function aFootCall(end) {
+      aFoot.innerHTML = '<span class="hint">' + (end ? "Four weeks are up. Your call:" : "Paused on day " + aDay + ". Your call:") + '</span><span class="ab-calls">' + Object.keys(ACALL).map(function (c) { return '<button class="btn small ghost" type="button" data-call="' + c + '">' + ACALL[c] + "</button>"; }).join("") + "</span>" + (end ? "" : '<button class="btn small ghost" type="button" id="ab-go">Keep running ▶</button>');
+    }
+    function aTick() { aDay++; aDraw(aDay); if (aDay >= ADAYS) { clearInterval(aTimer); aMode = "call"; aFootCall(true); } }
+    function aRun() { aMode = "run"; aFootRun(); clearInterval(aTimer); aTimer = setInterval(aTick, 380); }
+    function aShow() {
+      var r = AR[ai]; aData = aSim(r); aDay = 0; aMode = "ready"; clearInterval(aTimer);
+      $("#ab-round").textContent = (ai + 1) + " of " + AR.length; $("#ab-q").innerHTML = "<b>" + esc(r.title) + "</b> " + esc(r.q);
+      aDraw(0); aFoot.innerHTML = '<span class="hint">Run for up to ' + ADAYS + ' days. Stop whenever you\'re sure.</span><span class="score">' + atot + " / " + AMAX + '</span><button class="btn small" type="button" id="ab-go">Start the test ▶</button>';
+    }
+    function aPoints(r, call, day) { return call === r.truth ? 60 + Math.round(40 * (ADAYS - day) / (ADAYS - 1)) : 0; }
+    function aCall(call) {
+      var r = AR[ai], day = aDay, pts = aPoints(r, call, day), o = aData[day - 1], full = aData[ADAYS - 1]; atot += pts; aMode = "done";
+      aDraw(ADAYS, true);
+      aFoot.innerHTML = '<div class="verdict"><b>' + (pts >= 85 ? "Sharp and right! 🎯" : pts ? "Right call. ✅" : "Fooled by luck. 🎲") + " +" + pts + "</b>You called \u201c" + esc(ACALL[call]) + "\u201d on day " + day + (o.p < 0.05 ? ", when the dashboard said only " + aLuck(o.p) + " chance of luck" : "") + ". The truth: " + esc(r.truth === "same" ? "no real difference" : ACALL[r.truth]) + '.<ul class="flags"><li>True rates: A ' + aPct(r.a) + ", B " + aPct(r.b) + "</li><li>After all " + ADAYS + " days: A " + aPct(full.pa) + ", B " + aPct(full.pb) + " (chart above)</li></ul>" + esc(r.why) + '</div><span class="score">' + atot + " / " + AMAX + '</span><button class="btn small" type="button" id="ab-next">' + (ai === AR.length - 1 ? "See my score" : "Next test →") + "</button>";
+      if (pts >= 85) party();
+    }
+    aFoot.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.id === "ab-go") aRun();
+      else if (b.id === "ab-stop" && aMode === "run") { clearInterval(aTimer); if (aDay < 1) aTick(); aMode = "call"; aFootCall(aDay >= ADAYS); }
+      else if (b.dataset.call && aMode === "call") aCall(b.dataset.call);
+      else if (b.id === "ab-next") {
+        if (ai < AR.length - 1) { ai++; aShow(); abg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("stop-the-test", atot / AMAX * 100); aMode = "over";
+        $("#ab-q").innerHTML = "<b>Your result</b>"; aPlot.innerHTML = ""; aBoard.innerHTML = "";
+        aFoot.innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + atot + " / " + AMAX + "</div><p>" + (atot >= 230 ? "Patient where it mattered, quick where it didn't. Head of experiments. 🏆" : atot >= 150 ? "Good instincts. Luck got a word in once." : "The coin tosses won this time. They fool most people.") + '</p><p>Golden rule: decide how long the test runs, and how big a difference matters, before it starts. Then don\'t stop just because the luck number dipped under 5% on a Tuesday.</p></div><span class="btns"><button class="btn small ghost" type="button" id="ab-again">Play again</button></span>';
+        if (atot >= 230) party();
+      } else if (b.id === "ab-again") { ai = 0; atot = 0; aShow(); }
+    });
+    aShow();
+    window.__ab = { rounds: AR, sim: aSim, points: aPoints, days: ADAYS };
+  }
+
+  /* ---------------- Data Lab: join the tables (rows multiply, rows vanish) ---------------- */
+  var jg = $("#join-game");
+  if (jg) {
+    var J = JSON.parse($("#join-data").textContent), JT = J.tables, JR = J.rounds, ji = 0, jtot = 0, JMAX = JR.length * 100, jDone = false;
+    var jSrc = $("#jn-src"), jOut = $("#jn-out"), jFoot = $("#jn-foot");
+    function jJoin(r) { // one row per matching pair; a left join also keeps left rows with no match
+      var A = JT[r.left[0]], B = JT[r.right[0]], ka = A.cols.indexOf(r.left[1]), kb = B.cols.indexOf(r.right[1]), out = [];
+      A.rows.forEach(function (ra, i) {
+        var m = 0;
+        B.rows.forEach(function (rb, j) { if (ra[ka] === rb[kb]) { out.push({ a: i, b: j, key: ra[ka] }); m++; } });
+        if (!m && r.how === "left") out.push({ a: i, b: null, key: ra[ka] });
+      });
+      return out;
+    }
+    function jCols(r) { var A = JT[r.left[0]], B = JT[r.right[0]], kb = B.cols.indexOf(r.right[1]); return A.cols.map(function (c, i) { return ["a", i, c]; }).concat(B.cols.map(function (c, i) { return ["b", i, c]; }).filter(function (c) { return c[1] !== kb; })); }
+    function jCell(r, row, c) { var t = c[0] === "a" ? JT[r.left[0]].rows[row.a] : row.b == null ? null : JT[r.right[0]].rows[row.b]; return t ? t[c[1]] : null; }
+    function jAnswer(r) {
+      var out = jJoin(r); if (r.ask.type === "rows") return out.length;
+      var cols = jCols(r), ci = cols.filter(function (c) { return c[2] === r.ask.col; })[0], wi = r.ask.where && cols.filter(function (c) { return c[2] === r.ask.where[0]; })[0];
+      return out.reduce(function (s, row) { if (wi && jCell(r, row, wi) !== r.ask.where[1]) return s; var v = jCell(r, row, ci); return s + (typeof v === "number" ? v : 0); }, 0);
+    }
+    function jFmt(r, v) { return r.money ? Number(v).toLocaleString("en-GB") : String(v); }
+    function jKeys(r) { var ks = [], A = JT[r.left[0]], ka = A.cols.indexOf(r.left[1]); A.rows.forEach(function (x) { if (ks.indexOf(x[ka]) < 0) ks.push(x[ka]); }); return ks; }
+    function jTable(name, keyCol, r, used, cap) {
+      var t = JT[name], k = t.cols.indexOf(keyCol), ks = jKeys(r);
+      return '<div class="jn-t"><span class="mono">' + esc(cap) + '</span><table><tr>' + t.cols.map(function (c) { return "<th" + (c === keyCol ? ' class="key"' : "") + ">" + esc(c) + "</th>"; }).join("") + "</tr>" +
+        t.rows.map(function (x, i) { var ki = ks.indexOf(x[k]); return '<tr class="' + (jDone && !used[i] ? "gone" : "") + '">' + x.map(function (v, j) { return "<td" + (j === k ? ' class="key k' + (ki < 0 ? "x" : ki) + '"' : "") + ">" + esc(typeof v === "number" ? v.toLocaleString("en-GB") : v) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table></div>";
+    }
+    function jDraw() {
+      var r = JR[ji], out = jJoin(r), ua = {}, ub = {}; out.forEach(function (o) { ua[o.a] = 1; if (o.b != null) ub[o.b] = 1; });
+      jSrc.innerHTML = jTable(r.left[0], r.left[1], r, ua, r.left[0].replace(/2$/, "") + " · key: " + r.left[1]) + '<span class="jn-op" aria-hidden="true">' + (r.how === "left" ? "⟕" : "⋈") + "</span>" + jTable(r.right[0], r.right[1], r, ub, r.right[0] + " · key: " + r.right[1]);
+      if (!jDone) { jOut.innerHTML = ""; return; }
+      var cols = jCols(r), ks = jKeys(r), wi = r.ask.where && cols.filter(function (c) { return c[2] === r.ask.where[0]; })[0], si = r.ask.col && cols.filter(function (c) { return c[2] === r.ask.col; })[0];
+      jOut.innerHTML = '<span class="mono">The result: ' + out.length + " row" + (out.length === 1 ? "" : "s") + '</span><div class="jn-wrap"><table><tr>' + cols.map(function (c) { return "<th" + (c === si ? ' class="sum"' : "") + ">" + esc(c[2]) + "</th>"; }).join("") + "</tr>" +
+        out.map(function (o, n) { var hit = !wi || jCell(r, o, wi) === r.ask.where[1]; return '<tr style="animation-delay:' + (n * 120) + 'ms" class="' + (wi && !hit ? "dim" : "") + '">' + cols.map(function (c, ci) { var v = jCell(r, o, c); return "<td" + (ci === 0 ? ' class="key k' + ks.indexOf(o.key) + '"' : c === si && hit ? ' class="sum"' : "") + ">" + (v == null ? '<i class="jn-null">empty</i>' : esc(typeof v === "number" ? v.toLocaleString("en-GB") : v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table></div>";
+    }
+    function jShow() {
+      var r = JR[ji]; jDone = false;
+      $("#jn-round").textContent = (ji + 1) + " of " + JR.length; $("#jn-q").innerHTML = "<b>" + esc(r.title) + "</b> " + esc(r.q);
+      jDraw();
+      jFoot.innerHTML = '<span class="jn-opts">' + r.options.map(function (v) { return '<button class="btn small ghost" type="button" data-v="' + v + '">' + jFmt(r, v) + "</button>"; }).join("") + '</span><span class="score">' + jtot + " / " + JMAX + "</span>";
+    }
+    function jPick(v) {
+      var r = JR[ji], ans = jAnswer(r), ok = v === ans, pts = ok ? 100 : 0; jtot += pts; jDone = true; jDraw();
+      jFoot.innerHTML = '<span class="jn-opts">' + r.options.map(function (o) { return '<button class="btn small ghost' + (o === ans ? " right" : o === v ? " wrong" : "") + '" type="button" disabled>' + jFmt(r, o) + (o === ans ? " ✓" : o === v ? " ✕" : "") + "</button>"; }).join("") + '</span><div class="verdict"><b>' + (ok ? (["Clean join! 🧩", "Spot on. 🎯", "Nothing gets doubled past you. 🔍", "Key master! 🗝️"][ji % 4]) : "The rows got you. 🌀") + " +" + pts + "</b>" + esc(r.why) + '</div><span class="score">' + jtot + " / " + JMAX + '</span><button class="btn small" type="button" id="jn-next">' + (ji === JR.length - 1 ? "See my score" : "Next join →") + "</button>";
+      if (ok && ji === JR.length - 1 && jtot === JMAX) party();
+    }
+    jFoot.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || b.disabled) return;
+      if (b.dataset.v != null && !jDone) jPick(Number(b.dataset.v));
+      else if (b.id === "jn-next") {
+        if (ji < JR.length - 1) { ji++; jShow(); jg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("join-the-tables", jtot / JMAX * 100);
+        $("#jn-q").innerHTML = "<b>Your result</b>"; jSrc.innerHTML = ""; jOut.innerHTML = "";
+        jFoot.innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + jtot + " / " + JMAX + "</div><p>" + (jtot === JMAX ? "Four for four. Your reports add up. 🏆" : jtot >= 200 ? "Good counting. One join slipped through." : "Joins are sneaky. That's why totals get checked.") + '</p><p>Golden rule: before you join, check the key is unique on the side you think it is. After you join, check the row count and one total against the source.</p></div><span class="btns"><button class="btn small ghost" type="button" id="jn-again">Play again</button></span>';
+      } else if (b.id === "jn-again") { ji = 0; jtot = 0; jShow(); }
+    });
+    jShow();
+    window.__jn = { rounds: JR, tables: JT, join: jJoin, answer: jAnswer };
+  }
 })();

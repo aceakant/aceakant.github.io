@@ -196,6 +196,15 @@ jobs:
           curl -sS -o /tmp/note2.json -X POST -H "Origin: https://aceakant.github.io" -H "X-Analyst-Test: 1" -H "Content-Type: application/json" --data "$body" --max-time 150 "$URL/note" || true
           python3 -c "import json;d=json.load(open('/tmp/note2.json'));n=d.get('note');print('ROLE NOTE TEST: OK |',d.get('role'),'|',json.dumps(n),'|',d.get('numbers_checked'),'numbers checked |','/'.join(r['verdict'] for r in d.get('reviews',[]))) if n else print('ROLE NOTE TEST: NOT OK |',d)"
 
+      - name: Live test the Board Risk Pack Drafter (the "credit turning" sample)
+        if: steps.ready.outputs.go == 'true'
+        env:
+          URL: ${{ steps.prep.outputs.url }}
+        run: |
+          body='{"currency":"USD","kris":[{"id":"cet1","now":12.1,"last":13.0,"trigger":12.5,"limit":11.0},{"id":"lcr","now":142,"last":150,"trigger":130,"limit":110},{"id":"npl","now":4.3,"last":3.4,"trigger":3.0,"limit":4.0},{"id":"col","now":2.05,"last":1.6,"trigger":1.6,"limit":2.2},{"id":"fraud","now":3.6,"last":3.3,"trigger":5.0,"limit":7.5},{"id":"complaints","now":6.4,"last":5.2,"trigger":6.0,"limit":9.0}]}'
+          curl -sS -o /tmp/bp.json -X POST -H "Origin: https://aceakant.github.io" -H "X-Analyst-Test: 1" -H "Content-Type: application/json" --data "$body" --max-time 170 "$URL/board-pack" || true
+          python3 -c "import json;d=json.load(open('/tmp/bp.json'));s=d.get('summary');print('BOARD PACK TEST: OK |',s['title'],'|',d.get('counts'),'| numbers match:',d.get('numbers_match'),'|','/'.join(r['verdict'] for r in d.get('reviews',[]))) if s else print('BOARD PACK TEST: NOT OK |',d)"
+
       - name: Check the Hall of Fame answers
         if: steps.ready.outputs.go == 'true'
         env:

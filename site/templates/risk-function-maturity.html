@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Risk Function Maturity Check · {{ site.author }}{% endblock %}
+{% block description %}Answer 10 quick questions about your risk function: strategy, data, models, governance and people. Get a maturity score by area and a 90-day plan for the gaps that matter most, sized to your team and budget.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Risk Function Maturity Check</p>
+  <h1>How mature is your risk function, and what do you fix first?</h1>
+  <p class="lede">Ten quick questions across five areas: strategy, data, models, governance and people. Pick the answer closest to how things really work today, not how the policy says they work. You get a maturity score by area, the gaps against where you want to be, and a 90-day plan that fits your team's time and budget. Runs in your browser; nothing is sent.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "How mature is your risk function? 10 questions, a score by area and a 90-day plan" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step cs rfm">
+    <div class="rfm-top">
+      <div class="cs-controls">
+        <div class="cs-row">
+          <span class="mono cs-k">Start from</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Sample answers to start from" id="rfm-sample">
+            <button type="button" class="roi-c" role="radio" data-s="fintech" aria-checked="false">Young fintech</button>
+            <button type="button" class="roi-c" role="radio" data-s="lender" aria-checked="true">Growing lender</button>
+            <button type="button" class="roi-c" role="radio" data-s="bank" aria-checked="false">Established bank</button>
+          </div>
+        </div>
+        <div class="cs-row">
+          <span class="mono cs-k">You are</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Type of organisation" id="rfm-org">
+            <button type="button" class="roi-c" role="radio" data-o="digital" aria-checked="true">Digital lender</button>
+            <button type="button" class="roi-c" role="radio" data-o="bank" aria-checked="false">Bank</button>
+            <button type="button" class="roi-c" role="radio" data-o="payments" aria-checked="false">Payments firm</button>
+          </div>
+        </div>
+        <div class="cs-row">
+          <span class="mono cs-k">Aim for</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Ambition" id="rfm-aim">
+            <button type="button" class="roi-c" role="radio" data-a="3" aria-checked="true">Established everywhere</button>
+            <button type="button" class="roi-c" role="radio" data-a="4" aria-checked="false">Leading where it counts</button>
+          </div>
+        </div>
+        <div class="cs-row">
+          <span class="mono cs-k">Currency</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Currency" id="rfm-cur">
+            {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
+          </div>
+        </div>
+        <label class="roi-sl"><span class="roi-top"><span>Team time for the next 90 days</span><b id="rfm-days-v"></b></span><input type="range" id="rfm-days" min="20" max="300" step="10" value="120"></label>
+        <label class="roi-sl"><span class="roi-top"><span>Budget for the next 90 days (outside spend)</span><b id="rfm-bud-v"></b></span><input type="range" id="rfm-bud" min="0" max="20" step="1" value="6"></label>
+        <p class="an-sub">The samples are illustrative starting points. Change any answer below to match your own firm.</p>
+      </div>
+      <div class="rfm-qs" id="rfm-qs"></div>
+    </div>
+
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div><b id="rfm-overall"></b><span>overall maturity, out of 4</span><em id="rfm-overall-em"></em></div>
+      <div><b id="rfm-weak"></b><span>area that needs the most work</span><em id="rfm-weak-em"></em></div>
+      <div><b id="rfm-gaps"></b><span>steps up to reach your aim</span><em id="rfm-gaps-em"></em></div>
+      <div class="good"><b id="rfm-closed"></b><span>of those gaps the 90-day plan starts to close</span><em id="rfm-closed-em"></em></div>
+    </div>
+    <p class="cs-story" id="rfm-story"></p>
+
+    <div class="cs-charts">
+      <figure class="cs-fig">
+        <figcaption><b>Maturity by area: today, after 90 days, and your aim</b><span>Each area is the average of its two answers, on the scale 1 Basic, 2 Developing, 3 Established, 4 Leading. The bar is today, the lighter extension is where the plan takes it, the line is your aim.</span></figcaption>
+        <div id="rfm-areas"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>The 90-day plan, week by week</b><span>The actions that close the most important gaps for the time and money you have. Foundations start first; each bar is drawn to its length in weeks.</span></figcaption>
+        <div id="rfm-gantt"></div>
+      </figure>
+    </div>
+
+    <div class="cs-table-wrap"><table class="cs-table rfm-table" id="rfm-plan"></table></div>
+    <p class="an-sub" id="rfm-left"></p>
+  </div>
+
+  <div id="rfm-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The questions.</b> Two questions in each of five areas: strategy (risk appetite, risk in planning), data (reporting, data quality), models (inventory and validation, analytics and AI), governance (three lines of defence, board reporting) and people (skills, culture). Each answer is a level: 1 Basic, 2 Developing, 3 Established or 4 Leading. An area's score is the average of its two answers; the overall score is the average of the five areas.</p>
+      <p><b>Your aim.</b> "Established everywhere" sets the aim to 3 for every question. "Leading where it counts" sets it to 4 for the two areas that matter most for your type of organisation (models and data for a digital lender, governance and strategy for a bank, data and people for a payments firm) and 3 elsewhere. A gap is the aim minus today's answer, never below zero.</p>
+      <p><b>Weights.</b> Each area carries a weight for your type of organisation: digital lender 1.0 strategy, 1.3 data, 1.4 models, 1.0 governance, 1.0 people; bank 1.2, 1.1, 1.0, 1.4, 1.0; payments firm 1.0, 1.4, 1.1, 1.0, 1.2. The weighted gap is the sum of each gap times its area's weight.</p>
+      <p><b>The 90-day plan.</b> Every question has one action for each step up (1 to 2, 2 to 3, 3 to 4), with the team days, outside spend and weeks it takes. In 90 days a question moves up one step at most. An action's value is its area's weight times 1.5 for a first step (foundations), 1.2 for a second and 1.0 for a third. Actions are picked in order of value for the share of time and budget they use, until either runs out. Foundations start in week 1, second steps in week 3 and third steps in week 5; nothing runs past week 13.</p>
+      <p class="an-sub">An illustrative self-assessment, not an audit, a regulator's view or a benchmark against other firms. The days and costs are rough planning figures. A real maturity review would test the answers with evidence and interviews. Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

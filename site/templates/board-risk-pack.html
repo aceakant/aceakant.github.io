@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Board Risk Pack Drafter · {{ site.author }}{% endblock %}
+{% block description %}Enter this quarter's key risk indicators, triggers and limits. See red, amber and green to scale, then get a one-page board risk summary: one AI drafts it, a second checks every number and status against what you entered.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Board Risk Pack Drafter</p>
+  <h1>This quarter's risks, on one page the board will read.</h1>
+  <p class="lede">Enter this quarter's key risk indicators with last quarter's value, the early-warning trigger and the limit. See each one red, amber or green, how close it is to its limit and which way it's moving. Then get a one-page board summary: a plain draft from your numbers straight away, or a maker AI drafts it and a checker AI checks every number and status against what you entered.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "Turn a quarter's risk indicators into a one-page board summary, with an AI that checks its own numbers" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step cs brp">
+    <div class="cs-controls">
+      <div class="cs-row">
+        <span class="mono cs-k">Sample quarter</span>
+        <div class="roi-cur" role="radiogroup" aria-label="Sample quarter" id="brp-sample">
+          <button type="button" class="roi-c" role="radio" data-s="quiet" aria-checked="false">A quiet quarter</button>
+          <button type="button" class="roi-c" role="radio" data-s="credit" aria-checked="true">Credit turning</button>
+          <button type="button" class="roi-c" role="radio" data-s="fraud" aria-checked="false">Fraud and outage</button>
+        </div>
+      </div>
+      <div class="cs-row">
+        <span class="mono cs-k">Currency</span>
+        <div class="roi-cur" role="radiogroup" aria-label="Currency" id="brp-cur">
+          {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
+        </div>
+      </div>
+      <p class="an-sub">An illustrative sample lender. Type your own numbers into the table; untick an indicator to leave it out of the pack. Money is in millions.</p>
+    </div>
+
+    <div class="cs-table-wrap"><table class="cs-table brp-in" id="brp-in"></table></div>
+    <p class="an-wait" id="brp-warn" aria-live="polite"></p>
+
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div><b id="brp-rag"></b><span>red · amber · green this quarter</span></div>
+      <div class="bad"><b id="brp-red"></b><span>past its limit</span><em id="brp-red-em"></em></div>
+      <div><b id="brp-worse"></b><span>moving towards the limit</span><em id="brp-worse-em"></em></div>
+      <div><b id="brp-close"></b><span>closest to its limit</span><em id="brp-close-em"></em></div>
+    </div>
+    <p class="cs-story" id="brp-story"></p>
+
+    <div class="cs-charts">
+      <figure class="cs-fig">
+        <figcaption><b>Each indicator against its own trigger and limit</b><span>Green, amber and red zones from your trigger and limit; each row has its own scale, in its own units. The dot is this quarter, the ring is last quarter.</span></figcaption>
+        <div id="brp-bullets"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>How close each one is to its limit</b><span>All indicators on one scale: 0 is the limit, 1 is the trigger, and each step is one trigger-to-limit gap. Arrows show the move from last quarter.</span></figcaption>
+        <div id="brp-head"></div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="an-step rab-st">
+    <h2>Your one-page board summary</h2>
+    <p class="an-sub">A plain draft from your numbers is below. For a board-ready version, a maker AI drafts the summary and a checker AI checks every number and red, amber or green call against your inputs, fixing anything wrong; then your browser checks each line again. Only the indicator names, your numbers and the currency are sent.</p>
+    <div class="ainote-memo" id="brp-plain"></div>
+    <div class="ainote-row rab-airow"><button type="button" class="btn small" id="brp-ai-go">Draft the summary with AI</button><span class="mono ainote-left" id="brp-ai-left"></span></div>
+    <p class="an-wait" id="brp-ai-msg" aria-live="polite"></p>
+    <div id="brp-ai-out" class="ainote-out" hidden></div>
+  </div>
+
+  <div id="brp-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>Red, amber, green.</b> A trigger is the early-warning line and a limit is the line the board has said not to cross. Where lower is safer (arrears, losses, fraud, downtime, complaints) both are ceilings: below the trigger is green, from the trigger up to the limit is amber, above the limit is red. Where higher is safer (capital and liquidity) they are floors, the other way round. The trigger must sit on the safe side of the limit, or the indicator is left out.</p>
+      <p><b>Which way it's moving.</b> This quarter against last quarter. A move of less than 2% of the trigger-to-limit gap counts as flat; otherwise it is worse if it moves towards the limit and better if it moves away.</p>
+      <p><b>How close to the limit.</b> Headroom is the distance from the limit divided by the trigger-to-limit gap: 0 means at the limit, 1 means at the trigger, 2 means a whole gap beyond the trigger, and below 0 means past the limit. This puts percentages, hours and money on one scale.</p>
+      <p><b>The summary.</b> The plain draft is filled in from your numbers in your browser. The AI version is written by Claude, by Anthropic, as a maker and a checker; the service works out each status and trend again from your numbers and only shows the status it worked out. Your browser then checks that each line carries this quarter's exact value and the limit.</p>
+      <p class="an-sub">An illustrative sample, not any lender's real figures or any regulator's minimums. A real board pack also carries management commentary, forward-looking scenarios, and the actions already under way. Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

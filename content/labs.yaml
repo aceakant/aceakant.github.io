@@ -7,6 +7,13 @@ labs:
   teaches: Reading data quickly, and remembering that correlation is not causation.
   color: teal
   games:
+  - id: stop-the-test
+    name: Stop the test
+    part: abtest
+    added: February 2027
+    new: true
+    status: preview   # built 26 Dec, waiting for Sweta's approval
+    hook: Version B is winning after two days. Do you call it, or wait? Peeking has a price.
   - id: who-gets-the-offer
     name: Who gets the offer?
     part: xsell
@@ -222,6 +229,13 @@ labs:
   color: blue
   seat: Data
   games:
+  - id: join-the-tables
+    name: Join the tables
+    part: join
+    added: February 2027
+    new: true
+    status: preview   # built 26 Dec, waiting for Sweta's approval
+    hook: Join two small tables. How many rows come out? The report that doubled a customer's loan is waiting.
   - id: same-person
     name: Same person?
     part: match
@@ -1051,3 +1065,86 @@ domino:
       bot: {t: "Chat helper", e: "🤖", need: [[cloud]]}
       cloud: {t: "Cloud", e: "☁️"}
     why: "Three suppliers, but all three run on the same cloud: with no backups, one cloud outage takes down everything. That's concentration risk, and it hides in your suppliers' suppliers. The quiet star is the fraud checker: login, credit scores and payments all wait for it."
+
+# Analytics Lab: stop the test. Two versions run side by side; n visitors each a day, for up to `days` days.
+# a and b are the TRUE rates; truth is "A", "B" or "same". The data is made in the browser from `seed`, so every
+# player sees the same test. Seeds were picked so the early days mislead where the lesson needs it.
+abtest:
+  days: 28
+  n: 400
+  rounds:
+  - title: "The new button."
+    q: "Green 'Apply now' button (B) against the old blue one (A). Share of visitors who start an application."
+    a: 0.10
+    b: 0.10
+    truth: same
+    seed: 193
+    why: "Both buttons convert exactly 10%. Any lead you saw was luck. Watch a test every day and wait for 'only a 5% chance this is luck', and a fake winner turns up far more often than 5% of the time: you gave luck 28 chances."
+  - title: "The friendly reminder."
+    q: "A friendly payment reminder (B) against the formal letter (A). Share of late customers who pay within a week."
+    a: 0.15
+    b: 0.19
+    truth: B
+    seed: 7
+    why: "A big, real difference: 19% against 15%. With an effect this size the data says so quickly, and stopping early is fine. The trick is knowing in advance how big a difference you are looking for, and how long that takes to see."
+  - title: "The welcome offer."
+    q: "Cash back (B) against three months interest-free (A). Share of visitors who open an account."
+    a: 0.12
+    b: 0.11
+    truth: A
+    seed: 347
+    why: "Interest-free really is better, by one point: 12% against 11%. Small, real differences take the whole test to show, and the early days can point the wrong way. Decide the length of a test before it starts, and stick to it."
+
+# Data Lab: join the tables. Every answer is worked out in the browser from these tables (and checked by the site's
+# tests): rows = how many rows the join gives; sum = the total of a column after the join (optionally only where a
+# column equals a value). `options` must include the right answer.
+join:
+  tables:
+    customers:
+      cols: [id, name, city]
+      rows: [[C1, Amara, Accra], [C2, Bruno, Lisbon], [C3, Chen, Toronto], [C4, Dana, Dublin]]
+    customers2:
+      cols: [id, name, city]
+      rows: [[C1, Amara, Accra], [C2, Bruno, Lisbon], [C2, Bruno, London], [C3, Chen, Toronto]]
+    loans:
+      cols: [loan, customer, amount]
+      rows: [[L1, C1, 5000], [L2, C1, 2000], [L3, C2, 8000], [L4, C3, 3000], [L5, C3, 4000], [L6, C9, 6000]]
+    payments:
+      cols: [payment, loan, paid]
+      rows: [[P1, L1, 500], [P2, L1, 500], [P3, L1, 500], [P4, L3, 800], [P5, L3, 800], [P6, L4, 300]]
+  rounds:
+  - title: "Customers and their loans."
+    q: "Match every customer to each of their loans. Anyone without a match on either side is dropped. How many rows come out?"
+    how: inner
+    left: [customers, id]
+    right: [loans, customer]
+    ask: {type: rows}
+    options: [4, 5, 6, 24]
+    why: "Five. Amara and Chen have two loans each, so they appear twice; Dana has no loan and drops out; and loan L6 belongs to customer C9, who isn't on the list, so it drops out too. A join gives one row per match, not one row per customer."
+  - title: "Keep everyone."
+    q: "Same tables, but this time keep every customer, even those with no loan (a left join). How many rows now?"
+    how: left
+    left: [customers, id]
+    right: [loans, customer]
+    ask: {type: rows}
+    options: [4, 5, 6, 7]
+    why: "Six: the five matches, plus Dana with empty loan columns. Loan L6 still drops out, because only the left table is kept whole. A left join can never give fewer rows than the left table, but it can give many more."
+  - title: "The total that grew."
+    q: "The finance report joins loans to their payments, then adds up the loan amount. What total does it show?"
+    how: inner
+    left: [loans, loan]
+    right: [payments, loan]
+    ask: {type: sum, col: amount}
+    options: [28000, 16000, 34000, 40000]
+    money: true
+    why: "34,000, though only 28,000 was ever lent. L1 has three payments, so its 5,000 is counted three times; L3's 8,000 twice. Loans with no payment yet (L2, L5, L6) vanish. Add up amounts at the level they belong to (one row per loan) before you join."
+  - title: "Bruno, twice."
+    q: "Someone loaded Bruno twice, with two cities. Join customers to loans. How much does the report say Bruno borrowed?"
+    how: inner
+    left: [customers2, id]
+    right: [loans, customer]
+    ask: {type: sum, col: amount, where: [name, Bruno]}
+    options: [8000, 16000, 24000, 0]
+    money: true
+    why: "16,000: his one loan of 8,000, counted once for each copy of Bruno. Duplicate keys multiply rows on the other side. Check that a key really is unique before you join on it."
+

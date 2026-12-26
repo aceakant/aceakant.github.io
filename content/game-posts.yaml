@@ -642,6 +642,73 @@ games:
 
       How many of the three banks did you save? 👇
 
+  - id: stop-the-test
+    lab: analytics-lab
+    title: "Stop the test: is version B really winning?"
+    description: "Watch an A/B test come in day by day and call the winner. Call it early and right for more points; call it on luck and score nothing. Free, no sign-up."
+    hook: "B is winning after two days. Do you ship it? 🎲"
+    teaser: "Two buttons, identical in every way except colour. After a week, the dashboard says there's only a 4% chance the green one's lead is luck. Do you ship it?"
+    more: "call all three tests right"
+    blurb: "Two versions run side by side, 400 people each a day. Watch the results wobble, stop whenever you're sure, and call the winner. The sooner you're right, the more you score."
+    lesson: "Decide how long a test runs before it starts. Peek every day and wait for a low 'chance of luck', and you will find winners that aren't there."
+    time: "2-minute"
+    hashtags: [ABTesting, DataScience, Analytics]
+    teaser_post: |-
+      🔜 New game {when_word} in the Playground: Stop the test
+
+      Two buttons. Identical, except one is green.
+
+      A few days in, the dashboard says the green one is winning, with only a 4% chance it's luck.
+
+      Do you ship it? 👇
+
+      Find out {launch_day}. The other games are here meanwhile 👉 {url}
+    launch_post: |-
+      🚀 New in the Playground: Stop the test
+
+      The green button was "winning", with under a 5% chance it was luck. Both buttons convert exactly 10%. 🎲
+
+      Look at a test every day and stop the first time the luck number dips, and you hand luck 28 chances to fool you.
+
+      It works the other way too. In the third test, the better offer trails for most of the first week. Small, real differences need the whole test to show.
+
+      Watch three tests come in, stop when you're sure, call the winner. 2 minutes, free, no sign-up 👉 {url}
+
+      How many did you call right? 👇
+  - id: join-the-tables
+    lab: data-lab
+    title: "Join the tables: how many rows come out?"
+    description: "Four quick table joins. Guess the row count or the total, then watch the rows match up. One customer borrows twice what he did. Free, no sign-up."
+    hook: "Only 28,000 was lent. Why does the report say 34,000? 🧩"
+    teaser: "A finance report joins loans to their payments, then adds up the loan amounts. Only 28,000 was lent. The report says 34,000. Where did the extra 6,000 come from?"
+    more: "get all four joins right"
+    blurb: "Two small tables, four joins. Guess how many rows come out, or what the report's total will be, then watch the rows match up and see what multiplied or vanished."
+    lesson: "A join gives one row per match, not one per customer. Check a key is unique before you join, and check one total against the source after."
+    time: "2-minute"
+    hashtags: [DataQuality, SQL, Analytics]
+    teaser_post: |-
+      🔜 New game {when_word} in the Playground: Join the tables
+
+      Only 28,000 was ever lent.
+
+      The finance report joins loans to their payments, adds up the loan amounts, and says 34,000.
+
+      Nobody typed anything wrong. Where did the extra 6,000 come from? 👇
+
+      Find out {launch_day}. The other games are here meanwhile 👉 {url}
+    launch_post: |-
+      🚀 New in the Playground: Join the tables
+
+      A loan with three payments, joined to its payments, is counted three times. That's how 28,000 of lending becomes 34,000 in a report. 🧩
+
+      And a customer loaded twice, with two addresses, doubles every loan he has.
+
+      A join gives one row per match, not one row per customer. Check the key is unique, then check one total against the source.
+
+      Four quick joins: guess the rows, watch them match up. 2 minutes, free, no sign-up 👉 {url}
+
+      Did you get all four? 👇
+
 # Workbench tools. A live tool that isn't listed here is still posted, using its name and blurb from tools.yaml.
 article_styles:
   - name: quiz
@@ -705,6 +772,48 @@ tool_styles:
       Tell me what you find. 👇
 
 tools:
+  - id: risk-function-maturity
+    hook: "Where is your risk function weakest, and what do you fix first? 🧭"
+    question: "If you had 120 team days and a modest budget, which gap in your risk function would you close first?"
+    lesson: "Fix the foundations first: a written risk appetite, clean data and a model inventory make every clever thing after them work."
+    short: "answer 10 questions on strategy, data, models, governance and people, and get a score by area and a 90-day plan."
+    hashtags: [RiskManagement, RiskLeadership, OperatingModel]
+    launch_post: |-
+      Most risk functions know they have gaps. The harder question is which ones to close first, with the people and money you actually have.
+
+      My new Risk Function Maturity Check asks 10 quick questions across strategy, data, models, governance and people, and gives a score by area.
+
+      Then it builds a 90-day plan that fits your team's time and budget.
+
+      In the "growing lender" sample, a digital lender scores 2.1 out of 4. Its biggest weighted gap is models. With 120 team days and 150k, the plan starts 7 of the 9 steps it needs. Automating the month-end risk pack waits for the next 90 days.
+
+      → Foundations come first: a written appetite, owners for data, a list of the models in use
+      → Weight the areas by what kind of firm you are
+      → See what fits, and what has to wait
+
+      Free, runs in your browser, nothing is sent 👉 {url}
+
+      Which area would you score lowest in your own firm? 👇
+  - id: board-risk-pack
+    hook: "Eight risk indicators, one page, and an AI that checks its own numbers. 📋"
+    question: "When a board pack says an indicator is amber, how often does the number next to it actually match?"
+    lesson: "A board summary is only useful if every number and every red, amber or green call matches the data underneath it."
+    short: "enter a quarter's risk indicators and limits, see red-amber-green to scale, and get a one-page board summary drafted by one AI and checked by another."
+    hashtags: [RiskManagement, BoardReporting, GenAI]
+    launch_post: |-
+      Writing the board risk summary is the part of the quarter everyone dreads. AI can draft it in seconds. The question is whether you can trust the numbers in it.
+
+      My new Board Risk Pack Drafter works on a sample lender:
+
+      → Enter this quarter's risk indicators, last quarter's, the trigger and the limit
+      → See each one red, amber or green, how close it is to its limit, and which way it's moving
+      → One AI drafts a one-page board summary; a second checks every number and status against what you entered; then your browser checks each line again
+
+      In the "credit turning" sample, loans 90+ days past due reach 4.3% against a 4.0% limit, and all eight indicators move towards their limits in the same quarter. That's the story a board needs on page one.
+
+      Free, 5 AI drafts per visitor 👉 {url}
+
+      What's the one indicator your board always asks about first? 👇
   - id: mule-network-explorer
     hook: "One reported account. How big is the ring behind it? 🕸️"
     question: "When one mule account is reported, how many others do you find, and how fast?"
