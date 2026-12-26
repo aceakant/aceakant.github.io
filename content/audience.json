@@ -8,6 +8,9 @@
    "visit": 5,
    "use": 3
   },
+  "l-data-quality-scorecard": {
+   "visit": 4
+  },
   "a-failure-to-prevent-fraud-turning-reaso": {
    "visit": 4,
    "read": 1
@@ -15,9 +18,6 @@
   "l-how-sure": {
    "visit": 3,
    "start": 2
-  },
-  "l-data-quality-scorecard": {
-   "visit": 2
   },
   "l-cash-flow-underwriting": {
    "visit": 2,
@@ -373,11 +373,11 @@
    "post": "urn:li:share:7541418227822936064"
   }
  ],
- "updated": "2026-12-25T07:44+00:00",
+ "updated": "2026-12-26T01:45+00:00",
  "last_7_days": {
   "posts": {
    "l-data-quality-scorecard": {
-    "visit": 2
+    "visit": 4
    },
    "l-cash-flow-underwriting": {
     "visit": 1
@@ -385,7 +385,7 @@
   },
   "share_links": {},
   "tool_pages": {
-   "data-quality-scorecard": 3,
+   "data-quality-scorecard": 4,
    "bank-command-centre": 2,
    "cash-flow-underwriting": 1,
    "risk-appetite-builder": 1
@@ -393,14 +393,17 @@
   "game_starts": {},
   "game_finishes": {},
   "share_clicks": 0,
-  "pages": 12,
-  "from_linkedin": 7
+  "pages": 11,
+  "from_linkedin": 10
  },
  "last_30_days": {
   "posts": {
    "l-risk-appetite-builder": {
     "visit": 5,
     "use": 2
+   },
+   "l-data-quality-scorecard": {
+    "visit": 4
    },
    "a-failure-to-prevent-fraud-turning-reaso": {
     "visit": 4,
@@ -409,9 +412,6 @@
    "l-how-sure": {
     "visit": 3,
     "start": 2
-   },
-   "l-data-quality-scorecard": {
-    "visit": 2
    },
    "l-cash-flow-underwriting": {
     "visit": 2,
@@ -459,7 +459,7 @@
    "lending-command-centre": 9,
    "risk-appetite-builder": 6,
    "analyst": 6,
-   "data-quality-scorecard": 3,
+   "data-quality-scorecard": 4,
    "eu-rulebook-copilot": 3,
    "bank-command-centre": 2,
    "cash-flow-underwriting": 2,
@@ -489,6 +489,6 @@
   },
   "share_clicks": 6,
   "pages": 190,
-  "from_linkedin": 62
+  "from_linkedin": 64
  }
 }

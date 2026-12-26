@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-25T07:44:19Z",
+  "updated": "2026-12-26T01:45:22Z",
   "since": "2026-11-02",
-  "visitors": 349,
+  "visitors": 350,
   "players": 27,
   "article_reads": 27,
   "countries": 6,
   "country_list": [
     {
       "name": "India",
-      "count": 476
+      "count": 479
     },
     {
       "name": "United Kingdom",
@@ -68,7 +68,7 @@
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 104
+      "count": 107
     },
     {
       "name": "Direct link or bookmark",
@@ -244,21 +244,21 @@
     },
     "notes": {
       "since": "2026-12-01",
-      "notes": 11,
-      "numbers": 183,
+      "notes": 13,
+      "numbers": 221,
       "tools": {
         "monte-carlo": 1,
         "lending-command-centre": 2,
-        "bank-command-centre": 8
+        "bank-command-centre": 10
       },
-      "seconds": 340,
+      "seconds": 405,
       "verdicts": {
-        "confirmed": 68,
-        "corrected": 38,
+        "confirmed": 80,
+        "corrected": 46,
         "removed": 1,
         "added": 0
       },
-      "last": "2026-12-24"
+      "last": "2026-12-25"
     }
   }
 }
