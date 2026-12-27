@@ -373,7 +373,7 @@
    "post": "urn:li:share:7541418227822936064"
   }
  ],
- "updated": "2026-12-26T07:22+00:00",
+ "updated": "2026-12-27T01:27+00:00",
  "last_7_days": {
   "posts": {
    "l-data-quality-scorecard": {
@@ -442,13 +442,6 @@
     "finish": 1,
     "start": 1,
     "visit": 1
-   },
-   "11": {
-    "halloffame": 1,
-    "finish": 1,
-    "start": 1,
-    "share": 1,
-    "visit": 1
    }
   },
   "share_links": {
@@ -458,7 +451,7 @@
   "tool_pages": {
    "lending-command-centre": 9,
    "risk-appetite-builder": 6,
-   "analyst": 6,
+   "analyst": 5,
    "data-quality-scorecard": 4,
    "eu-rulebook-copilot": 3,
    "bank-command-centre": 2,
@@ -471,24 +464,21 @@
    "uk-rulebook-copilot": 1
   },
   "game_starts": {
-   "real-or-made-up": 3,
    "how-sure": 2,
-   "sort-it-out": 2,
-   "spot-dirty-data": 1,
+   "real-or-made-up": 2,
+   "sort-it-out": 1,
    "correlation": 1,
    "cut-off": 1,
-   "in-order": 1,
    "survive-recession": 1
   },
   "game_finishes": {
-   "real-or-made-up": 2,
-   "spot-dirty-data": 1,
+   "real-or-made-up": 1,
    "correlation": 1,
    "cut-off": 1,
    "survive-recession": 1
   },
-  "share_clicks": 6,
-  "pages": 190,
-  "from_linkedin": 64
+  "share_clicks": 1,
+  "pages": 179,
+  "from_linkedin": 56
  }
 }
