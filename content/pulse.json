@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-27T01:27:24Z",
+  "updated": "2026-12-27T07:23:17Z",
   "since": "2026-11-02",
-  "visitors": 350,
+  "visitors": 351,
   "players": 27,
   "article_reads": 27,
   "countries": 6,
   "country_list": [
     {
       "name": "India",
-      "count": 479
+      "count": 480
     },
     {
       "name": "United Kingdom",
@@ -80,7 +80,7 @@
     },
     {
       "name": "Other sites",
-      "count": 384
+      "count": 385
     }
   ],
   "games": {
