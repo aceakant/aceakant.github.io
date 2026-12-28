@@ -8,7 +8,7 @@ test_run: false
 market: Denmark
 scenario: a mid-sized Danish bank with a small foreign branch (a composite, not a real institution)
 publish_at: null
-review_issue: null
+review_issue: 16
 reminded: false
 summary: The Danske Bank Estonia case is still the clearest Danish lesson in how fragmented data, weak oversight and ignored warnings let a risk grow for years. Here are the monitoring, data and governance controls that would have raised the alarm earlier, and a simple model of what they are worth.
 hook:
