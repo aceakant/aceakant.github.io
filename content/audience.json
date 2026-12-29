@@ -380,7 +380,7 @@
    "post": "skipped-nothing-fresh"
   }
  ],
- "updated": "2026-12-28T08:19+00:00",
+ "updated": "2026-12-29T02:22+00:00",
  "last_7_days": {
   "posts": {
    "l-data-quality-scorecard": {
@@ -438,16 +438,6 @@
     "finish": 1,
     "start": 1,
     "visit": 1
-   },
-   "a-thin-file-or-no-file-spotting-syntheti": {
-    "read": 1,
-    "visit": 1
-   },
-   "ta-thin-file-or-no-file-spotting-synthet": {
-    "halloffame": 1,
-    "finish": 1,
-    "start": 1,
-    "visit": 1
    }
   },
   "share_links": {
@@ -471,20 +461,19 @@
   },
   "game_starts": {
    "how-sure": 2,
-   "real-or-made-up": 2,
    "sort-it-out": 1,
-   "correlation": 1,
-   "cut-off": 1,
-   "survive-recession": 1
-  },
-  "game_finishes": {
    "real-or-made-up": 1,
    "correlation": 1,
    "cut-off": 1,
    "survive-recession": 1
   },
+  "game_finishes": {
+   "correlation": 1,
+   "cut-off": 1,
+   "survive-recession": 1
+  },
   "share_clicks": 1,
-  "pages": 170,
-  "from_linkedin": 54
+  "pages": 158,
+  "from_linkedin": 47
  }
 }
