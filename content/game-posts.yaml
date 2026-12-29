@@ -962,6 +962,50 @@ tools:
       Free, sample data 👉 {url}
 
       Which check does your team watch most closely?
+  - id: payment-friction-planner
+    hook: "How much friction does it take to stop a scam? 🛑"
+    question: "Which layer would you add first: a payee-name check, a warning, a delay or a call-back?"
+    lesson: "In a scam the customer sends the money themselves, so stopping it means slowing them down, and every slowdown has a cost."
+    short: "set four layers of friction on a month of sample instant payments and see where it pays off."
+    hashtags: [FraudPrevention, Payments, ScamPrevention]
+    launch_post: |-
+      In a scam, the customer sends the money themselves. A fraud model can flag the payment, but someone still has to slow the customer down.
+
+      Every layer of friction stops some scams. Every layer also annoys, delays or loses some genuine customers.
+
+      My new Payment Friction Planner lets you set the four layers on a month of sample instant payments:
+      → A check that the payee's name matches the account
+      → A scam warning
+      → A 24-hour delay for new payees
+      → A call-back before the money leaves
+
+      Then see the scams stopped, the genuine payments slowed or abandoned, the calls your team has to make, and the net cost of each setting. More friction isn't always better: past a point, it costs more than the scams it stops.
+
+      Free, made-up payments 👉 {url}
+
+      Where would you put the friction: on everyone, or only on the riskiest payments?
+  - id: aml-scenario-tuner
+    hook: "Are your money-laundering alerts set in the right place? 🔎"
+    question: "When did your team last test what sits just below its alert thresholds?"
+    lesson: "Most alerts lead nowhere, and the laundering that matters often sits just under the line. Thresholds need evidence from both sides."
+    short: "tune four monitoring scenarios across three customer segments, with above- and below-the-line testing."
+    hashtags: [AML, FinancialCrime, Compliance]
+    launch_post: |-
+      Most transaction-monitoring alerts lead nowhere. And the laundering that matters often sits just under a threshold.
+
+      Supervisors expect thresholds set on evidence, not left where they were set years ago. That means testing both sides of the line.
+
+      My new AML Scenario Tuner lets you do that on a month of 30,000 sample customers:
+      → Four scenarios, from rapid movement of funds to cash structuring, across three customer segments
+      → Above the line: which alerts are worth working
+      → Below the line: what you would miss
+      → Alert volumes, and how many alerts turn into a report
+
+      It also suggests where a threshold could move, and shows the evidence behind the suggestion.
+
+      Free, made-up customers 👉 {url}
+
+      Which scenario in your bank produces the most alerts that go nowhere?
   - id: doc-checker
     hook: "Could every loan file be checked in five minutes? 📄"
     question: "Which documents in a loan file would you check against each other first?"

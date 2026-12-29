@@ -11,6 +11,8 @@ export const NOTE_TOOLS = {
   "monte-carlo": "Portfolio Monte Carlo, which simulates thousands of years of credit defaults and fraud on a dummy loan book to show the range of profit",
   "rbi-fraud-ews": "Fraud Early Warning Builder, which checks an Indian NBFC's fraud early-warning set-up against the RBI Master Directions on Fraud Risk Management in NBFCs (15 July 2024), tests warning indicators on an illustrative loan book, and works out case deadlines",
   "fraud-alert": "Fraud Alert Tuner, which tests fraud detection rules on illustrative sample transactions or loan applications against a review team's daily capacity",
+  "payment-friction": "the Payment Friction Planner, which shows how payee-name checks, scam warnings, delays and call-backs on instant payments trade scams stopped against genuine payments slowed or abandoned, on a made-up month of payments",
+  "aml-tuner": "the AML Scenario Tuner, which tunes transaction-monitoring scenarios by customer segment with above- and below-the-line testing, alert volumes and alert-to-report conversion, on made-up customers",
   "doc-checker": "the AI Document Checker, which shows the checks an AI document checker runs on a loan file (application, payslip, bank statement, ID) and the staff hours it saves a lending team each month, on illustrative made-up files",
   "kri-matrix": "the KRI Matrix Builder, which sets out fraud risk indicators for the first and second lines of defence with owners, thresholds and escalation, on 12 made-up months of data",
   "unified-scorecard": "the Unified Risk Scorecard, which scores a lender's dealers, sales staff and branches on fraud warning signals to build a stop-and-review list, on made-up data with hidden collusion",

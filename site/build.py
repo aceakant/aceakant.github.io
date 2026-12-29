@@ -286,6 +286,8 @@ def build():
         "llm-answer-checker.html": {},
         "lending-command-centre.html": {},
         "bank-command-centre.html": dict(noindex=True),   # Kestriva Bank: unlisted preview; drop noindex at launch
+        "payment-friction-planner.html": {},
+        "aml-scenario-tuner.html": {},
         "risk-appetite-builder.html": {},
         "cash-flow-underwriting.html": {},
         "data-quality-scorecard.html": {},

@@ -130,6 +130,31 @@ tools:
     blurb: "Take any AI project through eight gates, from problem and value to change and retirement. Six answers set its risk tier; each gate shows the controls it needs, what good looks like, the evidence a reviewer will ask for and who signs it off, then what is blocking go-live."
     facts: ["Risk tier from six questions", "8 gates, 46 controls, evidence and owners", "Blockers, sign-offs and RACI for this tier"]
     tags: [Governance, AI, Risk]
+  - id: payment-friction-planner
+    seat: Risk
+    name: Payment Friction Planner
+    badge: PFP
+    style: lite
+    kind: Friction layers · scams stopped vs customers slowed
+    launch: "2027-02-10T09:00:00+05:30"   # approved by Sweta 29 Dec
+    url: payment-friction-planner.html
+    cta: Plan the friction
+    blurb: "Decide where to add warnings, delays and payee checks, and see scams stopped against genuine payments slowed or abandoned."
+    facts: ["Scams stopped vs customer friction", "Warnings, delays, payee checks"]
+    tags: [Fraud, Payments, Customer experience]
+
+  - id: aml-scenario-tuner
+    seat: Risk
+    name: AML Scenario Tuner
+    badge: AML
+    style: lite
+    kind: Scenario tuning · above and below the line
+    launch: "2027-02-24T09:00:00+05:30"   # approved by Sweta 29 Dec
+    url: aml-scenario-tuner.html
+    cta: Tune the scenarios
+    blurb: "Tune transaction-monitoring scenarios by customer segment with above- and below-the-line testing, and see alert volumes and suspicious-activity conversion."
+    facts: ["Above and below-the-line testing", "Alert-to-report conversion"]
+    tags: [AML, Transaction monitoring, AMLA]
 
   - id: doc-checker
     seat: AI
