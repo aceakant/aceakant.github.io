@@ -1,0 +1,90 @@
+{
+  "status": "needs-review",
+  "summary": "5 corrected, 7 verified · Needs review: The FCA's CP26/23 (June 2026) proposes that firms need not produce a stand-alone Consumer Duty board report, with final rules expected in Q1 2027. The article reflects the current PRIN 2A.8 rules, so re-check before publication if the policy statement has landed.; The 140-metric dashboard anecdote is now hypothetical. Confirm the author is comfortable with that framing.; The FG21/1 four-driver claim was checked against FCA Financial Lives material and secondary summaries, not the FG21/1 PDF itself. A human may want to confirm against the guidance text.",
+  "checks": [
+    {
+      "claim": "Hook: share of UK adults showing at least one characteristic of vulnerability (draft answer 50, 'About half')",
+      "status": "corrected",
+      "source_url": "https://www.fca.org.uk/publication/financial-lives/financial-lives-survey-2024-key-findings.pdf",
+      "source_title": "FCA, Financial Lives 2024: Key findings",
+      "note": "The FCA reports 49% (26.4m) in May 2024, down from 52% in 2022. I changed the answer from 50 to 49 and the label to 'Almost half (49%)'. I also updated the explanation, the article text and the LinkedIn post. The 2024 survey is the latest edition."
+    },
+    {
+      "claim": "Financial Lives 2024 was published in 2025",
+      "status": "verified",
+      "source_url": "https://www.regulationtomorrow.com/2025/05/fca-financial-lives-2024-survey/",
+      "source_title": "Regulation Tomorrow, FCA Financial Lives 2024 Survey",
+      "note": "Coverage dates the publication to May 2025. The fieldwork was May 2024."
+    },
+    {
+      "claim": "Consumer Duty in force 31 July 2023 (open products) and 31 July 2024 (closed products)",
+      "status": "verified",
+      "source_url": "https://www.fca.org.uk/publication/policy/ps22-9.pdf",
+      "source_title": "FCA, PS22/9: A new Consumer Duty",
+      "note": "PS22/9 confirms both dates and the phased application."
+    },
+    {
+      "claim": "Four outcomes and three cross-cutting rules",
+      "status": "corrected",
+      "source_url": "https://www.fca.org.uk/publication/policy/ps22-9.pdf",
+      "source_title": "FCA, PS22/9: A new Consumer Duty",
+      "note": "The content is correct. I fixed the wording to 'avoid causing foreseeable harm' and 'enable and support customers'. I also changed the rule reference from PRIN 2.1 to PRIN 2A.2, where the cross-cutting rules sit."
+    },
+    {
+      "claim": "Firms must monitor outcomes (PRIN 2A.9) and the board must review and approve a report at least annually (PRIN 2A.8)",
+      "status": "corrected",
+      "source_url": "https://handbook.fca.org.uk/handbook/prin2a",
+      "source_title": "FCA Handbook, PRIN 2A The Consumer Duty",
+      "note": "PRIN 2A.8.4R requires the governing body, at least annually, to review and approve the report on outcomes, confirm whether it is satisfied the firm complies, and assess strategy. I reworded the article and Myth/Fact item to match the rule text rather than 'an assessment'. The FCA's CP26/23 proposes that the report need not be stand-alone, but it is only a consultation and the annual interval is kept. Current rules apply."
+    },
+    {
+      "claim": "Persistent debt rules sit in CONC 6.7 following PS18/4 (2018)",
+      "status": "verified",
+      "source_url": "https://www.fca.org.uk/publications/corporate-documents/evaluation-paper-26-1-credit-card-persistent-debt-remedies-introduced-2018",
+      "source_title": "FCA, Evaluation Paper 26/1: Persistent debt remedies",
+      "note": "The rules are CONC 6.7.27R to 6.7.40G. They came into force on 1 March 2018 with full compliance by 1 September 2018, and they apply to personal credit cards."
+    },
+    {
+      "claim": "FG21/1 frames vulnerability through health, life events, resilience and capability",
+      "status": "verified",
+      "source_url": "https://www.fca.org.uk/publication/financial-lives/fls-2024-consumer-investments.pdf",
+      "source_title": "FCA, Financial Lives 2024: Consumer investments",
+      "note": "The FCA's four drivers are health, life events, resilience and capability. Secondary summaries attribute the same four drivers to FG21/1 (February 2021)."
+    },
+    {
+      "claim": "FCA does not prescribe a list of outcome metrics",
+      "status": "verified",
+      "source_url": "https://www.fca.org.uk/publications/good-and-poor-practice/outcomes-monitoring-good-practice-and-areas-improvement",
+      "source_title": "FCA, Outcomes monitoring: good practice and areas for improvement",
+      "note": "FG22/5 chapter 11 gives examples of data and expects firms to use judgement. The FCA also says that listing metrics or reporting MI does not by itself show good outcomes, which supports the owner, threshold and action approach."
+    },
+    {
+      "claim": "'I have seen the trap up close: a dashboard with 140 measures' and 'I have met the 140-metric dashboard'",
+      "status": "corrected",
+      "source_url": "",
+      "source_title": "Editorial change (no external source)",
+      "note": "These lines implied a personal or employer experience. I rewrote them as a hypothetical ('Picture a dashboard...'). I also changed 'Our decisions' to 'A lender's decisions'."
+    },
+    {
+      "claim": "'By now most UK lenders have the policies, the training and the slide deck'",
+      "status": "corrected",
+      "source_url": "",
+      "source_title": "Editorial change (no external source)",
+      "note": "No source supports 'most', so I softened it to 'many ... will have'."
+    },
+    {
+      "claim": "ROI rows, calculator and arithmetic (1,296 hours; £58,320)",
+      "status": "verified",
+      "source_url": "",
+      "source_title": "Illustrative model (no external data)",
+      "note": "6 × 30 × 12 = 2,160; × 0.60 = 1,296; × £45 = £58,320. Every row and the calculator basis are labelled 'Illustrative model'. The currency is £."
+    },
+    {
+      "claim": "Employer mentions",
+      "status": "verified",
+      "source_url": "",
+      "source_title": "Editorial check",
+      "note": "None of the listed employers appear. BigQuery is a generic tool example, not an employer. The STAR story and the 'illustrative result' are framed as a composite scenario."
+    }
+  ]
+}

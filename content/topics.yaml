@@ -91,7 +91,7 @@ topics:
   angle: The outcome metrics a lender can actually track, and how analytics turns
     them into evidence.
   market: UK
-  status: pending
+  status: used 2026-12-29
 - title: Validating an LLM agent before it touches risk data
   angle: 'A light model-risk framework for GenAI tools in risk teams: scope, testing,
     monitoring, sign-off.'
