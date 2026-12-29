@@ -1,0 +1,97 @@
+{
+  "status": "needs-review",
+  "summary": "3 corrected, 10 verified · Needs review: The November 2026 CSSF net assets figure should be published in early January 2027. Update the hook if the article publishes after that.; The wording \"EU high-risk third-country list, FATF lists\" as risk factors, and the BCBS 239 reference, are general practice points that were not checked against a primary source. A human should confirm the wording.; Registrar-agent coverage under the Law of 12 November 2004 was checked through secondary sources and CSSF Regulation 12-02. Confirm against the consolidated text on Legilux.; The CSSF repealed Circular 24/854 (AML/CFT Summary Report RC) via Circular 26/921 and announced a 2027 AML/CFT data collection. Consider whether the article should mention these. They were not added, to avoid new claims.",
+  "checks": [
+    {
+      "claim": "Hook: Luxembourg UCIs held about €5.9 trillion at end-2024",
+      "status": "corrected",
+      "source_url": "https://www.cssf.lu/en/2024/11/development-of-net-assets-and-number-of-ucis",
+      "source_title": "CSSF, Development of net assets and number of UCIs",
+      "note": "The CSSF figure for December 2024 is EUR 5,820.1 bn, about €5.8 trillion, so €5.9 trillion was wrong. A newer official figure also exists, so the hook now asks about end-October 2026 (EUR 6,813.053 bn, about €6.8 trillion). The hook answer, explanation, article text and LinkedIn post were updated."
+    },
+    {
+      "claim": "Latest CSSF net assets figure (end-October 2026)",
+      "status": "verified",
+      "source_url": "https://www.cssf.lu/en/2026/12/global-situation-of-undertakings-for-collective-investment-at-the-end-of-october-2026/",
+      "source_title": "CSSF, Global situation of UCIs at the end of October 2026",
+      "note": "31 October 2026: EUR 6,813.053 bn, against EUR 6,796.689 bn at 30 September 2026. This is the latest published month. The November 2026 figure is not yet out."
+    },
+    {
+      "claim": "Luxembourg is Europe's largest investment fund domicile",
+      "status": "verified",
+      "source_url": "https://www.luxembourgforfinance.com/en/financial-centre/asset-management/",
+      "source_title": "Luxembourg for Finance, Asset Management",
+      "note": "Described as the second-largest fund centre worldwide and number 1 in Europe. ALFI says the same."
+    },
+    {
+      "claim": "Investors in Luxembourg funds come mostly from abroad",
+      "status": "corrected",
+      "source_url": "https://www.alfi.lu/en-gb/pages/setting-up-in-luxembourg",
+      "source_title": "ALFI, Setting up in Luxembourg",
+      "note": "I found no direct source for \"mostly\". I softened it to \"often come from abroad\", which fits Luxembourg funds being offered in more than 70 countries. The same softening applies in the LinkedIn post."
+    },
+    {
+      "claim": "Amended Law of 12 November 2004 covers UCIs, investment fund managers and registrar agents; CSSF supervises",
+      "status": "verified",
+      "source_url": "https://one-constellation.com/blog/luxembourg-aml-investment-funds/",
+      "source_title": "One Constellation, Luxembourg AML for Investment Funds",
+      "note": "Secondary source. It says the CSSF supervises UCIs, SICARs, management companies and AIFMs under Articles 2 and 2-1 of the Law. Registrar-agent coverage is confirmed through CSSF Regulation 12-02, which refers to registrar and transfer agents (Art. 37(4)). A human should check the Law text on Legilux."
+    },
+    {
+      "claim": "CSSF Regulation 12-02 of 14 Dec 2012 as amended by Regulation 20-05 of 14 Aug 2020",
+      "status": "verified",
+      "source_url": "https://www.cssf.lu/wp-content/uploads/RCSSF_No12-02eng.pdf",
+      "source_title": "CSSF, Regulation No 12-02 coordinated text (as amended by 20-05)",
+      "note": "Titles and dates confirmed. A December 2026 CSSF page still cites the regulation in this form."
+    },
+    {
+      "claim": "Suspicions must be reported to the CRF (national FIU)",
+      "status": "verified",
+      "source_url": "https://www.loyensloeff.com/aml---luxembourg---mondaq-comparative-guide.pdf",
+      "source_title": "Loyens & Loeff, Luxembourg AML Comparative Guide",
+      "note": "Professionals must promptly inform the CRF of known or suspected money laundering or terrorist financing."
+    },
+    {
+      "claim": "Records kept five years after the end of the business relationship",
+      "status": "verified",
+      "source_url": "https://www.loyensloeff.com/aml---luxembourg---mondaq-comparative-guide.pdf",
+      "source_title": "Loyens & Loeff, Luxembourg AML Comparative Guide",
+      "note": "Five years after the relationship ends, and supervisors can extend this by up to five more years. The article's word \"generally\" is accurate."
+    },
+    {
+      "claim": "Regulation (EU) 2024/1624 applies from 10 July 2027",
+      "status": "verified",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1624/oj/eng",
+      "source_title": "EUR-Lex, Regulation (EU) 2024/1624 (AMLR)",
+      "note": "It applies from 10 July 2027. Only certain obliged entities (Art. 3(3)(n) and (o)) apply from 10 July 2029."
+    },
+    {
+      "claim": "AMLA is \"being set up\" / Regulation (EU) 2024/1620 established AMLA",
+      "status": "corrected",
+      "source_url": "https://www.bundesfinanzministerium.de/Content/EN/Standardartikel/Topics/Financial_markets/Financial-Crime/anti-money-laundering-authority-amla-in-frankfurt.html",
+      "source_title": "German Federal Ministry of Finance, AMLA launches operations",
+      "note": "AMLA took up operations on 1 July 2025 in Frankfurt, so \"being set up\" is out of date. The article and the Myth/Fact explanation now say it has been operating since July 2025. Regulation 2024/1620 as its legal basis is confirmed by eucrim."
+    },
+    {
+      "claim": "CJEU ruling of 22 November 2022 (C-37/20 and C-601/20) ended public access to beneficial-ownership registers; Luxembourg RBE under Law of 13 January 2019; access now limited",
+      "status": "verified",
+      "source_url": "https://www.aoshearman.com/en/insights/luxembourg-adapts-its-rcs-and-rbe-legislations-after-cjeu-ruling",
+      "source_title": "A&O Shearman, Luxembourg adapts its RCS and RBE legislations",
+      "note": "RBE access is limited to national authorities, AML/CFT-obliged professionals and persons with a proven legitimate interest. The ABBL note confirms the Law of 13 January 2019. A bcaeu case-law review says the Law of 23 January 2025 took effect on 1 February 2025. The Myth/Fact answer (false) is correct, and its explanation was reworded to match."
+    },
+    {
+      "claim": "ROI model arithmetic (1,680 h, €100,800; 350 h, €21,000; €121,800 benefit; year 1 about −€23,000; year 2 about +€96,800; two-year net €73,600; ROI about 43%; payback about 15 months)",
+      "status": "verified",
+      "source_url": "https://www.cssf.lu/en/",
+      "source_title": "Illustrative model, no external source",
+      "note": "Recalculated: all figures are consistent. They are labelled as an illustrative model, with no published benchmark claimed. The €60 hourly cost is an assumption."
+    },
+    {
+      "claim": "Employer mentions and personal results",
+      "status": "verified",
+      "source_url": "https://www.cssf.lu/en/",
+      "source_title": "Not applicable",
+      "note": "No listed employer appears in the draft. The STAR story and ROI are framed as an illustrative composite, with no personal result claimed."
+    }
+  ]
+}
