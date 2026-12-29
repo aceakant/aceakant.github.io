@@ -175,7 +175,7 @@ tools:
     tags: [Credit, Stress testing, IFRS 9]
   - id: risk-function-maturity
     seat: Risk
-    date: 2027-05-02
+    date: 2027-03-03
     name: Risk Function Maturity Check
     badge: RFM
     area: Risk leadership
@@ -185,7 +185,7 @@ tools:
     tags: [Risk leadership, Operating model, Governance]
   - id: board-risk-pack
     seat: AI
-    date: 2027-05-16
+    date: 2027-03-10
     name: Board Risk Pack Drafter
     badge: BRP
     area: Risk leadership

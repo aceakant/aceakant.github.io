@@ -9,7 +9,7 @@ tools:
     badge: RFM
     style: lite
     kind: 10 questions · maturity by area · 90-day plan
-    status: preview   # built 26 Dec, waiting for Sweta's approval
+    launch: "2027-03-03T09:00:00+05:30"   # approved by Sweta 29 Dec (auto-approve after checks)
     url: risk-function-maturity.html
     cta: Check your function
     og: "Ten questions on strategy, data, models, governance and people. A score by area and a 90-day plan that fits your team."
@@ -23,7 +23,7 @@ tools:
     badge: BRP
     style: ai
     kind: KRIs vs limits · red-amber-green · AI board summary, checked
-    status: preview   # built 26 Dec, waiting for Sweta's approval; AI part uses /board-pack on the analyst service
+    launch: "2027-03-10T09:00:00+05:30"   # approved by Sweta 29 Dec (auto-approve after checks); AI part uses /board-pack on the analyst service
     url: board-risk-pack.html
     cta: Draft the board summary
     og: "Enter the quarter's risk indicators and limits. One AI drafts the board summary; a second checks every number."
@@ -37,7 +37,7 @@ tools:
     badge: NET
     style: lite
     kind: Network map · money-mule ring · freeze timing
-    status: preview   # built 19 Dec, waiting for Sweta's approval; next free Wednesday is 3 Mar 2027
+    status: preview   # built 19 Dec, waiting for Sweta's approval; next free Wednesday is now 17 Mar 2027 (3 and 10 Mar taken 29 Dec)
     url: mule-network-explorer.html
     cta: Find the ring
     og: "One account is reported. Follow the money, find the ring behind it and freeze it before the cash is gone."
@@ -51,7 +51,7 @@ tools:
     badge: ST
     style: lite
     kind: Scenarios · IFRS 9 losses · capital ratio
-    status: preview   # built 19 Dec, waiting for Sweta's approval; after the Mule Network Explorer, Wed 10 Mar 2027
+    status: preview   # built 19 Dec, waiting for Sweta's approval; after the Mule Network Explorer, now Wed 24 Mar 2027
     url: stress-test-sandbox.html
     cta: Stress the bank
     og: "Pick a recession and watch defaults, expected losses and the capital ratio move for three years."
