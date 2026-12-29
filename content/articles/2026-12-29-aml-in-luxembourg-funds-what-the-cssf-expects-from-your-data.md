@@ -8,7 +8,7 @@ test_run: false
 market: Luxembourg
 scenario: a mid-sized Luxembourg fund administrator and registrar agent (illustrative composite, not a real firm)
 publish_at: null
-review_issue: null
+review_issue: 19
 reminded: false
 summary: Luxembourg is Europe's largest fund domicile, so the CSSF expects fund administrators to run AML controls that are risk-based, documented and data-driven. Here is how a practitioner would build investor due diligence, flow monitoring and a risk dashboard, and what it could be worth.
 hook:
@@ -104,7 +104,8 @@ sources:
 - title: CSSF, Regulation No 12-02 coordinated text (as amended by 20-05)
   url: https://www.cssf.lu/wp-content/uploads/RCSSF_No12-02eng.pdf
 - title: Loyens & Loeff, Luxembourg AML Comparative Guide
-  url: https://www.loyensloeff.com/aml---luxembourg---mondaq-comparative-guide.pdf
+  url: https://www.loyensloeff.com/aml
+---luxembourg---mondaq-comparative-guide.pdf
 - title: EUR-Lex, Regulation (EU) 2024/1624 (AMLR)
   url: https://eur-lex.europa.eu/eli/reg/2024/1624/oj/eng
 - title: German Federal Ministry of Finance, AMLA launches operations
