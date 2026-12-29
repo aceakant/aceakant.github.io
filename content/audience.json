@@ -45,6 +45,9 @@
    "read": 2,
    "visit": 2
   },
+  "upgrade-portfolio-monte-carlo-2026-12": {
+   "visit": 1
+  },
   "14": {
    "halloffame": 1,
    "finish": 1,
@@ -380,11 +383,14 @@
    "post": "skipped-nothing-fresh"
   }
  ],
- "updated": "2026-12-29T02:22+00:00",
+ "updated": "2026-12-29T08:26+00:00",
  "last_7_days": {
   "posts": {
    "l-data-quality-scorecard": {
     "visit": 4
+   },
+   "upgrade-portfolio-monte-carlo-2026-12": {
+    "visit": 1
    },
    "l-cash-flow-underwriting": {
     "visit": 1
@@ -394,13 +400,14 @@
   "tool_pages": {
    "data-quality-scorecard": 4,
    "bank-command-centre": 1,
-   "cash-flow-underwriting": 1
+   "cash-flow-underwriting": 1,
+   "portfolio-monte-carlo": 1
   },
   "game_starts": {},
   "game_finishes": {},
   "share_clicks": 0,
-  "pages": 8,
-  "from_linkedin": 10
+  "pages": 9,
+  "from_linkedin": 12
  },
  "last_30_days": {
   "posts": {
@@ -433,6 +440,9 @@
     "finish": 1,
     "start": 1
    },
+   "upgrade-portfolio-monte-carlo-2026-12": {
+    "visit": 1
+   },
    "14": {
     "halloffame": 1,
     "finish": 1,
@@ -450,9 +460,9 @@
    "analyst": 5,
    "data-quality-scorecard": 4,
    "bank-command-centre": 3,
+   "portfolio-monte-carlo": 3,
    "eu-rulebook-copilot": 3,
    "cash-flow-underwriting": 2,
-   "portfolio-monte-carlo": 2,
    "rbi-circular-copilot": 2,
    "early-warning-studio": 2,
    "ai-governance-grid": 1,
@@ -473,7 +483,7 @@
    "survive-recession": 1
   },
   "share_clicks": 1,
-  "pages": 158,
-  "from_linkedin": 47
+  "pages": 159,
+  "from_linkedin": 49
  }
 }
