@@ -8,7 +8,7 @@ test_run: false
 market: Global
 scenario: a mid-sized, internationally active bank (an illustrative composite, not a real institution)
 publish_at: null
-review_issue: null
+review_issue: 18
 reminded: false
 summary: LLM agents are reaching risk teams faster than model-risk processes can keep up. Here is a four-part framework covering scope, testing, monitoring and sign-off that is light enough to use and strong enough to defend.
 hook:
