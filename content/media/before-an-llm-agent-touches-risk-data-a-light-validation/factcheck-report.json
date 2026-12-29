@@ -1,0 +1,90 @@
+{
+  "status": "needs-review",
+  "summary": "7 verified, 5 corrected · Needs review: Confirm the FSB final Sound Practices report (15 October 2026) directly on fsb.org. Only the consultation-overview page was reached as a primary source. The '12 practices' and 'agentic AI' details come from secondary summaries.; The BCBS 239 scope wording (G-SIBs, with a strong suggestion for D-SIBs) rests on secondary sources quoting the 2013 text. Check it against the BIS PDF (bcbs239.pdf) if you want a primary citation.; The ROI assumptions (US$60 an hour, 25 minutes saved, 120 requests a week) are illustrative with no external benchmark. Keep the 'Illustrative model' labelling.",
+  "checks": [
+    {
+      "claim": "Hook: IMF estimates almost 40% of global employment is exposed to AI (January 2024).",
+      "status": "verified",
+      "source_url": "https://www.imf.org/en/blogs/articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity",
+      "source_title": "IMF, AI Will Transform the Global Economy (blog, Jan 2024)",
+      "note": "The IMF blog says almost 40% of global employment is exposed to AI. The answer of 40 is correct. The IMF's January 2026 blog restates nearly 40%, so the figure is still current. I added that to the explanation."
+    },
+    {
+      "claim": "IMF figure is still current / newer figure check",
+      "status": "verified",
+      "source_url": "https://www.imf.org/en/blogs/articles/2026/01/14/new-skills-and-ai-are-reshaping-the-future-of-work",
+      "source_title": "IMF, New Skills and AI Are Reshaping the Future of Work (Jan 2026)",
+      "note": "The IMF's January 2026 blog still cites nearly 40% of global jobs exposed to AI-driven change. No newer official figure was found."
+    },
+    {
+      "claim": "Risk analytics is 'clearly' / 'squarely' in the group of AI-exposed jobs.",
+      "status": "corrected",
+      "source_url": "https://www.imf.org/en/blogs/articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-the-sure-it-benefits-humanity",
+      "source_title": "IMF, AI Will Transform the Global Economy (blog, Jan 2024)",
+      "note": "The IMF does not name risk analytics. It says AI can affect high-skilled jobs. I softened the wording to 'plausibly part of that' in the hook and the article."
+    },
+    {
+      "claim": "FSB published 'The Financial Stability Implications of Artificial Intelligence' on 14 November 2024.",
+      "status": "verified",
+      "source_url": "https://www.fsb.org/2024/11/the-financial-stability-implications-of-artificial-intelligence/",
+      "source_title": "FSB, The Financial Stability Implications of AI (Nov 2024)",
+      "note": "The publication date of 14 November 2024 is confirmed on the FSB page."
+    },
+    {
+      "claim": "FSB 2024 vulnerabilities: third-party dependencies and service provider concentration; market correlations; cyber risks; model risk, data quality and governance.",
+      "status": "verified",
+      "source_url": "https://www.fsb.org/2024/11/the-financial-stability-implications-of-artificial-intelligence/",
+      "source_title": "FSB, The Financial Stability Implications of AI (Nov 2024)",
+      "note": "The FSB lists these four as vulnerabilities that stand out for potential systemic risk. The A&O Shearman summary and the BIS FSI executive summary give the same list. The Myth/Fact item on third-party concentration is therefore true."
+    },
+    {
+      "claim": "Latest FSB work: final Sound Practices for Responsible Adoption of AI, 15 October 2026 (12 practices, agentic AI considerations).",
+      "status": "corrected",
+      "source_url": "https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-overview-of-consultation-responses/",
+      "source_title": "FSB, Sound Practices for Responsible AI Adoption: consultation overview",
+      "note": "This is a newer FSB publication than the one the draft relied on. I added one sentence to the article. The FSB overview page is dated 15 October 2026 and refers to the final report. The 12 practices and agentic AI points come from secondary summaries (Lexology and a FSB-report summary site)."
+    },
+    {
+      "claim": "BCBS 239 was published by the Basel Committee in January 2013 and covers accuracy and integrity, completeness, timeliness and adaptability.",
+      "status": "verified",
+      "source_url": "https://www.bis.org/publ/bcbs239.pdf",
+      "source_title": "BCBS, Principles for effective risk data aggregation (2013)",
+      "note": "Publication in January 2013 (9 January) is confirmed. Principles 3 to 6 are accuracy and integrity, completeness, timeliness and adaptability. The sources were the BCBS text as quoted in secondary summaries and the Wikipedia reference to the BIS PDF."
+    },
+    {
+      "claim": "BCBS 239 'applies whether or not anyone mentions it' to the bank / the agent inherits those expectations.",
+      "status": "corrected",
+      "source_url": "https://www.bis.org/publ/bcbs239.pdf",
+      "source_title": "BCBS, Principles for effective risk data aggregation (2013)",
+      "note": "BCBS 239 was written for G-SIBs. The Committee only 'strongly suggested' that national supervisors apply it to D-SIBs three years after designation. I replaced the blanket wording with scope-aware wording in the article, the Myth/Fact item and the LinkedIn post. The BIS PDF itself was not opened. The scope comes from consistent secondary sources quoting paragraph 15."
+    },
+    {
+      "claim": "Myth/Fact 1 (read-only agents are outside model-risk and data-governance expectations): false.",
+      "status": "corrected",
+      "source_url": "https://www.fsb.org/2024/11/the-financial-stability-implications-of-artificial-intelligence/",
+      "source_title": "FSB, The Financial Stability Implications of AI (Nov 2024)",
+      "note": "The fact value (false) is supported by the FSB listing model risk and data quality as vulnerabilities. I added the BCBS 239 scope qualifier to the explanation."
+    },
+    {
+      "claim": "Myth/Fact 2 (FSB highlights third-party dependencies): true. Myth/Fact 3 (validation does not last until annual review): false.",
+      "status": "verified",
+      "source_url": "https://www.fsb.org/2024/11/the-financial-stability-implications-of-artificial-intelligence/",
+      "source_title": "FSB, The Financial Stability Implications of AI (Nov 2024)",
+      "note": "Item 2 is confirmed by the FSB. Item 3 is a methodological statement, not an external fact, so it is kept."
+    },
+    {
+      "claim": "Illustrative ROI arithmetic: 1,840 hours; US$110,400; US$14,400; US$6,240; US$89,760; payback under two months.",
+      "status": "verified",
+      "source_url": "https://www.imf.org/en/blogs/articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity",
+      "source_title": "Illustrative model (no external source), US$ assumptions",
+      "note": "I rechecked the arithmetic: 120×25÷60×46×0.8 = 1,840; ×60 = 110,400; 240×60 = 14,400; 104×60 = 6,240; net 89,760. I clarified that monitoring runs over 52 weeks (104 hours), since the gross model uses 46 working weeks. Everything remains labelled as an illustrative model. The URL is a placeholder, since there is no external source."
+    },
+    {
+      "claim": "Employer mentions and personal results.",
+      "status": "corrected",
+      "source_url": "https://www.imf.org/en/blogs/articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity",
+      "source_title": "Editorial check (no external source)",
+      "note": "No listed employers appear in the draft. I changed 'Every risk team I talk to' to 'Many risk teams' to avoid an implied personal experience. I reworded the STAR result as an explicitly illustrative outcome."
+    }
+  ]
+}
