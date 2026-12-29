@@ -86,6 +86,17 @@ topics:
     have raised the alarm earlier.
   market: Denmark
   status: used 2026-12-28
+- title: 'Consumer Duty and credit decisions: proving good customer outcomes with
+    data'
+  angle: The outcome metrics a lender can actually track, and how analytics turns
+    them into evidence.
+  market: UK
+  status: pending
+- title: Validating an LLM agent before it touches risk data
+  angle: 'A light model-risk framework for GenAI tools in risk teams: scope, testing,
+    monitoring, sign-off.'
+  market: Global
+  status: pending
 - title: 'AML risk in investment funds: what Luxembourg''s CSSF expects from data
     and analytics'
   angle: Investor due diligence, monitoring fund flows, and a risk-based dashboard
@@ -97,17 +108,6 @@ topics:
   angle: Model inventory, risk rating, validation and monitoring for AI and machine-learning
     models, and the evidence to keep.
   market: Canada
-  status: pending
-- title: 'Consumer Duty and credit decisions: proving good customer outcomes with
-    data'
-  angle: The outcome metrics a lender can actually track, and how analytics turns
-    them into evidence.
-  market: UK
-  status: pending
-- title: Validating an LLM agent before it touches risk data
-  angle: 'A light model-risk framework for GenAI tools in risk teams: scope, testing,
-    monitoring, sign-off.'
-  market: Global
   status: pending
 - title: 'Responsible AI in Dutch lending: putting DNB''s principles into practice'
   angle: Turning principles such as soundness, accountability, fairness and transparency
