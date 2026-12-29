@@ -8,7 +8,7 @@ test_run: false
 market: UK
 scenario: a mid-sized UK card and personal loan issuer (an illustrative composite, not a real firm)
 publish_at: null
-review_issue: null
+review_issue: 17
 reminded: false
 summary: The FCA's Consumer Duty asks lenders to show good customer outcomes, not just describe their intentions. This piece covers the outcome metrics a UK lender can track across the credit lifecycle, and how analytics turns them into evidence a board can act on.
 hook:
