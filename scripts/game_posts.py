@@ -52,6 +52,8 @@ def slots(c, busy=None):
     wfrom = datetime.date.fromisoformat(c["weekdays_from"]) if c.get("weekdays_from") else None
     end = start + datetime.timedelta(days=c["days"])
     n, day = 0, start
+    if c.get("slots_until"):
+        end = min(end, datetime.date.fromisoformat(c["slots_until"]) + datetime.timedelta(days=1))
     while day < end:
         if not wfrom or day < wfrom:
             if (day - start).days % c["every_days"] == 0 and (day == start or day not in busy):

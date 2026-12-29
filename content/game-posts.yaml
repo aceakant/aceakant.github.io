@@ -5,9 +5,10 @@
 # Each repeat of the same game or tool uses the next style of text, so no post is a copy.
 # To stop: set enabled: false. To pause one post: add its number to skip.
 enabled: true
-# What goes on LinkedIn: Workbench tools and articles only, no games, insights or teasers (Sweta, 15 Dec 2026).
-# Games still launch on the website. Every new tool needs its own launch_post write-up under `tools:` below.
-post_kinds: [tool, article]
+# Weekly plan (Sweta, 29 Dec 2026): each week one VertexNode article (Monday), one Workbench tool (Wednesday) and one
+# Playground game (Friday), each posted on LinkedIn on its own launch day. No teasers, no insights, no regular slots.
+post_kinds: [tool, article, game]
+slots_until: "2026-12-29"  # no regular (queue) slots after this day: only launch posts and article releases
 start: "2026-11-10"        # post #1 went out on 10 Nov (the video post)
 every_days: 3              # used until weekdays_from
 weekdays_from: "2026-11-16"   # from here: a post every weekday (Mon-Fri), agreed 14 Nov to test for 4 weeks, then review
