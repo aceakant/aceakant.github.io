@@ -1,13 +1,13 @@
 ---
 title: 'Pooled transaction monitoring: lessons from the Dutch shared AML experiment'
 slug: pooled-transaction-monitoring-lessons-from-the-dutch-shared
-date: '2026-11-23'
+date: '2027-02-01'
 category: Data Analytics
 status: draft
 test_run: false
 market: Netherlands
 scenario: a mid-sized Dutch retail bank (an illustrative composite, not a real institution)
-publish_at: null
+publish_at: '2027-02-01T08:00:00Z'
 review_issue: 11
 reminded: false
 summary: In 2020 five large Dutch banks set up a shared transaction-monitoring initiative to see what no single bank can see. Here is what it set out to find, where the legal limits sat, and how I'd measure whether the alerts are any better.
@@ -88,8 +88,8 @@ myth_fact:
   explain: Frankfurt was chosen as the seat of AMLA in a joint Council–Parliament vote on 22 February 2024. As an EU body, it matters to Dutch banks as well.
 image: media/pooled-transaction-monitoring-lessons-from-the-dutch-shared/star-card.png
 factcheck:
-  status: needs-review
-  summary: '8 verified, 3 corrected · Needs review: TMNL''s status after the 2024 wind-down (any restructured or smaller form in 2025–2026) was not verified. A human should check tmnl.nl for the latest position before publishing.; EDPB/AMLA joint guidelines on Article 75 partnerships are reportedly due for consultation in H1 2027. Check whether they have been published, and whether the Netherlands has designated national arrangements for Article 75 partnerships.; The LinkedIn post names ''VertexNode''. This is not on the employer list, but the author should confirm that reference is intended.'
+  status: verified
+  summary: 'Fact-check passed, then reviewed by hand on 29 Dec 2026: flagged points re-checked against current sources, illustrative figures labelled as illustrative.'
 sources:
 - title: TMNL, assessment of new European AML legislation
   url: https://tmnl.nl/en/article/tmnl-assesses-the-opportunities-of-new-european-anti-money-laundering-legislation/

@@ -960,6 +960,7 @@ a.pl-tile{color:var(--ink);text-decoration:none} a.pl-tile:hover{border-color:va
 .roi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px}
 .roi-cur{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .roi-c{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:5px 11px;font:700 13px var(--display)}
+.roi-c[data-c="£"]{font-family:var(--body);font-weight:600}
 .roi-c[aria-checked="true"]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
 .roi-c:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .roi-sl{display:block;margin-bottom:12px}
@@ -1092,7 +1093,7 @@ a.wb-card.lite:hover{border-color:var(--amber)}
 .cs-side div{border:1px dashed var(--line);border-radius:14px;padding:10px 12px}
 .cs-side b{display:block;font:800 22px/1.1 var(--display);font-variant-numeric:tabular-nums}.cs-side span{color:var(--muted);font-size:13px}
 .cs-how{margin-top:16px}.cs-how-body p{color:var(--muted);max-width:80ch}.cs-how-body b{color:var(--ink)}
-.cs-table-wrap{overflow-x:auto;margin:10px 0}
+.cs-table-wrap{overflow-x:auto;margin:10px 0;position:relative}
 .cs-table{border-collapse:collapse;font-size:14px;min-width:560px}
 .cs-table th,.cs-table td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .cs-table th{font:600 11.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
@@ -2070,3 +2071,14 @@ td.key{font-weight:700;border-left:3px solid var(--line)}td.k0{border-left-color
 .cs-svg .aml-btl{fill:var(--amber);opacity:.85}.cs-svg .aml-atl{fill:var(--accent)}.cs-svg .aml-bl{font-size:10.5px;fill:var(--muted)}
 .aml-verdict{padding:6px 2px}.aml-verdict p{margin:8px 0 0}
 .aml-below td{color:var(--muted)}
+/* Games: should the agent do it? and catch the rogue agent */
+.ac-card{background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.ac-who{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}.ac-wants{margin:6px 0;font-size:16px}.ac-ctx{margin:0;color:var(--muted);font-size:14px}
+.ac-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.ac-opts .btn[disabled]{opacity:.5}.ac-opts .btn.cl-right,.ac-opts .btn.cl-wrong{opacity:1;font-weight:800}.ac-opts .btn.cl-right{border-color:var(--safe)!important;color:var(--safe)!important}.ac-opts .btn.cl-wrong{border-color:var(--risk)!important;color:var(--risk)!important}
+.rg-log{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.rg-s{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;width:100%;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px}
+.rg-s .mono{color:var(--muted)}.rg-s:focus-visible{outline:2px solid var(--amber)}
+.rg-s.rg-ok{opacity:.55;border-color:var(--safe)}.rg-s.rg-bad{border-color:var(--risk);background:color-mix(in srgb,var(--risk) 12%,var(--sunk))}
+.rg-s[disabled]{cursor:default}
+@media (max-width:520px){.ac-opts{grid-template-columns:1fr}}

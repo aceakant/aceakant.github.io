@@ -1,0 +1,21 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Catch the rogue agent · 2 minutes</p>
+      <h2 class="game-title">Somewhere in this log, the agent went wrong. Where?</h2>
+      <p>Five AI agents, five work logs. Each log has one step where the agent breaks the rules: it follows a hidden instruction, invents a number, goes beyond its job, leaks data or works around a block. Tap the step. First try scores full marks.</p>
+      <ul class="play-points">
+        <li>Five logs, five different ways agents fail</li>
+        <li>Reading an agent's audit trail is a new risk skill</li>
+        <li>Made-up logs</li>
+      </ul>
+    </div>
+    <div class="game" id="rogue-game" aria-live="polite">
+      <div class="game-head"><span class="mono">CATCH THE ROGUE AGENT</span><span class="mono" id="rg-round">Log 1 of 5</span></div>
+      <p class="sp-q" id="rg-task"></p>
+      <ol class="rg-log" id="rg-log"></ol>
+      <div class="game-foot" id="rg-foot"></div>
+      <script type="application/json" id="rogue-data">{{ labs.rogue | tojson }}</script>
+    </div>
+  </div>
+</section>

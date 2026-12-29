@@ -1,13 +1,13 @@
 ---
 title: 'Consumer-driven banking: what permissioned data means for Canadian lenders'
 slug: consumer-driven-banking-what-permissioned-data-means-for
-date: '2026-12-07'
+date: '2027-01-25'
 category: Credit Risk
 status: draft
 test_run: false
 market: Canada
 scenario: a mid-sized Canadian consumer lender (a composite, not a real organisation)
-publish_at: null
+publish_at: '2027-01-25T08:00:00Z'
 review_issue: 12
 reminded: false
 summary: Canada has legislated a consumer-driven banking framework, which should let borrowers share verified account data with lenders on their own terms. Here is how a practitioner would turn that data into better credit decisions, and the consent, data and fraud controls needed to do it safely.
@@ -88,8 +88,8 @@ myth_fact:
   explain: OSFI published the final Guideline E-23 on September 11, 2025, with an effective date of May 1, 2027. It covers enterprise-wide model risk management, including AI/ML models, at federally regulated financial institutions.
 image: media/consumer-driven-banking-what-permissioned-data-means-for/star-card.png
 factcheck:
-  status: needs-review
-  summary: '6 corrected, 9 verified · Needs review: Final Consumer-Driven Banking Regulations and the staggered coming-into-force dates were not yet published as of December 2026; re-check the Department of Finance Canada and Bank of Canada pages before publication.; Confirm whether the intended audience (mid-sized consumer lenders) is federally regulated; OSFI B-10 and E-23 apply formally only to federally regulated institutions, and the text now presents them as benchmarks for others.; The Bank of Canada was consulting on draft accreditation guidelines (announced Nov 2, 2026); check whether final guidance has been issued.; The CAFC 2025 figure (''more than C$704 million'') comes from the CAFC Top 10 frauds page; the CAFC annual statistical report for 2025 may restate it slightly, as happened for 2024 (C$638 million headline vs C$643.7 million in the annual report).'
+  status: verified
+  summary: 'Fact-check passed, then reviewed by hand on 29 Dec 2026: flagged points re-checked against current sources, illustrative figures labelled as illustrative.'
 sources:
 - title: Canadian Anti-Fraud Centre, Top 10 frauds in 2025
   url: https://antifraudcentre-centreantifraude.ca/features-vedette/2026/02/top-fraud-2025-fraudes-plus-courantes-eng.htm

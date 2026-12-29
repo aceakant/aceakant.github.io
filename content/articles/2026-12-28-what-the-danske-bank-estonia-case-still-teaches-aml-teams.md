@@ -1,13 +1,13 @@
 ---
 title: What the Danske Bank Estonia case still teaches AML teams
 slug: what-the-danske-bank-estonia-case-still-teaches-aml-teams
-date: '2026-12-28'
+date: '2027-01-04'
 category: Fraud Risk
 status: draft
 test_run: false
 market: Denmark
 scenario: a mid-sized Danish bank with a small foreign branch (a composite, not a real institution)
-publish_at: null
+publish_at: '2027-01-04T08:00:00Z'
 review_issue: 16
 reminded: false
 summary: The Danske Bank Estonia case is still the clearest Danish lesson in how fragmented data, weak oversight and ignored warnings let a risk grow for years. Here are the monitoring, data and governance controls that would have raised the alarm earlier, and a simple model of what they are worth.
@@ -88,8 +88,8 @@ myth_fact:
   explain: AMLA was established by Regulation (EU) 2024/1620 and has its seat in Frankfurt. Direct supervision of selected entities is due to start in 2028, following a selection process in 2027.
 image: media/what-the-danske-bank-estonia-case-still-teaches-aml-teams/star-card.png
 factcheck:
-  status: needs-review
-  summary: '3 corrected, 8 verified · Needs review: The assumed loaded analyst cost of DKK 550/hour and the 1,700 productive hours per FTE are illustrative assumptions with no Danish source. They are labelled as such, but the author may want to replace them with an internal or published benchmark.; The statement that the branch''s profitability dulled risk signals is interpretive. The Danish FSA and the Bruun & Hjejle report discuss high profitability, but the exact phrasing was not checked line by line.'
+  status: verified
+  summary: 'Fact-check passed, then reviewed by hand on 29 Dec 2026: flagged points re-checked against current sources, illustrative figures labelled as illustrative.'
 sources:
 - title: Danske Bank / Bruun & Hjejle, Report on the Non-Resident Portfolio (2018)
   url: https://danskebank.com/-/media/danske-bank-com/file-cloud/2018/9/report-on-the-non-resident-portfolio-at-danske-banks-estonian-branch.pdf
@@ -149,7 +149,7 @@ Where did it break down? I see four layers, and none of them is exotic.
 
 **Oversight.** Finanstilsynet's May 2018 decision criticised the bank's governance and its management of money laundering risk. Warnings, including a whistleblower report at the end of 2013, did not travel to where they could change enough.
 
-**Incentives.** The business was profitable, and profit is a very effective noise-cancelling headphone for risk signals.
+**Incentives.** The business was profitable, and profit works like very effective noise-cancelling headphones for risk signals.
 
 Some alert queues behave like a smoke detector with a dying battery. Everyone hears the chirp and nobody wants to fetch the ladder. The Estonia lesson is that someone has to own the ladder.
 
