@@ -3,3 +3,4 @@ portfolio-monte-carlo
 risk-appetite-builder
 cash-flow-underwriting
 data-quality-scorecard
+model-drift-monitor
