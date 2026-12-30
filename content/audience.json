@@ -383,7 +383,7 @@
    "post": "skipped-nothing-fresh"
   }
  ],
- "updated": "2026-12-29T08:26+00:00",
+ "updated": "2026-12-30T02:14+00:00",
  "last_7_days": {
   "posts": {
    "l-data-quality-scorecard": {
@@ -391,23 +391,19 @@
    },
    "upgrade-portfolio-monte-carlo-2026-12": {
     "visit": 1
-   },
-   "l-cash-flow-underwriting": {
-    "visit": 1
    }
   },
   "share_links": {},
   "tool_pages": {
    "data-quality-scorecard": 4,
    "bank-command-centre": 1,
-   "cash-flow-underwriting": 1,
    "portfolio-monte-carlo": 1
   },
   "game_starts": {},
   "game_finishes": {},
   "share_clicks": 0,
-  "pages": 9,
-  "from_linkedin": 12
+  "pages": 8,
+  "from_linkedin": 10
  },
  "last_30_days": {
   "posts": {
@@ -434,12 +430,6 @@
     "use": 2,
     "visit": 2
    },
-   "t-risk-appetite-builder": {
-    "visit": 2,
-    "share": 1,
-    "finish": 1,
-    "start": 1
-   },
    "upgrade-portfolio-monte-carlo-2026-12": {
     "visit": 1
    },
@@ -461,29 +451,24 @@
    "data-quality-scorecard": 4,
    "bank-command-centre": 3,
    "portfolio-monte-carlo": 3,
-   "eu-rulebook-copilot": 3,
    "cash-flow-underwriting": 2,
-   "rbi-circular-copilot": 2,
+   "eu-rulebook-copilot": 2,
    "early-warning-studio": 2,
    "ai-governance-grid": 1,
    "rbi-fraud-ews": 1,
-   "uk-rulebook-copilot": 1
+   "rbi-circular-copilot": 1
   },
   "game_starts": {
    "how-sure": 2,
    "sort-it-out": 1,
    "real-or-made-up": 1,
-   "correlation": 1,
-   "cut-off": 1,
-   "survive-recession": 1
+   "correlation": 1
   },
   "game_finishes": {
-   "correlation": 1,
-   "cut-off": 1,
-   "survive-recession": 1
+   "correlation": 1
   },
-  "share_clicks": 1,
-  "pages": 159,
-  "from_linkedin": 49
+  "share_clicks": 0,
+  "pages": 143,
+  "from_linkedin": 42
  }
 }
