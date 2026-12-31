@@ -1,5 +1,9 @@
 {
  "per_post_all_time": {
+  "l-model-drift-monitor": {
+   "visit": 13,
+   "use": 8
+  },
   "l-risk-appetite-builder": {
    "visit": 5,
    "use": 2
@@ -390,9 +394,13 @@
    "post": "urn:li:share:7543946972383109120"
   }
  ],
- "updated": "2026-12-30T08:00+00:00",
+ "updated": "2026-12-31T02:36+00:00",
  "last_7_days": {
   "posts": {
+   "l-model-drift-monitor": {
+    "visit": 13,
+    "use": 8
+   },
    "l-data-quality-scorecard": {
     "visit": 4
    },
@@ -402,18 +410,23 @@
   },
   "share_links": {},
   "tool_pages": {
-   "data-quality-scorecard": 4,
+   "model-drift-monitor": 14,
+   "data-quality-scorecard": 3,
    "bank-command-centre": 1,
    "portfolio-monte-carlo": 1
   },
   "game_starts": {},
   "game_finishes": {},
   "share_clicks": 0,
-  "pages": 8,
-  "from_linkedin": 10
+  "pages": 26,
+  "from_linkedin": 52
  },
  "last_30_days": {
   "posts": {
+   "l-model-drift-monitor": {
+    "visit": 13,
+    "use": 8
+   },
    "l-risk-appetite-builder": {
     "visit": 5,
     "use": 2
@@ -452,6 +465,7 @@
    "correlation": 1
   },
   "tool_pages": {
+   "model-drift-monitor": 14,
    "lending-command-centre": 9,
    "risk-appetite-builder": 6,
    "analyst": 5,
@@ -459,11 +473,10 @@
    "bank-command-centre": 3,
    "portfolio-monte-carlo": 3,
    "cash-flow-underwriting": 2,
-   "eu-rulebook-copilot": 2,
    "early-warning-studio": 2,
    "ai-governance-grid": 1,
    "rbi-fraud-ews": 1,
-   "rbi-circular-copilot": 1
+   "eu-rulebook-copilot": 1
   },
   "game_starts": {
    "how-sure": 2,
@@ -475,7 +488,7 @@
    "correlation": 1
   },
   "share_clicks": 0,
-  "pages": 143,
-  "from_linkedin": 42
+  "pages": 155,
+  "from_linkedin": 85
  }
 }

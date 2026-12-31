@@ -1,26 +1,38 @@
 {
-  "updated": "2026-12-30T08:00:18Z",
+  "updated": "2026-12-31T02:36:16Z",
   "since": "2026-11-02",
-  "visitors": 353,
+  "visitors": 372,
   "players": 27,
-  "article_reads": 27,
-  "countries": 6,
+  "article_reads": 28,
+  "countries": 11,
   "country_list": [
     {
       "name": "India",
-      "count": 483
+      "count": 509
     },
     {
       "name": "United Kingdom",
       "count": 22
     },
     {
+      "name": "Peru",
+      "count": 8
+    },
+    {
+      "name": "United States",
+      "count": 8
+    },
+    {
       "name": "Brazil",
       "count": 6
     },
     {
-      "name": "United States",
-      "count": 6
+      "name": "Poland",
+      "count": 4
+    },
+    {
+      "name": "South Africa",
+      "count": 4
     },
     {
       "name": "Argentina",
@@ -28,6 +40,14 @@
     },
     {
       "name": "Netherlands",
+      "count": 2
+    },
+    {
+      "name": "Pakistan",
+      "count": 2
+    },
+    {
+      "name": "Vietnam",
       "count": 2
     }
   ],
@@ -68,7 +88,7 @@
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 109
+      "count": 152
     },
     {
       "name": "Direct link or bookmark",
@@ -80,7 +100,7 @@
     },
     {
       "name": "Other sites",
-      "count": 386
+      "count": 391
     }
   ],
   "games": {
@@ -190,7 +210,7 @@
     },
     {
       "slug": "failure-to-prevent-fraud-turning-reasonable-procedures-into",
-      "reads": 4
+      "reads": 5
     },
     {
       "slug": "ten-seconds-to-decide-fraud-controls-for-eu-instant-payments",
