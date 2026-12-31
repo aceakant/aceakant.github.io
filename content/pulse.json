@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-31T02:36:16Z",
+  "updated": "2026-12-31T08:00:23Z",
   "since": "2026-11-02",
-  "visitors": 372,
+  "visitors": 373,
   "players": 27,
   "article_reads": 28,
   "countries": 11,
   "country_list": [
     {
       "name": "India",
-      "count": 509
+      "count": 511
     },
     {
       "name": "United Kingdom",
@@ -88,7 +88,7 @@
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 152
+      "count": 154
     },
     {
       "name": "Direct link or bookmark",
