@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-31T08:00:23Z",
+  "updated": "2027-01-01T03:14:25Z",
   "since": "2026-11-02",
-  "visitors": 373,
+  "visitors": 374,
   "players": 27,
   "article_reads": 28,
   "countries": 11,
@@ -16,7 +16,7 @@
     },
     {
       "name": "Peru",
-      "count": 8
+      "count": 10
     },
     {
       "name": "United States",
@@ -39,11 +39,11 @@
       "count": 3
     },
     {
-      "name": "Netherlands",
-      "count": 2
+      "name": "Pakistan",
+      "count": 3
     },
     {
-      "name": "Pakistan",
+      "name": "Netherlands",
       "count": 2
     },
     {
@@ -88,7 +88,7 @@
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 154
+      "count": 157
     },
     {
       "name": "Direct link or bookmark",
