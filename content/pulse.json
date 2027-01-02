@@ -1,7 +1,7 @@
 {
-  "updated": "2027-01-02T01:39:54Z",
+  "updated": "2027-01-02T07:50:38Z",
   "since": "2026-11-02",
-  "visitors": 376,
+  "visitors": 377,
   "players": 27,
   "article_reads": 28,
   "countries": 11,
@@ -23,12 +23,12 @@
       "count": 9
     },
     {
-      "name": "Brazil",
-      "count": 6
+      "name": "Pakistan",
+      "count": 7
     },
     {
-      "name": "Pakistan",
-      "count": 5
+      "name": "Brazil",
+      "count": 6
     },
     {
       "name": "Poland",
@@ -88,7 +88,7 @@
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 159
+      "count": 161
     },
     {
       "name": "Direct link or bookmark",
