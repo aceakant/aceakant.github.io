@@ -1,7 +1,7 @@
 {
-  "updated": "2027-01-01T08:32:23Z",
+  "updated": "2027-01-02T01:39:54Z",
   "since": "2026-11-02",
-  "visitors": 374,
+  "visitors": 376,
   "players": 27,
   "article_reads": 28,
   "countries": 11,
@@ -20,11 +20,15 @@
     },
     {
       "name": "United States",
-      "count": 8
+      "count": 9
     },
     {
       "name": "Brazil",
       "count": 6
+    },
+    {
+      "name": "Pakistan",
+      "count": 5
     },
     {
       "name": "Poland",
@@ -36,10 +40,6 @@
     },
     {
       "name": "Argentina",
-      "count": 3
-    },
-    {
-      "name": "Pakistan",
       "count": 3
     },
     {
@@ -88,7 +88,7 @@
   "sources": [
     {
       "name": "LinkedIn",
-      "count": 157
+      "count": 159
     },
     {
       "name": "Direct link or bookmark",
@@ -100,7 +100,7 @@
     },
     {
       "name": "Other sites",
-      "count": 391
+      "count": 392
     }
   ],
   "games": {
