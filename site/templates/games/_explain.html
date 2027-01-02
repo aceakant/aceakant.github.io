@@ -1,0 +1,22 @@
+<section class="play">
+  <div class="wrap play-grid">
+    <div class="play-copy">
+      <p class="kicker mono">{{ lab.name }} · Explain the no · 2 minutes</p>
+      <h2 class="game-title">The AI said no. What do you tell the customer?</h2>
+      <p>A credit model scores five applicants. Each bar shows how much one thing pushed the score up or down; below the cut-off line, the answer is no. Your job is the letter: the real reason, the change that would help, and the times you should stop and not send anything at all.</p>
+      <ul class="play-points">
+        <li>Every bar is drawn to scale, from the starting score to the final one</li>
+        <li>Five applicants, five calls, one trap that regulators care about a lot</li>
+        <li>Made-up people and a made-up model</li>
+      </ul>
+    </div>
+    <div class="game" id="explain-game" aria-live="polite">
+      <div class="game-head"><span class="mono">EXPLAIN THE NO</span><span class="mono" id="ex-round">1 of 5</span></div>
+      <p class="ex-q" id="ex-q"></p>
+      <div class="ex-plot" id="ex-plot"></div>
+      <div class="ex-opts" id="ex-opts"></div>
+      <div class="game-foot" id="ex-foot"></div>
+      <script type="application/json" id="explain-data">{{ labs.explain | tojson }}</script>
+    </div>
+  </div>
+</section>

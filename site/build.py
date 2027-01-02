@@ -274,6 +274,8 @@ def build():
         "stress-test-sandbox.html": {},
         "risk-function-maturity.html": {},
         "board-risk-pack.html": {},
+        "collections-strategy.html": {},
+        "privacy-risk-checker.html": {},
         "portfolio-monte-carlo.html": {},
         "fraud-alert-tuner.html": {},
         "rbi-fraud-ews.html": {},

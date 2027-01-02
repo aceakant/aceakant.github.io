@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Collections Strategy Lab · {{ site.author }}{% endblock %}
+{% block description %}5,000 customers have just missed a payment. Pick a text reminder, a call, a payment plan or a specialist team for each risk band, within your team's hours, and see who catches up, what it costs and what it saves.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Collections Strategy Lab</p>
+  <h1>5,000 customers just missed a payment. Who do you call?</h1>
+  <p class="lede">Split a month's early arrears into five risk bands. For each band choose a text reminder, a phone call, a payment plan or a specialist team, within the hours your collections team actually has. See how many customers catch up, the losses you still expect, what it costs, and how many more people would be worth hiring. Runs in your browser; nothing is sent.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "5,000 customers just missed a payment. Who do you call, with the team you have? Try the Collections Strategy Lab" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step cs col">
+    <div class="col-top">
+      <div class="cs-controls">
+        <div class="cs-row">
+          <span class="mono cs-k">Currency</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Currency" id="col-cur">
+            {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
+          </div>
+        </div>
+        <label class="roi-sl"><span class="roi-top"><span>Collections agents this month</span><b id="col-agents-v"></b></span><input type="range" id="col-agents" min="0" max="30" step="1" value="6"></label>
+        <label class="col-chk"><input type="checkbox" id="col-fair" checked> <span><b>Fair treatment rule:</b> bands where 1 in 10 or more customers are in financial difficulty get a person to talk to (a call or a payment plan), never just texts or a hand-off</span></label>
+        <div class="cs-jumps">
+          <button type="button" class="btn small" id="col-best">Find the best plan for this team</button>
+          <button type="button" class="btn small ghost" id="col-reset">Texts only for everyone</button>
+        </div>
+      </div>
+      <div class="col-legend">
+        <span class="mono cs-k">The four treatments</span>
+        <ul class="col-tl">
+          <li><b>Text reminder.</b> An automatic text and app message. Costs almost nothing, needs no one.</li>
+          <li><b>Phone call.</b> An agent calls, up to three tries. About 12 minutes of agent time per customer.</li>
+          <li><b>Payment plan.</b> A longer conversation and a lower payment for a few months. About 30 minutes, and some interest is given up.</li>
+          <li><b>Specialist team.</b> Handed to an outside recovery firm. No agent time, but a fee on every customer and a share of what they collect.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div><b id="col-cured"></b><span>customers who catch up this month</span><em id="col-cured-em"></em></div>
+      <div class="bad"><b id="col-loss"></b><span>losses still expected from this month's arrears</span><em id="col-loss-em"></em></div>
+      <div><b id="col-cost"></b><span>cost of collecting, team included</span><em id="col-cost-em"></em></div>
+      <div class="good"><b id="col-save"></b><span>saved against texts only, after all costs</span><em id="col-save-em"></em></div>
+    </div>
+    <p class="cs-story" id="col-story"></p>
+
+    <div class="cs-table-wrap"><table class="cs-table col-table" id="col-table"></table></div>
+    <p class="an-sub" id="col-cap"></p>
+
+    <div class="cs-charts">
+      <figure class="cs-fig">
+        <figcaption><b>Where the money goes, by risk band</b><span>Solid bars: losses still expected plus the cost of collecting, with your plan. The outline is the loss with texts only. All bars share one scale.</span></figcaption>
+        <div id="col-bands"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>What each extra agent is worth</b><span>The best possible saving, after the team's cost, for every team size from 0 to 30 agents. The dot is your plan; the ring is the best team size.</span></figcaption>
+        <div id="col-team"></div>
+      </figure>
+    </div>
+  </div>
+
+  <div id="col-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The customers.</b> 5,000 customers with a personal loan who are 1 to 29 days late this month, split into five risk bands by their behaviour score: A (1,400 customers, average balance 2,400), B (1,200, 3,100), C (1,000, 3,800), D (800, 4,500) and E (600, 5,200). The share in financial difficulty (job loss, illness, a big bill) rises from 2% in band A to 18% in band E.</p>
+      <p><b>Catching up.</b> Each treatment has a chance that a customer pays up and is back on track within the month. Text reminder: 80%, 66%, 52%, 36%, 22% from band A to E. Phone call: 86%, 76%, 66%, 52%, 34%. Payment plan: 84%, 74%, 68%, 60%, 44%. Specialist team: 83%, 73%, 65%, 58%, 50%. Calls do most for the middle bands; plans and specialists do most for the riskiest.</p>
+      <p><b>Losses.</b> A customer who doesn't catch up goes on to default with a chance of 25%, 35%, 45%, 55% or 65% by band, and a default loses 65% of the balance after later recoveries. Expected loss = customers × (1 − catch-up rate) × chance of default × 65% × average balance.</p>
+      <p><b>Costs.</b> Text reminder 0.50 per customer. Phone call 5 per customer (phone line and systems). Payment plan 12 per customer, plus 3% of the balance of those who catch up on the plan (interest given up). Specialist team 10 per customer, plus 8% of the balance they bring back. Each agent costs 4,500 a month and gives 110 hours to calls; a call uses 12 minutes and a plan 30.</p>
+      <p><b>Too few agents.</b> If your choices need more agent hours than the team has, only that share of the calls and plans happen; the rest of those customers get the text reminder. "Find the best plan" tries all 1,024 ways of giving the five bands a treatment and keeps the one with the biggest saving that fits the team (and the fair treatment rule, if it's on). The team chart repeats that for every team size.</p>
+      <p><b>Saved.</b> The expected loss with texts only for everyone and no team, minus your expected loss, your treatment costs and the team's cost.</p>
+      <p class="an-sub">An illustrative sample, not any lender's real data or rates. Real collections strategies test treatments against each other, use many more segments and channels, follow local rules on contact times and frequency, and look after customers in financial difficulty under their regulator's rules. Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

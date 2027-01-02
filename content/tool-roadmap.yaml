@@ -193,3 +193,24 @@ tools:
     blurb: "Enter this quarter's key risk indicators and limits. One AI drafts a one-page board risk summary with red, amber and green calls; a second checks every number against what you entered."
     facts: ["KRIs vs limits, red/amber/green", "AI-drafted board summary, checked", "5 free drafts"]
     tags: [Board reporting, KRIs, Governance]
+  # Roadmap used up by 26 Dec 2026; two new tools designed and added on 2 Jan 2027 (Saturday batch), dates = next free Wednesdays
+  - id: collections-strategy
+    seat: Risk
+    date: 2027-03-31
+    name: Collections Strategy Lab
+    badge: COL
+    area: Collections
+    ai: false
+    blurb: "5,000 customers have just missed a payment. Choose a text, a call, a payment plan or a specialist team for each risk band, within your team's hours, and see who catches up and what it saves."
+    facts: ["Treatments by risk band", "Within your team's hours", "Runs in your browser"]
+    tags: [Credit, Collections, Operations]
+  - id: privacy-risk-checker
+    seat: Data
+    date: 2027-04-07
+    name: Privacy Risk Checker
+    badge: PRV
+    area: Data privacy
+    ai: false
+    blurb: "Names removed is not anonymous. Blur age, area, gender and job in a sample file and see how many people could still be picked out, against the detail the analysts keep."
+    facts: ["k-anonymity, explained", "Privacy vs detail, every setting", "Runs in your browser"]
+    tags: [Data privacy, Data sharing, Governance]

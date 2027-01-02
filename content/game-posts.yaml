@@ -776,6 +776,78 @@ games:
 
       Did you get all four? 👇
 
+  - id: explain-the-no
+    lab: ai-lab
+    title: "Explain the no: what do you tell the customer?"
+    description: "A credit model declines five people. Read the bars, write the real reason in the letter, and spot the two times no letter should go out. Free, no sign-up."
+    hook: "The AI said no. The biggest reason is where she lives. Do you send the letter? ✉️"
+    teaser: "A credit model declines Chen for a car loan. The biggest reason on the chart is his postcode. Take it away and he's approved. What goes in the letter?"
+    more: "get all five letters right"
+    blurb: "Five applicants, five decisions, every reason drawn to scale from the starting score to the cut-off. Pick the reason for the letter, the change that would help, or the moment to stop and send the model back."
+    lesson: "Give people the real, specific reason and what would change it. If the main reason stands in for who they are, or the reasons don't add up to the score, fix the model first."
+    time: "2-minute"
+    hashtags: [ResponsibleAI, CreditRisk, ExplainableAI]
+    teaser_post: |-
+      🔜 New game {when_word} in the Playground: Explain the no
+
+      A credit model declines Chen for a car loan.
+
+      The biggest reason on the chart: the postcode he lives in. Take that one bar away and he's approved.
+
+      What do you write in his letter? 👇
+
+      Find out {launch_day}. The other games are here meanwhile 👉 {url}
+    launch_post: |-
+      🚀 New in the Playground: Explain the no
+
+      "Your credit score was too low" is true. It's also useless, and in the US it isn't enough: the customer is owed the actual reason. ✉️
+
+      Five people, five decisions from a made-up credit model, every reason drawn to scale:
+      → Pick the reason that leads the letter
+      → Pick the one change that gets someone over the line
+      → Spot when the main reason is where someone lives, which can stand in for who they are
+      → Spot when the AI's reasons add up to 658 and the score says 571
+
+      Two of the five right answers are "don't send anything yet".
+
+      2 minutes, free, no sign-up 👉 {url}
+
+      Did you get all five? 👇
+
+  - id: underwater
+    lab: risk-lab
+    title: "Underwater? Which loans lose money when house prices fall"
+    description: "Prices fall. Six homes, six loans, three rounds: tap the ones where selling wouldn't cover the loan. A lighthouse, a yurt and a very small castle are waiting. Free, no sign-up."
+    hook: "House prices just fell 10%. The houseboat's loan is 83% of its old value. Safe? ⛵"
+    teaser: "A houseboat worth 180 with a loan of 150. Prices fall 10% and selling costs 10%. Does the lender get its money back?"
+    more: "get all eighteen homes right"
+    blurb: "Six homes, six loans, three rounds of falling prices. Tap every home where a forced sale wouldn't cover the loan, then see the sale, the insurance and the loan drawn to scale."
+    lesson: "A loan's cushion is the gap between what's owed and what a forced sale brings in. Fees and discounts eat the cushion before prices even fall."
+    time: "2-minute"
+    hashtags: [CreditRisk, Mortgages, RiskManagement]
+    teaser_post: |-
+      🔜 New game {when_word} in the Playground: Underwater?
+
+      A houseboat worth 180. A loan of 150. That's 83% of its value, which sounds fine.
+
+      Prices fall 10%. Selling it costs another 10%.
+
+      Does the lender get its money back? 👇
+
+      Find out {launch_day}. The other games are here meanwhile 👉 {url}
+    launch_post: |-
+      🚀 New in the Playground: Underwater?
+
+      A 10% fall in house prices doesn't mean 10% less for the lender. A forced sale costs fees and a quick-sale discount too: 90% of 90% is 81%. 🌊
+
+      So any loan above 81% of last year's price is underwater, and the houseboat, at 83%, loses money by 4.
+
+      Three rounds, six homes each: a treehouse, a lighthouse, a windmill, a yurt and a very small castle. In the last round some loans have insurance. It doesn't always cover the gap.
+
+      2 minutes, free, no sign-up 👉 {url}
+
+      How many of the eighteen did you get? 👇
+
 # Workbench tools. A live tool that isn't listed here is still posted, using its name and blurb from tools.yaml.
 article_styles:
   - name: quiz
@@ -1250,6 +1322,47 @@ tools:
     short: "ask in plain English and get the exact article paragraph, with every quote checked word for word and every point checked by a second AI."
     hashtags: [Compliance, RegTech, EURegulation]
     new: true   # launched 29 Nov 2026 without a launch post: goes into the next free regular slot
+
+  - id: collections-strategy
+    hook: "5,000 customers just missed a payment. Six agents. Who do you call? 📞"
+    question: "If 5,000 customers missed a payment this month and your team could call a third of them, who would you call?"
+    lesson: "Call where a conversation changes the outcome, offer plans where people are struggling, and let texts do the rest. Then size the team to the book, not the other way round."
+    short: "choose a text, a call, a payment plan or a specialist team for each risk band, within your team's hours, and see who catches up, what it costs and what it saves."
+    hashtags: [Collections, CreditRisk, Operations]
+    launch_post: |-
+      5,000 customers missed a payment this month. You have six collections agents. Who do you call?
+
+      My new Collections Strategy Lab splits a month's early arrears into five risk bands. For each band, pick a text reminder, a phone call, a payment plan or a specialist team, within the hours your team actually has.
+
+      In the sample, texts alone get 2,852 customers back on track. The best plan for six agents texts the two safest bands, calls the middle two and offers plans to the riskiest: 3,252 catch up, and it saves $568k after the team's cost.
+
+      → A fair treatment rule: bands where many customers are struggling get a person to talk to
+      → See when the team runs out of hours
+      → A chart of what each extra agent is worth (in the sample, the best team is 13)
+
+      Free, runs in your browser, nothing is sent 👉 {url}
+
+      Which band would you call first? 👇
+  - id: privacy-risk-checker
+    hook: "You removed the names. 1,772 of 2,000 people are still one of a kind. 🔍"
+    question: "If you remove names from a customer file, how many people could still be picked out by age, area, gender and job?"
+    lesson: "Removing names is not anonymising. Every record needs enough look-alikes, and leaving out the ones who stand out changes who the data describes."
+    short: "blur age, area, gender and job in a sample file, set how many look-alikes every record needs, and see who could still be picked out against the detail you keep."
+    hashtags: [DataPrivacy, DataGovernance, Analytics]
+    launch_post: |-
+      You removed the names and account numbers. Is the file anonymous now?
+
+      In my new Privacy Risk Checker, 2,000 made-up loan customers still carry their age, area, gender and job. 1,772 of them are one of a kind on those four things. A curious neighbour who knows them finds their income, their loan and their missed payments.
+
+      → Blur each column: age bands, region instead of district, job groups
+      → Require at least 3, 5 or 10 look-alikes for every record
+      → See all 72 settings on one chart: people who could be picked out against the detail the analysts keep
+
+      The safest setting with 5 look-alikes each keeps 39% of the detail. That's the real trade-off, and it's better decided before the file is sent.
+
+      Free, runs in your browser, nothing is sent 👉 {url}
+
+      What does your team check before sharing data? 👇
 
 # No-link insight posts, one each Wednesday, in this order. Pure value on LinkedIn itself: nothing to click.
 # General lessons only: no employer, no client, no invented personal stories or figures.

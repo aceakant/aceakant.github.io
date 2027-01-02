@@ -3,6 +3,34 @@
 #   status: live = has its own page (url); next = shown as "Coming soon", no link
 #   style:  ai = maker-checker AI tool (teal); lite = free tool with no AI (amber)
 tools:
+  - id: collections-strategy
+    seat: Risk
+    name: Collections Strategy Lab
+    badge: COL
+    style: lite
+    kind: 5 risk bands · text, call, plan or specialist · team size
+    status: preview   # built 2 Jan, waiting for Sweta's approval
+    url: collections-strategy.html
+    cta: Plan the month
+    og: "5,000 customers just missed a payment. Text, call, payment plan or specialist team, with the agents you have."
+    blurb: "5,000 customers have just missed a payment. For each of five risk bands choose a text reminder, a phone call, a payment plan or a specialist team, within your agents' hours. See who catches up, the losses still expected, what it costs, and the team size that pays."
+    facts: ["Treatments by risk band", "Within your team's hours", "Fair treatment rule built in"]
+    tags: [Credit, Collections, Operations]
+
+  - id: privacy-risk-checker
+    seat: Data
+    name: Privacy Risk Checker
+    badge: PRV
+    style: lite
+    kind: k-anonymity · look-alikes · detail kept
+    status: preview   # built 2 Jan, waiting for Sweta's approval
+    url: privacy-risk-checker.html
+    cta: Check the file
+    og: "You removed the names. Could a neighbour still pick her out? Blur the data and see who is still one of a kind."
+    blurb: "Share 2,000 sample loan records with the names removed, and see how many people are still one of a kind on age, area, gender and job. Blur each column, set how many look-alikes every record needs, and weigh the people who could be picked out against the detail the analysts keep."
+    facts: ["Look-alikes for every record", "72 settings, privacy vs detail", "Runs in your browser"]
+    tags: [Data privacy, Data sharing, Governance]
+
   - id: risk-function-maturity
     seat: Risk
     name: Risk Function Maturity Check

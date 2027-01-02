@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Privacy Risk Checker · {{ site.author }}{% endblock %}
+{% block description %}Names removed is not anonymous. Share 2,000 sample loan records with a partner, blur age, area, gender and job, and see how many people could still be picked out, against how much detail the analysts keep.{% endblock %}
+{% block content %}
+<section class="wrap an-head">
+  <p class="kicker mono"><a href="workbench">Workbench</a> · Privacy Risk Checker</p>
+  <h1>You removed the names. Could someone still find her?</h1>
+  <p class="lede">You're about to share 2,000 loan records with a research partner. Names and account numbers are gone, but age, area, gender and job are still there, and a curious neighbour knows all four. Blur each one, pick how many look-alikes every record needs, and see how many people could still be picked out, what a leak would cost, and how much detail the analysts still get. Runs in your browser; nothing is sent.</p>
+  {% set share_label = "Share this tool" %}{% set share_text = "You removed the names. Could someone still pick her out of the data? Try the Privacy Risk Checker" %}{% include "_share.html" %}
+</section>
+
+<section class="wrap">
+  <div class="an-step cs prv">
+    <div class="prv-top">
+      <div class="cs-controls">
+        <div class="cs-row"><span class="mono cs-k">Age</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Age" id="prv-age">
+            {% for v, t in [(0,"Exact"),(1,"5-year bands"),(2,"10-year bands"),(3,"Remove")] %}<button type="button" class="roi-c" role="radio" data-v="{{ v }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ t }}</button>{% endfor %}
+          </div></div>
+        <div class="cs-row"><span class="mono cs-k">Area</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Area" id="prv-area">
+            {% for v, t in [(0,"District"),(1,"Region"),(2,"Remove")] %}<button type="button" class="roi-c" role="radio" data-v="{{ v }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ t }}</button>{% endfor %}
+          </div></div>
+        <div class="cs-row"><span class="mono cs-k">Gender</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Gender" id="prv-gen">
+            {% for v, t in [(0,"Keep"),(1,"Remove")] %}<button type="button" class="roi-c" role="radio" data-v="{{ v }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ t }}</button>{% endfor %}
+          </div></div>
+        <div class="cs-row"><span class="mono cs-k">Job</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Job" id="prv-job">
+            {% for v, t in [(0,"Exact"),(1,"Group"),(2,"Remove")] %}<button type="button" class="roi-c" role="radio" data-v="{{ v }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ t }}</button>{% endfor %}
+          </div></div>
+      </div>
+      <div class="cs-controls">
+        <div class="cs-row"><span class="mono cs-k">Look-alikes</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Smallest group allowed" id="prv-k">
+            {% for v in [3, 5, 10] %}<button type="button" class="roi-c" role="radio" data-v="{{ v }}" aria-checked="{{ 'true' if v == 5 else 'false' }}">at least {{ v }}</button>{% endfor %}
+          </div></div>
+        <label class="col-chk"><input type="checkbox" id="prv-sup"> <span><b>Leave out</b> every record that has fewer look-alikes than that</span></label>
+        <div class="cs-row"><span class="mono cs-k">Currency</span>
+          <div class="roi-cur" role="radiogroup" aria-label="Currency" id="prv-cur">
+            {% for c in ["$", "£", "€", "C$"] %}<button type="button" class="roi-c" role="radio" data-c="{{ c }}" aria-checked="{{ 'true' if loop.first else 'false' }}">{{ c }}</button>{% endfor %}
+          </div></div>
+        <label class="roi-sl"><span class="roi-top"><span>Cost for each person picked out if the file leaks</span><b id="prv-cost-v"></b></span><input type="range" id="prv-cost" min="50" max="500" step="10" value="180"></label>
+        <div class="cs-jumps"><button type="button" class="btn small" id="prv-best">Safest setting that keeps the most detail</button></div>
+      </div>
+    </div>
+
+    <div class="roi-kpis cs-kpis" aria-live="polite">
+      <div class="bad"><b id="prv-unique"></b><span>people who are one of a kind in the file</span><em id="prv-unique-em"></em></div>
+      <div><b id="prv-risk"></b><span id="prv-risk-l">records with fewer look-alikes than you set</span><em id="prv-risk-em"></em></div>
+      <div><b id="prv-exp"></b><span>people a neighbour could expect to pick out</span><em id="prv-exp-em"></em></div>
+      <div class="good"><b id="prv-detail"></b><span>of the detail the analysts keep</span><em id="prv-detail-em"></em></div>
+    </div>
+    <p class="cs-story" id="prv-story"></p>
+
+    <div class="cs-charts">
+      <figure class="cs-fig">
+        <figcaption><b>How many look-alikes each person has</b><span>People grouped by how many records share their exact age, area, gender and job as released. Red bars have fewer look-alikes than you set. Bar heights are to scale.</span></figcaption>
+        <div id="prv-hist"></div>
+      </figure>
+      <figure class="cs-fig">
+        <figcaption><b>Privacy against detail, every setting</b><span>Each dot is one of the 72 ways to blur the four columns. Up is riskier, right keeps more detail. The ringed dot is yours; green dots are the best trade-offs. Tap a dot to try it.</span></figcaption>
+        <div id="prv-map"></div>
+      </figure>
+    </div>
+
+    <p class="an-sub prv-check" id="prv-check"></p>
+    <div class="cs-table-wrap"><table class="cs-table prv-table" id="prv-rows"></table></div>
+  </div>
+
+  <div id="prv-talk"></div>
+
+  <details class="an-more cs-how">
+    <summary>How it's worked out</summary>
+    <div class="cs-how-body">
+      <p><b>The file.</b> 2,000 made-up loan customers in 40 districts across 8 regions, with age (18 to 79), gender, one of 13 jobs, income, loan balance and whether they missed a payment last year. Names and account numbers are already removed. Age, area, gender and job are the "quasi-identifiers": things an outsider could know about someone, which together can point to one person.</p>
+      <p><b>Blurring.</b> Age can stay exact, go into 5-year bands (18–24, 25–29, 30–34 and so on) or 10-year bands (18–29, 30–39 and so on), or be removed. Area can stay as the district, become the region, or be removed. Gender can be kept or removed. Job can stay exact, become one of four groups (professional, skilled trade, service, not working) or be removed.</p>
+      <p><b>Look-alikes.</b> Records that share all four released values form a group; a person's look-alikes are the others in their group. A record that is one of a kind can be matched to the person by anyone who knows those four things. Requiring at least k look-alikes in every group is called k-anonymity. "Leave out" drops every record in a group smaller than k.</p>
+      <p><b>People picked out.</b> A neighbour who knows someone's four values and finds a group of size n has a 1 in n chance of picking the right record, so the expected number picked out if they tried everyone is the sum of 1 / n over the records released. The leak cost is that number times your cost per person (notifying them, support, fines and lost trust together).</p>
+      <p><b>Detail kept.</b> Each column counts for a share of the detail: age 30%, area 30%, job 30%, gender 10%. Exact keeps all of a column, 5-year bands 80%, 10-year bands 60%, region 50%, job group 50%, removed 0%. The total is then reduced by the share of records left out. "Safest setting" picks the setting with the most detail among those where no one has fewer look-alikes than you set, without leaving anyone out.</p>
+      <p><b>The check.</b> The share of under-30s who missed a payment, in the full file and in what you release. Leaving records out can quietly change the answer, because the people who stand out are not a random sample.</p>
+      <p class="an-sub">An illustrative sample, not real people, and not legal advice. k-anonymity is one check among several: real releases also consider what else an attacker could link, sensitive values shared by a whole group, contracts with the recipient, and the data protection rules where the people live. Built by {{ site.author }}.</p>
+    </div>
+  </details>
+</section>
+{% endblock %}

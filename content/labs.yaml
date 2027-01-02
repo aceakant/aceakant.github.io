@@ -54,6 +54,13 @@ labs:
   teaches: The trade-off every lender makes between growth, losses and profit.
   color: amber
   games:
+  - id: underwater
+    name: Underwater?
+    part: underwater
+    added: March 2027
+    new: true
+    status: preview   # built 2 Jan, waiting for Sweta's approval
+    hook: House prices just fell. Six homes, six loans. Tap the ones where selling wouldn't cover the loan.
   - id: price-the-loan
     name: Price the loan
     part: price
@@ -139,6 +146,13 @@ labs:
   color: violet
   seat: AI
   games:
+  - id: explain-the-no
+    name: Explain the no
+    part: explain
+    added: March 2027
+    new: true
+    status: preview   # built 2 Jan, waiting for Sweta's approval
+    hook: The AI declined five people. Write the reason in the letter, or spot when no letter should go out.
   - id: teach-the-model
     name: Teach the model
     part: teach
@@ -1217,3 +1231,117 @@ rogue:
     bad: 4
     kind: "Worked around a block"
     why: "When a guardrail says no, the agent must stop and ask, not find another door. A goodwill credit is the same money by another name. This is why guardrails need to cover outcomes, not just tool names."
+# AI Lab: explain the no. Score = start (600) + every bar; 600 or more is approved. A decline letter gives the specific
+# main reason (the factor that pulled the score down most), a fix must close the whole gap, a stand-in for a protected
+# trait (like area) means the model goes back for review, and reasons that don't add up to the score mean: don't send.
+explain:
+  start: 600
+  cut: 600
+  rounds:
+  - who: "Amara · credit card"
+    q: "Declined. Which reason goes first in her letter?"
+    factors:
+    - {t: "Missed 2 payments in the last year", p: -48}
+    - {t: "Card balances at 92% of her limits", p: -22}
+    - {t: "3 credit applications last month", p: -9}
+    - {t: "Same employer for 6 years", p: 18}
+    - {t: "Income against repayments", p: 6}
+    options:
+    - {t: "You missed 2 payments in the last year"}
+    - {t: "Your card balances are high against your limits"}
+    - {t: "You applied for credit 3 times last month"}
+    - {t: "Your income is too low"}
+    a: 0
+    why: "The missed payments pulled the score down most (−48 of the 55 points she's short), so they lead the letter. Her income actually helped a little (+6): a letter blaming it would be wrong, and she'd know."
+  - who: "Bruno · personal loan"
+    q: "He's 17 points short. Which single change would get him to 600?"
+    factors:
+    - {t: "Card balances at 85% of his limits", p: -30}
+    - {t: "Credit history only 2 years long", p: -14}
+    - {t: "Moved home 4 months ago", p: -8}
+    - {t: "Income against repayments", p: 20}
+    - {t: "No missed payments", p: 15}
+    options:
+    - {t: "Pay his cards down to 40% of the limits", d: 20}
+    - {t: "Wait until he's lived there a year", d: 8}
+    - {t: "Ask for a smaller loan", d: 6}
+    - {t: "Wait 6 months for a longer history", d: 5}
+    options_note: "Points each change would add back"
+    a: 0
+    why: "583 + 20 = 603, over the line. The other changes add 8, 6 or 5 points: all real, none enough on its own. A good decline says what would change the answer, and the biggest pull is usually the thing to fix."
+  - who: "Chen · car loan"
+    q: "Declined. What goes first in the letter?"
+    factors:
+    - {t: "Lives in postcode area 7", p: -42}
+    - {t: "Self-employed for 2 years", p: -12}
+    - {t: "Card balances at 30% of limits", p: 6}
+    - {t: "No missed payments", p: 14}
+    options:
+    - {t: "Where you live"}
+    - {t: "You've been self-employed for only 2 years"}
+    - {t: "Nothing yet: stop, and send the model back for a fairness review"}
+    a: 2
+    why: "Without the area bar Chen scores 608 and is approved. Where someone lives can stand in for race or ethnicity, which lenders must not decline on, and it's nothing Chen can change. The model needs fixing before any letter goes out."
+  - who: "Dana · credit card"
+    q: "Declined. The rules say her letter must give the specific reason. Which wording passes?"
+    factors:
+    - {t: "Card balances at 97% of her limits", p: -35}
+    - {t: "1 missed payment, 3 years ago", p: -6}
+    - {t: "Credit history 9 years long", p: 12}
+    - {t: "Income against repayments", p: 10}
+    options:
+    - {t: "Your credit score was too low"}
+    - {t: "Our system could not approve you"}
+    - {t: "You're using almost all of your card limits"}
+    - {t: "Information from a third party"}
+    a: 2
+    why: "She is 19 points short and card use is by far the biggest pull (−35). \"Your score was too low\" or \"the system said no\" is true but tells her nothing, and rules in several countries, the US among them, say it isn't enough: she's owed the actual reason."
+  - who: "Eli · credit card"
+    q: "A new AI explainer wrote these reasons for Eli's decline. His final score was 571. Do you send the letter?"
+    actual: 571
+    factors:
+    - {t: "No missed payments", p: 30}
+    - {t: "Income against repayments", p: 22}
+    - {t: "Card balances at 20% of limits", p: 10}
+    - {t: "1 credit application this month", p: -4}
+    options:
+    - {t: "Yes: lead with the credit application"}
+    - {t: "Yes: lead with his card balances"}
+    - {t: "No: these reasons add up to 658, not 571. Check the explainer first"}
+    a: 2
+    why: "600 + 30 + 22 + 10 − 4 = 658, comfortably approved. Something that isn't shown took 87 points off. An explanation that doesn't match the decision is worse than none: send it and the customer gets a made-up reason."
+# Risk Lab: underwater? The lender loses money if the loan is more than the sale brings in:
+# value × (1 − fall) × (1 − 10% selling costs), less any insurance payout (up to its share of the loan). Amounts in thousands.
+underwater:
+  cost: 0.1
+  rounds:
+  - title: "Prices fall 10%."
+    fall: 0.10
+    homes:
+    - {n: "Seaside flat", e: "🌊", v: 300, l: 210}
+    - {n: "Family house", e: "🏡", v: 400, l: 350}
+    - {n: "Town house", e: "🏘️", v: 250, l: 240}
+    - {n: "Treehouse (with planning permission)", e: "🌳", v: 120, l: 60}
+    - {n: "Houseboat", e: "⛵", v: 180, l: 150}
+    - {n: "Farmhouse", e: "🚜", v: 500, l: 380}
+    why: "Sale value is 90% × 90% = 81% of the old price. The family house (324 against 350), the town house (203 against 240) and, only just, the houseboat (146 against 150) lose money. Loans above 81% of the old price are underwater."
+  - title: "Prices fall 25%."
+    fall: 0.25
+    homes:
+    - {n: "City studio", e: "🏙️", v: 200, l: 120}
+    - {n: "Lighthouse conversion", e: "🗼", v: 600, l: 420}
+    - {n: "Cottage with a very old roof", e: "🏚️", v: 280, l: 150}
+    - {n: "New-build flat", e: "🏢", v: 320, l: 290}
+    - {n: "Windmill", e: "🌬️", v: 350, l: 230}
+    - {n: "Bungalow", e: "🏠", v: 260, l: 200}
+    why: "Now the sale brings in 75% × 90% = 67.5% of the old price. The lighthouse (405 against 420), the new-build flat (216 against 290) and the bungalow (176 against 200) lose money. The windmill survives by 6. A 70% loan felt safe a year ago."
+  - title: "Prices fall 20%. Homes marked 🛡️ have insurance that pays the lender up to 20% of the loan."
+    fall: 0.20
+    homes:
+    - {n: "Canal house", e: "🛶", v: 300, l: 265, ins: 0.2}
+    - {n: "Loft", e: "🏭", v: 400, l: 300}
+    - {n: "Castle (small)", e: "🏰", v: 900, l: 700}
+    - {n: "Yurt", e: "⛺", v: 100, l: 95, ins: 0.2}
+    - {n: "Villa", e: "🌴", v: 450, l: 280}
+    - {n: "Ski chalet", e: "🎿", v: 380, l: 330, ins: 0.2}
+    why: "The sale brings in 72% of the old price. The canal house is 49 short but insured for 53, and the ski chalet 56 short with 66 of cover: both fine. The yurt is 23 short with only 19 of cover. The loft and the small castle have no insurance and lose 12 and 52."

@@ -1231,4 +1231,127 @@
     });
     rgShow();
   }
+  /* ---------------- AI Lab: explain the no (reason codes from a scorecard's contributions) ---------------- */
+  var exg = $("#explain-game");
+  if (exg) {
+    var EX = JSON.parse($("#explain-data").textContent), ER = EX.rounds, ei = 0, etot = 0, EMAX = ER.length * 100, elock = false;
+    function exScore(r) { return EX.start + r.factors.reduce(function (a, f) { return a + f.p; }, 0); }
+    function exActual(r) { return r.actual != null ? r.actual : exScore(r); }
+    function exPlot(r, reveal) {
+      var tot = EX.start, steps = r.factors.map(function (f) { var a = tot; tot += f.p; return { f: f, a: a, b: tot }; }), sum = tot, act = exActual(r);
+      var vals = [EX.start, EX.cut, sum, act].concat(steps.map(function (x) { return x.b; }));
+      var lo = Math.floor((Math.min.apply(null, vals) - 8) / 20) * 20, hi = Math.ceil((Math.max.apply(null, vals) + 8) / 20) * 20;
+      var W = 340, L = 8, Rr = 8, rowH = 30, Tp = 18, n = steps.length + 2 + (act !== sum ? 1 : 0), H = Tp + n * rowH + 8;
+      var X = function (v) { return L + (v - lo) / (hi - lo) * (W - L - Rr); };
+      var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Start ' + EX.start + ", " + steps.map(function (x) { return x.f.t + " " + (x.f.p > 0 ? "+" : "") + x.f.p; }).join(", ") + ", score " + sum + (act !== sum ? ", actual score " + act : "") + ", cut-off " + EX.cut + '">';
+      for (var v = lo; v <= hi; v += 20) svg += '<line x1="' + X(v).toFixed(1) + '" x2="' + X(v).toFixed(1) + '" y1="' + (Tp - 4) + '" y2="' + (H - 6) + '" class="ex-grid"/><text x="' + X(v).toFixed(1) + '" y="' + (Tp - 7) + '" text-anchor="middle">' + v + "</text>";
+      var y = Tp;
+      function row(label, x0, x1, cls, val, dot) { // a score is a marker at its value; a reason is a bar from the running total
+        var a = Math.min(x0, x1), w = Math.max(2, Math.abs(x1 - x0));
+        svg += '<text x="' + L + '" y="' + (y + 10) + '" class="ex-l">' + esc(label) + "</text>" + (dot ? '<rect x="' + (X(x1) - 3).toFixed(1) + '" y="' + (y + 12) + '" width="6" height="15" rx="2" class="' + cls + '"/>' : '<rect x="' + X(a).toFixed(1) + '" y="' + (y + 14) + '" width="' + (X(a + w) - X(a)).toFixed(1) + '" height="11" rx="3" class="' + cls + '"/>');
+        svg += '<text x="' + (X(Math.max(x0, x1)) + 4).toFixed(1) + '" y="' + (y + 24) + '" class="ex-v">' + val + "</text>";
+        y += rowH;
+      }
+      row("Starting score", lo, EX.start, "ex-base", EX.start, true);
+      steps.forEach(function (x) { row(x.f.t, x.a, x.b, x.f.p < 0 ? "ex-neg" : "ex-pos", (x.f.p > 0 ? "+" : "−") + Math.abs(x.f.p)); });
+      row(act !== sum ? "What these reasons add up to" : "Final score", lo, sum, sum >= EX.cut ? "ex-yes" : "ex-no", sum, true);
+      if (act !== sum) row("The score the model actually gave", lo, act, "ex-no ex-act", act, true);
+      svg += '<line x1="' + X(EX.cut).toFixed(1) + '" x2="' + X(EX.cut).toFixed(1) + '" y1="' + (Tp - 2) + '" y2="' + (H - 4) + '" class="ex-cut"/>';
+      $("#ex-plot").innerHTML = svg + '</svg><p class="ex-key"><span class="ex-cutk"></span>cut-off ' + EX.cut + ": below it, the answer is no</p>";
+    }
+    function exShow() {
+      var r = ER[ei]; elock = false;
+      $("#ex-round").textContent = (ei + 1) + " of " + ER.length;
+      $("#ex-q").innerHTML = '<span class="mono ex-who">' + esc(r.who) + "</span> " + esc(r.q);
+      exPlot(r);
+      $("#ex-opts").innerHTML = r.options.map(function (o, i) { return '<button type="button" class="btn small ghost ex-o" data-i="' + i + '">' + esc(o.t) + (o.d != null ? ' <b class="ex-d">+' + o.d + "</b>" : "") + "</button>"; }).join("");
+      $("#ex-foot").innerHTML = '<span class="hint">' + (r.options_note ? esc(r.options_note) + " are shown on each choice." : "The longest bar to the left is usually the reason. Usually.") + '</span><span class="score">' + etot + " / " + EMAX + "</span>";
+    }
+    $("#ex-opts").addEventListener("click", function (e) {
+      var b = e.target.closest(".ex-o"); if (!b || elock) return; elock = true;
+      var r = ER[ei], i = +b.dataset.i, ok = i === r.a, pts = ok ? 100 : 0; etot += pts;
+      Array.prototype.forEach.call($("#ex-opts").children, function (x) { x.disabled = true; if (+x.dataset.i === r.a) x.classList.add("right"); });
+      if (!ok) b.classList.add("wrong");
+      $("#ex-foot").innerHTML = '<div class="verdict"><b>' + (ok ? ["Clear and true. ✉️", "That closes the gap. 🎯", "Good stop. 🛑", "Specific wins. ✅", "Caught it. 🔍"][ei % 5] : "Not quite. 🤔") + " +" + pts + "</b>" + esc(r.why) + '</div><span class="score">' + etot + " / " + EMAX + '</span><button class="btn small" type="button" id="ex-next">' + (ei === ER.length - 1 ? "See my score" : "Next applicant →") + "</button>";
+      if (ok && ei === ER.length - 1 && etot === EMAX) party();
+    });
+    $("#ex-foot").addEventListener("click", function (e) {
+      if (e.target.id === "ex-next") {
+        if (ei < ER.length - 1) { ei++; exShow(); exg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("explain-the-no", etot / EMAX * 100);
+        $("#ex-q").innerHTML = "<b>Your result</b>"; $("#ex-plot").innerHTML = ""; $("#ex-opts").innerHTML = "";
+        $("#ex-foot").innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + etot + " / " + EMAX + "</div><p>" + (etot === EMAX ? "Five for five. You could sign off the bank's decline letters. 🏆" : etot >= 300 ? "Good calls. The traps are where explanations earn their keep." : "Explaining a model is harder than building one. That's why it gets checked.") +
+          "</p><p>Golden rule: tell people the real, specific reason and what would change it. If the biggest reason is something they can't change and that stands in for who they are, or the reasons don't add up to the decision, fix the model before anyone gets a letter.</p></div><span class=\"btns\"><button class=\"btn small ghost\" type=\"button\" id=\"ex-again\">Play again</button></span>";
+        if (etot === EMAX) party();
+      } else if (e.target.id === "ex-again") { ei = 0; etot = 0; exShow(); }
+    });
+    exShow();
+    window.__ex = { rounds: ER, score: exScore, actual: exActual, start: EX.start, cut: EX.cut };
+  }
+
+  /* ---------------- Risk Lab: underwater? (loan against what a forced sale brings in) ---------------- */
+  var uwg = $("#underwater-game");
+  if (uwg) {
+    var UW = JSON.parse($("#underwater-data").textContent), UR = UW.rounds, ui = 0, utot = 0, UMAX = 0, uDone = false, uSel = {};
+    UR.forEach(function (r) { UMAX += r.homes.length; });
+    function uwSale(r, h) { return h.v * (1 - r.fall) * (1 - UW.cost); }
+    function uwCover(h) { return (h.ins || 0) * h.l; }
+    function uwLoss(r, h) { return Math.max(0, h.l - uwSale(r, h) - uwCover(h)); }
+    function k1(v) { return (Math.round(v * 10) / 10).toLocaleString("en-GB"); }
+    function uwHomes() {
+      var r = UR[ui];
+      $("#uw-homes").innerHTML = r.homes.map(function (h, i) {
+        var cls = "uw-h" + (uSel[i] ? " on" : ""), mark = "";
+        if (uDone) { var under = uwLoss(r, h) > 0; cls += (!!uSel[i] === under ? " ok" : " miss") + (under ? " under" : ""); mark = '<span class="uw-m"><span class="' + (under ? "uw-l" : "uw-c") + '">' + (under ? "loses " + k1(uwLoss(r, h)) : "covered") + "</span>" + (!!uSel[i] === under ? ' <span class="uw-t">✓</span>' : ' <span class="uw-x">✕ ' + (under ? "missed" : "it's fine") + "</span>") + "</span>"; }
+        return '<button type="button" class="' + cls + '" data-i="' + i + '" aria-pressed="' + (uSel[i] ? "true" : "false") + '"' + (uDone ? " disabled" : "") + '><span class="uw-e" aria-hidden="true">' + h.e + '</span><span class="uw-n">' + esc(h.n) + (h.ins ? " 🛡️" : "") + '</span><span class="uw-f">worth ' + h.v + " · loan " + h.l + "</span>" + mark + "</button>";
+      }).join("");
+    }
+    function uwPlot() {
+      var r = UR[ui]; if (!uDone) { $("#uw-plot").innerHTML = ""; return; }
+      var W = 340, L = 8, Rr = 44, rowH = 30, Tp = 16, H = Tp + r.homes.length * rowH + 20;
+      var mx = Math.max.apply(null, r.homes.map(function (h) { return Math.max(h.l, uwSale(r, h) + uwCover(h)); })), top = Math.ceil(mx / 100) * 100;
+      var X = function (v) { return L + v / top * (W - L - Rr); };
+      var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + r.homes.map(function (h) { return h.n + ": sale " + k1(uwSale(r, h)) + (h.ins ? " plus cover " + k1(uwCover(h)) : "") + " against loan " + h.l; }).join("; ") + '">';
+      for (var v = 0; v <= top; v += top > 600 ? 200 : 100) svg += '<line x1="' + X(v).toFixed(1) + '" x2="' + X(v).toFixed(1) + '" y1="' + (Tp - 4) + '" y2="' + (H - 16) + '" class="ex-grid"/><text x="' + X(v).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + v + "</text>";
+      r.homes.forEach(function (h, i) {
+        var y = Tp + i * rowH, s = uwSale(r, h), c = uwCover(h), loss = uwLoss(r, h);
+        svg += '<text x="' + L + '" y="' + (y + 8) + '" class="ex-l">' + h.e + " " + esc(h.n) + "</text>";
+        svg += '<rect x="' + X(0) + '" y="' + (y + 12) + '" width="' + (X(s) - X(0)).toFixed(1) + '" height="11" rx="2" class="uw-sale"/>';
+        if (c) svg += '<rect x="' + X(s).toFixed(1) + '" y="' + (y + 12) + '" width="' + (X(s + c) - X(s)).toFixed(1) + '" height="11" rx="2" class="uw-ins"/>';
+        svg += '<line x1="' + X(h.l).toFixed(1) + '" x2="' + X(h.l).toFixed(1) + '" y1="' + (y + 8) + '" y2="' + (y + 27) + '" class="uw-loan' + (loss > 0 ? " under" : "") + '"/>';
+        svg += '<text x="' + (Math.max(X(h.l), X(s + c)) + 4).toFixed(1) + '" y="' + (y + 22) + '" class="ex-v ' + (loss > 0 ? "uw-bad" : "uw-good") + '">' + (loss > 0 ? "−" + k1(loss) : "ok") + "</text>";
+      });
+      $("#uw-plot").innerHTML = svg + '</svg><p class="ex-key"><span class="uw-k1"></span>what the sale brings in <span class="uw-k2"></span>insurance <span class="uw-k3"></span>the loan</p>';
+    }
+    function uwShow() {
+      var r = UR[ui]; uDone = false; uSel = {};
+      $("#uw-round").textContent = (ui + 1) + " of " + UR.length;
+      $("#uw-q").innerHTML = "<b>" + esc(r.title) + "</b> Selling costs 10%. Tap every home where the lender would lose money.";
+      uwHomes(); uwPlot();
+      $("#uw-foot").innerHTML = '<button class="btn small" type="button" id="uw-go">Check my picks</button><span class="score">' + utot + " / " + UMAX + "</span>";
+    }
+    $("#uw-homes").addEventListener("click", function (e) {
+      var b = e.target.closest(".uw-h"); if (!b || uDone) return;
+      var i = +b.dataset.i; uSel[i] = !uSel[i]; b.classList.toggle("on", uSel[i]); b.setAttribute("aria-pressed", uSel[i] ? "true" : "false");
+    });
+    $("#uw-foot").addEventListener("click", function (e) {
+      var id = e.target.id;
+      if (id === "uw-go" && !uDone) {
+        var r = UR[ui], right = 0; uDone = true;
+        r.homes.forEach(function (h, i) { if (!!uSel[i] === (uwLoss(r, h) > 0)) right++; });
+        utot += right; uwHomes(); uwPlot();
+        $("#uw-foot").innerHTML = '<div class="verdict"><b>' + (right === r.homes.length ? "All six right. 🏠" : right >= 4 ? right + " of 6. Close. 🧮" : right + " of 6. The sums are sneaky. 🌊") + " +" + right + "</b>" + esc(r.why) + '</div><span class="score">' + utot + " / " + UMAX + '</span><button class="btn small" type="button" id="uw-next">' + (ui === UR.length - 1 ? "See my score" : "Next round →") + "</button>";
+        if (right === r.homes.length) party();
+      } else if (id === "uw-next") {
+        if (ui < UR.length - 1) { ui++; uwShow(); uwg.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+        done("underwater", utot / UMAX * 100);
+        $("#uw-q").innerHTML = "<b>Your result</b>"; $("#uw-homes").innerHTML = ""; $("#uw-plot").innerHTML = "";
+        $("#uw-foot").innerHTML = '<div class="final"><span class="mono">YOUR SCORE</span><div class="big">' + utot + " / " + UMAX + "</div><p>" + (utot === UMAX ? "Eighteen for eighteen. The mortgage desk wants you. 🏆" : utot >= 14 ? "Good eye for a cushion. One or two slipped under." : "House prices are slippery. That's why lenders stress test them.") +
+          "</p><p>Golden rule: the gap between the loan and the home's value is the lender's cushion. A forced sale costs more than you think, prices can fall a quarter, and insurance only covers the share it says.</p></div><span class=\"btns\"><button class=\"btn small ghost\" type=\"button\" id=\"uw-again\">Play again</button></span>";
+        if (utot === UMAX) party();
+      } else if (id === "uw-again") { ui = 0; utot = 0; uwShow(); }
+    });
+    uwShow();
+    window.__uw = { rounds: UR, loss: uwLoss, sale: uwSale };
+  }
 })();
